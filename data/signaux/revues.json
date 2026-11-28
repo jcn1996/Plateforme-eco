@@ -1,13 +1,124 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-28T04:16:38Z",
+    "genere_le": "2026-11-28T23:02:25Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-6615860e6f7a|2026-11-28",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-6615860e6f7a",
+        "date": "2026-11-28",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Attaques des Houthis contre des infrastructures pétrolières saoudiennes"
+      },
+      "objection": "Malgré les réserves de 15,6 mois et la dette à 35 % du PIB [F1], le pays reste exposé aux attaques de gravité 4 contre ses infrastructures pétrolières.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SA": {
+          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|TH|2026-11-28",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TH",
+        "date": "2026-11-28",
+        "importance": "moyenne",
+        "titre": "Thaïlande : score de risque géopolitique 21/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2026-11-28",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2026-11-28",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 32/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-5a8c8e0eefff|2026-11-28",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-5a8c8e0eefff",
+        "date": "2026-11-28",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Débats sur un cessez-le-feu en mer Noire et en Ukraine"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-830d7fb2d942|2026-11-28",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-830d7fb2d942",
+        "date": "2026-11-28",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Tensions entre l'Iran et les États-Unis dans le détroit d'Ormuz"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "matieres_premieres|retournement_courbe|platine|2026-11-28",
       "revu_le": "2026-11-28T04:16:08Z",
@@ -366,44 +477,6 @@
         "date": "2026-11-27",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Offensive militaire israélienne dans la bande de Gaza"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|ID|2026-11-27",
-      "revu_le": "2026-11-27T01:42:21Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ID",
-        "date": "2026-11-27",
-        "importance": "moyenne",
-        "titre": "Indonésie : score de risque géopolitique 26/100, +13 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TH|2026-11-27",
-      "revu_le": "2026-11-27T01:42:21Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TH",
-        "date": "2026-11-27",
-        "importance": "moyenne",
-        "titre": "Thaïlande : score de risque géopolitique 32/100, +21 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -1653,6 +1726,41 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
+      "id": "geopolitique|hausse_score|DE|2026-11-23",
+      "revu_le": "2026-11-28T23:01:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "DE",
+        "date": "2026-11-23",
+        "importance": "moyenne",
+        "titre": "Allemagne : score de risque géopolitique 28/100, +10 pts sur 7 jours"
+      },
+      "objection": "La hausse du score géopolitique à 28/100 est nuancée par la progression de l'ETF EWG de +3,5 % [F1], limitant l'impact immédiat sur la robustesse de la zone.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWG (Allemagne) : +3,5 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWG"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "DE": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Allemagne (ETF EWG à +3,5 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "entreprises|nouvelle_pepite|VOD.JO|2026-11-23",
       "revu_le": "2026-11-24T04:17:39Z",
       "signal": {
@@ -1742,25 +1850,6 @@
         "date": "2026-11-23",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Chute de missiles russes en Pologne qualifiée de provocation par Tusk"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-247464adf771|2026-11-22",
-      "revu_le": "2026-11-22T23:01:43Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-247464adf771",
-        "date": "2026-11-22",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Two Russian Missiles and a Drone Land in Poland as NATO Calls It a Violation"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
