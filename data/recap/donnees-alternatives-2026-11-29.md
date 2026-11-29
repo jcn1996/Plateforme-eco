@@ -27,13 +27,13 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 - Fret conteneurs (Drewry WCI) : +118,2 % sur 12 mois, −8,1 % sur 1 mois. (donnée du 26/11/2026)
 - Fret vrac sec (Baltic Dry, approximation) : +47,8 % sur 12 mois, −1,7 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique. (donnée du 27/11/2026)
 - Tonnage du transport routier : −1,6 % sur 12 mois, −0,3 % sur 1 mois, écart à la tendance −0,6 %, percentile 18 de l'historique. Dernière donnée disponible : août 2026 (120 jours) ; trop ancienne, exclue du score. (donnée du 01/08/2026)
-- Passagers contrôlés dans les aéroports : +0,1 % sur 12 mois, −6,4 % sur 1 mois, écart à la tendance −2,1 %, percentile 37 de l'historique. (donnée du 27/11/2026)
+- Passagers contrôlés dans les aéroports : +0,7 % sur 12 mois, −4,4 % sur 1 mois, écart à la tendance −1,9 %, percentile 49 de l'historique. (donnée du 28/11/2026)
 - Mises en chantier de logements : +2,8 % sur 12 mois, +9,9 % sur 1 mois, écart à la tendance −6,3 %, percentile 55 de l'historique. (donnée du 01/10/2026)
 - Expéditions de ciment : +2,9 % sur 12 mois, −2,0 % sur 1 mois. (donnée du 01/08/2026)
 
 ## Signaux détectés aujourd'hui
 
-- aucun
+- [faible] Pan African Resources PLC : attention du public en forte hausse (+164 %)
 
 ## Sources de secours utilisées
 
