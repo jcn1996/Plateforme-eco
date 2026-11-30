@@ -1,13 +1,64 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-30T18:32:05Z",
+    "genere_le": "2026-11-30T19:31:57Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-161ab1c1991c|2026-11-30",
+      "revu_le": "2026-11-30T19:31:41Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-161ab1c1991c",
+        "date": "2026-11-30",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : La Chine simule un débarquement à Taïwan avec des navires civils"
+      },
+      "objection": "Malgré la simulation de débarquement, l'ETF taïwanais EWT progresse de +5,0 % et la volatilité mesurée par le VIX diminue de −1,9 pts [F2, F3]. Cette absence de réaction de panique sur les marchés locaux invalide la robustesse immédiate du risque géopolitique signalé.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF MCHI (Chine) : −0,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, MCHI"
+        },
+        {
+          "id": "F2",
+          "texte": "ETF EWT (Taïwan) : +5,0 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWT"
+        },
+        {
+          "id": "F3",
+          "texte": "VIX : −1,9 pts depuis la veille du signal (27/11/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Chine (ETF MCHI à −0,3 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        },
+        "TW": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Taïwan (ETF EWT à +5,0 % depuis la veille du signal) [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|evt-01a0552af9f5|2026-11-30",
       "revu_le": "2026-11-30T16:31:59Z",
