@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-11-30T14:02:00Z",
+    "genere_le": "2026-11-30T15:01:57Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-11-30T14:02:00Z",
-      "prochaine_prevue": "2026-11-30T14:50:00Z",
+      "derniere_execution": "2026-11-30T15:01:57Z",
+      "prochaine_prevue": "2026-11-30T15:50:00Z",
       "intervalle_min": 60,
       "planning": {
         "crons": [
@@ -20,80 +20,92 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 14,
+      "sources_ok": 14,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "ok",
+          "detail": "33/33 ETF sectoriels",
+          "derniere_donnee_valide": "2026-11-30T15:01:57Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 11, yahoo_parts : 8",
+          "derniere_donnee_valide": "2026-11-30T15:01:57Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (8 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (9 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-11-30T06:28:45Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "à jour (7 h)",
+          "detail": "à jour (8 h)",
           "derniere_donnee_valide": "2026-11-30T06:46:44Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-11-30T13:46:26Z"
+          "derniere_donnee_valide": "2026-11-30T14:46:34Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-11-30T13:31:42Z"
+          "derniere_donnee_valide": "2026-11-30T14:31:42Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
           "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-11-30T13:16:56Z"
+          "derniere_donnee_valide": "2026-11-30T14:16:58Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "à jour (58 h)",
+          "detail": "à jour (59 h)",
           "derniere_donnee_valide": "2026-11-28T03:55:09Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (50 h)",
+          "detail": "à jour (51 h)",
           "derniere_donnee_valide": "2026-11-28T12:16:58Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (50 h)",
+          "detail": "à jour (51 h)",
           "derniere_donnee_valide": "2026-11-28T12:16:58Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (7 h)",
+          "detail": "à jour (8 h)",
           "derniere_donnee_valide": "2026-11-30T06:49:03Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (648 h)",
+          "detail": "à jour (649 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-11-30T13:31:57Z"
+          "derniere_donnee_valide": "2026-11-30T14:31:56Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
           "detail": "briefing rédigé par gemini-3.5-flash-lite",
-          "derniere_donnee_valide": "2026-11-30T14:02:00Z"
+          "derniere_donnee_valide": "2026-11-30T15:01:57Z"
         }
       ],
       "degrade": false,
@@ -103,59 +115,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-16T22:01:54Z",
-      "mode": "leger",
-      "recalcul": false,
-      "declencheurs": [],
-      "palier": "Vigilance",
-      "opportunites": 155,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "inities · Altimmune, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 89/100) : société hors de l'univers analysé ou sans note",
-        "inities · Babcock & Wilcox Enterprises, Inc. : 4 dirigeants achètent sur le marché en 30 jours (scor : société hors de l'univers analysé ou sans note",
-        "inities · Hudson Pacific Properties, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 9 : société hors de l'univers analysé ou sans note",
-        "inities · FutureFuel Corp. : 4 dirigeants achètent sur le marché en 30 jours (score 95/100) : société hors de l'univers analysé ou sans note",
-        "inities · Csquare, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 95/100) : société hors de l'univers analysé ou sans note",
-        "inities · Seth Klarman (Baupost Group LLC) ouvre une position dans HONEYWELL AEROSPACE INC (3,5 % du : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · Seth Klarman (Baupost Group LLC) ouvre une position dans SITEONE LANDSCAPE SUPPLY INC (2,2 : société hors de l'univers analysé ou sans note",
-        "inities · INTERMARKET CORP/NY déclare 4,6 % de PYXUS INTERNATIONAL, INC. (13D, intention d'influence : société hors de l'univers analysé ou sans note",
-        "inities · NEW ENTERPRISE ASSOCIATES 13 LP déclare 5,1 % de Coursera, Inc. (13D, intention d'influenc : société hors de l'univers analysé ou sans note"
-      ],
-      "exclues": [],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": null,
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 0,
-        "reussites": 0,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": []
-      },
-      "suivi": {
-        "ajoutes": null,
-        "mesures": null,
-        "en_attente": null,
-        "total": 260,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "dégradé (dégradé)",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-11-17T02:39:03Z",
       "mode": "leger",
@@ -11960,10 +11919,81 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-11-30T15:01:57Z",
+      "mode": "leger",
+      "recalcul": true,
+      "declencheurs": [
+        "événement géopolitique : Événement de gravité 4 : Frappes aériennes de l'armée birmane au Myanmar"
+      ],
+      "palier": "Tension",
+      "opportunites": 163,
+      "changements": [
+        "Taïwan : « Renforcer » → « Neutre »",
+        "Dorian LPG Ltd. : « Renforcer fortement » → « Renforcer »"
+      ],
+      "alertes": 4,
+      "alertes_ecartees": [
+        "inities · OVH GROUPE : 3 dirigeants achètent sur le marché en 30 jours (score 62/100) : société hors de l'univers analysé ou sans note",
+        "inities · Beyman Ezra déclare 17,9 % de Reliance Global Group, Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": null,
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 0,
+        "reussites": 0,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": null,
+        "mesures": null,
+        "en_attente": null,
+        "total": 327,
+        "erreur": null
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "à jour",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "à jour",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "à jour",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-11-30T14:02:00Z",
-  "prochaine_prevue": "2026-11-30T14:50:00Z",
+  "derniere_execution": "2026-11-30T15:01:57Z",
+  "prochaine_prevue": "2026-11-30T15:50:00Z",
   "intervalle_min": 60,
   "planning": {
     "crons": [
