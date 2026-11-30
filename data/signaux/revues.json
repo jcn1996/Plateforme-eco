@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-30T08:31:56Z",
+    "genere_le": "2026-11-30T09:32:00Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -583,6 +583,47 @@
       "specifique": true,
       "methode": "gemini",
       "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|CO|2026-11-27",
+      "revu_le": "2026-11-30T09:31:51Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CO",
+        "date": "2026-11-27",
+        "importance": "moyenne",
+        "titre": "Colombie : score de risque géopolitique 27/100, +10 pts sur 7 jours"
+      },
+      "objection": "Malgré un ratio de dette à 60 % du PIB et des réserves de 7,3 mois [F2], les marchés affichent une hausse de l'ETF COLO de +4,3 % [F1], suggérant une résilience immédiate face au risque géopolitique.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF COLO (Colombie) : +4,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, COLO"
+        },
+        {
+          "id": "F2",
+          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CO": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +4,3 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
       "version_regles": 3,
       "faits_cites": [
         "F1",
