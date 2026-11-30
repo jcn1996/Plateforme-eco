@@ -1,13 +1,289 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-29T23:02:27Z",
+    "genere_le": "2026-11-30T03:44:16Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|BR|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "BR",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Brésil : score de risque géopolitique 42/100, +29 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CH|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CH",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Suisse : score de risque géopolitique 50/100, +20 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score, la Suisse dispose de réserves de 13,1 mois et d'une dette de 38 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Suisse : réserves de 13,1 mois, dette de 38 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CH": {
+          "objection": "Objections spécifiques : Suisse dispose d'amortisseurs (réserves de 13,1 mois d'importations, dette publique de 38 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|SA|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SA",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Arabie saoudite : score de risque géopolitique 69/100, +13 pts sur 7 jours"
+      },
+      "objection": "La hausse du score géopolitique contraste avec des fondamentaux solides comprenant des réserves de 15,6 mois et une dette de 35 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SA": {
+          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|CN|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CN",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Chine : score de risque géopolitique 59/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|KR|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "KR",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Corée du Sud : score de risque géopolitique 28/100, +14 pts sur 7 jours"
+      },
+      "objection": "L'augmentation du score doit être nuancée au regard des indicateurs macroéconomiques, incluant des réserves de 6,5 mois et une dette de 47 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|JP|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "JP",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Japon : score de risque géopolitique 40/100, +25 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|IT|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "IT",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Italie : score de risque géopolitique 32/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ES|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ES",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Espagne : score de risque géopolitique 31/100, +15 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|SE|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SE",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Suède : score de risque géopolitique 27/100, +13 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 48/100, +32 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TH|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TH",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Thaïlande : score de risque géopolitique 24/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|NL|2026-11-30",
+      "revu_le": "2026-11-30T03:43:38Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "NL",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Pays-Bas : score de risque géopolitique 25/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-6ca730878766|2026-11-29",
       "revu_le": "2026-11-29T23:01:51Z",
@@ -18,44 +294,6 @@
         "date": "2026-11-29",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Proposition de cessez-le-feu en mer Noire et réponse de la Russie"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|NL|2026-11-29",
-      "revu_le": "2026-11-29T23:01:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "NL",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Pays-Bas : score de risque géopolitique 25/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TW|2026-11-29",
-      "revu_le": "2026-11-29T23:01:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TW",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Taïwan : score de risque géopolitique 35/100, +15 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -82,37 +320,6 @@
       "specifique": false,
       "methode": "règles",
       "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|SA|2026-11-29",
-      "revu_le": "2026-11-29T23:01:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SA",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Arabie saoudite : score de risque géopolitique 67/100, +10 pts sur 7 jours"
-      },
-      "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
       "version_regles": 3
     },
     {
@@ -144,171 +351,6 @@
         }
       },
       "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|BR|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "BR",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Brésil : score de risque géopolitique 41/100, +27 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CH|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CH",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Suisse : score de risque géopolitique 43/100, +13 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, la Suisse dispose de réserves de 13,1 mois et d'une dette limitée à 38 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Suisse : réserves de 13,1 mois, dette de 38 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CH": {
-          "objection": "Objections spécifiques : Suisse dispose d'amortisseurs (réserves de 13,1 mois d'importations, dette publique de 38 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|KR|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "KR",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Corée du Sud : score de risque géopolitique 29/100, +13 pts sur 7 jours"
-      },
-      "objection": "Malgré la tension géopolitique, la Corée du Sud affiche des réserves de 6,5 mois et une dette de 47 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "KR": {
-          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|JP|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 44/100, +23 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|IT|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "IT",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Italie : score de risque géopolitique 37/100, +16 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|ES|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ES",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Espagne : score de risque géopolitique 25/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TH|2026-11-29",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TH",
-        "date": "2026-11-29",
-        "importance": "moyenne",
-        "titre": "Thaïlande : score de risque géopolitique 25/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
       "version_regles": 3
     },
     {
@@ -549,47 +591,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|CO|2026-11-27",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-11-27",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 27/100, +10 pts sur 7 jours"
-      },
-      "objection": "L'ETF COLO progresse de +4,3 % malgré une dette s'élevant à 60 % du PIB et des réserves de 7,3 mois [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF COLO (Colombie) : +4,3 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, COLO"
-        },
-        {
-          "id": "F2",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +4,3 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|evenement_grave|evt-f3979931ce5f|2026-11-27",
       "revu_le": "2026-11-27T16:31:29Z",
       "signal": {
@@ -720,37 +721,6 @@
       "specifique": false,
       "methode": "règles",
       "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|IN|2026-11-25",
-      "revu_le": "2026-11-29T23:01:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "IN",
-        "date": "2026-11-25",
-        "importance": "moyenne",
-        "titre": "Inde : score de risque géopolitique 48/100, +10 pts sur 7 jours"
-      },
-      "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à +0,1 % depuis la veille du signal) [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF INDA (Inde) : +0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, INDA"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "IN": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à +0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
       "version_regles": 3
     },
     {
@@ -1859,156 +1829,6 @@
         "F1",
         "F2",
         "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|GB|2026-11-23",
-      "revu_le": "2026-11-29T03:18:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "GB",
-        "date": "2026-11-23",
-        "importance": "moyenne",
-        "titre": "Royaume-Uni : score de risque géopolitique 49/100, +12 pts sur 7 jours"
-      },
-      "objection": "L'indice de risque géopolitique affiche une hausse de +12 points en 7 jours [S1], alors que l'ETF EWU a progressé de +4,7 % depuis la veille du signal [F1], illustrant un décalage entre la perception du risque et la valorisation boursière.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWU (Royaume-Uni) : +4,7 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWU"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "GB": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Royaume-Uni (ETF EWU à +4,7 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|DE|2026-11-23",
-      "revu_le": "2026-11-28T23:01:50Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "DE",
-        "date": "2026-11-23",
-        "importance": "moyenne",
-        "titre": "Allemagne : score de risque géopolitique 28/100, +10 pts sur 7 jours"
-      },
-      "objection": "La hausse du score géopolitique à 28/100 est nuancée par la progression de l'ETF EWG de +3,5 % [F1], limitant l'impact immédiat sur la robustesse de la zone.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWG (Allemagne) : +3,5 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWG"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "DE": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Allemagne (ETF EWG à +3,5 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|VOD.JO|2026-11-23",
-      "revu_le": "2026-11-24T04:17:39Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "VOD.JO",
-        "date": "2026-11-23",
-        "importance": "moyenne",
-        "titre": "Vodacom Group Limited entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré la conversion du bénéfice en cash à 158,7 % et une marge opérationnelle de 23,8 %, l'entreprise subit l'exposition au rand sud-africain, dont la volatilité à 1 mois atteint 12,0 % et la dépréciation s'établit à −8,4 % contre le dollar sur 3 mois [F1]. Son score de risque pays s'établit par ailleurs à 49/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 12,0 %, −8,4 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Afrique du Sud : score de risque 49/100",
-          "source": "agent risque (data/risque.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|mesure_officielle|evt-b81010106653|2026-11-23",
-      "revu_le": "2026-11-23T14:31:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "mesure_officielle",
-        "cle": "evt-b81010106653",
-        "date": "2026-11-23",
-        "importance": "moyenne",
-        "titre": "Sanctions (source officielle) : EU sanctions against terrorism: Council lists the founder of 'The Base'"
-      },
-      "objection": "La hausse de l'ETF EWA de +2,0 % [F1] et de l'ETF EWU de +1,9 % [F2] ne reflète aucune vulnérabilité spécifique liée à cette mesure officielle.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWA (Australie) : +2,0 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWA"
-        },
-        {
-          "id": "F2",
-          "texte": "ETF EWU (Royaume-Uni) : +1,9 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWU"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "AU": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Australie (ETF EWA à +2,0 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        },
-        "GB": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Royaume-Uni (ETF EWU à +1,9 % depuis la veille du signal) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     }
