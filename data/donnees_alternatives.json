@@ -1,24 +1,24 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-30T05:52:05Z",
+    "genere_le": "2026-11-30T17:38:16Z",
     "source": "agent-donnees-alternatives",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-11-29T14:33:15Z",
+    "mise_a_jour_precedente": "2026-11-30T05:52:05Z",
     "etat_des_sources": {
       "camions_de": "ok",
       "camions_us": "ok",
       "fret_vrac": "ok",
       "fret_conteneurs": "ok",
-      "ciment_cn": "secours",
+      "ciment_cn": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t",
       "ciment_us": "ok",
       "mises_en_chantier_us": "ok",
       "exportations_kr": "ok",
-      "exportations_tw": "secours",
+      "exportations_tw": "erreur : https://api.db.nomics.world/v22/series/WTO/ITS_MTV_MX/158.TO.000.M : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (re",
       "exportations_kr_20j": "non configurée",
       "commandes_export_tw": "non configurée",
-      "electricite_cn": "secours",
+      "electricite_cn": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t",
       "electricite_us": "ok",
       "electricite_de": "non configurée",
       "electricite_fr": "non configurée",
@@ -39,7 +39,7 @@
       "offres_emploi_es": "ok",
       "offres_emploi_nl": "ok",
       "attention_wikipedia": "ok",
-      "attention_trends": "ok"
+      "attention_trends": "erreur : 1 échec(s)"
     }
   },
   "donnees": {
@@ -87,24 +87,6 @@
         "officiel": {
           "note": 57,
           "texte": "croissance du pib 1,1 % (44/100) ; indicateur avancé (ocde) 101,8 (70/100)"
-        }
-      },
-      {
-        "code": "CN",
-        "nom": "Chine",
-        "suivi": true,
-        "score": null,
-        "lecture": null,
-        "indicateurs_utilises": 0,
-        "raison": "0 indicateur à jour : au moins 2 sont nécessaires pour conclure",
-        "texte": "Chine : 0 indicateur à jour : au moins 2 sont nécessaires pour conclure.",
-        "indicateurs": [
-          "ciment_cn",
-          "electricite_cn"
-        ],
-        "officiel": {
-          "note": 40,
-          "texte": "croissance du pib 4,5 % (71/100) ; indicateur avancé (ocde) 97,1 (9/100)"
         }
       },
       {
@@ -247,23 +229,6 @@
         "officiel": {
           "note": 47,
           "texte": "croissance du pib 1,5 % (47/100)"
-        }
-      },
-      {
-        "code": "TW",
-        "nom": "Taïwan",
-        "suivi": true,
-        "score": null,
-        "lecture": null,
-        "indicateurs_utilises": 0,
-        "raison": "0 indicateur à jour : au moins 2 sont nécessaires pour conclure",
-        "texte": "Taïwan : 0 indicateur à jour : au moins 2 sont nécessaires pour conclure.",
-        "indicateurs": [
-          "exportations_tw"
-        ],
-        "officiel": {
-          "note": 100,
-          "texte": "croissance du pib 10,7 % (100/100)"
         }
       },
       {
@@ -1248,20 +1213,20 @@
         "mention": "approximation : l'indice Baltic Dry n'est pas diffusé gratuitement ; l'ETF BDRY porte des contrats à terme sur le fret vrac",
         "categorie_nom": "Transport et industrie",
         "mention_proxy": true,
-        "valeur": 12.84,
-        "date": "2026-11-27",
-        "variation_1m": -1.7,
-        "variation_12m": 47.79,
-        "ecart_tendance": 14.86,
-        "ecart_saisonnier": 33.14,
-        "percentile_12m": 62.5,
+        "valeur": 13.28,
+        "date": "2026-11-30",
+        "variation_1m": -0.65,
+        "variation_12m": 47.08,
+        "ecart_tendance": 14.9,
+        "ecart_saisonnier": 33.38,
+        "percentile_12m": 61.7,
         "percentile_tendance": 63.3,
-        "note": 62.8,
+        "note": 62.3,
         "methode_note": "percentiles",
         "historique_mois": 72,
-        "age_jours": 3,
+        "age_jours": 0,
         "perimee": false,
-        "lecture": "Fret vrac sec (Baltic Dry, approximation) : +47,8 % sur 12 mois, −1,7 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique.",
+        "lecture": "Fret vrac sec (Baltic Dry, approximation) : +47,1 % sur 12 mois, −0,7 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique.",
         "serie": [
           [
             "2024-12-06",
@@ -1678,6 +1643,10 @@
           [
             "2026-11-27",
             12.668
+          ],
+          [
+            "2026-11-30",
+            13.28
           ]
         ],
         "etat_source": "ok",
@@ -1750,64 +1719,12 @@
         "mention": "janvier et février sont publiés ensemble (pas de valeur mensuelle séparée)",
         "categorie_nom": "Construction",
         "mention_proxy": false,
-        "valeur": 14416.359,
-        "date": "2025-12-01",
-        "variation_1m": -6.59,
-        "variation_12m": null,
-        "ecart_tendance": null,
-        "ecart_saisonnier": null,
-        "percentile_12m": null,
-        "percentile_tendance": null,
-        "note": 10.0,
-        "methode_note": "échelle fixe (historique court)",
-        "historique_mois": 10,
-        "age_jours": 364,
-        "perimee": true,
-        "lecture": "Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (364 jours) ; trop ancienne, exclue du score.",
-        "serie": [
-          [
-            "2025-03-01",
-            15787.452
-          ],
-          [
-            "2025-04-01",
-            16529.6
-          ],
-          [
-            "2025-05-01",
-            16499.7
-          ],
-          [
-            "2025-06-01",
-            15547.335
-          ],
-          [
-            "2025-07-01",
-            14557.31
-          ],
-          [
-            "2025-08-01",
-            14801.634
-          ],
-          [
-            "2025-09-01",
-            15444.212
-          ],
-          [
-            "2025-10-01",
-            14774.8
-          ],
-          [
-            "2025-11-01",
-            15434.2
-          ],
-          [
-            "2025-12-01",
-            14416.359
-          ]
-        ],
-        "etat_source": "secours",
-        "detail_source": "secours : DBnomics (copie de la base du Bureau national des statistiques) (source principale indisponible : https://data.stats.gov.cn/easyquery.htm : HTTP 403)"
+        "note": null,
+        "valeur": null,
+        "date": null,
+        "serie": [],
+        "lecture": "Production de ciment : source indisponible (erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t).",
+        "etat_source": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t"
       },
       {
         "cle": "ciment_us",
@@ -2858,464 +2775,12 @@
         "mention": "mensuel, pas de donnée anticipée gratuite (les commandes à l'export ne sont pas diffusées gratuitement) ; en dollars taïwanais, non corrigé des variations saisonnières : seule la variation sur 12 mois est significative",
         "categorie_nom": "Commerce mondial",
         "mention_proxy": false,
-        "valeur": 67988.0,
-        "date": "2026-04-01",
-        "variation_1m": -14.59,
-        "variation_12m": 38.72,
-        "ecart_tendance": 8.84,
-        "ecart_saisonnier": 13.83,
-        "percentile_12m": 93.5,
-        "percentile_tendance": null,
-        "note": 93.5,
-        "methode_note": "percentiles",
-        "historique_mois": 244,
-        "age_jours": 243,
-        "perimee": true,
-        "lecture": "Exportations (mensuelles) : +38,7 % sur 12 mois, −14,6 % sur 1 mois, écart à la tendance +8,8 %, percentile 94 de l'historique. Dernière donnée disponible : avril 2026 (243 jours) ; trop ancienne, exclue du score.",
-        "serie": [
-          [
-            "2017-03-01",
-            25696.0
-          ],
-          [
-            "2017-04-01",
-            24293.0
-          ],
-          [
-            "2017-05-01",
-            25508.0
-          ],
-          [
-            "2017-06-01",
-            25813.0
-          ],
-          [
-            "2017-07-01",
-            27086.0
-          ],
-          [
-            "2017-08-01",
-            27758.0
-          ],
-          [
-            "2017-09-01",
-            28867.0
-          ],
-          [
-            "2017-10-01",
-            27543.0
-          ],
-          [
-            "2017-11-01",
-            28798.0
-          ],
-          [
-            "2017-12-01",
-            29504.0
-          ],
-          [
-            "2018-01-01",
-            27364.0
-          ],
-          [
-            "2018-02-01",
-            22355.0
-          ],
-          [
-            "2018-03-01",
-            29985.0
-          ],
-          [
-            "2018-04-01",
-            26717.0
-          ],
-          [
-            "2018-05-01",
-            29105.0
-          ],
-          [
-            "2018-06-01",
-            28241.0
-          ],
-          [
-            "2018-07-01",
-            28355.0
-          ],
-          [
-            "2018-08-01",
-            28277.0
-          ],
-          [
-            "2018-09-01",
-            29620.0
-          ],
-          [
-            "2018-10-01",
-            29545.0
-          ],
-          [
-            "2018-11-01",
-            27782.0
-          ],
-          [
-            "2018-12-01",
-            28562.0
-          ],
-          [
-            "2019-01-01",
-            27303.0
-          ],
-          [
-            "2019-02-01",
-            20396.0
-          ],
-          [
-            "2019-03-01",
-            28628.0
-          ],
-          [
-            "2019-04-01",
-            25790.0
-          ],
-          [
-            "2019-05-01",
-            27475.0
-          ],
-          [
-            "2019-06-01",
-            28532.0
-          ],
-          [
-            "2019-07-01",
-            28115.0
-          ],
-          [
-            "2019-08-01",
-            28756.0
-          ],
-          [
-            "2019-09-01",
-            28245.0
-          ],
-          [
-            "2019-10-01",
-            29149.0
-          ],
-          [
-            "2019-11-01",
-            28580.0
-          ],
-          [
-            "2019-12-01",
-            29653.0
-          ],
-          [
-            "2020-01-01",
-            25042.0
-          ],
-          [
-            "2020-02-01",
-            25255.0
-          ],
-          [
-            "2020-03-01",
-            28252.0
-          ],
-          [
-            "2020-04-01",
-            25317.0
-          ],
-          [
-            "2020-05-01",
-            27009.0
-          ],
-          [
-            "2020-06-01",
-            27298.0
-          ],
-          [
-            "2020-07-01",
-            28357.0
-          ],
-          [
-            "2020-08-01",
-            31305.0
-          ],
-          [
-            "2020-09-01",
-            30961.0
-          ],
-          [
-            "2020-10-01",
-            32616.0
-          ],
-          [
-            "2020-11-01",
-            32340.0
-          ],
-          [
-            "2020-12-01",
-            33441.0
-          ],
-          [
-            "2021-01-01",
-            34812.0
-          ],
-          [
-            "2021-02-01",
-            28213.0
-          ],
-          [
-            "2021-03-01",
-            35846.0
-          ],
-          [
-            "2021-04-01",
-            35234.0
-          ],
-          [
-            "2021-05-01",
-            37539.0
-          ],
-          [
-            "2021-06-01",
-            36586.0
-          ],
-          [
-            "2021-07-01",
-            37804.0
-          ],
-          [
-            "2021-08-01",
-            39571.0
-          ],
-          [
-            "2021-09-01",
-            39687.0
-          ],
-          [
-            "2021-10-01",
-            40062.0
-          ],
-          [
-            "2021-11-01",
-            41618.0
-          ],
-          [
-            "2021-12-01",
-            40720.0
-          ],
-          [
-            "2022-01-01",
-            39950.0
-          ],
-          [
-            "2022-02-01",
-            37372.0
-          ],
-          [
-            "2022-03-01",
-            43227.0
-          ],
-          [
-            "2022-04-01",
-            41059.0
-          ],
-          [
-            "2022-05-01",
-            41992.0
-          ],
-          [
-            "2022-06-01",
-            42136.0
-          ],
-          [
-            "2022-07-01",
-            43162.0
-          ],
-          [
-            "2022-08-01",
-            40115.0
-          ],
-          [
-            "2022-09-01",
-            36800.0
-          ],
-          [
-            "2022-10-01",
-            39612.0
-          ],
-          [
-            "2022-11-01",
-            36608.0
-          ],
-          [
-            "2022-12-01",
-            35744.0
-          ],
-          [
-            "2023-01-01",
-            31726.0
-          ],
-          [
-            "2023-02-01",
-            31001.0
-          ],
-          [
-            "2023-03-01",
-            35221.0
-          ],
-          [
-            "2023-04-01",
-            35796.0
-          ],
-          [
-            "2023-05-01",
-            36083.0
-          ],
-          [
-            "2023-06-01",
-            32205.0
-          ],
-          [
-            "2023-07-01",
-            38455.0
-          ],
-          [
-            "2023-08-01",
-            37144.0
-          ],
-          [
-            "2023-09-01",
-            38621.0
-          ],
-          [
-            "2023-10-01",
-            38001.0
-          ],
-          [
-            "2023-11-01",
-            37901.0
-          ],
-          [
-            "2023-12-01",
-            40183.0
-          ],
-          [
-            "2024-01-01",
-            36972.0
-          ],
-          [
-            "2024-02-01",
-            31367.0
-          ],
-          [
-            "2024-03-01",
-            41637.0
-          ],
-          [
-            "2024-04-01",
-            37195.0
-          ],
-          [
-            "2024-05-01",
-            37438.0
-          ],
-          [
-            "2024-06-01",
-            39822.0
-          ],
-          [
-            "2024-07-01",
-            39751.0
-          ],
-          [
-            "2024-08-01",
-            44107.0
-          ],
-          [
-            "2024-09-01",
-            40625.0
-          ],
-          [
-            "2024-10-01",
-            41162.0
-          ],
-          [
-            "2024-11-01",
-            40849.0
-          ],
-          [
-            "2024-12-01",
-            43442.0
-          ],
-          [
-            "2025-01-01",
-            38723.0
-          ],
-          [
-            "2025-02-01",
-            41245.0
-          ],
-          [
-            "2025-03-01",
-            49369.0
-          ],
-          [
-            "2025-04-01",
-            49011.0
-          ],
-          [
-            "2025-05-01",
-            52987.0
-          ],
-          [
-            "2025-06-01",
-            53757.0
-          ],
-          [
-            "2025-07-01",
-            56390.0
-          ],
-          [
-            "2025-08-01",
-            57727.0
-          ],
-          [
-            "2025-09-01",
-            54299.0
-          ],
-          [
-            "2025-10-01",
-            61316.0
-          ],
-          [
-            "2025-11-01",
-            63688.0
-          ],
-          [
-            "2025-12-01",
-            62462.0
-          ],
-          [
-            "2026-01-01",
-            65784.0
-          ],
-          [
-            "2026-02-01",
-            49947.0
-          ],
-          [
-            "2026-03-01",
-            79603.0
-          ],
-          [
-            "2026-04-01",
-            67988.0
-          ]
-        ],
-        "etat_source": "secours",
-        "detail_source": "secours : OMC via DBnomics (exportations mensuelles en millions de $) (source principale indisponible : https://opendata.customs.gov.tw/data/6053/csv.csv : ConnectTimeout: HTTPSConnectionPool(host='openda)"
+        "note": null,
+        "valeur": null,
+        "date": null,
+        "serie": [],
+        "lecture": "Exportations (mensuelles) : source indisponible (erreur : https://api.db.nomics.world/v22/series/WTO/ITS_MTV_MX/158.TO.000.M : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (re).",
+        "etat_source": "erreur : https://api.db.nomics.world/v22/series/WTO/ITS_MTV_MX/158.TO.000.M : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (re"
       },
       {
         "cle": "electricite_cn",
@@ -3329,64 +2794,12 @@
         "mention": "janvier et février sont publiés ensemble (pas de valeur mensuelle séparée)",
         "categorie_nom": "Énergie",
         "mention_proxy": false,
-        "valeur": 8586.2,
-        "date": "2025-12-01",
-        "variation_1m": 10.19,
-        "variation_12m": null,
-        "ecart_tendance": null,
-        "ecart_saisonnier": null,
-        "percentile_12m": null,
-        "percentile_tendance": null,
-        "note": 96.8,
-        "methode_note": "échelle fixe (historique court)",
-        "historique_mois": 10,
-        "age_jours": 364,
-        "perimee": true,
-        "lecture": "Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (364 jours) ; trop ancienne, exclue du score.",
-        "serie": [
-          [
-            "2025-03-01",
-            7780.2
-          ],
-          [
-            "2025-04-01",
-            7111.1
-          ],
-          [
-            "2025-05-01",
-            7377.6
-          ],
-          [
-            "2025-06-01",
-            7962.9
-          ],
-          [
-            "2025-07-01",
-            9267.2
-          ],
-          [
-            "2025-08-01",
-            9362.7
-          ],
-          [
-            "2025-09-01",
-            8261.8
-          ],
-          [
-            "2025-10-01",
-            8002.1
-          ],
-          [
-            "2025-11-01",
-            7792.2
-          ],
-          [
-            "2025-12-01",
-            8586.2
-          ]
-        ],
-        "etat_source": "secours",
-        "detail_source": "secours : DBnomics (copie de la base du Bureau national des statistiques) (source principale indisponible : https://data.stats.gov.cn/easyquery.htm : HTTP 403)"
+        "note": null,
+        "valeur": null,
+        "date": null,
+        "serie": [],
+        "lecture": "Production d'électricité : source indisponible (erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t).",
+        "etat_source": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : ReadTimeout: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read t"
       },
       {
         "cle": "electricite_us",
@@ -3400,12 +2813,12 @@
         "mention": "très sensible aux températures",
         "categorie_nom": "Énergie",
         "mention_proxy": false,
-        "valeur": 10690092.0,
+        "valeur": 10597158.0,
         "date": "2026-11-29",
-        "variation_1m": -0.98,
-        "variation_12m": 1.05,
-        "ecart_tendance": -3.79,
-        "ecart_saisonnier": -1.79,
+        "variation_1m": -1.01,
+        "variation_12m": 1.03,
+        "ecart_tendance": -3.8,
+        "ecart_saisonnier": -1.81,
         "percentile_12m": 30.6,
         "percentile_tendance": 33.3,
         "note": 31.7,
@@ -3413,7 +2826,7 @@
         "historique_mois": 48,
         "age_jours": 1,
         "perimee": false,
-        "lecture": "Demande d'électricité : +1,1 % sur 12 mois, −1,0 % sur 1 mois, écart à la tendance −3,8 %, percentile 31 de l'historique.",
+        "lecture": "Demande d'électricité : +1,0 % sur 12 mois, −1,0 % sur 1 mois, écart à la tendance −3,8 %, percentile 31 de l'historique.",
         "serie": [
           [
             "2024-12-01",
@@ -3809,7 +3222,7 @@
           ],
           [
             "2026-10-18",
-            11252920.286
+            11252931.714
           ],
           [
             "2026-10-25",
@@ -3829,11 +3242,11 @@
           ],
           [
             "2026-11-22",
-            10937638.0
+            10941275.857
           ],
           [
             "2026-11-29",
-            11035161.714
+            11021925.143
           ]
         ],
         "etat_source": "ok",
@@ -3851,20 +3264,20 @@
         "mention": "reflète surtout la consommation de services (voyages)",
         "categorie_nom": "Mobilité",
         "mention_proxy": false,
-        "valeur": 2739418.0,
-        "date": "2026-11-28",
-        "variation_1m": -4.38,
-        "variation_12m": 0.65,
-        "ecart_tendance": -1.93,
-        "ecart_saisonnier": 0.19,
+        "valeur": 3043874.0,
+        "date": "2026-11-29",
+        "variation_1m": -3.31,
+        "variation_12m": 0.73,
+        "ecart_tendance": -1.7,
+        "ecart_saisonnier": 1.13,
         "percentile_12m": 48.6,
         "percentile_tendance": 31.4,
         "note": 41.7,
         "methode_note": "percentiles",
         "historique_mois": 47,
-        "age_jours": 2,
+        "age_jours": 1,
         "perimee": false,
-        "lecture": "Passagers contrôlés dans les aéroports : +0,7 % sur 12 mois, −4,4 % sur 1 mois, écart à la tendance −1,9 %, percentile 49 de l'historique.",
+        "lecture": "Passagers contrôlés dans les aéroports : +0,7 % sur 12 mois, −3,3 % sur 1 mois, écart à la tendance −1,7 %, percentile 49 de l'historique.",
         "serie": [
           [
             "2024-12-01",
@@ -4283,8 +3696,8 @@
             2455750.0
           ],
           [
-            "2026-11-28",
-            2435762.167
+            "2026-11-29",
+            2522635.286
           ]
         ],
         "etat_source": "ok",
@@ -8281,9 +7694,6 @@
     "tableau_mondial": [
       "camions_de",
       "exportations_kr",
-      "exportations_tw",
-      "ciment_cn",
-      "electricite_cn",
       "fret_conteneurs",
       "fret_vrac",
       "camions_us",
@@ -8309,32 +7719,6 @@
           "niveau_recent": 20.8,
           "ancienne": true
         },
-        "signal": false
-      },
-      {
-        "ticker": "ENVA",
-        "nom": "Enova International, Inc.",
-        "pays": "US",
-        "liste": "pepites",
-        "trends": {
-          "variation_pct": 36.0,
-          "niveau_recent": 2.4
-        },
-        "tendance": "en hausse",
-        "variation_moyenne_pct": 36.0,
-        "signal": false
-      },
-      {
-        "ticker": "PAF.L",
-        "nom": "Pan African Resources PLC",
-        "pays": "GB",
-        "liste": "pepites",
-        "trends": {
-          "variation_pct": 34.5,
-          "niveau_recent": 8.4
-        },
-        "tendance": "en hausse",
-        "variation_moyenne_pct": 34.5,
         "signal": false
       },
       {
@@ -8404,12 +7788,32 @@
           "vues_30j": 7993,
           "variation_pct": -1.2
         },
+        "tendance": "stable",
+        "variation_moyenne_pct": -1.2,
         "trends": {
           "variation_pct": -3.5,
-          "niveau_recent": 79.1
+          "niveau_recent": 79.1,
+          "ancienne": true
+        },
+        "signal": false
+      },
+      {
+        "ticker": "FHI",
+        "nom": "Federated Hermes, Inc.",
+        "pays": "US",
+        "liste": "pepites",
+        "wikipedia": {
+          "article": "Federated Hermes",
+          "vues_30j": 1971,
+          "variation_pct": -5.9
         },
         "tendance": "stable",
-        "variation_moyenne_pct": -2.4,
+        "variation_moyenne_pct": -5.9,
+        "trends": {
+          "variation_pct": -28.3,
+          "niveau_recent": 12.6,
+          "ancienne": true
+        },
         "signal": false
       },
       {
@@ -8541,24 +7945,6 @@
         "signal": false
       },
       {
-        "ticker": "FHI",
-        "nom": "Federated Hermes, Inc.",
-        "pays": "US",
-        "liste": "pepites",
-        "wikipedia": {
-          "article": "Federated Hermes",
-          "vues_30j": 1971,
-          "variation_pct": -5.9
-        },
-        "trends": {
-          "variation_pct": -28.3,
-          "niveau_recent": 12.6
-        },
-        "tendance": "stable",
-        "variation_moyenne_pct": -17.1,
-        "signal": false
-      },
-      {
         "ticker": "LPG",
         "nom": "Dorian LPG Ltd.",
         "pays": "US",
@@ -8589,32 +7975,6 @@
           "niveau_recent": 7.0,
           "ancienne": true
         },
-        "signal": false
-      },
-      {
-        "ticker": "TBCG.L",
-        "nom": "TBC Bank Group PLC",
-        "pays": "GB",
-        "liste": "pepites",
-        "trends": {
-          "variation_pct": -56.0,
-          "niveau_recent": 0.8
-        },
-        "tendance": "en baisse",
-        "variation_moyenne_pct": -56.0,
-        "signal": false
-      },
-      {
-        "ticker": "BNS.TO",
-        "nom": "The Bank of Nova Scotia",
-        "pays": "CA",
-        "liste": "surveillance",
-        "trends": {
-          "variation_pct": -57.7,
-          "niveau_recent": 3.6
-        },
-        "tendance": "en baisse",
-        "variation_moyenne_pct": -57.7,
         "signal": false
       },
       {
