@@ -1,13 +1,32 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-11-30T10:32:10Z",
+    "genere_le": "2026-11-30T11:31:53Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|SG|2026-11-30",
+      "revu_le": "2026-11-30T11:31:41Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SG",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Singapour : score de risque géopolitique 27/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|hausse_score|CL|2026-11-30",
       "revu_le": "2026-11-30T08:31:46Z",
@@ -591,47 +610,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|CO|2026-11-27",
-      "revu_le": "2026-11-30T09:31:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-11-27",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 27/100, +10 pts sur 7 jours"
-      },
-      "objection": "Malgré un ratio de dette à 60 % du PIB et des réserves de 7,3 mois [F2], les marchés affichent une hausse de l'ETF COLO de +4,3 % [F1], suggérant une résilience immédiate face au risque géopolitique.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF COLO (Colombie) : +4,3 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, COLO"
-        },
-        {
-          "id": "F2",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +4,3 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|evenement_grave|evt-f3979931ce5f|2026-11-27",
       "revu_le": "2026-11-27T16:31:29Z",
       "signal": {
@@ -763,41 +741,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|SG|2026-11-25",
-      "revu_le": "2026-11-28T01:26:20Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SG",
-        "date": "2026-11-25",
-        "importance": "moyenne",
-        "titre": "Singapour : score de risque géopolitique 25/100, +10 pts sur 7 jours"
-      },
-      "objection": "La réaction des marchés reste extrêmement limitée, l'ETF EWS enregistrant une variation quasi nulle de −0,1 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWS (Singapour) : −0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWS"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SG": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Singapour (ETF EWS à −0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|inversion_flux|US|2026-11-25",
