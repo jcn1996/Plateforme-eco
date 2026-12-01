@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "genere_le": "2026-12-01T08:34:28Z",
+    "source": "agent-anticipation",
+    "version_agent": "1.0",
+    "description": "État des sources, signaux et suivi, à chaque exécution",
+    "sante": {
+      "agent": "anticipation",
+      "libelle": "Agent anticipation",
+      "ordre": 13,
+      "workflow": "agent-anticipation.yml",
+      "derniere_execution": "2026-12-01T08:34:28Z",
+      "prochaine_prevue": "2026-12-02T06:53:00Z",
+      "intervalle_min": 1440,
+      "planning": {
+        "crons": [
+          "53 6 * * 1",
+          "53 6 * * 2-5"
+        ],
+        "fuseau": "UTC"
+      },
+      "sources_total": 12,
+      "sources_ok": 11,
+      "sources": [
+        {
+          "nom": "FMI, réserves d'or officielles (API SDMX, jeu IL, mensuel ; Chine : déclarations de la PBoC)",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z",
+          "detail": null
+        },
+        {
+          "nom": "World Gold Council, statistiques mensuelles des banques centrales (vérification croisée)",
+          "etat": "information",
+          "detail": "https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx : HTTP 403 (vérification croisée facultative)",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance via yfinance, historique des parts de GLD et IAU",
+          "etat": "échec",
+          "detail": "Yahoo Finance : aucun historique de parts d'ETF reçu",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z",
+          "detail": null
+        },
+        {
+          "nom": "Yahoo Finance via yfinance, rachats d'actions trimestriels (flux de trésorerie)",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z",
+          "detail": null
+        },
+        {
+          "nom": "Lecture de data/pays.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/matieres_premieres.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/entreprises.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/entreprises/dynamique.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/entreprises/comptes.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/inities.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/donnees_alternatives.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        },
+        {
+          "nom": "Lecture de data/macro.json (autre agent)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-01T08:34:28Z"
+        }
+      ],
+      "degrade": true,
+      "raisons": [
+        "Yahoo Finance via yfinance, historique des parts de GLD et IAU : échec"
+      ],
+      "raisons_depuis": {
+        "Yahoo Finance via yfinance, historique des parts de GLD et IAU": "2026-12-01T08:34:28Z"
+      }
+    }
+  },
+  "donnees": [
+    {
+      "genere_le": "2026-12-01T08:34:28Z",
+      "mode": "complet",
+      "etat_des_sources": {
+        "fmi_or": "ok",
+        "wgc": "erreur : https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx : HTTP 403",
+        "etf_parts": "erreur : Yahoo Finance : aucun historique de parts d'ETF reçu",
+        "cours": "ok",
+        "rachats": "ok"
+      },
+      "signaux": [
+        "Or : Banques centrales (monde), achats nets 6 mois de suite",
+        "Or : Banques centrales (monde), accélération des achats sur 6 mois",
+        "Or : Chine (PBoC), achats nets 8 mois de suite",
+        "Or : Chine (PBoC), accélération des achats sur 6 mois",
+        "Alcoa Corporation : BPA attendu relevé de +4,7 % en 90 jours, cours sous sa MM200",
+        "Airbnb, Inc. : rachats d'actions de 5,2 % de la capitalisation par an",
+        "Albertsons Companies, Inc. : rachats d'actions de 23,0 % de la capitalisation par an",
+        "Adobe Inc. : rachats d'actions de 10,6 % de la capitalisation par an",
+        "Adeia Inc. : rachats d'actions de 3,8 % de la capitalisation par an",
+        "Argan, Inc. : BPA attendu relevé de +8,8 % en 90 jours, cours sous sa MM200",
+        "Booking Holdings Inc. : rachats d'actions de 10,8 % de la capitalisation par an",
+        "Box, Inc. : rachats d'actions de 6,4 % de la capitalisation par an",
+        "Cal-Maine Foods, Inc. : rachats d'actions de 4,3 % de la capitalisation par an",
+        "Avis Budget Group, Inc. : BPA attendu relevé de +222,9 % en 90 jours, cours sous sa MM200",
+        "CarGurus, Inc. : BPA attendu relevé de +3,2 % en 90 jours, cours sous sa MM200",
+        "CarGurus, Inc. : rachats d'actions de 11,5 % de la capitalisation par an",
+        "Chord Energy Corporation : rachats d'actions de 5,9 % de la capitalisation par an",
+        "Chewy, Inc. : rachats d'actions de 11,3 % de la capitalisation par an",
+        "Chipotle Mexican Grill, Inc. : rachats d'actions de 4,7 % de la capitalisation par an",
+        "CNX Resources Corporation : rachats d'actions de 10,0 % de la capitalisation par an",
+        "Coca-Cola Consolidated, Inc. : rachats d'actions de 27,9 % de la capitalisation par an",
+        "Columbia Sportswear Company : rachats d'actions de 5,8 % de la capitalisation par an",
+        "Dana Incorporated : rachats d'actions de 26,1 % de la capitalisation par an",
+        "Deckers Outdoor Corporation : BPA attendu relevé de +4,2 % en 90 jours, cours sous sa MM200",
+        "Deckers Outdoor Corporation : rachats d'actions de 11,3 % de la capitalisation par an",
+        "D.R. Horton, Inc. : rachats d'actions de 8,8 % de la capitalisation par an",
+        "Diodes Incorporated : BPA attendu relevé de +13,4 % en 90 jours, cours sous sa MM200",
+        "Delek US Holdings, Inc. : BPA attendu relevé de +90,4 % en 90 jours, cours sous sa MM200",
+        "Domino's Pizza, Inc. : rachats d'actions de 3,4 % de la capitalisation par an",
+        "DXC Technology Company : rachats d'actions de 11,2 % de la capitalisation par an",
+        "DexCom, Inc. : rachats d'actions de 6,5 % de la capitalisation par an",
+        "Brinker International, Inc. : rachats d'actions de 5,5 % de la capitalisation par an",
+        "Enova International, Inc. : rachats d'actions de 3,4 % de la capitalisation par an",
+        "Etsy, Inc. : rachats d'actions de 13,6 % de la capitalisation par an",
+        "Etsy, Inc. : achats groupés d'initiés ou de super-investisseurs",
+        "Expand Energy Corporation : rachats d'actions de 4,5 % de la capitalisation par an",
+        "Federated Hermes, Inc. : rachats d'actions de 4,4 % de la capitalisation par an",
+        "TechnipFMC plc : BPA attendu relevé de +5,9 % en 90 jours, cours sous sa MM200",
+        "TechnipFMC plc : rachats d'actions de 5,0 % de la capitalisation par an",
+        "The Gap, Inc. : rachats d'actions de 7,4 % de la capitalisation par an",
+        "General Motors Company : rachats d'actions de 9,6 % de la capitalisation par an",
+        "Harley-Davidson, Inc. : rachats d'actions de 24,5 % de la capitalisation par an",
+        "Helmerich & Payne, Inc. : BPA attendu relevé de +62,9 % en 90 jours, cours sous sa MM200",
+        "InterDigital, Inc. : BPA attendu relevé de +3,8 % en 90 jours, cours sous sa MM200",
+        "Ingram Micro Holding Corporation : BPA attendu relevé de +6,5 % en 90 jours, cours sous sa MM200",
+        "Kyndryl Holdings, Inc. : rachats d'actions de 7,8 % de la capitalisation par an",
+        "Kirby Corporation : rachats d'actions de 4,9 % de la capitalisation par an",
+        "CarMax, Inc. : rachats d'actions de 3,6 % de la capitalisation par an",
+        "The Kroger Co. : rachats d'actions de 9,5 % de la capitalisation par an",
+        "lululemon athletica inc. : rachats d'actions de 10,8 % de la capitalisation par an",
+        "Lumen Technologies, Inc. : achats groupés d'initiés ou de super-investisseurs",
+        "Las Vegas Sands Corp. : rachats d'actions de 12,3 % de la capitalisation par an",
+        "Lyft, Inc. : rachats d'actions de 8,3 % de la capitalisation par an",
+        "Macy's, Inc. : rachats d'actions de 3,2 % de la capitalisation par an",
+        "Manhattan Associates, Inc. : rachats d'actions de 3,0 % de la capitalisation par an",
+        "Micron Technology, Inc. : BPA attendu relevé de +11,9 % en 90 jours, cours sous sa MM200",
+        "Murphy USA Inc. : rachats d'actions de 4,2 % de la capitalisation par an",
+        "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours sous sa MM200",
+        "Newmont Corporation : rachats d'actions de 5,2 % de la capitalisation par an",
+        "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours sous sa MM200",
+        "Nutanix, Inc. : rachats d'actions de 3,8 % de la capitalisation par an",
+        "Par Pacific Holdings, Inc. : BPA attendu relevé de +39,6 % en 90 jours, cours sous sa MM200",
+        "UiPath, Inc. : rachats d'actions de 4,9 % de la capitalisation par an",
+        "Pegasystems Inc. : rachats d'actions de 11,4 % de la capitalisation par an",
+        "Progyny, Inc. : rachats d'actions de 11,6 % de la capitalisation par an",
+        "PulteGroup, Inc. : rachats d'actions de 5,7 % de la capitalisation par an",
+        "Pinterest, Inc. : rachats d'actions de 28,8 % de la capitalisation par an",
+        "Powell Industries, Inc. : BPA attendu relevé de +12,7 % en 90 jours, cours sous sa MM200",
+        "Phillips 66 : rachats d'actions de 3,3 % de la capitalisation par an",
+        "Qualys, Inc. : rachats d'actions de 3,1 % de la capitalisation par an",
+        "Ryder System, Inc. : rachats d'actions de 5,0 % de la capitalisation par an",
+        "RingCentral, Inc. : rachats d'actions de 6,3 % de la capitalisation par an",
+        "Red Rock Resorts, Inc. : rachats d'actions de 4,3 % de la capitalisation par an",
+        "Sanmina Corporation : BPA attendu relevé de +20,7 % en 90 jours, cours sous sa MM200",
+        "Sanmina Corporation : rachats d'actions de 4,9 % de la capitalisation par an",
+        "Signet Jewelers Limited : rachats d'actions de 5,2 % de la capitalisation par an",
+        "T-Mobile US, Inc. : rachats d'actions de 6,7 % de la capitalisation par an",
+        "Trex Company, Inc. : rachats d'actions de 4,8 % de la capitalisation par an",
+        "The Trade Desk, Inc. : BPA attendu relevé de +14,0 % en 90 jours, cours sous sa MM200",
+        "The Trade Desk, Inc. : rachats d'actions de 10,6 % de la capitalisation par an",
+        "Visteon Corporation : rachats d'actions de 14,1 % de la capitalisation par an",
+        "Valero Energy Corporation : rachats d'actions de 7,7 % de la capitalisation par an",
+        "VeriSign, Inc. : rachats d'actions de 3,0 % de la capitalisation par an",
+        "Weatherford International Corp : BPA attendu relevé de +15,2 % en 90 jours, cours sous sa MM200",
+        "Clear Secure, Inc. : rachats d'actions de 3,0 % de la capitalisation par an",
+        "CVR Energy, Inc. : BPA attendu relevé de +3 612,3 % en 90 jours, cours sous sa MM200",
+        "Heartland Express, Inc. : BPA attendu relevé de +292,1 % en 90 jours, cours sous sa MM200",
+        "National Health Investors, Inc. : BPA attendu relevé de +236,2 % en 90 jours, cours sous sa MM200",
+        "SK Innovation Co., Ltd. : BPA attendu relevé de +106,0 % en 90 jours, cours sous sa MM200",
+        "Sony Financial Group Inc. : rachats d'actions de 7,0 % de la capitalisation par an",
+        "Saudi Basic Industries Corporation : BPA attendu relevé de +95,9 % en 90 jours, cours sous sa MM200",
+        "COSCO SHIPPING Holdings Co., Ltd. : rachats d'actions de 14,1 % de la capitalisation par an",
+        "Soitec SA : BPA attendu relevé de +87,1 % en 90 jours, cours sous sa MM200",
+        "Talos Energy Inc. : rachats d'actions de 3,0 % de la capitalisation par an",
+        "HMM Co.,Ltd : rachats d'actions de 10,0 % de la capitalisation par an",
+        "HF Sinclair Corporation : rachats d'actions de 5,7 % de la capitalisation par an",
+        "Wacker Chemie AG : BPA attendu relevé de +68,5 % en 90 jours, cours sous sa MM200",
+        "Solaris Energy Infrastructure, Inc. : achats groupés d'initiés ou de super-investisseurs",
+        "Sunstone Hotel Investors, Inc. : rachats d'actions de 8,6 % de la capitalisation par an",
+        "Dell Technologies Inc. : BPA attendu relevé de +58,3 % en 90 jours, cours sous sa MM200",
+        "Dell Technologies Inc. : rachats d'actions de 8,8 % de la capitalisation par an",
+        "Avnet, Inc. : BPA attendu relevé de +58,0 % en 90 jours, cours sous sa MM200",
+        "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours sous sa MM200",
+        "Murphy Oil Corporation : BPA attendu relevé de +49,0 % en 90 jours, cours sous sa MM200",
+        "ZhongAn Online P & C Insurance Co., Ltd. : BPA attendu relevé de +47,7 % en 90 jours, cours sous sa MM200",
+        "Harmonic Inc. : BPA attendu relevé de +43,9 % en 90 jours, cours sous sa MM200",
+        "Harmonic Inc. : rachats d'actions de 5,4 % de la capitalisation par an",
+        "Doosan Corporation : BPA attendu relevé de +43,1 % en 90 jours, cours sous sa MM200",
+        "Repsol, S.A. : rachats d'actions de 3,6 % de la capitalisation par an",
+        "Adani Enterprises Limited : BPA attendu relevé de +39,8 % en 90 jours, cours sous sa MM200",
+        "PriceSmart, Inc. : volatilité au plus bas et cours qui franchit tout juste sa MM200"
+      ],
+      "suivi": {
+        "ajouts": 111,
+        "mesures": 0
+      }
+    }
+  ],
+  "derniere_execution": "2026-12-01T08:34:28Z",
+  "prochaine_prevue": "2026-12-02T06:53:00Z",
+  "intervalle_min": 1440,
+  "derniere_tentative": null,
+  "planning": {
+    "crons": [
+      "53 6 * * 1",
+      "53 6 * * 2-5"
+    ],
+    "fuseau": "UTC"
+  }
+}
