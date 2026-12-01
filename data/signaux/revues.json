@@ -1,13 +1,49 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-01T11:14:28Z",
+    "genere_le": "2026-12-01T11:32:05Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|nouvelle_pepite|NXT.L|2026-12-01",
+      "revu_le": "2026-12-01T11:31:48Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "NXT.L",
+        "date": "2026-12-01",
+        "importance": "moyenne",
+        "titre": "NEXT plc entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "La valorisation de NEXT plc présente une surcote de VE/EBITDA de +32,5 % par rapport au secteur [F1]. Dans un contexte de tension mondiale marqué par un score de stress de 78/100, cette prime pourrait rapidement peser sur la performance [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "NEXT plc : VE/EBITDA vs secteur +32,5 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "matieres_premieres|changement_verdict|or|2026-12-01",
       "revu_le": "2026-12-01T11:13:47Z",
