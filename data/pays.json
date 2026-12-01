@@ -52,11 +52,6 @@
       "bce_change": "ok",
       "yahoo_cours": "ok",
       "yahoo_per": "ok",
-      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
-      "flux_ishares": "ok",
-      "flux_ssga": "ok",
-      "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (21/30)",
       "bm_croissance": "ok",
       "bm_inflation": "ok",
       "bm_solde_courant": "ok",
@@ -71,7 +66,12 @@
       "national_dbnomics_INSEE_IPC-2025_M.IPC.SO.00.00.GLISSEMENT_ANNUEL.ENSEMBLE.FE.POURCENT.BRUT.2025.FALSE": "erreur : délai maximal dépassé (150 s), source abandonnée",
       "national_dbnomics_DESTATIS_61111BM001_DG.PREIS1": "erreur : délai maximal dépassé (150 s), source abandonnée",
       "national_dbnomics_STATJP_CPIm_001": "erreur : délai maximal dépassé (150 s), source abandonnée",
-      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)"
+      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)",
+      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
+      "flux_ishares": "ok",
+      "flux_ssga": "ok",
+      "flux_vaneck": "ok",
+      "flux_yahoo_parts": "partiel (21/30)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -83,7 +83,7 @@
       "activite_reelle": 0.1
     },
     "alertes_qualite": [],
-    "flux_etf_mis_a_jour_le": "2026-12-01T06:28:34Z"
+    "flux_etf_mis_a_jour_le": "2026-12-01T19:06:22Z"
   },
   "donnees": [
     {
@@ -128,7 +128,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,0 et en hausse) ; activité réelle « stable » selon 5 indicateurs alternatifs (score 50/100) ; inflation à 3,7 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,3 pt (banque centrale qui relève ses taux) ; devise à +4,8 % contre le dollar sur 3 mois ; solde courant de −3,8 % du PIB.",
-        "marches": "S&P 500 à +7,2 % sur 12 mois en monnaie locale (+13,8 % en euros) ; PER supérieur de 62 % à la médiane des pays suivis ; entrées nettes sur l'ETF SPY de 1,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "S&P 500 à +7,2 % sur 12 mois en monnaie locale (+13,8 % en euros) ; PER supérieur de 62 % à la médiane des pays suivis ; entrées nettes sur l'ETF SPY de 1,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -491,7 +491,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "SPY",
           "emetteur": "SSGA",
-          "date": "2026-11-27",
+          "date": "2026-11-30",
           "source": "SSGA, fichier des VL quotidiennes du fonds SPY (parts en circulation et VL) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "SSGA",
           "niveau_source": "marche",
@@ -500,15 +500,15 @@
             {
               "source": "ssga",
               "nom": "SSGA, fichier des VL quotidiennes du fonds SPY (parts en circulation et VL)",
-              "valeur": 1066.6821,
-              "date": "2026-11-27",
+              "valeur": 1069.2321,
+              "date": "2026-11-30",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de SPY",
               "valeur": 917.782,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -520,312 +520,312 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-20",
-              "jours_disponibles": 121,
-              "flux_musd": 8920.22,
-              "pct_encours": 1.227,
+              "debut": "2026-11-23",
+              "jours_disponibles": 124,
+              "flux_musd": 571.89,
+              "pct_encours": 0.074,
               "statut": "complet"
             },
             "1m": {
               "libelle": "1 mois",
               "jours": 30,
               "complet": true,
-              "debut": "2026-10-28",
-              "jours_disponibles": 121,
-              "flux_musd": 8756.92,
-              "pct_encours": 1.075,
+              "debut": "2026-10-30",
+              "jours_disponibles": 124,
+              "flux_musd": 11281.4,
+              "pct_encours": 1.416,
               "statut": "complet"
             },
             "3m": {
               "libelle": "3 mois",
               "jours": 91,
               "complet": true,
-              "debut": "2026-08-28",
-              "jours_disponibles": 121,
-              "flux_musd": 6726.8,
-              "pct_encours": 0.826,
+              "debut": "2026-08-31",
+              "jours_disponibles": 124,
+              "flux_musd": 8403.9,
+              "pct_encours": 1.035,
               "statut": "complet"
             }
           },
-          "releves": 86,
+          "releves": 87,
           "premier_releve": "2026-07-29",
-          "encours_musd": 776694.3,
-          "parts": 1066682116.0,
-          "vl": 728.1404,
+          "encours_musd": 783604.8,
+          "parts": 1069232116.0,
+          "vl": 732.8669,
           "serie_consecutive": {
             "sens": "entrées",
-            "jours": 1,
+            "jours": 2,
             "depuis": "2026-11-27"
           },
           "cumul": [
             [
-              "2026-08-28",
+              "2026-08-31",
               0.0
             ],
             [
-              "2026-08-31",
-              191.71
-            ],
-            [
               "2026-09-01",
-              -1369.32
+              -1561.04
             ],
             [
               "2026-09-02",
-              -1751.81
+              -1943.53
             ],
             [
               "2026-09-03",
-              -1017.35
+              -1209.07
             ],
             [
               "2026-09-04",
-              -3366.86
+              -3558.57
             ],
             [
               "2026-09-08",
-              -4553.95
+              -4745.66
             ],
             [
               "2026-09-09",
-              -3296.34
+              -3488.05
             ],
             [
               "2026-09-10",
-              -2841.65
+              -3033.36
             ],
             [
               "2026-09-11",
-              1171.2
+              979.48
             ],
             [
               "2026-09-14",
-              -2289.96
+              -2481.67
             ],
             [
               "2026-09-15",
-              -4637.91
+              -4829.63
             ],
             [
               "2026-09-16",
-              -15156.94
+              -15348.66
             ],
             [
               "2026-09-17",
-              -20190.32
+              -20382.04
             ],
             [
               "2026-09-18",
-              -21447.64
+              -21639.36
             ],
             [
               "2026-09-21",
-              -14950.69
+              -15142.4
             ],
             [
               "2026-09-22",
-              -12088.95
+              -12280.66
             ],
             [
               "2026-09-23",
-              -8250.9
+              -8442.61
             ],
             [
               "2026-09-24",
-              6675.74
+              6484.02
             ],
             [
               "2026-09-25",
-              967.72
+              776.01
             ],
             [
               "2026-09-28",
-              4526.87
+              4335.15
             ],
             [
               "2026-09-29",
-              2654.76
+              2463.04
             ],
             [
               "2026-09-30",
-              2654.76
+              2463.04
             ],
             [
               "2026-10-01",
-              9414.17
+              9222.45
             ],
             [
               "2026-10-02",
-              1104.2
+              912.48
             ],
             [
               "2026-10-05",
-              -1180.74
+              -1372.46
             ],
             [
               "2026-10-06",
-              -5387.8
+              -5579.52
             ],
             [
               "2026-10-07",
-              -1112.14
+              -1303.86
             ],
             [
               "2026-10-08",
-              -1615.09
+              -1806.8
             ],
             [
               "2026-10-09",
-              -2082.16
+              -2273.87
             ],
             [
               "2026-10-12",
-              -2198.86
+              -2390.58
             ],
             [
               "2026-10-13",
-              95.81
+              -95.9
             ],
             [
               "2026-10-14",
-              -1288.83
+              -1480.55
             ],
             [
               "2026-10-15",
-              6390.59
+              6198.87
             ],
             [
               "2026-10-16",
-              2039.35
+              1847.64
             ],
             [
               "2026-10-19",
-              5526.88
+              5335.16
             ],
             [
               "2026-10-20",
-              5027.24
+              4835.53
             ],
             [
               "2026-10-21",
-              2591.92
+              2400.21
             ],
             [
               "2026-10-22",
-              2324.59
+              2132.88
             ],
             [
               "2026-10-23",
-              3920.29
+              3728.58
             ],
             [
               "2026-10-26",
-              324.04
+              132.33
             ],
             [
               "2026-10-27",
-              324.04
+              132.33
             ],
             [
               "2026-10-28",
-              -2030.12
+              -2221.83
             ],
             [
               "2026-10-29",
-              -683.48
+              -875.2
             ],
             [
               "2026-10-30",
-              -2685.79
+              -2877.5
             ],
             [
               "2026-11-02",
-              2426.26
+              2234.55
             ],
             [
               "2026-11-03",
-              6349.75
+              6158.04
             ],
             [
               "2026-11-04",
-              7384.44
+              7192.73
             ],
             [
               "2026-11-05",
-              2216.22
+              2024.51
             ],
             [
               "2026-11-06",
-              -100.4
+              -292.12
             ],
             [
               "2026-11-09",
-              -4390.66
+              -4582.37
             ],
             [
               "2026-11-10",
-              -78.96
+              -270.68
             ],
             [
               "2026-11-11",
-              2010.11
+              1818.4
             ],
             [
               "2026-11-12",
-              6249.51
+              6057.8
             ],
             [
               "2026-11-13",
-              141.6
+              -50.12
             ],
             [
               "2026-11-16",
-              2693.64
+              2501.93
             ],
             [
               "2026-11-17",
-              9356.25
+              9164.54
             ],
             [
               "2026-11-18",
-              10707.75
+              10516.03
             ],
             [
               "2026-11-19",
-              -710.98
+              -902.7
             ],
             [
               "2026-11-20",
-              -2193.42
+              -2385.14
             ],
             [
               "2026-11-23",
-              8023.72
+              7832.0
             ],
             [
               "2026-11-24",
-              9999.63
+              9807.91
             ],
             [
               "2026-11-25",
-              5197.71
+              5005.99
             ],
             [
               "2026-11-27",
-              6726.8
+              6535.09
+            ],
+            [
+              "2026-11-30",
+              8403.9
             ]
           ],
-          "flux_dernier_jour_musd": 1529.09,
-          "valeur": 1.075,
+          "flux_dernier_jour_musd": 1868.81,
+          "valeur": 1.416,
           "periode_valeur": "1m",
-          "flux_musd": 8756.92,
+          "flux_musd": 11281.4,
           "tendance_flux": "entrées nettes",
-          "note": 56,
+          "note": 58,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.602,
-            "note": 54,
-            "date": "2026-11-25"
+            "valeur": 1.075,
+            "note": 56,
+            "date": "2026-11-27"
           }
         }
       },
@@ -1229,7 +1229,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWC",
               "valeur": 94.8,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -1718,7 +1718,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWW",
               "valeur": 18.9,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -2234,7 +2234,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWZ",
               "valeur": 200.55,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -3091,7 +3091,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWU",
               "valeur": 67.8,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -3617,7 +3617,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWQ",
               "valeur": 28.8,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -4168,7 +4168,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWG",
               "valeur": 79.5,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -4658,7 +4658,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWL",
               "valeur": 28.625,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -5599,7 +5599,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EZA",
               "valeur": 7.9,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -7094,7 +7094,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWY",
               "valeur": 75.6,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -7594,7 +7594,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWJ",
               "valeur": 227.85,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -8093,7 +8093,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWA",
               "valeur": 63.6,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -8609,7 +8609,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWI",
               "valeur": 8.55,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -9124,7 +9124,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWP",
               "valeur": 37.35,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -9618,7 +9618,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWN",
               "valeur": 5.55,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -10105,7 +10105,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWD",
               "valeur": 7.65,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -11002,7 +11002,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWT",
               "valeur": 85.0,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -12592,7 +12592,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWS",
               "valeur": 24.7,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -13055,7 +13055,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de THD",
               "valeur": 5.1,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -13518,7 +13518,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de ECH",
               "valeur": 8.85,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -14823,7 +14823,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de TUR",
               "valeur": 15.65,
-              "date": "2026-11-30",
+              "date": "2026-12-01",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
