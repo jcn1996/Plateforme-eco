@@ -40,6 +40,7 @@ import {
 } from './chef.js';
 import { ecranBacktest, chargerBacktest, chargerRecalibrages, etatPullRequest, alerteRecalibrage } from './backtest.js';
 import { ecranObservation, chargerObservation } from './observation.js';
+import { ecranAnticipation, chargerAnticipation, anticipationChargee } from './anticipation.js';
 import { ecranBilan, chargerBilan } from './bilan.js';
 import { creerAccueil } from './accueil.js';
 
@@ -582,6 +583,7 @@ function filAriane(route) {
     case 'fiabilite-chef': return [racine, { libelle: 'Où investir', route: { type: 'investir' } }, { libelle: 'Fiabilité', route }];
     case 'backtest': return [racine, { libelle: 'Backtest', route }];
     case 'observation': return [racine, { libelle: 'Signaux en observation', route }];
+    case 'anticipation': return [racine, { libelle: 'Anticipation', route }];
     case 'bilan': return [racine, { libelle: 'Bilan du mois', route }];
     case 'analyses': return [racine, { libelle: 'Mes analyses', route }];
     case 'fiabilite': return [racine, { libelle: 'Mes analyses', route: { type: 'analyses' } }, { libelle: 'Fiabilité', route }];
@@ -609,7 +611,7 @@ function routeValide(route) {
   switch (route.type) {
     case 'accueil': return !route.id || (accueil?.agentExiste(route.id) ?? false);
     case 'globe': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
-    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'bilan': return true;
+    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'anticipation': case 'bilan': return true;
     case 'analyse': return Boolean(route.id);
     case 'pays': return d.paysParCode.has(route.id);
     case 'secteur': return d.secteurParId.has(route.id);
@@ -714,6 +716,7 @@ function afficher(route) {
     backtest: { section: '#ecran-backtest', contenu: '#backtest-contenu', titre: 'Backtest', rendu: () => ecranBacktest(backtest, recalibrages, etatsPR) },
     observation: { section: '#ecran-observation', contenu: '#observation-contenu', titre: 'Signaux en observation', rendu: () => ecranObservation(observation, navigateurPanneau) },
     bilan: { section: '#ecran-bilan', contenu: '#bilan-contenu', titre: 'Bilan du mois', rendu: () => ecranBilan(bilan, navigateurPanneau) },
+    anticipation: { section: '#ecran-anticipation', contenu: '#anticipation-contenu', titre: 'Anticipation', rendu: () => ecranAnticipation(anticipationChargee(), navigateurPanneau) },
   };
   // Données lues à l'ouverture de l'écran, puis nouveau rendu s'il est toujours affiché
   if (route.type === 'analyses') {
@@ -768,6 +771,18 @@ function afficher(route) {
       if (routeActuelle.type === 'bilan') $('#bilan-contenu').replaceChildren(...ecranBilan(bilan, navigateurPanneau).filter(Boolean));
     });
   }
+  // Anticipation : fichier lu à la première ouverture de l'écran ou d'une fiche (badge « point d'entrée »)
+  if (['anticipation', 'entreprise', 'pays', 'matieres'].includes(route.type) && anticipationChargee() === undefined) {
+    chargerAnticipation().then((ant) => {
+      if (!ant || routeActuelle.type !== route.type || routeActuelle.id !== route.id) return;
+      if (route.type === 'anticipation' || route.type === 'matieres') { afficher(routeActuelle); return; }
+      const defilement = dom.panneauContenu.scrollTop;
+      const fiche = route.type === 'pays' ? fichePays(d, d.paysParCode.get(route.id), navigateurPanneau)
+        : ficheEntreprise(d, d.entrepriseParTicker.get(route.id), navigateurPanneau);
+      dom.panneauContenu.replaceChildren(...fiche.filter(Boolean));
+      dom.panneauContenu.scrollTop = defilement;
+    });
+  }
   if (route.type === 'observation' && observation === undefined) {
     chargerObservation().then((o) => {
       observation = o;
@@ -814,7 +829,7 @@ function afficher(route) {
 
 /** Le globe ne se dessine que s'il est visible (économie de batterie). */
 function majActiviteGlobe() {
-  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'bilan'].includes(routeActuelle.type)
+  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'anticipation', 'bilan'].includes(routeActuelle.type)
     || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
   globe?.definirActif(!masque);
 }

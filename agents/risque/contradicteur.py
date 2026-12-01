@@ -207,6 +207,13 @@ def valide(fichier: str, s: dict, src: Sources, config: dict, aujourdhui: str) -
                 return False, "plus d'achats de dirigeants sur 30 jours"
             return True, f"{soc['acheteurs_30j']} acheteurs sur 30 jours"
         return True, "âge seul vérifié"
+    if agent == "anticipation":
+        ant = src._json("anticipation.json")
+        if ant is None:
+            return True, "données de l'agent anticipation absentes : âge seul vérifié"
+        if any(x.get("type") == t and x.get("cle") == cle for x in ant.get("signaux_actifs") or []):
+            return True, "signal toujours actif"
+        return False, "signal plus actif chez l'agent anticipation"
     if agent == "pays":
         p = src.pays()
         if p is not None and cle not in p and not s.get("pays"):
@@ -451,6 +458,34 @@ def objections_evenement(o: Objections, s: dict, ctx: dict, config: dict) -> Non
                       f"{p['nom']} : réserves de {C.fr(m['reserves_mois'], 1)} mois, dette de {C.fr(m['dette_pib'], 0)} % du PIB", "FMI, Banque mondiale", 1)
 
 
+def objections_anticipation(o: Objections, s: dict, ctx: dict, config: dict) -> None:
+    """Signal d'anticipation : point d'entrée défavorable, fragilités propres à l'actif, limites de la donnée."""
+    ant = ctx["sources"]._json("anticipation.json") or {}
+    cat = s.get("categorie")
+    src = "agent anticipation (data/anticipation.json)"
+    actif = "or" if cat == "or" else s.get("cle")
+    pe_cat = {"entreprise": "entreprises", "pays": "pays", "or": "matieres", "matiere": "matieres"}.get(cat)
+    pes = ant.get("points_entree") or {}
+    pe = (pes.get(pe_cat) or {}).get(actif) if pe_cat else next((d[actif] for d in pes.values() if actif in d), None)
+    nom = (pe or {}).get("nom") or s.get("nom") or actif
+    statut = (pe or {}).get("statut")
+    if statut == "Étiré":
+        o.ajouter(f"point d'entrée « Étiré » : {pe['raison']}", f"{nom} : {pe['raison']}", src, 2)
+    elif statut == "Bonne thèse, attendre un repli":
+        o.ajouter(f"point d'entrée « attendre un repli » : {pe['raison']}", f"{nom} : {pe['raison']}", src, 1)
+    if cat == "entreprise":
+        objections_entreprise(o, s, ctx, config)
+    elif cat == "pays":
+        o.entite = s.get("cle")
+        vulnerabilites_pays(o, s.get("cle"), ctx, config)
+    elif cat == "or":
+        mention = ((ant.get("or") or {}).get("decalage")) or "statistiques publiées avec 1 à 2 mois de décalage"
+        o.ajouter(f"donnée ancienne : {mention}", f"Réserves d'or officielles : {mention}", "FMI (via l'agent anticipation)", 1)
+    if s.get("type") == "commerciaux_extreme":
+        o.ajouter("un extrême du positionnement des commerciaux peut durer plusieurs mois avant un retournement des prix",
+                  s.get("titre") or "commerciaux à un extrême", "CFTC (via l'agent matières premières)", 1)
+
+
 def contexte(f: Faits, ctx: dict, s: dict, config: dict, positif: bool) -> str | None:
     """Une phrase au plus sur le contexte mondial, seulement quand elle complète l'objection."""
     m = ctx["mondial"]
@@ -484,6 +519,9 @@ def regles(fichier: str, s: dict, ctx: dict, config: dict) -> dict:
         positif = not NEGATIFS.search(_phase_cible(s.get("titre")) or "")
     elif agent == "macro" and t == "mouvement_banque_centrale":
         objections_banque(o, s, ctx)
+    elif agent == "anticipation":
+        positif = s.get("sens") != "baissier"
+        objections_anticipation(o, s, ctx, config)
     elif agent == "geopolitique":
         positif = False
         if t == "hausse_score":

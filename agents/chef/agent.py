@@ -30,6 +30,7 @@ from ..commun import sante
 from ..commun.journal import journal
 from ..commun.sortie import ecrire_json, enveloppe, lire_json
 from ..risque.calculs import date_fr, fr
+from . import anticipation as AN
 from . import allocation as A
 from . import drive
 from . import entrees as E
@@ -339,6 +340,9 @@ def executer(f, config: dict, data: Path, maintenant: datetime, mode: str = "com
         if prec_donnees.get("or"):
             lignes.append(prec_donnees["or"])
 
+    # Anticipation : affichée sur chaque ligne et dans la liste, poids 0 (score inchangé) tant que non validée et admise
+    ant = AN.lire(data)
+    resume_anticipation = AN.annoter(lignes + list((liste or {}).get("lignes") or []), ant, config)
     lignes_par = {t: [l for l in lignes if l["type"] == t] for t in TYPES + ("or",)}
     for t in lignes_par:
         lignes_par[t].sort(key=lambda l: -(l.get("score") or 0))
@@ -434,7 +438,7 @@ def executer(f, config: dict, data: Path, maintenant: datetime, mode: str = "com
         "obligations": lignes_par["obligations"], "liquidites": lignes_par["liquidites"], "entreprises": lignes_par["entreprises"],
         "secteurs": lignes_par["secteurs"], "zones_secteurs": {z: c["libelle"] for z, c in config["secteurs"]["zones"].items()},
         "liste": liste, "panorama": pano, "selections": selections, "tendances_fortes": TD.tendances_fortes(lignes, config), "exclues": [{"ticker": k, "nom": v} for k, v in sorted(ctx.exclues.items())],
-        "alertes_ecartees": ecartees[:30],
+        "alertes_ecartees": ecartees[:30], "anticipation": resume_anticipation,
         "concentrations": conc, "changements": chg if recalcul else prec_donnees.get("changements", []), "vigilance": vig, "allocation": alloc,
         "entrees": [x.resume() for x in entrees.values()],
         "fiabilite": {"total": suivi_r.get("total"), "fiabilite": suivi_r.get("fiabilite")},
@@ -641,6 +645,8 @@ def alerte_admissible(ctx: U.Contexte, agent: str, s: dict, config: dict) -> tup
     holding, ni un fonds, ni un véhicule de crédit ou une SPAC ; les déclarations 13D/13G internes (un gestionnaire qui
     déclare détenir son propre véhicule, ≥ 99 %) sont écartées."""
     import re
+    if agent == "anticipation":
+        return AN.alerte_admise(s, config)
     if agent not in ("inities", "entreprises"):
         return True, None
     cx = config["exclusions"]

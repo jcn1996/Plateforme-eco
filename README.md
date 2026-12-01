@@ -66,7 +66,7 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
   - la lecture de l'agent ;
   - les sources et les dates exactes de chaque valeur.
 - **Tendances** : une flèche ↑ ↓ → indique l'évolution depuis la mise à jour précédente, sur chaque indicateur et chaque note (pays, secteur, entreprise). Le vert signale une note qui s'améliore, le rouge une note qui se dégrade.
-- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Briefing), *Analyses* (Globe des pays, Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
+- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Briefing), *Analyses* (Globe des pays, Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives, Anticipation), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
 - **Recherche** (loupe dans l'en-tête) : pays, secteurs et entreprises, par nom ou ticker, sans tenir compte des accents. Toucher un résultat ouvre la fiche et centre le globe.
 - **Fraîcheur des données** : sous chaque fiche, « Mis à jour le … · Source : … », lu dans le bloc `meta` des JSON.
 - **Filtres du globe** (puces en bas de l'écran) : la note globale, les 6 indicateurs des pays, les flux d'investissement et les risques.
@@ -359,6 +359,28 @@ L'activité réelle avant les statistiques officielles, à partir d'indicateurs 
 python -m agents.donnees_alternatives                          # vraies sources
 python -m agents.donnees_alternatives --test --data /tmp/essai  # données de test, sans réseau
 python -m agents.donnees_alternatives --capturer --data /tmp/essai   # met à jour les données de test
+```
+
+## Agent anticipation (sans IA)
+
+Repérer les mouvements haussiers **avant** qu'ils soient installés, au lieu de confirmer une tendance déjà faite. Règles détaillées : [`agents/anticipation/regles.md`](agents/anticipation/regles.md).
+
+**Nouvelles sources** (gratuites) : réserves d'or des banques centrales (FMI, API SDMX, jeu « IL », mensuel, 1 à 2 mois de décalage ; Chine : réserves déclarées par la PBoC ; World Gold Council en vérification croisée facultative ; mention « achats non déclarés possibles ») ; flux des ETF or (parts en circulation de GLD et IAU, Yahoo Finance) ; rachats d'actions (flux de trésorerie trimestriels, Yahoo Finance) ; cours sur 6 ans des actifs suivis. **Sources réutilisées** (lecture seule) : commerciaux CFTC (data/matieres_premieres.json), 13F et dirigeants (data/inities.json), révisions de bénéfices et comptes (agent entreprises), indicateurs avancés et valorisation (data/pays.json, data/macro.json), données alternatives.
+
+**Signaux** : achats nets des banques centrales au moins 3 mois de suite, accélération sur 6 mois, retour des flux ETF après une décollecte ; commerciaux à un extrême (percentile < 10 ou > 90 sur 3 ans) ; BPA relevé alors que le cours est sous sa MM200, rachats > 3 % de la capitalisation par an, achats groupés d'initiés ou de super-investisseurs ; indicateur avancé de l'OCDE qui se retourne depuis un creux avec une valorisation relative basse ; compression (volatilité à 3 mois dans le décile bas sur 3 ans et MM200 tout juste franchie).
+
+**Point d'entrée** (chaque pays, entreprise et matière première suivis) : écart à la MM200, valorisation au percentile de son propre historique sur 5 ans, RSI 14, positionnement ; statut « Délaissé à surveiller », « Début de retournement », « Bonne thèse, attendre un repli » ou « Étiré ». Sont retenus les cas qui croisent valorisation basse, fondamentaux qui s'améliorent et début de retournement ; sont signalés « Étiré » les actifs à note haute plus de 20 % au-dessus de leur MM200.
+
+**Place dans la décision** : chaque signal est suivi à 3, 6 et 12 mois (`data/anticipation/suivi.json` : taux de réussite, rendement moyen). Le chef d'orchestre l'**affiche** (bloc « anticipation » des lignes, badge « point d'entrée » des fiches) avec un **poids de 0** ; un type validé ne pèse qu'après une décision humaine (`anticipation.types_admis` dans `agents/chef/config.json`, vide pendant la période de test). Les signaux en test n'entrent pas dans les alertes. Le contradicteur les revoit comme les autres.
+
+**Sorties** : `data/anticipation.json` ; `data/signaux/anticipation.json` ; `data/anticipation/suivi.json` ; `data/historique/anticipation/` ; `data/recap/anticipation-AAAA-MM-JJ.md` ; `data/journal/agent-anticipation.json`. Écran « Anticipation » (Menu → Analyses, bulle du réseau d'agents).
+
+**Exécution** : `.github/workflows/agent-anticipation.yml`, lancé par le planificateur : complet le lundi à 6 h 53 UTC, point d'entrée (mode `entree`, léger) du mardi au vendredi à 6 h 53 UTC.
+
+```bash
+python -m agents.anticipation                                   # complet, vraies sources
+python -m agents.anticipation --mode entree                     # point d'entrée seulement
+python -m agents.anticipation --test --data /tmp/essai          # données figées, sans réseau (copier d'abord agents/anticipation/tests/donnees/data/)
 ```
 
 ## Agent initiés (sans IA)
@@ -748,7 +770,7 @@ data/alertes.json     alertes du jour (chef d'orchestre)
 data/backtest/        backtest mensuel des règles de notation (rapport, résultats de l'écran Backtest, proposition de recalibrage, historique des recalibrages)
 data/portefeuille.json  portefeuille démo (agent trader, aucun ordre réel) ; data/trader/ : journal des opérations et état
 data/*.json           autres données
-agents/               agents Python (agents/commun : téléchargement, cache, journal, écriture ; agents/pays : agent pays ; agents/marches : agent marchés ; agents/macro : agent macro ; agents/rattrapage : relance des exécutions manquées ; agents/entreprises : agent entreprises, recommandation et suivi ; agents/analyse_demande : analyse à la demande ; agents/risque : agent risque et contradicteur ; agents/matieres_premieres : agent matières premières ; agents/inities : agent initiés ; agents/donnees_alternatives : agent données alternatives ; agents/chef : chef d'orchestre ; agents/trader : agent trader démo ; agents/backtest : backtest des règles de notation)
+agents/               agents Python (agents/commun : téléchargement, cache, journal, écriture ; agents/pays : agent pays ; agents/marches : agent marchés ; agents/macro : agent macro ; agents/rattrapage : relance des exécutions manquées ; agents/entreprises : agent entreprises, recommandation et suivi ; agents/analyse_demande : analyse à la demande ; agents/risque : agent risque et contradicteur ; agents/matieres_premieres : agent matières premières ; agents/inities : agent initiés ; agents/donnees_alternatives : agent données alternatives ; agents/anticipation : agent anticipation ; agents/chef : chef d'orchestre ; agents/trader : agent trader démo ; agents/backtest : backtest des règles de notation)
 .github/workflows/    exécution planifiée des agents (GitHub Actions)
 data/countries-110m.json, countries-50m.json  frontières des pays (voir data/LICENCE-countries-110m.txt)
 outils/generer_donnees_fictives.py  régénère les données fictives

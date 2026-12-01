@@ -376,5 +376,11 @@
   },
 
   "mention": "Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle.",
+  "anticipation": {
+    "_commentaire": "Signaux de l'agent anticipation (data/anticipation.json) : AFFICHÉS sur les fiches avec un poids de 0. Un type de signal ne pèse dans la note que s'il est validé par le suivi de l'agent anticipation (taux de réussite et rendement à 3, 6 et 12 mois) ET inscrit ici à la main dans types_admis (décision humaine, après la période de test en cours). Liste vide : aucun effet sur les notes ni sur les alertes.",
+    "types_admis": [],
+    "poids_si_admis": 0,
+    "regle": "Signaux d'anticipation affichés avec un poids de 0 dans la note tant que le backtest (suivi à 3, 6 et 12 mois) ne les a pas validés et qu'une personne ne les a pas admis ; méthode inchangée pendant la période de test."
+  },
   "sante": {"entrees_min": 6}
 }

@@ -400,3 +400,38 @@ class TestObjectionParEntite(unittest.TestCase):
         # le point commun au signal (une seule source) figure pour les deux
         self.assertIn("1 source", par["AE"]["objection"])
         self.assertIn("1 source", par["DE"]["objection"])
+
+
+class TestContradicteurAnticipation(unittest.TestCase):
+    """Le contradicteur revoit aussi les signaux de l'agent anticipation (validité, point d'entrée « Étiré », or)."""
+
+    def setUp(self):
+        import tempfile
+        from agents.commun.sortie import ecrire_json
+        self.tmp = Path(tempfile.mkdtemp(prefix="contradicteur-anticipation-"))
+        ant = {"date": "2026-11-30", "or": {"decalage": "1 à 2 mois de décalage"},
+               "signaux_actifs": [{"type": "compression", "cle": "BBB", "actif": "BBB", "categorie": "entreprise"},
+                                  {"type": "or_achats_consecutifs", "cle": "or-chine", "actif": "or", "categorie": "or"}],
+               "points_entree": {"entreprises": {"BBB": {"nom": "Bêta", "statut": "Étiré", "raison": "cours +24,0 % au-dessus de sa MM200"}},
+                                 "matieres": {"or": {"nom": "Or", "statut": None}}}}
+        ecrire_json(self.tmp / "anticipation.json", {"meta": {}, "donnees": ant})
+        self.src = K.Sources(self.tmp)
+        self.config = charger_config()
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_validite(self):
+        s = {"type": "compression", "cle": "BBB", "date": "2026-11-30", "importance": "moyenne"}
+        self.assertTrue(K.valide("anticipation.json", s, self.src, self.config, "2026-12-01")[0])
+        self.assertFalse(K.valide("anticipation.json", {**s, "cle": "ZZZ"}, self.src, self.config, "2026-12-01")[0])
+
+    def test_objections(self):
+        ctx = {"sources": self.src, "entreprises": {}, "pays_config": {}, "pays_scores": {}, "mondial": {"palier": "Calme", "score": 20}}
+        r = K.regles("anticipation.json", {"type": "compression", "cle": "BBB", "categorie": "entreprise", "date": "2026-11-30"}, ctx, self.config)
+        self.assertIn("Étiré", r["objection"])
+        self.assertEqual(r["ajustement"], "abaisser")
+        r = K.regles("anticipation.json", {"type": "or_achats_consecutifs", "cle": "or-chine", "categorie": "or", "date": "2026-11-30"}, ctx, self.config)
+        self.assertIn("décalage", r["objection"])
+        self.assertTrue(r["specifique"])

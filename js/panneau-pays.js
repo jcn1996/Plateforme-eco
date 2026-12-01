@@ -14,6 +14,7 @@ import { sectionGeopolitiquePays } from './geopolitique.js';
 import { sectionRisquePays } from './risque.js';
 import { sectionFluxPays } from './flux-investissement.js';
 import { sectionActivitePays } from './donnees-alternatives.js';
+import { badgePointEntree } from './anticipation.js';
 import { INDICES_PAYS, MENTION_CFD } from './symboles-tradingview.js';
 
 /* ------------------------------ Composants ------------------------------ */
@@ -245,6 +246,7 @@ export function fichePays(d, p, nav) {
       tendance: tendanceNote(p),
     }),
 
+    badgePointEntree('pays', p.code),
     blocQualite(p.qualite),
     blocConfiance(p.confiance),
 
