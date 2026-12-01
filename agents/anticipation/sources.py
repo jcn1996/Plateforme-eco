@@ -8,9 +8,12 @@ data/entreprises/comptes.json, data/donnees_alternatives.json, data/macro.json, 
 - World Gold Council : page « Monthly central bank statistics » (fichier des variations mensuelles, construit à partir
   des statistiques du FMI) ; vérification croisée facultative : le fichier est souvent refusé aux robots, son absence
   n'est qu'une information.
-- Yahoo Finance (yfinance) : historique des parts en circulation de GLD et IAU (flux des ETF or), cours quotidiens sur
-  6 ans des actifs suivis (point d'entrée, compression, suivi des signaux), rachats d'actions trimestriels
-  (tableau des flux de trésorerie, ligne « Repurchase Of Capital Stock »).
+- Émetteurs des ETF or (Yahoo Finance ne renvoie pas d'historique de parts pour GLD et IAU) : SSGA, fichier des VL
+  quotidiennes de GLD (parts en circulation depuis 2004) ; iShares, page du fonds IAU (parts du jour, historique
+  accumulé par l'agent et complété par les relevés quotidiens de l'agent matières premières).
+- Yahoo Finance (yfinance) : cours quotidiens sur 6 ans des actifs suivis (point d'entrée, compression, suivi des
+  signaux) ; rachats d'actions, cash-flow disponible (4 derniers trimestres) et nombre d'actions ordinaires (bilans
+  trimestriels) ; à défaut, comptes annuels de l'agent entreprises.
 
 Mode test : FournisseurTest relit agents/anticipation/tests/donnees/ (données figées).
 """
@@ -78,24 +81,26 @@ class FournisseurReel:
         return {"fichier": fichier, "publication": mois, "taille": len(contenu)}
 
     # --- Yahoo Finance ---
-    def etf_parts(self, symboles: list[str], depuis: str) -> dict[str, Serie]:
-        """Historique des parts en circulation (une valeur par jour de déclaration)."""
-        import time
-        import yfinance as yf
-        res = {}
-        for s in symboles:
+    def etf_parts(self, emetteurs: dict, depuis: str) -> dict:
+        """Parts en circulation de GLD et IAU chez les émetteurs : {etf: {"serie": [(date, parts)], "source": …}}.
+        SSGA (GLD) : fichier des VL quotidiennes, historique complet ; iShares (IAU) : parts du jour (l'historique est
+        accumulé par l'agent). Yahoo Finance ne renvoie pas d'historique de parts pour ces deux fonds."""
+        from ..pays.sources_flux import ISHARES, NAVIGATEUR, SSGA, lire_ishares, lire_ssga
+        res, erreurs = {}, []
+        for etf, em in emetteurs.items():
             try:
-                h = yf.Ticker(s).get_shares_full(start=depuis)
-                if h is not None and len(h):
-                    par_jour = {}
-                    for d, v in h.items():
-                        par_jour[d.strftime("%Y-%m-%d")] = float(v)
-                    res[s] = sorted(par_jour.items())
-            except Exception as e:  # noqa: BLE001 — Yahoo refuse parfois ces requêtes
-                LOG.warning("Parts de %s indisponibles : %s", s, str(e)[:120])
-            time.sleep(0.7)
+                if em["emetteur"] == "ssga":
+                    r = lire_ssga(self.t.octets(SSGA + em["fichier"], entetes={"User-Agent": NAVIGATEUR}))
+                    serie = [(h[0], float(h[1])) for h in r.get("historique") or [] if h[0] >= depuis and h[1]]
+                    res[etf] = {"serie": serie or [(r["date"], r["parts"])], "source": "SSGA, fichier des VL quotidiennes"}
+                elif em["emetteur"] == "ishares":
+                    r = lire_ishares(self.t.texte(ISHARES + em["page"], entetes={"User-Agent": NAVIGATEUR}))
+                    res[etf] = {"serie": [(r["date"], r["parts"])], "source": "iShares, page du fonds (parts du jour)"}
+            except Exception as e:  # noqa: BLE001 — un émetteur en échec n'empêche pas l'autre
+                erreurs.append(f"{etf} : {str(e)[:100]}")
+                LOG.warning("Parts de %s indisponibles chez l'émetteur : %s", etf, str(e)[:120])
         if not res:
-            raise ErreurSource("Yahoo Finance : aucun historique de parts d'ETF reçu")
+            raise ErreurSource("Émetteurs : aucune part d'ETF or reçue (" + " ; ".join(erreurs) + ")")
         return res
 
     def cours(self, symboles: list[str], aujourdhui: date) -> dict[str, Serie]:
@@ -125,21 +130,35 @@ class FournisseurReel:
         return res
 
     def rachats(self, tickers: list[str]) -> dict[str, dict]:
-        """Rachats d'actions des 4 derniers trimestres publiés (montant positif, devise des comptes)."""
+        """Sur les 4 derniers trimestres publiés : rachats d'actions (montant positif) et cash-flow disponible (devise des
+        comptes) ; nombre d'actions ordinaires à la dernière date de bilan et un an plus tôt."""
         import time
         import yfinance as yf
         res = {}
         for t in tickers:
             try:
-                cf = yf.Ticker(t).quarterly_cashflow
+                tk = yf.Ticker(t)
+                cf = tk.quarterly_cashflow
                 if cf is None or cf.empty or "Repurchase Of Capital Stock" not in cf.index:
                     continue
-                ligne = cf.loc["Repurchase Of Capital Stock"].dropna()
-                ligne = ligne.sort_index(ascending=False)[:4]
+                ligne = cf.loc["Repurchase Of Capital Stock"].dropna().sort_index(ascending=False)[:4]
                 if len(ligne) < 2:
                     continue
-                res[t] = {"date": ligne.index[0].strftime("%Y-%m-%d"), "trimestres": int(len(ligne)),
-                          "rachats_12m": round(-float(ligne.sum()) * 4 / len(ligne), 0)}
+                k = 4 / len(ligne)
+                r = {"date": ligne.index[0].strftime("%Y-%m-%d"), "trimestres": int(len(ligne)),
+                     "rachats_12m": round(-float(ligne.sum()) * k, 0)}
+                if "Free Cash Flow" in cf.index:
+                    fcf = cf.loc["Free Cash Flow"].dropna().sort_index(ascending=False)[:4]
+                    if len(fcf) >= 2:
+                        r["fcf_12m"] = round(float(fcf.sum()) * 4 / len(fcf), 0)
+                bs = tk.quarterly_balance_sheet
+                for nom in ("Ordinary Shares Number", "Share Issued"):
+                    if bs is not None and not bs.empty and nom in bs.index:
+                        a = bs.loc[nom].dropna().sort_index(ascending=False)
+                        if len(a) >= 5 and float(a.iloc[4]) > 0:
+                            r.update({"actions": float(a.iloc[0]), "actions_1an": float(a.iloc[4]), "date_actions": a.index[0].strftime("%Y-%m-%d")})
+                            break
+                res[t] = r
             except Exception as e:  # noqa: BLE001
                 LOG.warning("Flux de trésorerie de %s indisponibles : %s", t, str(e)[:100])
             time.sleep(0.4)
@@ -167,9 +186,9 @@ class FournisseurTest:
     def wgc(self, page):
         return self._lire("wgc")
 
-    def etf_parts(self, symboles, depuis):
+    def etf_parts(self, emetteurs, depuis):
         d = self._lire("etf_parts")
-        return {s: [tuple(p) for p in d[s]] for s in symboles if s in d}
+        return {s: {"serie": [tuple(p) for p in d[s]["serie"]], "source": d[s]["source"]} for s in emetteurs if s in d}
 
     def cours(self, symboles, aujourdhui):
         d = self._lire("cours")

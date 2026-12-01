@@ -2,7 +2,8 @@
 Signaux de l'agent anticipation (data/anticipation.json) dans le chef d'orchestre : AFFICHÉS, avec un poids de 0.
 
 Chaque opportunité (pays, matière première, or, entreprise) et chaque ligne de la liste reçoit un bloc « anticipation » :
-statut du point d'entrée, signaux d'anticipation actifs et leur statut de validation. Le score n'est pas modifié.
+statut du point d'entrée, signaux d'anticipation actifs, « signal fort » (au moins deux familles concordantes, point
+d'entrée non étiré ; dix au plus) et statut de validation. Le score n'est pas modifié (méthode gelée).
 
 Un type de signal ne peut peser que s'il remplit DEUX conditions : validé par le suivi de l'agent anticipation
 (taux de réussite et rendement à 3, 6 et 12 mois) ET inscrit à la main dans `anticipation.types_admis` de
@@ -46,8 +47,10 @@ def bloc(l: dict, ant: dict, config: dict) -> dict | None:
     signaux = [s for s in ant.get("signaux_actifs") or [] if (s.get("actif") or s.get("cle")) == actif]
     if not pe and not signaux:
         return None
+    fort = next((x for x in ant.get("signaux_forts") or [] if x.get("actif") == actif), None)
     return {
         "statut": (pe or {}).get("statut"), "raison": (pe or {}).get("raison"), "retenu": bool((pe or {}).get("retenu")),
+        "signal_fort": bool(fort), "familles": (fort or {}).get("familles") or [], "rang_fort": (fort or {}).get("rang"),
         "ecart_mm200_pct": ((pe or {}).get("mesures") or {}).get("ecart_mm200_pct"),
         "valorisation_percentile": ((pe or {}).get("valorisation") or {}).get("percentile"),
         "signaux": [{"type": s["type"], "titre": s.get("titre"), "statut_validation": s.get("statut_validation", "en test"),
@@ -77,6 +80,8 @@ def annoter(lignes: list[dict], ant: dict | None, config: dict) -> dict:
             "types_valides": sorted(t for t, v in validation.items() if v.get("valide")),
             "types_admis": list(c.get("types_admis") or []),
             "types_en_test": sorted(t for t, v in validation.items() if not v.get("valide")),
+            "signaux_forts": [{k: x.get(k) for k in ("rang", "categorie", "cle", "nom", "familles", "statut_entree")} for x in ant.get("signaux_forts") or []],
+            "a_surveiller": len(ant.get("a_surveiller") or []),
             "retenus": ant.get("retenus") or [], "etires": ant.get("etires") or [], "regle": c.get("regle")}
 
 

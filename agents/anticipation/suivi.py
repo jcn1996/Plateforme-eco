@@ -40,6 +40,10 @@ def enregistrer(suivi: list[dict], signaux: list[dict], symboles: dict[str, str]
             continue
         r = {"id": cle_signal(s), "type": s["type"], "cle": s["cle"], "nom": s.get("nom"), "symbole": sym, "date_signal": s["date"],
              "sens": -1 if s.get("sens") == "baissier" else 1, "cours_depart": None, "date_depart": None, "performance": {}}
+        if s["type"] == "signal_fort":
+            r["familles"] = sorted(s.get("familles") or [])
+        elif s.get("force"):
+            r["force"] = s["force"]
         suivi.append(r)
         ajouts.append(r)
         derniers[k] = s["date"]
@@ -100,3 +104,27 @@ def resume(suivi: list[dict], types: dict, cfg: dict) -> dict:
                   "raison": "validé à 3, 6 et 12 mois (décision humaine requise avant tout poids dans la note)" if not manques
                   else "en test : " + " ; ".join(manques)}
     return res
+
+
+def _stats(recs: list[dict], horizons: list[int]) -> dict:
+    res = {}
+    for h in horizons:
+        mes = [(r["performance"][str(h)], r["sens"]) for r in recs if str(h) in r["performance"]]
+        res[str(h)] = {"n": len(mes), "taux_reussite_pct": round(sum(1 for m, _ in mes if m["reussite"]) / len(mes) * 100, 1) if mes else None,
+                       "rendement_moyen_pct": round(sum(m["pct"] * s for m, s in mes) / len(mes), 2) if mes else None}
+    return res
+
+
+def resume_convergence(suivi: list[dict], cfg: dict) -> dict:
+    """La convergence apporte-t-elle quelque chose ? Signaux forts (chacun suivi séparément), par combinaison de familles,
+    comparés aux signaux individuels restés « à surveiller »."""
+    h = cfg["horizons_mois"]
+    forts = [r for r in suivi if r["type"] == "signal_fort"]
+    combinaisons = {}
+    for r in forts:
+        combinaisons.setdefault(" + ".join(r.get("familles") or []), []).append(r)
+    isoles = [r for r in suivi if r["type"] != "signal_fort" and r.get("force") == "à surveiller"]
+    return {"signaux_forts": {"enregistres": len(forts), "horizons": _stats(forts, h)},
+            "a_surveiller": {"enregistres": len(isoles), "horizons": _stats(isoles, h)},
+            "par_combinaison": {k: {"enregistres": len(v), "horizons": _stats(v, h)} for k, v in sorted(combinaisons.items())},
+            "lecture": "Comparer, à chaque horizon, le taux de réussite et le rendement moyen des signaux forts à ceux des signaux isolés."}
