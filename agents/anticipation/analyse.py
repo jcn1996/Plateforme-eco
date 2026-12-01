@@ -10,6 +10,9 @@ Calculs de l'agent anticipation (fonctions pures, sans lecture ni écriture de f
 from __future__ import annotations
 
 import math
+import re
+import unicodedata
+from collections import Counter
 from datetime import date, timedelta
 
 from ..matieres_premieres.analyse import conformes, date_fr, fr, jour, percentile  # noqa: F401 (réexportés)
@@ -216,26 +219,41 @@ def banques_centrales(series: dict[str, Serie], cfg: dict) -> dict:
     return res
 
 
-def signaux_or_bc(bc: dict, cfg: dict) -> list[dict]:
+def composantes_or_bc(bc: dict, cfg: dict) -> list[dict]:
+    """Constats sur les banques centrales (achats consécutifs, accélération), par zone."""
     res = []
     for cle, z in bc.items():
         n = z["mois_consecutifs"]
         if n >= cfg["mois_consecutifs_min"]:
-            res.append({"type": "or_achats_consecutifs", "cle": f"or-{cle}", "actif": "or", "categorie": "or",
-                        "titre": f"Or : {z['nom']}, achats nets {n} mois de suite",
-                        "explication": f"{z['nom']} : achats nets pendant {n} mois consécutifs jusqu'à {z['dernier_mois']} "
-                                       f"({fr(z['achat_dernier_mois_t'], 1)} t le dernier mois, {fr(z['achats_6m_t'], 1)} t sur 6 mois). "
-                                       f"{cfg['decalage_mois'][0].upper() + cfg['decalage_mois'][1:]}. {cfg['mention']}",
+            res.append({"cle": "achats_consecutifs", "zone": cle,
+                        "texte": f"{z['nom']} : achats nets {n} mois de suite jusqu'à {z['dernier_mois']} "
+                                 f"({fr(z['achat_dernier_mois_t'], 1)} t le dernier mois, {fr(z['achats_6m_t'], 1)} t sur 6 mois)",
                         "mesures": {"mois_consecutifs": n, "achats_6m_t": z["achats_6m_t"], "dernier_mois": z["dernier_mois"]}})
         p6, s6 = z.get("achats_6m_precedents_t"), z["achats_6m_t"]
         if p6 is not None and s6 > 0 and ((p6 > 0 and s6 >= cfg["acceleration_ratio_min"] * p6)
                                          or (p6 <= 0 and s6 >= 6 * cfg["achat_net_min_tonnes"])):
-            res.append({"type": "or_acceleration", "cle": f"or-{cle}", "actif": "or", "categorie": "or",
-                        "titre": f"Or : {z['nom']}, accélération des achats sur 6 mois",
-                        "explication": f"{z['nom']} : {fr(s6, 1)} t achetées sur les 6 derniers mois contre {fr(p6, 1)} t sur les 6 mois "
-                                       f"précédents (jusqu'à {z['dernier_mois']}). {cfg['mention']}",
+            res.append({"cle": "acceleration", "zone": cle,
+                        "texte": f"{z['nom']} : accélération, {fr(s6, 1)} t achetées sur 6 mois contre {fr(p6, 1)} t sur les 6 mois précédents",
                         "mesures": {"achats_6m_t": s6, "achats_6m_precedents_t": p6}})
     return res
+
+
+def signal_or(bc: dict, etf: dict | None, cfg_or: dict, etat_etf: str | None = None) -> list[dict]:
+    """UN seul signal « Or » qui regroupe achats consécutifs, accélération et retour des flux des ETF : le même phénomène
+    n'est compté qu'une fois. etat_etf : raison quand les flux des ETF ne sont pas disponibles (source manquante)."""
+    comp = composantes_or_bc(bc, cfg_or)
+    if etf and etf.get("retour"):
+        comp.append({"cle": "retour_flux_etf", "zone": "etf",
+                     "texte": f"ETF ({', '.join(etf['etf'])}) : parts {fr(etf['variation_pct'], 2, True)} % en {etf['mois']} après "
+                              f"{etf['mois_decollecte']} mois de décollecte sur les {etf['fenetre_mois']} précédents",
+                     "mesures": {"variation_pct": etf["variation_pct"], "mois_decollecte": etf["mois_decollecte"]}})
+    if not comp:
+        return []
+    etf_txt = ("" if etf else f" Flux des ETF : {etat_etf or 'source manquante'}.")
+    return [{"type": "or", "cle": "or", "actif": "or", "categorie": "or", "nom": "Or",
+             "titre": f"Or : {len(comp)} constat(s) favorable(s) sur les achats officiels et les flux",
+             "explication": " ; ".join(c["texte"] for c in comp) + f". {cfg_or['decalage_mois'][0].upper() + cfg_or['decalage_mois'][1:]}.{etf_txt} {cfg_or['mention']}",
+             "composantes": comp, "mesures": {"composantes": [c["cle"] for c in comp]}}]
 
 
 # ------------------------------------------------------------------ or : flux des ETF
@@ -268,16 +286,6 @@ def flux_etf_or(parts: dict[str, Serie], cfg: dict) -> dict | None:
             "variations": [[m, x] for m, x in var[-24:]], "etf": sorted(parts)}
 
 
-def signal_etf_or(f: dict | None, cfg: dict) -> list[dict]:
-    if not f or not f["retour"]:
-        return []
-    return [{"type": "or_retour_flux_etf", "cle": "or-etf", "actif": "or", "categorie": "or",
-             "titre": f"Or : retour des flux dans les ETF ({', '.join(f['etf'])}) après une décollecte",
-             "explication": f"Parts en circulation {fr(f['variation_pct'], 2, True)} % en {f['mois']} après {f['mois_decollecte']} mois "
-                            f"de décollecte sur les {f['fenetre_mois']} précédents (moyenne de {', '.join(f['etf'])}).",
-             "mesures": {"variation_pct": f["variation_pct"], "mois_decollecte": f["mois_decollecte"]}}]
-
-
 # ------------------------------------------------------------------ matières premières : commerciaux
 
 def signaux_commerciaux(matieres: list[dict], cfg: dict) -> list[dict]:
@@ -303,6 +311,10 @@ def signaux_commerciaux(matieres: list[dict], cfg: dict) -> list[dict]:
 
 # ------------------------------------------------------------------ entreprises
 
+def analystes_0y(dyn: dict | None) -> int:
+    return int(((((dyn or {}).get("analystes") or {}).get("estimations") or {}).get("0y") or {}).get("analystes") or 0)
+
+
 def revision_90j(dyn: dict | None, analystes_min: int) -> float | None:
     """Variation (%) de l'estimation de BPA de l'exercice en cours sur 90 jours."""
     est = ((((dyn or {}).get("analystes") or {}).get("estimations") or {}).get("0y")) or {}
@@ -321,40 +333,116 @@ def rachats_annuels(comptes: dict | None) -> float | None:
     return -float(a[-1]["rachats"])
 
 
-def signaux_entreprise(e: dict, m: dict | None, rev: float | None, rachats: dict | None, ini: dict | None, cfg: dict) -> list[dict]:
-    """e : ligne de data/entreprises.json ; m : mesures de prix (ou None) ; rachats : {montant, pct_capi, source} ;
-    ini : bloc de la société dans data/inities.json."""
+_SUFFIXES = re.compile(r"\b(LTD|LIMITED|INC|LLC|LP|L P|LLP|CO|CORP|CORPORATION|PLC|SA|AG|NV|BV|GMBH|PTE|BRANCH|FUND|FUNDS|TRUST|"
+                       r"PARTNERS|CAPITAL|HOLDINGS?|GROUP|MANAGEMENT|ADVISORS?|INVESTMENTS?|INSURANCE|REINSURANCE)\b")
+
+
+def personne(nom: str) -> str:
+    """Clé d'un déclarant : majuscules, sans ponctuation, mots triés (« Gregg Williams » = « WILLIAMS GREGG »).
+    Toutes les entités juridiques (fonds, sociétés) d'une même déclaration de groupe se ramènent à « ENTITE » :
+    elles ne comptent qu'une fois par société."""
+    n = re.sub(r"[^A-Z0-9 ]", " ", unicodedata.normalize("NFKD", str(nom or "")).encode("ascii", "ignore").decode().upper())
+    if _SUFFIXES.search(n):
+        return "ENTITE"
+    return " ".join(sorted(m for m in n.split() if len(m) > 1))
+
+
+def acheteurs_distincts(ticker: str, soc: dict | None, achats: list[dict], jour: str, fenetre_jours: int) -> list[str]:
+    """Dirigeants acheteurs DISTINCTS sur la fenêtre, d'après les achats détaillés de l'agent initiés (achats récents de
+    la société et liste globale des achats) : chaque personne ne compte qu'une fois, quel que soit le nombre de
+    déclarations ; un groupe d'entités juridiques compte pour un acheteur."""
+    debut = (date.fromisoformat(jour) - timedelta(days=fenetre_jours)).isoformat()
+    noms = {}
+    for a in list((soc or {}).get("achats_recents") or []) + [x for x in achats or [] if x.get("ticker") == ticker]:
+        d = str(a.get("date") or "")[:10]
+        if d and d >= debut and a.get("declarant"):
+            noms.setdefault(personne(a["declarant"]), a["declarant"])
+    return sorted(noms.values())
+
+
+def super_investisseurs_distincts(soc: dict | None) -> list[dict]:
+    """Super-investisseurs DISTINCTS (un investisseur présent par plusieurs fonds ne compte qu'une fois) qui ouvrent ou
+    renforcent une position au dernier 13F."""
+    vus = {}
+    for x in (soc or {}).get("super_investisseurs") or []:
+        if isinstance(x, dict) and x.get("mouvement") in ("nouvelle", "renforcement"):
+            vus.setdefault(x.get("cle") or personne(x.get("nom")), x)
+    return list(vus.values())
+
+
+def signaux_entreprise(e: dict, m: dict | None, rev: float | None, rachats: dict | None, acheteurs: list[str], si: list[dict],
+                       cfg: dict, analystes: int = 0, achats_bruts: bool = False) -> tuple[list[dict], list[tuple[str, str]]]:
+    """e : ligne de data/entreprises.json ; m : mesures de prix (ou None) ; rev : révision du BPA sur 90 jours (%) ;
+    rachats : {montant, pct_capi, fcf_12m, variation_actions_pct, source} ; acheteurs : dirigeants distincts sur 30 jours ;
+    si : super-investisseurs distincts acheteurs ; analystes : nombre d'analystes de l'estimation ; achats_bruts : la société
+    passait l'ancienne règle des achats groupés (comptes bruts de l'agent initiés). Renvoie (signaux, écartés [(type, raison)]) ; un candidat n'est compté
+    comme écarté que s'il passait l'ancienne règle (`candidats`)."""
     t, nom = e["ticker"], e.get("nom") or e["ticker"]
     base = {"cle": t, "actif": t, "categorie": "entreprise", "nom": nom}
-    res = []
+    res, rejets = [], []
+    cand = cfg["candidats"]
     ecart = (m or {}).get("ecart_mm200_pct")
-    if rev is not None and rev >= cfg["revision_min_pct"] and ecart is not None and ecart < 0:
-        res.append({**base, "type": "revisions_sous_mm200", "titre": f"{nom} : BPA attendu relevé de {fr(rev, 1, True)} % en 90 jours, cours sous sa MM200",
-                    "explication": f"Les analystes relèvent leur estimation de bénéfice par action de l'exercice ({fr(rev, 1, True)} % sur 90 jours) "
-                                   f"alors que le cours reste {fr(ecart, 1, True)} % sous sa moyenne 200 jours : le marché n'a pas encore suivi.",
-                    "mesures": {"revision_90j_pct": rev, "ecart_mm200_pct": ecart}})
-    if rachats and rachats.get("pct_capi") is not None and rachats["pct_capi"] >= cfg["rachats_pct_capi_min"]:
-        res.append({**base, "type": "rachats_importants", "titre": f"{nom} : rachats d'actions de {fr(rachats['pct_capi'], 1)} % de la capitalisation par an",
-                    "explication": f"Rachats d'actions sur 12 mois équivalant à {fr(rachats['pct_capi'], 1)} % de la capitalisation ({rachats['source']}) : "
-                                   "la société réduit son nombre d'actions, ce qui soutient le bénéfice par action.",
-                    "mesures": {"rachats_pct_capi": rachats["pct_capi"]}})
-    ini = ini or {}
-    groupes = (ini.get("acheteurs_30j") or 0) >= cfg["acheteurs_groupes_min"]
-    # Super-investisseurs : au moins deux nouvelles positions ou renforcements au dernier 13F
-    recents_si = [x for x in ini.get("super_investisseurs") or [] if isinstance(x, dict) and x.get("mouvement") in ("nouvelle", "renforcement")]
-    si_groupes = len(recents_si) >= cfg["super_investisseurs_min"]
-    if groupes or si_groupes:
+    # Révisions de bénéfices alors que le cours est en retard (pas en chute)
+    if rev is not None and rev >= cand["revision_min_pct"] and ecart is not None and ecart < 0:
+        raison = None
+        if rev < cfg["revision_min_pct"]:
+            raison = f"révision inférieure à {fr(cfg['revision_min_pct'], 0)} %"
+        elif analystes < cfg["analystes_min"]:
+            raison = f"moins de {cfg['analystes_min']} analystes"
+        elif ecart > cfg["ecart_mm200_max"]:
+            raison = f"cours moins de {fr(abs(cfg['ecart_mm200_max']), 0)} % sous la MM200 (pas de retard)"
+        elif ecart < cfg["ecart_mm200_min"]:
+            raison = f"cours plus de {fr(abs(cfg['ecart_mm200_min']), 0)} % sous la MM200 (chute, pas retard)"
+        elif e.get("note") is None or e["note"] < cfg["note_min"]:
+            raison = f"note de l'agent entreprises inférieure à {cfg['note_min']}"
+        if raison:
+            rejets.append(("revisions_sous_mm200", raison))
+        else:
+            res.append({**base, "type": "revisions_sous_mm200",
+                        "titre": f"{nom} : BPA attendu relevé de {fr(rev, 1, True)} % en 90 jours, cours {fr(ecart, 1, True)} % sous sa MM200",
+                        "explication": f"{analystes} analystes relèvent leur estimation de bénéfice par action de l'exercice ({fr(rev, 1, True)} % "
+                                       f"sur 90 jours) alors que le cours reste {fr(ecart, 1, True)} % sous sa moyenne 200 jours, note "
+                                       f"{fr(e['note'], 0)}/100 : le marché n'a pas encore suivi.",
+                        "mesures": {"revision_90j_pct": rev, "ecart_mm200_pct": ecart, "analystes": analystes, "note": e["note"]}})
+    # Rachats d'actions payés par le cash-flow, nombre d'actions réellement en baisse
+    if rachats and rachats.get("pct_capi") is not None and rachats["pct_capi"] >= cand["rachats_pct_capi_min"]:
+        fcf, var = rachats.get("fcf_12m"), rachats.get("variation_actions_pct")
+        raison = None
+        if rachats["pct_capi"] < cfg["rachats_pct_capi_min"]:
+            raison = f"rachats inférieurs à {fr(cfg['rachats_pct_capi_min'], 0)} % de la capitalisation"
+        elif fcf is None:
+            raison = "cash-flow disponible inconnu"
+        elif rachats["montant"] > fcf:
+            raison = "rachats supérieurs au cash-flow disponible (financés par la dette ou la trésorerie)"
+        elif var is None:
+            raison = "évolution du nombre d'actions inconnue"
+        elif var > -cfg["baisse_actions_min_pct"]:
+            raison = f"nombre d'actions en baisse de moins de {fr(cfg['baisse_actions_min_pct'], 0)} % sur un an (émissions)"
+        if raison:
+            rejets.append(("rachats_importants", raison))
+        else:
+            res.append({**base, "type": "rachats_importants",
+                        "titre": f"{nom} : rachats de {fr(rachats['pct_capi'], 1)} % de la capitalisation, payés par le cash-flow, actions {fr(var, 1, True)} % sur un an",
+                        "explication": f"Rachats d'actions sur 12 mois équivalant à {fr(rachats['pct_capi'], 1)} % de la capitalisation, couverts à "
+                                       f"{fr(rachats['montant'] / fcf * 100, 0)} % par le cash-flow disponible ; nombre d'actions {fr(var, 1, True)} % sur un an, "
+                                       f"net des émissions ({rachats['source']}).",
+                        "mesures": {"rachats_pct_capi": rachats["pct_capi"], "couverture_fcf_pct": round(rachats["montant"] / fcf * 100, 1),
+                                    "variation_actions_pct": var}})
+    # Achats groupés : personnes distinctes
+    n_dir, n_si = len(acheteurs), len(si)
+    if n_dir >= cfg["acheteurs_groupes_min"] or n_si >= cfg["super_investisseurs_min"]:
         morceaux = []
-        if groupes:
-            morceaux.append(f"{ini['acheteurs_30j']} dirigeants acheteurs sur 30 jours ({ini.get('texte_achats') or 'achats sur le marché'})")
-        if si_groupes:
-            morceaux.append(f"{len(recents_si)} super-investisseurs ont ouvert ou renforcé une position ("
-                            + ", ".join(f"{x.get('nom')} : {x['mouvement']}" for x in recents_si[:4]) + ")")
+        if n_dir >= cfg["acheteurs_groupes_min"]:
+            morceaux.append(f"{n_dir} dirigeants distincts acheteurs sur {cfg['fenetre_achats_jours']} jours ({', '.join(acheteurs[:5])})")
+        if n_si >= cfg["super_investisseurs_min"]:
+            morceaux.append(f"{n_si} super-investisseurs distincts ont ouvert ou renforcé une position ("
+                            + ", ".join(f"{x.get('nom')} : {x['mouvement']}" for x in si[:4]) + ")")
         res.append({**base, "type": "achats_groupes", "titre": f"{nom} : achats groupés d'initiés ou de super-investisseurs",
-                    "explication": " ; ".join(morceaux) + ".",
-                    "mesures": {"acheteurs_30j": ini.get("acheteurs_30j"), "super_investisseurs": len(recents_si)},
+                    "explication": " ; ".join(morceaux) + ".", "mesures": {"dirigeants_distincts": n_dir, "super_investisseurs_distincts": n_si},
                     "source": "agent initiés (SEC EDGAR, formulaires 4 et 13F)"})
-    return res
+    elif achats_bruts:
+        rejets.append(("achats_groupes", "moins de 3 dirigeants ou 2 super-investisseurs distincts (doublons retirés)"))
+    return res, rejets
 
 
 # ------------------------------------------------------------------ pays
@@ -408,3 +496,55 @@ def signal_compression(actif: dict, m: dict | None, cfg: dict) -> list[dict]:
              "explication": f"Volatilité à 3 mois de {fr(m['volatilite_3m_pct'], 1)} % (percentile {fr(m['volatilite_percentile_3a'], 0)} sur 3 ans) ; "
                             f"cours repassé au-dessus de sa MM200 il y a {d} séance(s), {fr(e, 1, True)} % au-dessus.",
              "mesures": {"volatilite_percentile_3a": m["volatilite_percentile_3a"], "ecart_mm200_pct": e}}]
+
+
+# ------------------------------------------------------------------ convergence
+
+def famille(s: dict, familles: dict) -> str | None:
+    return familles.get(s["type"])
+
+
+def converger(signaux: list[dict], points: dict, cfg: dict) -> tuple[list[dict], list[dict], dict]:
+    """Règle de convergence. Un actif est « signal fort » s'il cumule au moins `familles_min` signaux HAUSSIERS de
+    familles différentes et un point d'entrée connu et non « Étiré ». Au plus `plafond` signaux forts, classés par nombre de
+    familles, puis note décroissante, puis percentile de valorisation croissant. Renvoie (forts, à surveiller, écarts)."""
+    familles = cfg["familles"]
+    cat_pe = {"entreprise": "entreprises", "pays": "pays", "matiere": "matieres", "or": "matieres"}
+    par_actif: dict[str, list[dict]] = {}
+    for s in signaux:
+        par_actif.setdefault(s.get("actif") or s["cle"], []).append(s)
+    candidats, surveiller, ecarts = [], [], Counter()
+    for actif, liste in par_actif.items():
+        haussiers = [s for s in liste if s.get("sens", "haussier") != "baissier"]
+        fams = sorted({famille(s, familles) for s in haussiers if famille(s, familles)})
+        cat = next((s["categorie"] for s in liste if s.get("categorie") in cat_pe), None)
+        pe = (points.get(cat_pe.get(cat)) or {}).get(actif) if cat else None
+        x = {"actif": actif, "cle": actif, "categorie": cat, "nom": (pe or {}).get("nom") or liste[0].get("nom") or actif,
+             "familles": [familles.get(f, f) for f in fams],
+             "types": sorted({s["type"] for s in liste}), "titres": [s["titre"] for s in liste],
+             "statut_entree": (pe or {}).get("statut"), "note": (pe or {}).get("note"),
+             "valorisation_percentile": ((pe or {}).get("valorisation") or {}).get("percentile"),
+             "ecart_mm200_pct": ((pe or {}).get("mesures") or {}).get("ecart_mm200_pct")}
+        if len(fams) < cfg["familles_min"]:
+            x["raison"] = "signal isolé (une seule famille)" if fams else "signal baissier seul"
+        elif not pe or not pe.get("mesures"):
+            x["raison"] = "point d'entrée indisponible (cours insuffisants)"
+        elif pe.get("statut") == "Étiré":
+            x["raison"] = "point d'entrée « Étiré »"
+        else:
+            candidats.append(x)
+            continue
+        ecarts[x["raison"]] += 1
+        surveiller.append(x)
+    candidats.sort(key=lambda x: (-len(x["familles"]), -(x["note"] if x["note"] is not None else -1),
+                                  x["valorisation_percentile"] if x["valorisation_percentile"] is not None else 101, x["nom"]))
+    forts = candidats[:cfg["plafond"]]
+    for x in candidats[cfg["plafond"]:]:
+        x["raison"] = f"au-delà du plafond de {cfg['plafond']} signaux forts"
+        ecarts[x["raison"]] += 1
+        surveiller.append(x)
+    for i, x in enumerate(forts, 1):
+        x["rang"] = i
+        x["raison"] = f"{len(x['familles'])} familles concordantes : " + ", ".join(x["familles"]).lower()
+    surveiller.sort(key=lambda x: (-len(x["familles"]), x["nom"]))
+    return forts, surveiller, dict(ecarts)

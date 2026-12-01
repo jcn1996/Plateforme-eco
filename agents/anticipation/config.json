@@ -13,8 +13,12 @@
     "mention": "Achats non déclarés possibles : une partie des achats d'or officiels n'apparaît dans aucune statistique (le World Gold Council estime régulièrement des achats « non déclarés »)."
   },
   "etf_or": {
-    "_commentaire": "Flux des ETF or : variation mensuelle des parts en circulation de GLD et IAU (Yahoo Finance). Retour des flux : au moins `mois_decollecte_min` mois de décollecte sur les `fenetre_mois` mois précédents, puis un mois de collecte supérieure à `collecte_min_pct` % des parts.",
+    "_commentaire": "Flux des ETF or : variation mensuelle des parts en circulation de GLD et IAU, lues chez les émetteurs (Yahoo Finance ne renvoie pas d'historique de parts pour ces fonds). GLD : fichier SSGA des VL quotidiennes (historique complet depuis 2004). IAU : page iShares du fonds (parts du jour), historique accumulé par l'agent et complété par les relevés quotidiens de l'agent matières premières. Retour des flux : au moins `mois_decollecte_min` mois de décollecte sur les `fenetre_mois` mois précédents, puis un mois de collecte supérieure à `collecte_min_pct` % des parts.",
     "symboles": {"GLD": "SPDR Gold Shares", "IAU": "iShares Gold Trust"},
+    "emetteurs": {
+      "GLD": {"emetteur": "ssga", "fichier": "/library-content/products/fund-data/etfs/us/navhist-us-en-gld.xlsx"},
+      "IAU": {"emetteur": "ishares", "page": "/us/products/239561/ishares-gold-trust-fund"}
+    },
     "fenetre_mois": 6,
     "mois_decollecte_min": 3,
     "collecte_min_pct": 0.5
@@ -25,13 +29,19 @@
     "percentile_haut": 90
   },
   "entreprises": {
-    "_commentaire": "Révisions de BPA de l'exercice en cours sur 90 jours (data/entreprises/dynamique.json) alors que le cours est sous sa MM200 ; rachats nets annuels supérieurs à `rachats_pct_capi_min` % de la capitalisation ; achats groupés de dirigeants (au moins `acheteurs_groupes_min` acheteurs sur 30 jours) ou au moins `super_investisseurs_min` super-investisseurs qui ouvrent ou renforcent une position au dernier 13F (data/inities.json).",
-    "revision_min_pct": 3.0,
-    "analystes_min": 3,
-    "rachats_pct_capi_min": 3.0,
+    "_commentaire": "Révisions : BPA de l'exercice relevé d'au moins `revision_min_pct` % sur 90 jours (au moins `analystes_min` analystes), cours entre `ecart_mm200_min` % et `ecart_mm200_max` % sous sa MM200 (au-delà, c'est une chute, pas un retard) et note de l'agent entreprises d'au moins `note_min`. Rachats : au moins `rachats_pct_capi_min` % de la capitalisation sur 12 mois, payés par le cash-flow disponible (rachats <= FCF sur 12 mois ; un rachat financé par la dette n'est pas un signal) et nombre d'actions en baisse d'au moins `baisse_actions_min_pct` % sur un an, net des émissions. Achats groupés : au moins `acheteurs_groupes_min` dirigeants DISTINCTS sur 30 jours (une personne, ou un groupe d'entités juridiques, ne compte qu'une fois par société) ou au moins `super_investisseurs_min` super-investisseurs distincts qui ouvrent ou renforcent une position au dernier 13F. `candidats` : seuils de l'ancienne règle, servant seulement à compter les signaux écartés et pourquoi.",
+    "revision_min_pct": 5.0,
+    "analystes_min": 5,
+    "ecart_mm200_min": -25.0,
+    "ecart_mm200_max": -5.0,
+    "note_min": 55,
+    "rachats_pct_capi_min": 5.0,
+    "baisse_actions_min_pct": 3.0,
     "acheteurs_groupes_min": 3,
     "super_investisseurs_min": 2,
-    "suivies_max": 200
+    "fenetre_achats_jours": 30,
+    "suivies_max": 200,
+    "candidats": {"revision_min_pct": 3.0, "analystes_min": 3, "rachats_pct_capi_min": 3.0}
   },
   "pays": {
     "_commentaire": "Indicateur avancé de l'OCDE (data/pays.json) qui se retourne à la hausse depuis un creux sous 100, avec une valorisation relative basse (PER sous la médiane des pays suivis, ou note de valorisation >= `note_valorisation_min`).",
@@ -59,6 +69,20 @@
     "valorisation_retenu_max": 40,
     "annees_valorisation": 5
   },
+  "convergence": {
+    "_commentaire": "Un actif devient « signal fort » s'il cumule au moins `familles_min` signaux haussiers de familles différentes et un point d'entrée connu et non « Étiré ». Au plus `plafond` signaux forts affichés, classés par nombre de familles concordantes, puis par note (décroissante) et par percentile de valorisation (croissant). Les autres restent visibles dans la liste repliée « à surveiller ».",
+    "familles_min": 2,
+    "plafond": 10,
+    "familles": {
+      "or": "Or (banques centrales et ETF)",
+      "commerciaux_extreme": "Positionnement des commerciaux",
+      "revisions_sous_mm200": "Révisions de bénéfices",
+      "rachats_importants": "Rachats d'actions",
+      "achats_groupes": "Achats d'initiés",
+      "pays_retournement_cli": "Indicateur avancé",
+      "compression": "Compression de volatilité"
+    }
+  },
   "validation": {
     "_commentaire": "Suivi en conditions réelles : chaque signal est enregistré avec le cours de l'actif au jour du signal, puis mesuré à 3, 6 et 12 mois. Un type de signal est « validé » quand, à CHAQUE horizon, au moins `n_min` signaux sont mesurés, le taux de réussite (rendement positif) atteint `taux_min_pct` % et le rendement moyen est positif. Le chef d'orchestre n'applique pas de poids pour autant : la décision reste humaine.",
     "horizons_mois": [3, 6, 12],
@@ -67,15 +91,14 @@
     "fenetre_doublon_jours": 30
   },
   "signaux": {
-    "or_achats_consecutifs": {"libelle": "Or : achats nets des banques centrales au moins 3 mois de suite", "categorie": "or", "importance": "moyenne"},
-    "or_acceleration": {"libelle": "Or : accélération des achats des banques centrales sur 6 mois", "categorie": "or", "importance": "moyenne"},
-    "or_retour_flux_etf": {"libelle": "Or : retour des flux dans les ETF après une décollecte", "categorie": "or", "importance": "moyenne"},
+    "or": {"libelle": "Or : achats des banques centrales (consécutifs, accélération) et flux des ETF, en une seule fiche", "categorie": "or", "importance": "moyenne"},
     "commerciaux_extreme": {"libelle": "Matières premières : commerciaux à un extrême", "categorie": "matiere", "importance": "moyenne"},
-    "revisions_sous_mm200": {"libelle": "Entreprises : révisions de BPA en hausse, cours sous la MM200", "categorie": "entreprise", "importance": "moyenne"},
-    "rachats_importants": {"libelle": "Entreprises : rachats d'actions supérieurs à 3 % de la capitalisation par an", "categorie": "entreprise", "importance": "moyenne"},
-    "achats_groupes": {"libelle": "Entreprises : achats groupés d'initiés ou de super-investisseurs", "categorie": "entreprise", "importance": "moyenne"},
+    "revisions_sous_mm200": {"libelle": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200", "categorie": "entreprise", "importance": "moyenne"},
+    "rachats_importants": {"libelle": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse", "categorie": "entreprise", "importance": "moyenne"},
+    "achats_groupes": {"libelle": "Entreprises : au moins 3 dirigeants ou 2 super-investisseurs distincts acheteurs", "categorie": "entreprise", "importance": "moyenne"},
     "pays_retournement_cli": {"libelle": "Pays : indicateur avancé qui se retourne depuis un creux, valorisation basse", "categorie": "pays", "importance": "moyenne"},
-    "compression": {"libelle": "Compression : volatilité au plus bas et franchissement récent de la MM200", "categorie": "multi", "importance": "moyenne"}
+    "compression": {"libelle": "Compression : volatilité au plus bas et franchissement récent de la MM200", "categorie": "multi", "importance": "moyenne"},
+    "signal_fort": {"libelle": "Signal fort : au moins 2 familles concordantes, point d'entrée non étiré", "categorie": "multi", "importance": "moyenne"}
   },
   "horizon": "3 à 12 mois"
 }

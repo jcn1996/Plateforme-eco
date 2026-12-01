@@ -412,6 +412,7 @@ class TestContradicteurAnticipation(unittest.TestCase):
         ant = {"date": "2026-11-30", "or": {"decalage": "1 à 2 mois de décalage"},
                "signaux_actifs": [{"type": "compression", "cle": "BBB", "actif": "BBB", "categorie": "entreprise"},
                                   {"type": "or_achats_consecutifs", "cle": "or-chine", "actif": "or", "categorie": "or"}],
+               "signaux_forts": [{"cle": "BBB", "actif": "BBB", "categorie": "entreprise"}],
                "points_entree": {"entreprises": {"BBB": {"nom": "Bêta", "statut": "Étiré", "raison": "cours +24,0 % au-dessus de sa MM200"}},
                                  "matieres": {"or": {"nom": "Or", "statut": None}}}}
         ecrire_json(self.tmp / "anticipation.json", {"meta": {}, "donnees": ant})
@@ -426,6 +427,9 @@ class TestContradicteurAnticipation(unittest.TestCase):
         s = {"type": "compression", "cle": "BBB", "date": "2026-11-30", "importance": "moyenne"}
         self.assertTrue(K.valide("anticipation.json", s, self.src, self.config, "2026-12-01")[0])
         self.assertFalse(K.valide("anticipation.json", {**s, "cle": "ZZZ"}, self.src, self.config, "2026-12-01")[0])
+        fort = {"type": "signal_fort", "cle": "BBB", "date": "2026-11-30", "importance": "moyenne"}
+        self.assertTrue(K.valide("anticipation.json", fort, self.src, self.config, "2026-12-01")[0])
+        self.assertFalse(K.valide("anticipation.json", {**fort, "cle": "CCC"}, self.src, self.config, "2026-12-01")[0])
 
     def test_objections(self):
         ctx = {"sources": self.src, "entreprises": {}, "pays_config": {}, "pays_scores": {}, "mondial": {"palier": "Calme", "score": 20}}

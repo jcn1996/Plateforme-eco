@@ -211,6 +211,10 @@ def valide(fichier: str, s: dict, src: Sources, config: dict, aujourdhui: str) -
         ant = src._json("anticipation.json")
         if ant is None:
             return True, "données de l'agent anticipation absentes : âge seul vérifié"
+        if t == "signal_fort":
+            if any(x.get("cle") == cle for x in ant.get("signaux_forts") or []):
+                return True, "toujours parmi les signaux forts"
+            return False, "n'est plus parmi les signaux forts de l'agent anticipation"
         if any(x.get("type") == t and x.get("cle") == cle for x in ant.get("signaux_actifs") or []):
             return True, "signal toujours actif"
         return False, "signal plus actif chez l'agent anticipation"

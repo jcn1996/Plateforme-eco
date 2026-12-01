@@ -23,6 +23,9 @@ ANT = {
     ],
     "validation": {"achats_groupes": {"valide": False}, "or_achats_consecutifs": {"valide": True}},
     "retenus": [{"cle": "AAA"}], "etires": [],
+    "signaux_forts": [{"rang": 1, "actif": "AAA", "cle": "AAA", "categorie": "entreprise", "nom": "Alpha",
+                       "familles": ["Achats d'initiés", "Révisions de bénéfices"], "statut_entree": "Début de retournement"}],
+    "a_surveiller": [{"actif": "or"}],
 }
 
 
@@ -42,10 +45,14 @@ class TestAnticipationChef(unittest.TestCase):
         self.assertEqual(a["statut"], "Début de retournement")
         self.assertTrue(a["retenu"])
         self.assertEqual(a["poids"], 0)
+        self.assertTrue(a["signal_fort"])
+        self.assertEqual(a["familles"], ["Achats d'initiés", "Révisions de bénéfices"])
+        self.assertFalse(lignes[2]["anticipation"]["signal_fort"])  # or : signal isolé, à surveiller
         self.assertEqual(lignes[1]["anticipation"]["statut"], "Délaissé à surveiller")
         self.assertEqual([s["type"] for s in lignes[2]["anticipation"]["signaux"]], ["or_achats_consecutifs"])
         self.assertNotIn("anticipation", lignes[3])
         self.assertEqual((r["poids"], r["lignes_annotees"], r["types_valides"]), (0, 3, ["or_achats_consecutifs"]))
+        self.assertEqual(([x["cle"] for x in r["signaux_forts"]], r["a_surveiller"]), (["AAA"], 1))
 
     def test_type_valide_sans_decision_humaine_reste_a_zero(self):
         self.assertEqual(CONFIG["anticipation"]["types_admis"], [])  # période de test : rien n'est admis
