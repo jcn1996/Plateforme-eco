@@ -1,15 +1,15 @@
 {
   "meta": {
-    "genere_le": "2026-12-01T08:37:30Z",
+    "genere_le": "2026-12-01T08:58:09Z",
     "source": "agent-anticipation",
-    "version_agent": "1.0",
+    "version_agent": "1.1",
     "description": "État des sources, signaux et suivi, à chaque exécution",
     "sante": {
       "agent": "anticipation",
       "libelle": "Agent anticipation",
       "ordre": 13,
       "workflow": "agent-anticipation.yml",
-      "derniere_execution": "2026-12-01T08:37:30Z",
+      "derniere_execution": "2026-12-01T08:58:09Z",
       "prochaine_prevue": "2026-12-02T06:53:00Z",
       "intervalle_min": 1440,
       "planning": {
@@ -20,12 +20,12 @@
         "fuseau": "UTC"
       },
       "sources_total": 12,
-      "sources_ok": 11,
+      "sources_ok": 12,
       "sources": [
         {
           "nom": "FMI, réserves d'or officielles (API SDMX, jeu IL, mensuel ; Chine : déclarations de la PBoC)",
           "etat": "ok",
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z",
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z",
           "detail": null
         },
         {
@@ -35,79 +35,75 @@
           "derniere_donnee_valide": null
         },
         {
-          "nom": "Yahoo Finance via yfinance, historique des parts de GLD et IAU",
-          "etat": "échec",
-          "detail": "Yahoo Finance : aucun historique de parts d'ETF reçu",
-          "derniere_donnee_valide": null
+          "nom": "Émetteurs des ETF or : SSGA (fichier des VL quotidiennes de GLD), iShares (page du fonds IAU)",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z",
+          "detail": null
         },
         {
           "nom": "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis",
           "etat": "ok",
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z",
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z",
           "detail": null
         },
         {
-          "nom": "Yahoo Finance via yfinance, rachats d'actions trimestriels (flux de trésorerie)",
+          "nom": "Yahoo Finance via yfinance, rachats, cash-flow disponible et nombre d'actions trimestriels",
           "etat": "ok",
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z",
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z",
           "detail": null
         },
         {
           "nom": "Lecture de data/pays.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/matieres_premieres.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/entreprises.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/entreprises/dynamique.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/entreprises/comptes.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/inities.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/donnees_alternatives.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         },
         {
           "nom": "Lecture de data/macro.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-01T08:37:30Z"
+          "derniere_donnee_valide": "2026-12-01T08:58:09Z"
         }
       ],
-      "degrade": true,
-      "raisons": [
-        "Yahoo Finance via yfinance, historique des parts de GLD et IAU : échec"
-      ],
-      "raisons_depuis": {
-        "Yahoo Finance via yfinance, historique des parts de GLD et IAU": "2026-12-01T08:34:28Z"
-      }
+      "degrade": false,
+      "raisons": [],
+      "raisons_depuis": {}
     }
   },
   "donnees": [
@@ -254,9 +250,27 @@
         "ajouts": 0,
         "mesures": 0
       }
+    },
+    {
+      "genere_le": "2026-12-01T08:58:09Z",
+      "mode": "complet",
+      "etat_des_sources": {
+        "fmi_or": "ok",
+        "wgc": "erreur : https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx : HTTP 403",
+        "etf_parts": "ok",
+        "cours": "ok",
+        "rachats": "ok"
+      },
+      "signaux": [
+        "Or : 4 constat(s) favorable(s) sur les achats officiels et les flux"
+      ],
+      "suivi": {
+        "ajouts": 1,
+        "mesures": 0
+      }
     }
   ],
-  "derniere_execution": "2026-12-01T08:37:30Z",
+  "derniere_execution": "2026-12-01T08:58:09Z",
   "prochaine_prevue": "2026-12-02T06:53:00Z",
   "intervalle_min": 1440,
   "derniere_tentative": null,
