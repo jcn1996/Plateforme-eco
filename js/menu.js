@@ -13,7 +13,7 @@ import { el } from './outils.js';
  */
 export const SECTIONS_MENU = [
   { titre: 'Synthèse', entrees: [
-    { libelle: 'Accueil · réseau des agents', detail: 'le chef d’orchestre et ses 11 agents', route: { type: 'accueil' } },
+    { libelle: 'Accueil · réseau des agents', detail: 'le chef d’orchestre et ses 12 agents', route: { type: 'accueil' } },
     { libelle: 'Où investir', detail: 'chef d’orchestre : verdicts et allocation', route: { type: 'investir' } },
     { libelle: 'Briefing', detail: 'briefing complet du jour', action: 'briefing' },
   ] },
@@ -27,6 +27,7 @@ export const SECTIONS_MENU = [
     { libelle: 'Risque', detail: 'stress financier et contradicteur', route: { type: 'risque' } },
     { libelle: 'Initiés', detail: 'dirigeants, super-investisseurs, activistes', route: { type: 'inities' } },
     { libelle: 'Données alternatives', detail: 'l’activité réelle avant l’officiel', route: { type: 'alternatives' } },
+    { libelle: 'Anticipation', detail: 'mouvements haussiers avant qu’ils soient installés ; point d’entrée', route: { type: 'anticipation' } },
   ] },
   { titre: 'Outils', entrees: [
     { libelle: 'Analyser une entreprise', detail: 'analyse à la demande', action: 'analyser' },

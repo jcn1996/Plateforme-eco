@@ -269,7 +269,19 @@ def positionnement(lignes: list[dict], aujourdhui: date, seuils: dict) -> dict |
     return sous_note(note, texte, "CFTC, Commitments of Traders (disaggregated, contrats à terme), API Socrata", dernier["date"],
                      net=net, percentile=p, part_oi_pct=_arr(part), variation_4s=var4,
                      extreme="encombre" if p >= seuils["percentile_encombre"] else "capitulation" if p <= seuils["percentile_capitulation"] else None,
-                     historique=[[l["date"], l["long"] - l["short"]] for l in fen[-52:]], marche=dernier.get("marche"))
+                     historique=[[l["date"], l["long"] - l["short"]] for l in fen[-52:]], marche=dernier.get("marche"),
+                     commerciaux=commerciaux(fen))
+
+
+def commerciaux(fen: list[dict]) -> dict | None:
+    """Position nette des commerciaux (producteurs, négociants, courtiers en swaps) sur 3 ans : information, sans effet
+    sur la note (lue par l'agent anticipation, qui repère les extrêmes)."""
+    lignes = [l for l in fen if l.get("comm_long") is not None and l.get("comm_short") is not None]
+    if len(lignes) < 52:
+        return None
+    nets = [l["comm_long"] - l["comm_short"] for l in lignes]
+    return {"net": nets[-1], "percentile": percentile(nets, nets[-1]), "date": lignes[-1]["date"], "semaines": len(lignes),
+            "historique": [[l["date"], n] for l, n in zip(lignes[-52:], nets[-52:])]}
 
 
 # ------------------------------------------------------------------ 5. moteurs macro

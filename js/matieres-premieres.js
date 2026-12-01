@@ -10,6 +10,7 @@
    ========================================================================== */
 
 import { el, svg, nombre, variation } from './outils.js';
+import { badgePointEntree } from './anticipation.js';
 
 const FICHIER = 'data/matieres_premieres.json';
 let cache; // undefined : pas encore chargé ; null : indisponible
@@ -232,6 +233,7 @@ function ficheMatiere(m, donnees, nav) {
       el('h2', { class: 'fiche-titre' }, m.nom),
       m.mention ? el('p', { class: 'mp-alerte' }, `Mention : ${m.mention}.`) : null,
     ),
+    badgePointEntree('matieres', m.cle),
     // Recommandation non retenue (confiance « faible » ou moins de deux signaux concordants)
     m.verdict_non_retenu ? el('p', { class: 'mp-alerte' }, `${m.verdict_non_retenu}.`) : null,
     el('div', { class: 'mp-resume' },

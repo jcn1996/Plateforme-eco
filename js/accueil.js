@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Sous l'en-tête et le bandeau des marchés (inchangés) :
    - la scène du réseau (js/reseau-scene.js) : le chef d'orchestre au centre,
-     11 agents autour, une information par bulle (config/reseau_agents.json) ;
+     12 agents autour, une information par bulle (config/reseau_agents.json) ;
    - une légende discrète des liens ;
    - la carte repliable « À retenir aujourd'hui » (liste unique du chef d'orchestre, révisée chaque mois) ;
    - le panneau de synthèse d'un agent, ouvert en touchant sa bulle (#/accueil/<agent>).

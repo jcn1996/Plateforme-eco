@@ -1,0 +1,81 @@
+{
+  "_commentaire": "Agent anticipation : repérer les mouvements haussiers AVANT qu'ils soient installés. Tous les seuils des signaux, du module « point d'entrée » et de la validation (suivi à 3, 6 et 12 mois). Règles : agents/anticipation/regles.md.",
+  "or": {
+    "_commentaire": "Réserves d'or des banques centrales : FMI (jeu IL, indicateur RGV_REVS, onces fines, mensuel). Monde = agrégat G001 ; Chine = réserves déclarées par la PBoC (CHN). World Gold Council : vérification croisée facultative. 1 once fine = 1/32 150,7466 tonne.",
+    "fmi_url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/{pays}.RGV_REVS.FTO.M",
+    "zones": {"monde": {"code": "G001", "nom": "Banques centrales (monde)"}, "chine": {"code": "CHN", "nom": "Chine (PBoC)"}},
+    "wgc_page": "https://www.gold.org/goldhub/data/monthly-central-bank-statistics",
+    "onces_par_tonne": 32150.7466,
+    "mois_consecutifs_min": 3,
+    "achat_net_min_tonnes": 1.0,
+    "acceleration_ratio_min": 1.25,
+    "decalage_mois": "1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+    "mention": "Achats non déclarés possibles : une partie des achats d'or officiels n'apparaît dans aucune statistique (le World Gold Council estime régulièrement des achats « non déclarés »)."
+  },
+  "etf_or": {
+    "_commentaire": "Flux des ETF or : variation mensuelle des parts en circulation de GLD et IAU (Yahoo Finance). Retour des flux : au moins `mois_decollecte_min` mois de décollecte sur les `fenetre_mois` mois précédents, puis un mois de collecte supérieure à `collecte_min_pct` % des parts.",
+    "symboles": {"GLD": "SPDR Gold Shares", "IAU": "iShares Gold Trust"},
+    "fenetre_mois": 6,
+    "mois_decollecte_min": 3,
+    "collecte_min_pct": 0.5
+  },
+  "matieres": {
+    "_commentaire": "Positionnement des commerciaux (CFTC, lu dans data/matieres_premieres.json) : extrême sous le percentile `bas` ou au-dessus du percentile `haut` sur 3 ans. Commerciaux très acheteurs (percentile haut) : signal haussier d'anticipation.",
+    "percentile_bas": 10,
+    "percentile_haut": 90
+  },
+  "entreprises": {
+    "_commentaire": "Révisions de BPA de l'exercice en cours sur 90 jours (data/entreprises/dynamique.json) alors que le cours est sous sa MM200 ; rachats nets annuels supérieurs à `rachats_pct_capi_min` % de la capitalisation ; achats groupés de dirigeants (au moins `acheteurs_groupes_min` acheteurs sur 30 jours) ou au moins `super_investisseurs_min` super-investisseurs qui ouvrent ou renforcent une position au dernier 13F (data/inities.json).",
+    "revision_min_pct": 3.0,
+    "analystes_min": 3,
+    "rachats_pct_capi_min": 3.0,
+    "acheteurs_groupes_min": 3,
+    "super_investisseurs_min": 2,
+    "suivies_max": 200
+  },
+  "pays": {
+    "_commentaire": "Indicateur avancé de l'OCDE (data/pays.json) qui se retourne à la hausse depuis un creux sous 100, avec une valorisation relative basse (PER sous la médiane des pays suivis, ou note de valorisation >= `note_valorisation_min`).",
+    "remontee_min_pts": 0.1,
+    "creux_max": 100.0,
+    "note_valorisation_min": 55
+  },
+  "compression": {
+    "_commentaire": "Volatilité à 3 mois dans le décile bas de ses 3 dernières années, et cours qui vient de franchir sa MM200 (moins de `ecart_max_pct` % au-dessus, sous la MM200 il y a moins de `jours_franchissement` séances).",
+    "decile_max": 10,
+    "ecart_max_pct": 5.0,
+    "jours_franchissement": 10
+  },
+  "point_entree": {
+    "_commentaire": "Statut par actif suivi. Étiré : écart à la MM200 > `etire_ecart_pct` %. Bonne thèse, attendre un repli : note >= note_haute et (écart > `repli_ecart_pct` % ou RSI > `rsi_haut`). Début de retournement : cours au-dessus de la MM200 de moins de `retournement_ecart_pct` %, sous la MM200 dans les `jours_franchissement` dernières séances ou RSI remonté au-dessus de 50 après un passage sous `rsi_bas`, et valorisation au percentile <= `valorisation_retournement_max`. Délaissé à surveiller : sous la MM200 et valorisation au percentile <= `valorisation_basse`.",
+    "note_haute": {"entreprises": 65, "pays": 60, "matieres": 60},
+    "etire_ecart_pct": 20.0,
+    "repli_ecart_pct": 10.0,
+    "rsi_haut": 70,
+    "rsi_bas": 35,
+    "retournement_ecart_pct": 5.0,
+    "jours_franchissement": 20,
+    "valorisation_basse": 30,
+    "valorisation_retournement_max": 50,
+    "valorisation_retenu_max": 40,
+    "annees_valorisation": 5
+  },
+  "validation": {
+    "_commentaire": "Suivi en conditions réelles : chaque signal est enregistré avec le cours de l'actif au jour du signal, puis mesuré à 3, 6 et 12 mois. Un type de signal est « validé » quand, à CHAQUE horizon, au moins `n_min` signaux sont mesurés, le taux de réussite (rendement positif) atteint `taux_min_pct` % et le rendement moyen est positif. Le chef d'orchestre n'applique pas de poids pour autant : la décision reste humaine.",
+    "horizons_mois": [3, 6, 12],
+    "n_min": 20,
+    "taux_min_pct": 55.0,
+    "fenetre_doublon_jours": 30
+  },
+  "signaux": {
+    "or_achats_consecutifs": {"libelle": "Or : achats nets des banques centrales au moins 3 mois de suite", "categorie": "or", "importance": "moyenne"},
+    "or_acceleration": {"libelle": "Or : accélération des achats des banques centrales sur 6 mois", "categorie": "or", "importance": "moyenne"},
+    "or_retour_flux_etf": {"libelle": "Or : retour des flux dans les ETF après une décollecte", "categorie": "or", "importance": "moyenne"},
+    "commerciaux_extreme": {"libelle": "Matières premières : commerciaux à un extrême", "categorie": "matiere", "importance": "moyenne"},
+    "revisions_sous_mm200": {"libelle": "Entreprises : révisions de BPA en hausse, cours sous la MM200", "categorie": "entreprise", "importance": "moyenne"},
+    "rachats_importants": {"libelle": "Entreprises : rachats d'actions supérieurs à 3 % de la capitalisation par an", "categorie": "entreprise", "importance": "moyenne"},
+    "achats_groupes": {"libelle": "Entreprises : achats groupés d'initiés ou de super-investisseurs", "categorie": "entreprise", "importance": "moyenne"},
+    "pays_retournement_cli": {"libelle": "Pays : indicateur avancé qui se retourne depuis un creux, valorisation basse", "categorie": "pays", "importance": "moyenne"},
+    "compression": {"libelle": "Compression : volatilité au plus bas et franchissement récent de la MM200", "categorie": "multi", "importance": "moyenne"}
+  },
+  "horizon": "3 à 12 mois"
+}

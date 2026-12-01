@@ -2132,3 +2132,19 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
   }
   .accueil.a-un-agent .accueil-defilement { padding-bottom: calc(var(--bas-sur) + 24px); padding-right: 420px; max-width: none; }
 }
+
+/* Agent anticipation : badge « point d'entrée » des fiches et titres de l'écran « Anticipation » */
+.pe-badge {
+  --c-pe: var(--texte-2);
+  display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--c-pe); border-radius: var(--rayon);
+  background: rgba(127, 184, 255, 0.06); font-size: 12.5px; color: var(--texte);
+}
+.pe-badge strong { color: var(--c-pe); }
+.pe-badge small { color: var(--texte-3); font-size: 11.5px; }
+.pe-badge--delaisse { --c-pe: #7fb8ff; }
+.pe-badge--retournement { --c-pe: var(--vert); }
+.pe-badge--repli { --c-pe: var(--ambre); }
+.pe-badge--etire { --c-pe: var(--orange); }
+.pe-titre { margin: 12px 0 4px; font-size: 13px; color: var(--c-pe, var(--texte-2)); }
+.pe-validation { font-size: 11px; color: var(--texte-3); border: 1px solid var(--ligne); border-radius: 8px; padding: 0 6px; }
+.pe-validation--ok { color: var(--vert); border-color: var(--vert); }

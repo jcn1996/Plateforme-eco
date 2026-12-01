@@ -233,7 +233,8 @@ class FournisseurReel:
         liste = ",".join(f"'{c}'" for c in codes)
         params = {"$where": f"cftc_contract_market_code in({liste}) and report_date_as_yyyy_mm_dd >= '{depuis.isoformat()}'",
                   "$select": "cftc_contract_market_code,market_and_exchange_names,report_date_as_yyyy_mm_dd,"
-                             "m_money_positions_long_all,m_money_positions_short_all,open_interest_all",
+                             "m_money_positions_long_all,m_money_positions_short_all,open_interest_all,"
+                             "prod_merc_positions_long,prod_merc_positions_short,swap_positions_long_all,swap__positions_short_all",
                   "$order": "report_date_as_yyyy_mm_dd", "$limit": "50000"}
         lignes = self.t.json(CFTC_URL, params=params)
         res: dict[str, list[dict]] = {}
@@ -241,8 +242,13 @@ class FournisseurReel:
             lg, ct, oi = (_flottant(l.get(k)) for k in ("m_money_positions_long_all", "m_money_positions_short_all", "open_interest_all"))
             if lg is None or ct is None:
                 continue
-            res.setdefault(l["cftc_contract_market_code"], []).append(
-                {"date": l["report_date_as_yyyy_mm_dd"][:10], "long": lg, "short": ct, "oi": oi, "marche": l.get("market_and_exchange_names")})
+            ligne = {"date": l["report_date_as_yyyy_mm_dd"][:10], "long": lg, "short": ct, "oi": oi, "marche": l.get("market_and_exchange_names")}
+            # Commerciaux (producteurs, négociants et courtiers en swaps) : lus par l'agent anticipation
+            pm_l, pm_c, sw_l, sw_c = (_flottant(l.get(k)) for k in ("prod_merc_positions_long", "prod_merc_positions_short",
+                                                                    "swap_positions_long_all", "swap__positions_short_all"))
+            if pm_l is not None and pm_c is not None:
+                ligne["comm_long"], ligne["comm_short"] = pm_l + (sw_l or 0), pm_c + (sw_c or 0)
+            res.setdefault(l["cftc_contract_market_code"], []).append(ligne)
         if not res:
             raise ErreurSource("CFTC : aucune position reçue")
         return res

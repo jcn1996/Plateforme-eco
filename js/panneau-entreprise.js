@@ -14,6 +14,7 @@ import { graphiqueAvance } from './graphiques.js';
 import { blocDynamique } from './dynamique-resultats.js';
 import { blocAnalyseFinanciere } from './analyse-financiere.js';
 import { blocInities } from './inities.js';
+import { badgePointEntree } from './anticipation.js';
 import { enteteFiche, listeIndicateurs, titreSection, carteAgent, piedFraicheur } from './panneau-pays.js';
 
 /** Ordre d'affichage des onglets. */
@@ -84,6 +85,7 @@ export function ficheEntreprise(d, e, nav = {}) {
       tendance: tendanceNote(e),
     }),
 
+    badgePointEntree('entreprises', e.ticker),
     e.fiche && !e.detailCharge ? el('p', { class: 'fiche-verdict' }, 'Chargement du détail…') : null,
     e.pepite || e.qpr ? el('p', { class: 'pepite-bandeau' }, el('strong', {}, e.pepite ? 'Pépite candidate' : 'Qualité à prix raisonnable'), ' · tous les critères sont remplis ; revue critique ci-dessous') : null,
     e.autres_cotations?.length ? el('p', { class: 'entreprise-cotations' },
