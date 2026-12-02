@@ -4,30 +4,30 @@ Horizon : 3 à 12 mois.
 
 ## Synthèse par famille
 
-- **Métaux précieux** : « Neutre » — Métaux précieux : note moyenne 47/100 sur 4 matières premières ; la plus favorable : Palladium (54), la moins favorable : Or (42).
+- **Métaux précieux** : « Neutre » — Métaux précieux : note moyenne 46/100 sur 4 matières premières ; la plus favorable : Palladium (53), la moins favorable : Or (40).
 - **Métaux industriels** : « Neutre » — Métaux industriels : note moyenne 42/100 sur 3 matières premières ; la plus favorable : Aluminium (48), la moins favorable : Uranium (35).
-- **Énergie** : « Surpondérer » — Énergie : note moyenne 59/100 sur 4 matières premières ; la plus favorable : Pétrole WTI (61), la moins favorable : Gaz européen (TTF) (57).
+- **Énergie** : « Surpondérer » — Énergie : note moyenne 59/100 sur 4 matières premières ; la plus favorable : Pétrole WTI (61), la moins favorable : Gaz européen (TTF) (56).
 - **Agricoles** : « Neutre » — Agricoles : note moyenne 50/100 sur 7 matières premières ; la plus favorable : Café (56), la moins favorable : Sucre (44).
 
 ## Verdicts
 
-- Or : « Neutre », note 42/100, confiance moyen
+- Or : « Neutre », note 40/100, confiance moyen
 - Argent : « Neutre », note 46/100, confiance moyen
-- Platine : « Neutre », note 45/100, confiance moyen
-- Palladium : « Neutre », note 54/100, confiance moyen
+- Platine : « Neutre », note 44/100, confiance moyen
+- Palladium : « Neutre », note 53/100, confiance moyen
 - Cuivre : « Neutre », note 42/100, confiance moyen
 - Aluminium : « Neutre », note 48/100, confiance moyen
 - Uranium : « Neutre (biais négatif) », note 35/100, confiance faible
 - Pétrole WTI : « Surpondérer », note 61/100, confiance moyen
 - Pétrole Brent : « Surpondérer », note 59/100, confiance moyen
-- Gaz naturel américain : « Surpondérer », note 59/100, confiance moyen
-- Gaz européen (TTF) : « Neutre », note 57/100, confiance faible
-- Blé : « Neutre », note 50/100, confiance moyen
-- Maïs : « Neutre », note 53/100, confiance moyen
+- Gaz naturel américain : « Surpondérer », note 60/100, confiance moyen
+- Gaz européen (TTF) : « Neutre », note 56/100, confiance faible
+- Blé : « Neutre », note 49/100, confiance moyen
+- Maïs : « Neutre », note 52/100, confiance moyen
 - Soja : « Neutre », note 45/100, confiance moyen
 - Café : « Neutre », note 56/100, confiance moyen
 - Sucre : « Neutre », note 44/100, confiance moyen
-- Cacao : « Neutre », note 53/100, confiance moyen
+- Cacao : « Neutre », note 52/100, confiance moyen
 - Coton : « Neutre », note 53/100, confiance moyen
 
 ## Publications prises en compte
@@ -39,7 +39,7 @@ Horizon : 3 à 12 mois.
 
 ## Signaux détectés aujourd'hui
 
-- [moyenne] Palladium : la courbe passe de contango à backwardation
+- aucun
 
 ## Sources en échec
 
