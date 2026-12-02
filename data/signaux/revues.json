@@ -1,13 +1,55 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-02T15:31:55Z",
+    "genere_le": "2026-12-02T16:32:07Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-6d1335127f3e|2026-12-02",
+      "revu_le": "2026-12-02T16:31:34Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-6d1335127f3e",
+        "date": "2026-12-02",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Les Émirats arabes unis se retirent des négociations sur le Soudan"
+      },
+      "objection": "Le retrait des négociations n'a provoqué aucune variation sur l'ETF UAE (+0,0 % depuis la veille) [F1], tandis que la volatilité globale a diminué avec un VIX en baisse de 0,6 point [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF UAE (Émirats arabes unis) : +0,0 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, UAE"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : −0,6 pts depuis la veille du signal (01/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AE": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Émirats arabes unis (ETF UAE à +0,0 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-22f1544e326a|2026-12-02",
       "revu_le": "2026-12-02T15:31:32Z",
