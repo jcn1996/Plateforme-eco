@@ -1,13 +1,191 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-02T17:52:57Z",
+    "genere_le": "2026-12-02T18:32:07Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|guidance_relevee|DCI|2026-12-02",
+      "revu_le": "2026-12-02T18:31:49Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "DCI",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Donaldson Company, Inc. : guidance relevée (02/12/2026)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|guidance_relevee|M|2026-12-02",
+      "revu_le": "2026-12-02T18:31:49Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "M",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Macy's, Inc. : guidance relevée (02/12/2026)"
+      },
+      "objection": "Le M-score de Beneish s'établit à −1,61, signalant une manipulation des résultats possible [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Macy's, Inc. : alerte « M-score de Beneish suspect » : M-score de −1,61, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_abaissee|SIG|2026-12-02",
+      "revu_le": "2026-12-02T18:31:49Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_abaissee",
+        "cle": "SIG",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Signet Jewelers Limited : guidance abaissée (02/12/2026)"
+      },
+      "objection": "Malgré une croissance du bénéfice de +927,0 %, le contexte de tension globale (score de stress 75/100) maintient l'exposition [F1, F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Signet Jewelers Limited : croissance du bénéfice +927,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|CBRL|2026-12-02",
+      "revu_le": "2026-12-02T18:31:49Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "CBRL",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Cracker Barrel Old Country Store, Inc. : guidance relevée (02/12/2026)"
+      },
+      "objection": "La couverture des intérêts est de −0,1× pour une dette nette sur EBITDA de 5,9×, tandis que le bénéfice recule de −31,7 % [F2, F3, F4]. Le PER dépasse de +200,0 % la médiane du secteur [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Cracker Barrel Old Country Store, Inc. : PER vs secteur +200,0 % (PER 52,7 ; médiane du secteur 17,6)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Cracker Barrel Old Country Store, Inc. : dette nette / EBITDA de 5,9×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Cracker Barrel Old Country Store, Inc. : couverture des intérêts de −0,1×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Cracker Barrel Old Country Store, Inc. : croissance du bénéfice −31,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|CXM|2026-12-02",
+      "revu_le": "2026-12-02T18:31:49Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "CXM",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Sprinklr, Inc. : guidance relevée (02/12/2026)"
+      },
+      "objection": "La croissance du bénéfice affiche une baisse de −81,2 % [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Sprinklr, Inc. : croissance du bénéfice −81,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "matieres_premieres|retournement_courbe|palladium|2026-12-02",
       "revu_le": "2026-12-02T17:52:24Z",
