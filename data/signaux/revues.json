@@ -1,13 +1,55 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-02T14:31:46Z",
+    "genere_le": "2026-12-02T15:31:55Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-22f1544e326a|2026-12-02",
+      "revu_le": "2026-12-02T15:31:32Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-22f1544e326a",
+        "date": "2026-12-02",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Tensions autour du blocus du détroit d'Ormuz"
+      },
+      "objection": "Malgré les tensions autour du détroit d'Ormuz, l'ETF SPY accuse une baisse de −0,2 % depuis la veille du signal [F1]. Cette réaction minime est corroborée par le VIX qui recule de −0,2 pts [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF SPY (États-Unis) : −0,2 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, SPY"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : −0,2 pts depuis la veille du signal (01/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à −0,2 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|AE|2026-12-02",
       "revu_le": "2026-12-02T14:31:31Z",
