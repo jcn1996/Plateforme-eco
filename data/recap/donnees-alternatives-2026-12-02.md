@@ -28,8 +28,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [faible] Vodacom Group Limited : attention du public en forte hausse (+268 %)
-- [faible] Arch Capital Group Ltd. : attention du public en forte hausse (+141 %)
+- aucun
 
 ## Sources en échec
 
