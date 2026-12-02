@@ -1,13 +1,48 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-02T13:31:45Z",
+    "genere_le": "2026-12-02T14:31:46Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|AE|2026-12-02",
+      "revu_le": "2026-12-02T14:31:31Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AE",
+        "date": "2026-12-02",
+        "importance": "moyenne",
+        "titre": "Émirats arabes unis : score de risque géopolitique 31/100, +17 pts sur 7 jours"
+      },
+      "objection": "La hausse du score de risque ne se traduit par aucune déstabilisation sur les marchés financiers locaux, l'ETF UAE affichant une variation quasi nulle de −0,1 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF UAE (Émirats arabes unis) : −0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, UAE"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AE": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Émirats arabes unis (ETF UAE à −0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "inities|achats_groupes|BKD|2026-12-02",
       "revu_le": "2026-12-02T07:31:29Z",
