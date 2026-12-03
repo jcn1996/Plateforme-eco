@@ -71,7 +71,7 @@
       "flux_ishares": "ok",
       "flux_ssga": "ok",
       "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (21/30)"
+      "flux_yahoo_parts": "partiel (11/30)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -83,7 +83,7 @@
       "activite_reelle": 0.1
     },
     "alertes_qualite": [],
-    "flux_etf_mis_a_jour_le": "2026-12-03T00:19:15Z"
+    "flux_etf_mis_a_jour_le": "2026-12-03T02:17:36Z"
   },
   "donnees": [
     {
@@ -876,7 +876,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,1 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,8 et en hausse) ; inflation à 3,1 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,6 pt (banque centrale qui relève ses taux) ; devise à −2,6 % contre le dollar sur 3 mois ; solde courant de −0,9 % du PIB.",
-        "marches": "S&P/TSX à +12,5 % sur 12 mois en monnaie locale (+17,3 % en euros) ; PER supérieur de 25 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWC de 0,4 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "S&P/TSX à +12,5 % sur 12 mois en monnaie locale (+17,3 % en euros) ; PER supérieur de 25 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWC de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -1212,7 +1212,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWC",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWC (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -1222,16 +1222,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWC (parts en circulation et VL du jour)",
               "valeur": 131.4,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWC",
-              "valeur": 94.8,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWC"
             }
           ],
           "verification": "source_unique",
@@ -1241,10 +1239,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 28.45,
-              "pct_encours": 0.385,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 0.0,
+              "pct_encours": 0.0,
               "statut": "complet"
             },
             "1m": {
@@ -1252,7 +1250,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 353.26,
               "pct_encours": 4.687,
               "statut": "en cours de constitution"
@@ -1262,17 +1260,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 353.26,
               "pct_encours": 4.687,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 7601.6,
+          "encours_musd": 7718.5,
           "parts": 131400000.0,
-          "vl": 57.8507,
+          "vl": 58.7405,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 6,
@@ -1334,19 +1332,23 @@
             [
               "2026-12-01",
               353.26
+            ],
+            [
+              "2026-12-02",
+              353.26
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.385,
+          "valeur": 0.0,
           "periode_valeur": "1s",
-          "flux_musd": 28.45,
-          "tendance_flux": "entrées nettes",
-          "note": 55,
+          "flux_musd": 0.0,
+          "tendance_flux": "stable",
+          "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.387,
+            "valeur": 0.385,
             "note": 55,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -1705,7 +1707,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWW",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWW (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -1715,7 +1717,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWW (parts en circulation et VL du jour)",
               "valeur": 20.6,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -1734,8 +1736,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -1745,7 +1747,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -81.42,
               "pct_encours": -4.94,
               "statut": "en cours de constitution"
@@ -1755,17 +1757,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -81.42,
               "pct_encours": -4.94,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 1509.7,
+          "encours_musd": 1528.0,
           "parts": 20600000.0,
-          "vl": 73.2866,
+          "vl": 74.1728,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 4,
@@ -1827,6 +1829,10 @@
             [
               "2026-12-01",
               -81.42
+            ],
+            [
+              "2026-12-02",
+              -81.42
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -1839,7 +1845,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -2225,7 +2231,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWZ",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWZ (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -2235,7 +2241,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWZ (parts en circulation et VL du jour)",
               "valeur": 268.4,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -2254,10 +2260,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": -194.98,
-              "pct_encours": -2.426,
+              "pct_encours": -2.356,
               "statut": "complet"
             },
             "1m": {
@@ -2265,7 +2271,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -671.52,
               "pct_encours": -7.312,
               "statut": "en cours de constitution"
@@ -2275,17 +2281,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -671.52,
               "pct_encours": -7.312,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 8745.5,
+          "encours_musd": 8636.5,
           "parts": 268400000.0,
-          "vl": 32.584,
+          "vl": 32.1777,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 4,
@@ -2347,19 +2353,23 @@
             [
               "2026-12-01",
               -671.52
+            ],
+            [
+              "2026-12-02",
+              -671.52
             ]
           ],
-          "flux_dernier_jour_musd": -145.0,
-          "valeur": -2.426,
+          "flux_dernier_jour_musd": 0.0,
+          "valeur": -2.356,
           "periode_valeur": "1s",
           "flux_musd": -194.98,
           "tendance_flux": "sorties nettes",
-          "note": 21,
+          "note": 22,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.622,
-            "note": 43,
-            "date": "2026-11-30"
+            "valeur": -2.426,
+            "note": 21,
+            "date": "2026-12-01"
           }
         }
       },
@@ -2759,7 +2769,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,4 et en hausse) ; inflation à 3,7 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale aux taux stables) ; devise à −3,5 % contre le dollar sur 3 mois ; solde courant de −3,0 % du PIB.",
-        "marches": "FTSE 100 à +11,2 % sur 12 mois en monnaie locale (+16,7 % en euros) ; PER supérieur de 13 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWU de 0,5 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "FTSE 100 à +11,2 % sur 12 mois en monnaie locale (+16,7 % en euros) ; PER supérieur de 13 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWU de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -3086,7 +3096,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWU",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWU (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -3096,16 +3106,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWU (parts en circulation et VL du jour)",
               "valeur": 77.4,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWU",
-              "valeur": 67.8,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWU"
             }
           ],
           "verification": "source_unique",
@@ -3115,10 +3123,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 18.41,
-              "pct_encours": 0.522,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 0.0,
+              "pct_encours": 0.0,
               "statut": "complet"
             },
             "1m": {
@@ -3126,7 +3134,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -39.21,
               "pct_encours": -1.05,
               "statut": "en cours de constitution"
@@ -3136,17 +3144,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -39.21,
               "pct_encours": -1.05,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 3611.8,
+          "encours_musd": 3660.7,
           "parts": 77400000.0,
-          "vl": 46.664,
+          "vl": 47.2953,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 1,
@@ -3208,19 +3216,23 @@
             [
               "2026-12-01",
               -39.21
+            ],
+            [
+              "2026-12-02",
+              -39.21
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.522,
+          "valeur": 0.0,
           "periode_valeur": "1s",
-          "flux_musd": 18.41,
-          "tendance_flux": "entrées nettes",
-          "note": 56,
+          "flux_musd": 0.0,
+          "tendance_flux": "stable",
+          "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.527,
+            "valeur": 0.522,
             "note": 56,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -3617,7 +3629,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWQ",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWQ (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -3627,16 +3639,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWQ (parts en circulation et VL du jour)",
               "valeur": 8.0,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWQ",
-              "valeur": 28.8,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWQ"
             }
           ],
           "verification": "source_unique",
@@ -3646,8 +3656,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -3657,7 +3667,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -8.76,
               "pct_encours": -2.466,
               "statut": "en cours de constitution"
@@ -3667,17 +3677,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -8.76,
               "pct_encours": -2.466,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 338.9,
+          "encours_musd": 343.6,
           "parts": 8000000.0,
-          "vl": 42.3582,
+          "vl": 42.9444,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 1,
@@ -3739,6 +3749,10 @@
             [
               "2026-12-01",
               -8.76
+            ],
+            [
+              "2026-12-02",
+              -8.76
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -3751,7 +3765,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -4172,7 +4186,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWG",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWG (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -4182,7 +4196,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWG (parts en circulation et VL du jour)",
               "valeur": 52.2,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -4201,8 +4215,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -4212,7 +4226,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 612.81,
               "pct_encours": 37.926,
               "statut": "en cours de constitution"
@@ -4222,17 +4236,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 612.81,
               "pct_encours": 37.926,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 2107.8,
+          "encours_musd": 2116.3,
           "parts": 52200000.0,
-          "vl": 40.3785,
+          "vl": 40.543,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 4,
@@ -4294,6 +4308,10 @@
             [
               "2026-12-01",
               612.81
+            ],
+            [
+              "2026-12-02",
+              612.81
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -4306,7 +4324,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -4666,7 +4684,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWL",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWL (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -4676,7 +4694,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWL (parts en circulation et VL du jour)",
               "valeur": 49.25,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -4695,8 +4713,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -4706,7 +4724,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 112.37,
               "pct_encours": 3.618,
               "statut": "en cours de constitution"
@@ -4716,17 +4734,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 112.37,
               "pct_encours": 3.618,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 3101.7,
+          "encours_musd": 3137.9,
           "parts": 49250000.0,
-          "vl": 62.9779,
+          "vl": 63.7132,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 3,
@@ -4788,6 +4806,10 @@
             [
               "2026-12-01",
               112.37
+            ],
+            [
+              "2026-12-02",
+              112.37
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -4800,7 +4822,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -5127,7 +5149,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "KSA",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds KSA (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -5137,7 +5159,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds KSA (parts en circulation et VL du jour)",
               "valeur": 15.75,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -5154,8 +5176,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -5165,7 +5187,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "en cours de constitution"
@@ -5175,17 +5197,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 558.6,
+          "encours_musd": 562.3,
           "parts": 15750000.0,
-          "vl": 35.4674,
+          "vl": 35.7003,
           "serie_consecutive": null,
           "cumul": [
             [
@@ -5243,6 +5265,10 @@
             [
               "2026-12-01",
               0.0
+            ],
+            [
+              "2026-12-02",
+              0.0
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -5255,7 +5281,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -5615,7 +5641,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EZA",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EZA (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -5625,7 +5651,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EZA (parts en circulation et VL du jour)",
               "valeur": 7.2,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -5644,8 +5670,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -5655,7 +5681,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 6.43,
               "pct_encours": 1.36,
               "statut": "en cours de constitution"
@@ -5665,17 +5691,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 6.43,
               "pct_encours": 1.36,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 436.2,
+          "encours_musd": 442.5,
           "parts": 7200000.0,
-          "vl": 60.5808,
+          "vl": 61.4645,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 1,
@@ -5737,6 +5763,10 @@
             [
               "2026-12-01",
               6.43
+            ],
+            [
+              "2026-12-02",
+              6.43
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -5749,7 +5779,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -5800,7 +5830,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,0 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,5 et en hausse) ; inflation à 5,6 % pour une cible de 4,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,3 pt (banque centrale aux taux stables) ; devise à +2,6 % contre le dollar sur 3 mois ; solde courant de −0,7 % du PIB.",
-        "marches": "Nifty 50 à −1,7 % sur 12 mois en monnaie locale (+1,3 % en euros) ; PER supérieur de 64 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 1,1 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "Nifty 50 à −1,7 % sur 12 mois en monnaie locale (+1,3 % en euros) ; PER supérieur de 64 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 1,2 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6120,7 +6150,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "INDA",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds INDA (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -6129,8 +6159,8 @@
             {
               "source": "ishares",
               "nom": "iShares, page du fonds INDA (parts en circulation et VL du jour)",
-              "valeur": 142.1,
-              "date": "2026-12-01",
+              "valeur": 142.35,
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -6147,10 +6177,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 80.19,
-              "pct_encours": 1.087,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 93.38,
+              "pct_encours": 1.246,
               "statut": "complet"
             },
             "1m": {
@@ -6158,9 +6188,9 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 951.51,
-              "pct_encours": 15.376,
+              "jours_disponibles": 27,
+              "flux_musd": 964.7,
+              "pct_encours": 15.589,
               "statut": "en cours de constitution"
             },
             "3m": {
@@ -6168,20 +6198,20 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 951.51,
-              "pct_encours": 15.376,
+              "jours_disponibles": 27,
+              "flux_musd": 964.7,
+              "pct_encours": 15.589,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 7502.9,
-          "parts": 142100000.0,
-          "vl": 52.8004,
+          "encours_musd": 7509.8,
+          "parts": 142350000.0,
+          "vl": 52.7559,
           "serie_consecutive": {
             "sens": "entrées",
-            "jours": 10,
+            "jours": 11,
             "depuis": "2026-11-06"
           },
           "cumul": [
@@ -6240,19 +6270,23 @@
             [
               "2026-12-01",
               951.51
+            ],
+            [
+              "2026-12-02",
+              964.7
             ]
           ],
-          "flux_dernier_jour_musd": 15.84,
-          "valeur": 1.087,
+          "flux_dernier_jour_musd": 13.19,
+          "valeur": 1.246,
           "periode_valeur": "1s",
-          "flux_musd": 80.19,
+          "flux_musd": 93.38,
           "tendance_flux": "entrées nettes",
-          "note": 63,
+          "note": 65,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 2.873,
-            "note": 84,
-            "date": "2026-11-30"
+            "valeur": 1.087,
+            "note": 63,
+            "date": "2026-12-01"
           }
         }
       },
@@ -6621,7 +6655,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "MCHI",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds MCHI (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -6631,7 +6665,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds MCHI (parts en circulation et VL du jour)",
               "valeur": 113.4,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -6648,10 +6682,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 19.12,
-              "pct_encours": 0.364,
+              "pct_encours": 0.366,
               "statut": "complet"
             },
             "1m": {
@@ -6659,7 +6693,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 58.19,
               "pct_encours": 1.006,
               "statut": "en cours de constitution"
@@ -6669,17 +6703,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 58.19,
               "pct_encours": 1.006,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 5419.6,
+          "encours_musd": 5404.1,
           "parts": 113400000.0,
-          "vl": 47.7923,
+          "vl": 47.6556,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 3,
@@ -6741,19 +6775,23 @@
             [
               "2026-12-01",
               58.19
+            ],
+            [
+              "2026-12-02",
+              58.19
             ]
           ],
-          "flux_dernier_jour_musd": 19.12,
-          "valeur": 0.364,
+          "flux_dernier_jour_musd": 0.0,
+          "valeur": 0.366,
           "periode_valeur": "1s",
           "flux_musd": 19.12,
           "tendance_flux": "entrées nettes",
           "note": 54,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.0,
-            "note": 50,
-            "date": "2026-11-30"
+            "valeur": 0.364,
+            "note": 54,
+            "date": "2026-12-01"
           }
         }
       },
@@ -6804,7 +6842,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,0 et en baisse) ; inflation à 2,8 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,2 pt (banque centrale qui relève ses taux) ; devise à +3,5 % contre le dollar sur 3 mois ; solde courant de +6,5 % du PIB.",
-        "marches": "KOSPI à +33,5 % sur 12 mois en monnaie locale (+58,4 % en euros) ; PER inférieur de 30 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWY de 0,6 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "KOSPI à +33,5 % sur 12 mois en monnaie locale (+58,4 % en euros) ; PER inférieur de 30 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWY de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -7122,7 +7160,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWY",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWY (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -7132,16 +7170,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWY (parts en circulation et VL du jour)",
               "valeur": 145.9,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWY",
-              "valeur": 75.6,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWY"
             }
           ],
           "verification": "source_unique",
@@ -7151,10 +7187,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 122.98,
-              "pct_encours": 0.644,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": -6.8,
+              "pct_encours": -0.036,
               "statut": "complet"
             },
             "1m": {
@@ -7162,7 +7198,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -104.37,
               "pct_encours": -0.533,
               "statut": "en cours de constitution"
@@ -7172,17 +7208,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -104.37,
               "pct_encours": -0.533,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 21813.2,
+          "encours_musd": 21712.4,
           "parts": 145900000.0,
-          "vl": 149.5077,
+          "vl": 148.8172,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 1,
@@ -7244,19 +7280,23 @@
             [
               "2026-12-01",
               -104.37
+            ],
+            [
+              "2026-12-02",
+              -104.37
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.644,
+          "valeur": -0.036,
           "periode_valeur": "1s",
-          "flux_musd": 122.98,
-          "tendance_flux": "entrées nettes",
-          "note": 58,
+          "flux_musd": -6.8,
+          "tendance_flux": "stable",
+          "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.631,
+            "valeur": 0.644,
             "note": 58,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -7626,7 +7666,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWJ",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWJ (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -7636,16 +7676,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWJ (parts en circulation et VL du jour)",
               "valeur": 258.3,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWJ",
-              "valeur": 227.85,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWJ"
             }
           ],
           "verification": "source_unique",
@@ -7655,10 +7693,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": -54.08,
-              "pct_encours": -0.242,
+              "pct_encours": -0.238,
               "statut": "complet"
             },
             "1m": {
@@ -7666,7 +7704,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 364.48,
               "pct_encours": 1.621,
               "statut": "en cours de constitution"
@@ -7676,17 +7714,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 364.48,
               "pct_encours": 1.621,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 23515.6,
+          "encours_musd": 23516.4,
           "parts": 258300000.0,
-          "vl": 91.04,
+          "vl": 91.043,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 2,
@@ -7748,19 +7786,23 @@
             [
               "2026-12-01",
               364.48
+            ],
+            [
+              "2026-12-02",
+              364.48
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": -0.242,
+          "valeur": -0.238,
           "periode_valeur": "1s",
           "flux_musd": -54.08,
           "tendance_flux": "stable",
           "note": 47,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.24,
+            "valeur": -0.242,
             "note": 47,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -8129,7 +8171,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWA",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWA (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -8139,16 +8181,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWA (parts en circulation et VL du jour)",
               "valeur": 43.8,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWA",
-              "valeur": 63.6,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWA"
             }
           ],
           "verification": "source_unique",
@@ -8158,8 +8198,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -8169,7 +8209,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 42.23,
               "pct_encours": 3.409,
               "statut": "en cours de constitution"
@@ -8179,17 +8219,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 42.23,
               "pct_encours": 3.409,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 1236.9,
+          "encours_musd": 1254.5,
           "parts": 43800000.0,
-          "vl": 28.2403,
+          "vl": 28.6407,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 1,
@@ -8251,6 +8291,10 @@
             [
               "2026-12-01",
               42.23
+            ],
+            [
+              "2026-12-02",
+              42.23
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -8263,7 +8307,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -8647,7 +8691,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWI",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWI (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -8657,16 +8701,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWI (parts en circulation et VL du jour)",
               "valeur": 18.675,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWI",
-              "valeur": 8.55,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWI"
             }
           ],
           "verification": "source_unique",
@@ -8676,8 +8718,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -8687,7 +8729,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -155.33,
               "pct_encours": -12.673,
               "statut": "en cours de constitution"
@@ -8697,17 +8739,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -155.33,
               "pct_encours": -12.673,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 1043.2,
+          "encours_musd": 1053.8,
           "parts": 18675000.0,
-          "vl": 55.8603,
+          "vl": 56.4262,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 4,
@@ -8769,6 +8811,10 @@
             [
               "2026-12-01",
               -155.33
+            ],
+            [
+              "2026-12-02",
+              -155.33
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -8779,9 +8825,9 @@
           "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -1.185,
-            "note": 36,
-            "date": "2026-11-30"
+            "valeur": 0.0,
+            "note": 50,
+            "date": "2026-12-01"
           }
         }
       },
@@ -9167,7 +9213,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWP",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWP (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -9177,7 +9223,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWP (parts en circulation et VL du jour)",
               "valeur": 35.925,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -9196,8 +9242,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -9207,7 +9253,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 92.92,
               "pct_encours": 4.61,
               "statut": "en cours de constitution"
@@ -9217,17 +9263,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 92.92,
               "pct_encours": 4.61,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 2053.3,
+          "encours_musd": 2067.5,
           "parts": 35925000.0,
-          "vl": 57.1563,
+          "vl": 57.5509,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 1,
@@ -9289,6 +9335,10 @@
             [
               "2026-12-01",
               92.92
+            ],
+            [
+              "2026-12-02",
+              92.92
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -9301,7 +9351,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -9666,7 +9716,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWN",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWN (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -9676,7 +9726,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWN (parts en circulation et VL du jour)",
               "valeur": 11.45,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -9695,8 +9745,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -9706,7 +9756,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 137.69,
               "pct_encours": 23.33,
               "statut": "en cours de constitution"
@@ -9716,17 +9766,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 137.69,
               "pct_encours": 23.33,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 699.4,
+          "encours_musd": 699.2,
           "parts": 11450000.0,
-          "vl": 61.0853,
+          "vl": 61.0664,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 4,
@@ -9788,6 +9838,10 @@
             [
               "2026-12-01",
               137.69
+            ],
+            [
+              "2026-12-02",
+              137.69
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -9800,7 +9854,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -9851,7 +9905,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,5 % en 2026 selon le FMI ; inflation à 0,9 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
-        "marches": "OMX Stockholm 30 à +18,9 % sur 12 mois en monnaie locale (+16,3 % en euros) ; PER inférieur de 1 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWD de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "OMX Stockholm 30 à +18,9 % sur 12 mois en monnaie locale (+16,3 % en euros) ; PER inférieur de 1 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWD de 0,3 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10157,7 +10211,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWD",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWD (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -10166,17 +10220,15 @@
             {
               "source": "ishares",
               "nom": "iShares, page du fonds EWD (parts en circulation et VL du jour)",
-              "valeur": 28.05,
-              "date": "2026-12-01",
+              "valeur": 28.125,
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWD",
-              "valeur": 7.65,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWD"
             }
           ],
           "verification": "source_unique",
@@ -10186,10 +10238,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 0.0,
-              "pct_encours": 0.0,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 3.85,
+              "pct_encours": 0.273,
               "statut": "complet"
             },
             "1m": {
@@ -10197,9 +10249,9 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 320.62,
-              "pct_encours": 27.796,
+              "jours_disponibles": 27,
+              "flux_musd": 324.47,
+              "pct_encours": 28.13,
               "statut": "en cours de constitution"
             },
             "3m": {
@@ -10207,20 +10259,20 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 320.62,
-              "pct_encours": 27.796,
+              "jours_disponibles": 27,
+              "flux_musd": 324.47,
+              "pct_encours": 28.13,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 1431.8,
-          "parts": 28050000.0,
-          "vl": 51.0456,
+          "encours_musd": 1442.7,
+          "parts": 28125000.0,
+          "vl": 51.2975,
           "serie_consecutive": {
             "sens": "entrées",
-            "jours": 6,
+            "jours": 7,
             "depuis": "2026-11-06"
           },
           "cumul": [
@@ -10279,19 +10331,23 @@
             [
               "2026-12-01",
               320.62
+            ],
+            [
+              "2026-12-02",
+              324.47
             ]
           ],
-          "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.0,
+          "flux_dernier_jour_musd": 3.85,
+          "valeur": 0.273,
           "periode_valeur": "1s",
-          "flux_musd": 0.0,
-          "tendance_flux": "stable",
-          "note": 50,
+          "flux_musd": 3.85,
+          "tendance_flux": "entrées nettes",
+          "note": 53,
           "confiance": "moyen",
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -10343,7 +10399,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,4 % en 2026 selon le FMI ; inflation à 3,7 % pour une cible de 2,5 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale aux taux stables) ; devise à −8,2 % contre le dollar sur 3 mois ; solde courant de −1,0 % du PIB.",
-        "marches": "Marché à +29,1 % sur 12 mois (ETF en dollars) ; PER inférieur de 10 % à la médiane des pays suivis ; sorties nettes sur l'ETF EPOL de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "Marché à +29,1 % sur 12 mois (ETF en dollars) ; PER inférieur de 10 % à la médiane des pays suivis ; entrées nettes sur l'ETF EPOL de 1,2 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10651,7 +10707,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EPOL",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EPOL (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -10660,8 +10716,8 @@
             {
               "source": "ishares",
               "nom": "iShares, page du fonds EPOL (parts en circulation et VL du jour)",
-              "valeur": 31.0,
-              "date": "2026-12-01",
+              "valeur": 31.35,
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -10678,10 +10734,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 0.0,
-              "pct_encours": 0.0,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 14.73,
+              "pct_encours": 1.183,
               "statut": "complet"
             },
             "1m": {
@@ -10689,9 +10745,9 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 321.37,
-              "pct_encours": 31.155,
+              "jours_disponibles": 27,
+              "flux_musd": 336.1,
+              "pct_encours": 32.583,
               "statut": "en cours de constitution"
             },
             "3m": {
@@ -10699,20 +10755,20 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 321.37,
-              "pct_encours": 31.155,
+              "jours_disponibles": 27,
+              "flux_musd": 336.1,
+              "pct_encours": 32.583,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 1299.4,
-          "parts": 31000000.0,
-          "vl": 41.9169,
+          "encours_musd": 1319.3,
+          "parts": 31350000.0,
+          "vl": 42.0828,
           "serie_consecutive": {
             "sens": "entrées",
-            "jours": 4,
+            "jours": 5,
             "depuis": "2026-11-13"
           },
           "cumul": [
@@ -10771,19 +10827,23 @@
             [
               "2026-12-01",
               321.37
+            ],
+            [
+              "2026-12-02",
+              336.1
             ]
           ],
-          "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.0,
+          "flux_dernier_jour_musd": 14.73,
+          "valeur": 1.183,
           "periode_valeur": "1s",
-          "flux_musd": 0.0,
-          "tendance_flux": "stable",
-          "note": 50,
+          "flux_musd": 14.73,
+          "tendance_flux": "entrées nettes",
+          "note": 64,
           "confiance": "moyen",
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -10837,7 +10897,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 10,7 % en 2026 selon le FMI ; inflation à 2,0 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à −3,9 % contre le dollar sur 3 mois ; solde courant de +20,0 % du PIB.",
-        "marches": "TAIEX à +49,7 % sur 12 mois en monnaie locale (+52,3 % en euros) ; PER supérieur de 75 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 2,6 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "TAIEX à +49,7 % sur 12 mois en monnaie locale (+52,3 % en euros) ; PER supérieur de 75 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 4,3 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11062,7 +11122,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWT",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWT (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -11071,17 +11131,15 @@
             {
               "source": "ishares",
               "nom": "iShares, page du fonds EWT (parts en circulation et VL du jour)",
-              "valeur": 94.7,
-              "date": "2026-12-01",
+              "valeur": 93.3,
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWT",
-              "valeur": 85.0,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWT"
             }
           ],
           "verification": "source_unique",
@@ -11091,10 +11149,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": -217.91,
-              "pct_encours": -2.645,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": -346.0,
+              "pct_encours": -4.267,
               "statut": "complet"
             },
             "1m": {
@@ -11102,9 +11160,9 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": -989.68,
-              "pct_encours": -10.815,
+              "jours_disponibles": 27,
+              "flux_musd": -1117.77,
+              "pct_encours": -12.215,
               "statut": "en cours de constitution"
             },
             "3m": {
@@ -11112,20 +11170,20 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": -989.68,
-              "pct_encours": -10.815,
+              "jours_disponibles": 27,
+              "flux_musd": -1117.77,
+              "pct_encours": -12.215,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 8934.7,
-          "parts": 94700000.0,
-          "vl": 94.3473,
+          "encours_musd": 8536.6,
+          "parts": 93300000.0,
+          "vl": 91.4959,
           "serie_consecutive": {
             "sens": "sorties",
-            "jours": 1,
+            "jours": 2,
             "depuis": "2026-11-27"
           },
           "cumul": [
@@ -11184,19 +11242,23 @@
             [
               "2026-12-01",
               -989.68
+            ],
+            [
+              "2026-12-02",
+              -1117.77
             ]
           ],
-          "flux_dernier_jour_musd": 0.0,
-          "valeur": -2.645,
+          "flux_dernier_jour_musd": -128.09,
+          "valeur": -4.267,
           "periode_valeur": "1s",
-          "flux_musd": -217.91,
+          "flux_musd": -346.0,
           "tendance_flux": "sorties nettes",
-          "note": 18,
+          "note": 0,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -2.284,
-            "note": 23,
-            "date": "2026-11-30"
+            "valeur": -2.645,
+            "note": 18,
+            "date": "2026-12-01"
           }
         }
       },
@@ -11247,7 +11309,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 5,1 % en 2026 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (98,5 et en baisse) ; inflation à 3,2 % pour une cible de 2,5 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,5 pt (banque centrale qui relève ses taux) ; devise à −3,4 % contre le dollar sur 3 mois ; solde courant de −0,1 % du PIB.",
-        "marches": "IDX Composite à −36,6 % sur 12 mois en monnaie locale (−38,6 % en euros) ; PER inférieur de 36 % à la médiane des pays suivis ; sorties nettes sur l'ETF EIDO de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "IDX Composite à −36,6 % sur 12 mois en monnaie locale (−38,6 % en euros) ; PER inférieur de 36 % à la médiane des pays suivis ; entrées nettes sur l'ETF EIDO de 1,1 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11565,7 +11627,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EIDO",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EIDO (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -11574,8 +11636,8 @@
             {
               "source": "ishares",
               "nom": "iShares, page du fonds EIDO (parts en circulation et VL du jour)",
-              "valeur": 45.25,
-              "date": "2026-12-01",
+              "valeur": 45.75,
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -11592,10 +11654,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 0.0,
-              "pct_encours": 0.0,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 5.44,
+              "pct_encours": 1.15,
               "statut": "complet"
             },
             "1m": {
@@ -11603,9 +11665,9 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 74.35,
-              "pct_encours": 19.96,
+              "jours_disponibles": 27,
+              "flux_musd": 79.79,
+              "pct_encours": 21.421,
               "statut": "en cours de constitution"
             },
             "3m": {
@@ -11613,21 +11675,21 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
-              "flux_musd": 74.35,
-              "pct_encours": 19.96,
+              "jours_disponibles": 27,
+              "flux_musd": 79.79,
+              "pct_encours": 21.421,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 496.0,
-          "parts": 45250000.0,
-          "vl": 10.9617,
+          "encours_musd": 497.9,
+          "parts": 45750000.0,
+          "vl": 10.8835,
           "serie_consecutive": {
-            "sens": "sorties",
+            "sens": "entrées",
             "jours": 1,
-            "depuis": "2026-11-24"
+            "depuis": "2026-12-02"
           },
           "cumul": [
             [
@@ -11685,19 +11747,23 @@
             [
               "2026-12-01",
               74.35
+            ],
+            [
+              "2026-12-02",
+              79.79
             ]
           ],
-          "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.0,
+          "flux_dernier_jour_musd": 5.44,
+          "valeur": 1.15,
           "periode_valeur": "1s",
-          "flux_musd": 0.0,
-          "tendance_flux": "stable",
-          "note": 50,
+          "flux_musd": 5.44,
+          "tendance_flux": "entrées nettes",
+          "note": 64,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -1.201,
-            "note": 36,
-            "date": "2026-11-30"
+            "valeur": 0.0,
+            "note": 50,
+            "date": "2026-12-01"
           }
         }
       },
@@ -12394,7 +12460,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 5,0 % en 2026 selon le FMI ; inflation à 2,3 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à −1,4 % contre le dollar sur 3 mois ; solde courant de +16,7 % du PIB.",
-        "marches": "STI à +9,7 % sur 12 mois en monnaie locale (+17,5 % en euros) ; PER supérieur de 21 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWS de 0,2 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "STI à +9,7 % sur 12 mois en monnaie locale (+17,5 % en euros) ; PER supérieur de 21 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWS de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12660,7 +12726,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "EWS",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds EWS (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -12670,16 +12736,14 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWS (parts en circulation et VL du jour)",
               "valeur": 29.95,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWS",
-              "valeur": 24.7,
-              "date": "2026-12-02",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWS"
             }
           ],
           "verification": "source_unique",
@@ -12689,10 +12753,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": 1.41,
-              "pct_encours": 0.167,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 0.0,
+              "pct_encours": 0.0,
               "statut": "complet"
             },
             "1m": {
@@ -12700,7 +12764,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -127.41,
               "pct_encours": -12.337,
               "statut": "en cours de constitution"
@@ -12710,17 +12774,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -127.41,
               "pct_encours": -12.337,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 853.4,
+          "encours_musd": 848.2,
           "parts": 29950000.0,
-          "vl": 28.4944,
+          "vl": 28.3218,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 1,
@@ -12782,19 +12846,23 @@
             [
               "2026-12-01",
               -127.41
+            ],
+            [
+              "2026-12-02",
+              -127.41
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": 0.167,
+          "valeur": 0.0,
           "periode_valeur": "1s",
-          "flux_musd": 1.41,
+          "flux_musd": 0.0,
           "tendance_flux": "stable",
-          "note": 52,
+          "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.166,
+            "valeur": 0.167,
             "note": 52,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -12846,7 +12914,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,1 % en 2026 selon le FMI ; inflation à 2,1 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −1,1 pt (banque centrale aux taux stables) ; devise à −1,7 % contre le dollar sur 3 mois ; solde courant de +3,0 % du PIB.",
-        "marches": "Marché à +14,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 5 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 2,1 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "Marché à +14,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 5 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 0,0 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -13127,7 +13195,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "THD",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds THD (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -13137,7 +13205,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds THD (parts en circulation et VL du jour)",
               "valeur": 4.5,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -13156,10 +13224,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": -6.45,
-              "pct_encours": -2.148,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": 0.0,
+              "pct_encours": 0.0,
               "statut": "complet"
             },
             "1m": {
@@ -13167,7 +13235,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -81.03,
               "pct_encours": -21.097,
               "statut": "en cours de constitution"
@@ -13177,17 +13245,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -81.03,
               "pct_encours": -21.097,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 299.3,
+          "encours_musd": 295.5,
           "parts": 4500000.0,
-          "vl": 66.5192,
+          "vl": 65.6638,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 2,
@@ -13249,19 +13317,23 @@
             [
               "2026-12-01",
               -81.03
+            ],
+            [
+              "2026-12-02",
+              -81.03
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": -2.148,
+          "valeur": 0.0,
           "periode_valeur": "1s",
-          "flux_musd": -6.45,
-          "tendance_flux": "sorties nettes",
-          "note": 24,
+          "flux_musd": 0.0,
+          "tendance_flux": "stable",
+          "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -2.124,
-            "note": 25,
-            "date": "2026-11-30"
+            "valeur": -2.148,
+            "note": 24,
+            "date": "2026-12-01"
           }
         }
       },
@@ -13594,7 +13666,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "ECH",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds ECH (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -13604,7 +13676,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds ECH (parts en circulation et VL du jour)",
               "valeur": 20.05,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -13623,8 +13695,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -13634,7 +13706,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -94.52,
               "pct_encours": -11.662,
               "statut": "en cours de constitution"
@@ -13644,17 +13716,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": -94.52,
               "pct_encours": -11.662,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 703.6,
+          "encours_musd": 704.0,
           "parts": 20050000.0,
-          "vl": 35.0932,
+          "vl": 35.1139,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 4,
@@ -13716,6 +13788,10 @@
             [
               "2026-12-01",
               -94.52
+            ],
+            [
+              "2026-12-02",
+              -94.52
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -13728,7 +13804,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -14396,7 +14472,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "UAE",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds UAE (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -14406,7 +14482,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds UAE (parts en circulation et VL du jour)",
               "valeur": 16.55,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -14423,8 +14499,8 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
               "flux_musd": 0.0,
               "pct_encours": 0.0,
               "statut": "complet"
@@ -14434,7 +14510,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 18.87,
               "pct_encours": 6.079,
               "statut": "en cours de constitution"
@@ -14444,17 +14520,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 18.87,
               "pct_encours": 6.079,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 373.4,
+          "encours_musd": 375.8,
           "parts": 16550000.0,
-          "vl": 22.5593,
+          "vl": 22.707,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 3,
@@ -14516,6 +14592,10 @@
             [
               "2026-12-01",
               18.87
+            ],
+            [
+              "2026-12-02",
+              18.87
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
@@ -14528,7 +14608,7 @@
           "precedent": {
             "valeur": 0.0,
             "note": 50,
-            "date": "2026-11-30"
+            "date": "2026-12-01"
           }
         }
       },
@@ -14579,7 +14659,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,7 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,9 et en hausse) ; inflation à 29,7 % pour une cible de 5,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +6,3 pt (banque centrale qui baisse ses taux) ; devise à −5,0 % contre le dollar sur 3 mois ; solde courant de −1,9 % du PIB.",
-        "marches": "BIST 100 à +0,2 % sur 12 mois en monnaie locale (−10,7 % en euros) ; PER inférieur de 18 % à la médiane des pays suivis ; sorties nettes sur l'ETF TUR de 5,4 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
+        "marches": "BIST 100 à +0,2 % sur 12 mois en monnaie locale (−10,7 % en euros) ; PER inférieur de 18 % à la médiane des pays suivis ; sorties nettes sur l'ETF TUR de 2,9 % de l'encours sur une semaine (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -14907,7 +14987,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "TUR",
           "emetteur": "iShares",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "source": "iShares, page du fonds TUR (parts en circulation et VL du jour) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "iShares",
           "niveau_source": "marche",
@@ -14917,7 +14997,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds TUR (parts en circulation et VL du jour)",
               "valeur": 5.25,
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "statut": "retenue"
             },
             {
@@ -14936,10 +15016,10 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-11-24",
-              "jours_disponibles": 26,
-              "flux_musd": -8.82,
-              "pct_encours": -5.371,
+              "debut": "2026-11-25",
+              "jours_disponibles": 27,
+              "flux_musd": -4.48,
+              "pct_encours": -2.868,
               "statut": "complet"
             },
             "1m": {
@@ -14947,7 +15027,7 @@
               "jours": 30,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 5.69,
               "pct_encours": 3.62,
               "statut": "en cours de constitution"
@@ -14957,17 +15037,17 @@
               "jours": 91,
               "complet": false,
               "debut": "2026-11-05",
-              "jours_disponibles": 26,
+              "jours_disponibles": 27,
               "flux_musd": 5.69,
               "pct_encours": 3.62,
               "statut": "en cours de constitution"
             }
           },
-          "releves": 14,
+          "releves": 15,
           "premier_releve": "2026-11-05",
-          "encours_musd": 156.8,
+          "encours_musd": 156.1,
           "parts": 5250000.0,
-          "vl": 29.876,
+          "vl": 29.7259,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 2,
@@ -15029,19 +15109,23 @@
             [
               "2026-12-01",
               5.69
+            ],
+            [
+              "2026-12-02",
+              5.69
             ]
           ],
-          "flux_dernier_jour_musd": -4.48,
-          "valeur": -5.371,
+          "flux_dernier_jour_musd": 0.0,
+          "valeur": -2.868,
           "periode_valeur": "1s",
-          "flux_musd": -8.82,
+          "flux_musd": -4.48,
           "tendance_flux": "sorties nettes",
-          "note": 0,
+          "note": 16,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -2.609,
-            "note": 19,
-            "date": "2026-11-30"
+            "valeur": -5.371,
+            "note": 0,
+            "date": "2026-12-01"
           }
         }
       },
