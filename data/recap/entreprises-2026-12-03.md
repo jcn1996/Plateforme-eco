@@ -3,7 +3,7 @@
 - Sociétés analysées : 2986
 - Comptes vérifiés avec une source officielle : 1743
 - Écarts entre source officielle et Yahoo : 190
-- Sociétés remplissant tous les critères : 75 ; retenues : 11 pépites (300 M$ à 20 Md$, peu suivies) et 15 en « qualité à prix raisonnable » ; au plus 3 par secteur
+- Sociétés remplissant tous les critères : 75 ; retenues : 11 pépites (300 M$ à 20 Md$, peu suivies) et 16 en « qualité à prix raisonnable » ; au plus 3 par secteur
 
 ## Pépites candidates
 
@@ -24,6 +24,7 @@
 - [QPR] MS&AD Insurance Group Holdings, Inc. (8725.T, JP) : 77/100, ajustement de contexte +0.9 — Dossier solide sur les comptes ; points forts : per vs secteur : −33,2 %, momentum 12 mois : +60,9 %.
 - [QPR] HCL Technologies Limited (HCLTECH.NS, IN) : 76/100, ajustement de contexte +1.7 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, couverture des intérêts : 47,0× ; point faible : momentum 12 mois : −10,8 %.
 - [QPR] Adobe Inc. (ADBE, US) : 77/100, ajustement de contexte +0.2 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 36,6 %, couverture des intérêts : 33,1× ; point faible : momentum 12 mois : −33,3 %.
+- [QPR] Vodacom Group Limited (VOD.JO, ZA) : 75/100, ajustement de contexte +2.2 — Dossier solide sur les comptes ; points forts : conversion du bénéfice en cash : 158,7 %, marge opérationnelle : 23,8 %.
 - [QPR] Prudential plc (PRU.L, GB) : 75/100, ajustement de contexte +1.9 — Dossier solide sur les comptes ; points forts : croissance du ca : +69,0 %, croissance du bénéfice : +74,1 % ; point faible : momentum 12 mois : −12,3 %.
 - [QPR] Arch Capital Group Ltd. (ACGL, US) : 75/100, ajustement de contexte +0.2 — Dossier solide sur les comptes ; points forts : per vs secteur : −34,9 %, croissance du ca : +17,7 %.
 - [QPR] NEXT plc (NXT.L, GB) : 72/100, ajustement de contexte +1.9 — Dossier solide sur les comptes ; points forts : roic : 38,9 %, f-score de piotroski : 8/9 ; point faible : ve/ebitda vs secteur : +36,0 %.
@@ -36,21 +37,13 @@
 
 ## Signaux du jour
 
-- [faible] Salesforce, Inc. : BPA publié +20,1 % par rapport à l'estimation
-- [moyenne] Veeva Systems Inc. : guidance relevée (03/12/2026)
-- [moyenne] Dollar General Corporation : guidance relevée (03/12/2026)
-- [moyenne] DocuSign, Inc. : guidance relevée (03/12/2026)
-- [moyenne] Guidewire Software, Inc. : guidance relevée (03/12/2026)
-- [faible] Five Below, Inc. : BPA publié +27,5 % par rapport à l'estimation
-- [faible] Fubon Financial Holding Co., Ltd. : BPA publié +65,2 % par rapport à l'estimation
-- [moyenne] NEXT plc entre dans la liste « Qualité à prix raisonnable »
-- [faible] Sony Financial Group Inc. : BPA publié +570,2 % par rapport à l'estimation
-- [faible] Seiko Epson Corporation : estimations de BPA +10,8 % sur 30 jours
-- [faible] Ather Energy Limited : estimations de BPA +19,2 % sur 30 jours
-- [moyenne] PVH Corp. : guidance abaissée (03/12/2026)
-- [moyenne] Victorias Secret & Co. : guidance relevée (03/12/2026)
-- [moyenne] Science Applications International Corporation : guidance relevée (03/12/2026)
-- [faible] Vodacom Group Limited sort des pépites candidates
+- [moyenne] Vodacom Group Limited entre dans la liste « Qualité à prix raisonnable »
+- [faible] Victorias Secret & Co. : BPA publié −100,0 % par rapport à l'estimation
+- [faible] Cracker Barrel Old Country Store, Inc. : estimations de BPA +30,5 % sur 30 jours
+- [faible] Science Applications International Corporation : BPA publié +31,1 % par rapport à l'estimation
+- [faible] Wacker Chemie AG : estimations de BPA +16,0 % sur 30 jours
+- [faible] The Berkeley Group Holdings plc : estimations de BPA −11,6 % sur 30 jours
+- [faible] Sunrise Communications AG : estimations de BPA −29,0 % sur 30 jours
 
 ## Sources
 
