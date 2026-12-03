@@ -4,21 +4,21 @@
 
 ## Événements des dernières 24 heures (par gravité)
 
-### [4/5] Frappes américaines contre l'Iran et tensions accrues dans le Golfe
-- Catégorie : Conflit armé · pays : États-Unis, Iran, Israël · analyse Gemini, confiance élevée
-- Fait : Des frappes aériennes américaines ont visé l'île de Qeshm en Iran, entraînant des menaces de riposte des autorités iraniennes et des incidents dans le détroit d'Ormuz. (https://www.france24.com/fr/vid%C3%A9o/20261118-%C3%A9tats-unis-iran-attaque-contre-un-navire-dans-le-d%C3%A9troit-d-ormuz, https://news.google.com/rss/articles/CBMie0FVX3lxTE5HYjJBbTg1X0JrcUhndXh2eWZ0Vkw5QmtDRXhZNkxibDl5UFJWUmlnT2Q1MEd3RUMza25CUlFreENkSFAyeGtVV2d2a0l6eldtaS13SnVUQ3pSR2dRTlZGdTJkU2tKNU5kQ1hTY053TW5BcnBQa2Z0eG1rZw?oc=5, https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRzdaclUyaEFVeW5zX2JPaklKUzAzMUs3czdhaFVNVHRaQktkSGlQNm82VlhEYkMyNFdCMl9UNnI5VjgxVG5SUThTMmVPVXNVRlRkRHpiNEhfVVBvYm1ZOXhEN3RueVJ4UnpaTUNMTmZmcXNTeDJkRUdjVGN2c29pR1N1TWxWZ1Y2VGNpX1AtOU4xb3RyNGYwNE0xbDdfVzJxblRvMFl6bGV1YXFSaUltV2NhNkhLUXZDOWJ3a2Q3MDJ5ZDlqenhBYU4xZ0ZIYkJyeWRLdmVhcmc0azU2SmMyQzJ6ZHg4eVZxWWw4TkF3?oc=5)
-- Fait : Les discussions sur de nouvelles opérations militaires impliquant les États-Unis et Israël font l'objet de rapports diplomatiques et s'invitent dans les agendas internationaux. (https://news.google.com/rss/articles/CBMipgFBVV95cUxOa0hRYkFVeWFYXzNJaTBYU0RVWnZ4M3dJSG1RVXJRR0pVOUxWcUpaY1l2RlQxaGF2dG1va3Q4ZC1jd19WamtvbDNPeUVHMHBIeG1nVlZleEk4bGo1NTJPSnhTUlQ0dXVlMFhaU0ROVzFJNHFvNHhPMzFPV3JWVTBGR3Vyc1FGV1V3Q3JMbnNodW01Z3dpMV9QdEV6aGlVRVZCU1BGb0JR?oc=5, https://news.google.com/rss/articles/CBMihAJBVV95cUxPcEVUQWNiWENIeU4ydW9TcGhLRTNqbHdoZkd2YkdZaUtFbENBbTVwbENVT25SVEJnWHljLWZXRmV0VEdxNHpJeEM1S1hsMjVYSTM1TkdlV1pBYllFSE4zOTdsM2tDYlc4aHF6NTVnUDBNUnZma2ZJeklhcldHR0dkbWFpd3g2bU82cTVVVDF1anRRU3p6dk5MMmt5U1hBNFFfd25zMUlzN2ZuNDVWXzlnTzM2VVkwdDRfQlRIaFF1Z3hRY3BxTTA3aXJ2TmFSdkJMcUdsMGVscnlxbllfZzU1eWV3VGR5aFhiVjVhaHk4dVB0bGliTEVUVUZXeHVYYVdUS1o4SQ?oc=5, https://news.google.com/rss/articles/CBMipgFBVV95cUxPYV9acnRwbjIwU05yNFhhWVcxVU4teU9VQnRIeUREUlNDWGNNOGtLdzY2VmRFQmkwMjNiLWRhRE9DS2NZRC1FbkhMMThObHllbEFXTHRSdFdTekZYdmtIOVRCc2Z2WS1neGpocURoUTJqSWFtcGM2OWdNbjBQdTNpR3J4Z0JIYWF6eDhRYWNlV0pQNEdyV2VqUUJqcHo5SGF3R19MM3p3?oc=5)
-- Interprétation : pétrole, hausse — Les tensions géopolitiques au Moyen-Orient et les risques sur le transport maritime soutiennent les prix du brut. (https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcU1wUlBZeXRWbWQ2aTI5ZzZfU3UyejRIZFhkT2ZsbHVOUlpHYi1KTWNOM3FTMXF3MnRXOTVMM1RZaHlKWDQ1Z0NjOTIzeFllZEFZeks4aDlERXFRd0lZNjcwb3h2dTY1Ty14LTRyV0FDVFF6OVFOTFQzRElqc3pkVTRrYjI2ZWZSUnNNUHA3THFNWjFOMW9jVHV1UTdGR1RmTEhtLVpQNmNIRkJTdHRldG1NdzBTOWU2Z0tpblRGQlZPcDFJaXJkSHAtM0VybDNVTmF1Q3pnbG0teVRo?oc=5)
-- Ce qui pourrait me donner tort : Une désescalade rapide par des canaux diplomatiques pourrait atténuer la prime de risque sur les marchés de l'énergie.
-- Sources : https://news.google.com/rss/articles/CBMilAFBVV95cUxOWjN4N1huMDk0bzRhamI1TnRaTFNiS1Z2RW54NVFoM21Ka1piQnlWVkJ2THlod0UyMmpzcW16QWVxUFAzdWhiWWhUX3JRd0dzUGM4N1lEbmRQUVN2NnFhZV9lOXFwbzNvZ3dUcjY2bExqR2NORWNpT05vdWJQU201WnM5bWJzZ1RKcS10TFl2am1ZZ3pa?oc=5, https://news.google.com/rss/articles/CBMizAFBVV95cUxPQXR6UzNERFV1akxVTTZnaFJOU2NLTmtPN0RsNkFHNFp2MkxDQ1VEazQxWE9kc2xmWDZWeEh0RFRpWGRrLUVfNVloUlpXRjB0M2ZFVUt3SmloVW9teXVmdlQ1bTVCMmFsaFU3MmF1aGtkbG1qZnQzOXdaTlAxa3ItVERIcUllUzRxVUktMnpPRHRicU9xbEJlaDc1VXNXVlBPUXBLelhQLXgxcVlzblNOOFIwd1BUb1FCd2tpQXVoVTFzZUFMSFQ4Q2NpQmQ?oc=5, https://www.lemonde.fr/international/video/2026/12/02/guerre-en-ukraine-le-c-ur-de-kiev-cible-par-des-drones-russes_6817604_3210.html, https://news.google.com/rss/articles/CBMixAFBVV95cUxONGFPNWRnN3hoeDhqQ2lYUU1KTE51VHlkTFlidWFrTEZESDZDMklUbDFKaUw5NDg4NWJlVUNKQzZxWnhXRnYzTjdjMXJUM3dWZXpwdjJLME9tQzJjUU1US216N0ZQaFpOZEhZeFJuOVBrbXdjTHRidG9vTUNFRlJ6MmJEaTdTdHYtMU9aM24wMlN1N2YtWVFWQlFrbVFZX0ZlSEZJQ3QySjhkdGpmTWtpTjBLc09Sd0VCVmlDNnprZzJXZUxy?oc=5
-
 ### [4/5] Ukraine: 17 morts dans des frappes russes, l'ambassade allemande endommagée à Kiev
 - Catégorie : Conflit armé · pays : Ukraine · analyse Gemini, confiance élevée
 - Fait : Plusieurs villes ukrainiennes font face à des frappes massives endommageant les infrastructures civiles et provoquant des coupures d'eau notamment à Kyiv. (https://news.google.com/rss/articles/CBMie0FVX3lxTE00WFFpb2JrbTR4MDdkdVNGMVJJR3F1WGNWZ2Y1b3ZpZkJLYUx5aV9JSm8zZnlVT05pZ0Y1YWtiXy1wODMtV3VNVkNUVC1xZFU0aEF6dHU5MGd2YkRUWjhTUlRsNDVkeFhzV2x1VktJNzg3WC0wQzRnNEVaVQ?oc=5, https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUtxZnZ3dU9UanpsdzRyalpFUHFzbWJpajBpVWtsZmxSa3p4X3lmYWhSajNWWWZnQTUzdk5teHhyOXE4RDBHOWZoS0FLZWVOZmdtTnpvLVZBWW45RjNDZ2NOcFdLcXNjT2UwcHBjZDd4ZzlLM1JjaWFMbm1WVWpudlNsTl9teGdWMkFoVENRdUpEbzhFaGdHYXZEVExleVZvV0dZMDZBdkt3TkNiR3ZKdGRINWFvU1p2RjltSVpwdzlINGJV0gHKAUFVX3lxTFB4NTlZeDNiOWRNMDA4WnIwazBDLVc3M0RrYktweVN4SVp2UnBEWTIxUk1KWVZFUjBYTFdWYXpWZ1pSeUpiNkJOejF1Smt1MWd4SlpqLVZTWG5ZZDk5VHl2T2hxSF9mMS1kZ1hZTnR1eTZFSldpUHJJZjZibmlHNk56QktIN3hVODc5RXQ4TWt0Y0VnZG5xMGNpejJxNlJBNjU1eEFTekpUZktRRkZ2eXhjMS02Q182b2dxQTBVOXBKNU9QanZNTk9iQlE?oc=5)
 - Fait : Les autorités ukrainiennes estiment les stocks militaires russes à des centaines de missiles balistiques et de croisière. (https://news.google.com/rss/articles/CBMilgFBVV95cUxPaG9aWHoyb2tzUHBURENieGp4ZGVYdmRESUMxNU4wWHFLeW5CcDU5WWFzQjRRSVg3OHVYT01Jd2RwTDB3VnEyU1BZRDhEREJkVG1OWU9UejJqaDhPV05QcnRKdU9OWVZUdVdDb3NKVTJ3TDB4d3JVMmdJMFlSZ1lMZ2JNcGNvMXZpc0tIbGlZRG9Vd1hLOWc?oc=5)
 - Interprétation : énergie, hausse — Les attaques répétées contre les infrastructures critiques font redouter des tensions durables sur l'approvisionnement énergétique régional. (https://news.google.com/rss/articles/CBMie0FVX3lxTE00WFFpb2JrbTR4MDdkdVNGMVJJR3F1WGNWZ2Y1b3ZpZkJLYUx5aV9JSm8zZnlVT05pZ0Y1YWtiXy1wODMtV3VNVkNUVC1xZFU0aEF6dHU5MGd2YkRUWjhTUlRsNDVkeFhzV2x1VktJNzg3WC0wQzRnNEVaVQ?oc=5, https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUtxZnZ3dU9UanpsdzRyalpFUHFzbWJpajBpVWtsZmxSa3p4X3lmYWhSajNWWWZnQTUzdk5teHhyOXE4RDBHOWZoS0FLZWVOZmdtTnpvLVZBWW45RjNDZ2NOcFdLcXNjT2UwcHBjZDd4ZzlLM1JjaWFMbm1WVWpudlNsTl9teGdWMkFoVENRdUpEbzhFaGdHYXZEVExleVZvV0dZMDZBdkt3TkNiR3ZKdGRINWFvU1p2RjltSVpwdzlINGJV0gHKAUFVX3lxTFB4NTlZeDNiOWRNMDA4WnIwazBDLVc3M0RrYktweVN4SVp2UnBEWTIxUk1KWVZFUjBYTFdWYXpWZ1pSeUpiNkJOejF1Smt1MWd4SlpqLVZTWG5ZZDk5VHl2T2hxSF9mMS1kZ1hZTnR1eTZFSldpUHJJZjZibmlHNk56QktIN3hVODc5RXQ4TWt0Y0VnZG5xMGNpejJxNlJBNjU1eEFTekpUZktRRkZ2eXhjMS02Q182b2dxQTBVOXBKNU9QanZNTk9iQlE?oc=5)
 - Ce qui pourrait me donner tort : Une stabilisation rapide des réseaux électriques et un répit militaire pourraient limiter l'impact sur les marchés de l'énergie.
-- Sources : https://news.google.com/rss/articles/CBMi1wFBVV95cUxPU2VwbVh3Ykl0eGZaTkhxREVNTzlrMTZvX2NEZHhpWFQxTmk0bm1PWkJBbVprLUtTVGRnemdyZ0dNNEh6WkMzZzg1TTRja19Hc0F1TUVQbHhrbmV2QTNybmYxYUREcUdjLVMzMHJFYjJUd1c4d3JrcjVMNkMxOS1uR3VaYkJTRGRiLWtDN0VvSjlsVTZvRWVSOFp5RU0yRGFZVmotY1U1UjRPTVQxQnJJZUpFREd6U3RYdVEwdHlfWVRXNWpWNWVEU2UxcXg4ZFRlYVFVenByb9IB3AFBVV95cUxOZGszZjRyZnRndDh2WkJzM2t6TWNyeXF3VEExSmtyVTZWallYMFJhUjExd3NJenF3cFRDSjRPWllXMWZoalI0MG5mQ1N5c00yanVPOFlqUmVXNzNOaEdpa1dxNmRJYkMxcnhoWXdzOThzX2pZRDljMzBENW5UejJWaWFHM3lNUndLT1FyaU5VWEdxS0E1SjZ4eGx0VldLaFhYb1BvallvcTZ3MXAyTHJxcEpoZWxlTXpESlhtUlpLZjZVV1NhdXdPcmNDWGFzZVAtODZMeVd4VlB4Qk5W?oc=5, https://news.google.com/rss/articles/CBMioAJBVV95cUxOdWxpbmtVVEpWWDFPTUh5a1lvSndZdS1sT2JPV1R0WFp1X29UMUt1N2QtUTJHUWlfRXpGQ3RNYUhzNzMyaHUwdXMzdHlZTDJ6LWsyY0FTMjNCTmNDV3dGeDN1c1RRVFlMVmJ1Q1c4MlJZckZBRXhEemJ1eHlieUZEZXlkdHNiWXFfSm1lTV9WbjdqZXl4LV9ZNmVVWDhhSmIxSEI3UktadWRXNERpUXZJYmxMZzJ3T0JORGJ6bGhRUFBrYk5CbzNVUmdENkVubkhvNlFHQlduN1hLd0Q4OGhjTHM5RV91OFVjTkNJaW5pSTJZTW5QOHlzeGR4TE1IcDlmdHR6eFM5NHV5bDFJQTFPeDhfbFB4eW1wVVZ2YVhVMzE?oc=5, https://news.google.com/rss/articles/CBMirAJBVV95cUxOa2pqOFNxaVF0dDRWd2t6M1lXbGd0Q0RfemJJUHZYV1RWLTBnUFdxRms3YzBXcUM0bzNjRXRPZHB2N245ZVJmdG9HVkt6Vl9FclZJamtkS3kyczBHdGIyY1l1azNUU19FSzcyZzZuSWdzM19oQTYxeEMxUEwtOHMzWVQ1UThaZTE1U2ZrOG1zR1k5TDdLbEUtY01YTF9VT0lfV1FPUU4tZlRjbFNCVW5lQmc3Y1BjdXRPSHpjNDNHN3Ftdkh5dkdRMmhuTFBSQ3JfdmVsVnBYODRhVEdHNkZoLU14NmVhcnFwTlV0cDE1MFRId292NXlPN3JDTVc0XzJKdHdLSEs5OWtsLTBnSGhidU5WSWJMbm1XMlIweE11bzBvTEFwZGlueWVpdmg?oc=5, https://news.google.com/rss/articles/CBMiigFBVV95cUxOaG80MDdLSW03cVVHeXZkeUd2a0JSSlNZTy1qOC00eGRHU0ZJZXVCZ1VQVGtvNEtEQi1lTFRZclRvN1BQaEVkRHhMenk1ak5BcFA3MV95NGVIdTVFUnVPSnVrRnYxSm8yQy1menFGSVluYklucmFNSjE1Z2hhYVRBemdiVVdmTWd1anc?oc=5
+- Sources : https://news.google.com/rss/articles/CBMirwFBVV95cUxNTzllaGNjeFJOU2VfQlZPY0J4VWpiVmdnMXpzcWd0VjFkdG5MY040Mmt2LTdrZnMzc0ZtUFlVYnJOLTVnTFlJQm1PeUFQTzl3aUFZUV9HTjB5N1pQcE5NWnlhdWFqWWl1Q2cxcENFSkN0empXNTFiRHhvdUdmaUNqTEVQbGdDRWJfTEFzZ2VJTXdmOVRaZ1hxaHFtUlRQaW13U0JkTGpucWM4WkhONlFz?oc=5, https://news.google.com/rss/articles/CBMiywFBVV95cUxNM2RqVTB2YkRJdFRQV1RmVXlETV85c1R4a3lpNDZvbEI0eUxwSjZYc2F2YTZic3hEWUYtaElvQzBCYmF6djFoUWZ3V2dqcURjT0loLXJBMF9yWHBjUDFlazV5QkRhb3g0UkVUbklDbUNRbGtNM240Y2Q0MlZoVXpQOXRCeEVfWFJXSV9STkZkRVFQS1pnc1hLSXY5U3cxMXdMNFYwaDJFVy1mQUhacWg5azJuM1J1ZnlBandLVFJmZk9EU1ZJVXhheEN6TQ?oc=5, https://news.google.com/rss/articles/CBMioAFBVV95cUxOZU5lWjVzTkFaeVpsc1Jsd1N6a1BJcWdFbW9wc1AtcG1SbnByQ2dabENEYUhkSkpaTnNQWnBfM0JVXy1RQWVTMFZuZHl2SGgxRjRLOWZaUDhOQmVIa0dLQ0l4UE40QlhUZVJuazRJZkdlN2VjYWI2bDdmOTBDc2hXMlNGblhqU3Q5Y0dENkpDSkJDZFd4dHpnLTVBY2NQZVpO?oc=5, https://news.google.com/rss/articles/CBMinwFBVV95cUxOYkMwWXNjX3RhRmEybHBET1lNcWs1Snd3T3dsaHhYVEdRYmFISG9sRVhzYks0SDQtaVltQnZBeUgycVNZQW9ISnl4b3NwSUJFSGJpX3JVOTZucXJfaGdieUdtSFBHRXQ0c1ZINjJyZEh5OHFEa0REQzFjWE5GVWR0SzM3RURycTNENDVzX0tBWHdMWHQ3UUpiQ043SW5sazQ?oc=5
+
+### [4/5] Frappes américaines contre l'Iran et tensions accrues dans le Golfe
+- Catégorie : Conflit armé · pays : États-Unis, Iran, Israël · analyse Gemini, confiance élevée
+- Fait : Des frappes aériennes américaines ont visé l'île de Qeshm en Iran, entraînant des menaces de riposte des autorités iraniennes et des incidents dans le détroit d'Ormuz. (https://www.france24.com/fr/vid%C3%A9o/20261118-%C3%A9tats-unis-iran-attaque-contre-un-navire-dans-le-d%C3%A9troit-d-ormuz, https://news.google.com/rss/articles/CBMie0FVX3lxTE5HYjJBbTg1X0JrcUhndXh2eWZ0Vkw5QmtDRXhZNkxibDl5UFJWUmlnT2Q1MEd3RUMza25CUlFreENkSFAyeGtVV2d2a0l6eldtaS13SnVUQ3pSR2dRTlZGdTJkU2tKNU5kQ1hTY053TW5BcnBQa2Z0eG1rZw?oc=5, https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRzdaclUyaEFVeW5zX2JPaklKUzAzMUs3czdhaFVNVHRaQktkSGlQNm82VlhEYkMyNFdCMl9UNnI5VjgxVG5SUThTMmVPVXNVRlRkRHpiNEhfVVBvYm1ZOXhEN3RueVJ4UnpaTUNMTmZmcXNTeDJkRUdjVGN2c29pR1N1TWxWZ1Y2VGNpX1AtOU4xb3RyNGYwNE0xbDdfVzJxblRvMFl6bGV1YXFSaUltV2NhNkhLUXZDOWJ3a2Q3MDJ5ZDlqenhBYU4xZ0ZIYkJyeWRLdmVhcmc0azU2SmMyQzJ6ZHg4eVZxWWw4TkF3?oc=5)
+- Fait : Les discussions sur de nouvelles opérations militaires impliquant les États-Unis et Israël font l'objet de rapports diplomatiques et s'invitent dans les agendas internationaux. (https://news.google.com/rss/articles/CBMipgFBVV95cUxOa0hRYkFVeWFYXzNJaTBYU0RVWnZ4M3dJSG1RVXJRR0pVOUxWcUpaY1l2RlQxaGF2dG1va3Q4ZC1jd19WamtvbDNPeUVHMHBIeG1nVlZleEk4bGo1NTJPSnhTUlQ0dXVlMFhaU0ROVzFJNHFvNHhPMzFPV3JWVTBGR3Vyc1FGV1V3Q3JMbnNodW01Z3dpMV9QdEV6aGlVRVZCU1BGb0JR?oc=5, https://news.google.com/rss/articles/CBMihAJBVV95cUxPcEVUQWNiWENIeU4ydW9TcGhLRTNqbHdoZkd2YkdZaUtFbENBbTVwbENVT25SVEJnWHljLWZXRmV0VEdxNHpJeEM1S1hsMjVYSTM1TkdlV1pBYllFSE4zOTdsM2tDYlc4aHF6NTVnUDBNUnZma2ZJeklhcldHR0dkbWFpd3g2bU82cTVVVDF1anRRU3p6dk5MMmt5U1hBNFFfd25zMUlzN2ZuNDVWXzlnTzM2VVkwdDRfQlRIaFF1Z3hRY3BxTTA3aXJ2TmFSdkJMcUdsMGVscnlxbllfZzU1eWV3VGR5aFhiVjVhaHk4dVB0bGliTEVUVUZXeHVYYVdUS1o4SQ?oc=5, https://news.google.com/rss/articles/CBMipgFBVV95cUxPYV9acnRwbjIwU05yNFhhWVcxVU4teU9VQnRIeUREUlNDWGNNOGtLdzY2VmRFQmkwMjNiLWRhRE9DS2NZRC1FbkhMMThObHllbEFXTHRSdFdTekZYdmtIOVRCc2Z2WS1neGpocURoUTJqSWFtcGM2OWdNbjBQdTNpR3J4Z0JIYWF6eDhRYWNlV0pQNEdyV2VqUUJqcHo5SGF3R19MM3p3?oc=5)
+- Interprétation : pétrole, hausse — Les tensions géopolitiques au Moyen-Orient et les risques sur le transport maritime soutiennent les prix du brut. (https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcU1wUlBZeXRWbWQ2aTI5ZzZfU3UyejRIZFhkT2ZsbHVOUlpHYi1KTWNOM3FTMXF3MnRXOTVMM1RZaHlKWDQ1Z0NjOTIzeFllZEFZeks4aDlERXFRd0lZNjcwb3h2dTY1Ty14LTRyV0FDVFF6OVFOTFQzRElqc3pkVTRrYjI2ZWZSUnNNUHA3THFNWjFOMW9jVHV1UTdGR1RmTEhtLVpQNmNIRkJTdHRldG1NdzBTOWU2Z0tpblRGQlZPcDFJaXJkSHAtM0VybDNVTmF1Q3pnbG0teVRo?oc=5)
+- Ce qui pourrait me donner tort : Une désescalade rapide par des canaux diplomatiques pourrait atténuer la prime de risque sur les marchés de l'énergie.
+- Sources : https://news.google.com/rss/articles/CBMilAFBVV95cUxOWjN4N1huMDk0bzRhamI1TnRaTFNiS1Z2RW54NVFoM21Ka1piQnlWVkJ2THlod0UyMmpzcW16QWVxUFAzdWhiWWhUX3JRd0dzUGM4N1lEbmRQUVN2NnFhZV9lOXFwbzNvZ3dUcjY2bExqR2NORWNpT05vdWJQU201WnM5bWJzZ1RKcS10TFl2am1ZZ3pa?oc=5, https://news.google.com/rss/articles/CBMizAFBVV95cUxPQXR6UzNERFV1akxVTTZnaFJOU2NLTmtPN0RsNkFHNFp2MkxDQ1VEazQxWE9kc2xmWDZWeEh0RFRpWGRrLUVfNVloUlpXRjB0M2ZFVUt3SmloVW9teXVmdlQ1bTVCMmFsaFU3MmF1aGtkbG1qZnQzOXdaTlAxa3ItVERIcUllUzRxVUktMnpPRHRicU9xbEJlaDc1VXNXVlBPUXBLelhQLXgxcVlzblNOOFIwd1BUb1FCd2tpQXVoVTFzZUFMSFQ4Q2NpQmQ?oc=5, https://news.google.com/rss/articles/CBMi2AFBVV95cUxOUlctc3ItR0dYU3lMY1FValBtbGMxRGs3RnJLQnB3TWJXRHRGaTB2RlBiT2lDZ1FueDlldDRNWFRGTGdtbUhDMnQ0TmVhZ2VMMnNQOVJEcmkzOENZY054MEpXU2V1S2l0eDBtN01US0VEelJ6TjhGd3VuMzYzN19rVHpFdTFZcmdUdzFaNDZQZWJwVXo5WXBDdlVITzBNaHkxTFR2Um1ESC14NjY1Tk9BUC1DZ1JkT2NGRlFoZHgtZ1QzRy1ILUp6dGxDVVNXcnhZWDZ6RjQ5UU4?oc=5, https://www.lemonde.fr/international/video/2026/12/02/guerre-en-ukraine-le-c-ur-de-kiev-cible-par-des-drones-russes_6817604_3210.html
 
 ### [4/5] Poutine exclut tout cessez-le-feu après les attaques de ponts en Ukraine
 - Catégorie : Conflit armé · pays : Russie · analyse Gemini, confiance élevée
@@ -26,7 +26,7 @@
 - Fait : Des frappes de missiles russes ont simultanément endommagé des ponts dans la ville de Kiev. (https://www.ft.com/content/d76c0ce7-ba3b-42b3-8efa-7724cc0900d7?syn-25a6b1a6=1)
 - Interprétation : pétrole, hausse — L'intensification des hostilités et le refus de pourparlers font craindre des perturbations durables de l'offre énergétique. (https://news.google.com/rss/articles/CBMixwFBVV95cUxNQjlBNWc1UUlJQjlqakhrT1JGbFQ1NVg4YUU4S2lSUkF5YmVxSktORjFlN29sSkloMEVRNUFjeGpNaDFJdVRwZ2JXMlRzWWVEUE9RNzVCa2JCMHVxSGxmcUdZNXNlbDFTRUFsZUlfMk5rYkxVX3ZrRmxZbWlEV0ZoQUF6RWJVMC1hcEZEbzJfQklNc2R6UjZ0LXc5UUoyVnZ5MXBwSUtOampyUFBxU0R4TGtES1VoTmJ3T0dlYllnVU5pOHVuNUR3?oc=5)
 - Ce qui pourrait me donner tort : Une reprise inattendue des discussions diplomatiques entre les belligérants pourrait atténuer la pression sur les cours.
-- Sources : https://www.gdnonline.com:443/Details/1414736/Russian-strikes-kill-19-and-damage-German-embassy-, https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss, https://news.google.com/rss/articles/CBMiuAFBVV95cUxOR285aW5CUEh5eUpJNGw2ZFYzUmNMeHRqUU4xUTI5NVBxa2todkQ3YThUenpZN0c0U1pJN2s5S3lHNk1QN005b0ZOV0RhdWs3NzcwaEZHd2xQZHc0TWMxVUpLTXZ3dUZVRUx5WWhhb19qTWhHUXBsZTQ5SkwwTmdER3NFMDloVFNsU0NlODk2UFdyQzM3RXh3T1BwQ0FKczhSb1o1VEd5bzEwX0R2QWFjY20xdkoxMTl5?oc=5, https://www.aljazeera.com/video/newsfeed/2026/12/2/several-people-killed-in-russian-strike-on-ukraine-bus-station?traffic_source=rss
+- Sources : https://www.bbc.co.uk/news/videos/cj752xn29g41o?at_medium=RSS&at_campaign=rss, https://www.gdnonline.com:443/Details/1414736/Russian-strikes-kill-19-and-damage-German-embassy-, https://news.google.com/rss/articles/CBMiuAFBVV95cUxOR285aW5CUEh5eUpJNGw2ZFYzUmNMeHRqUU4xUTI5NVBxa2todkQ3YThUenpZN0c0U1pJN2s5S3lHNk1QN005b0ZOV0RhdWs3NzcwaEZHd2xQZHc0TWMxVUpLTXZ3dUZVRUx5WWhhb19qTWhHUXBsZTQ5SkwwTmdER3NFMDloVFNsU0NlODk2UFdyQzM3RXh3T1BwQ0FKczhSb1o1VEd5bzEwX0R2QWFjY20xdkoxMTl5?oc=5, https://www.aljazeera.com/video/newsfeed/2026/12/2/several-people-killed-in-russian-strike-on-ukraine-bus-station?traffic_source=rss
 
 ### [4/5] Frappes israéliennes continues et victimes signalées dans la bande de Gaza
 - Catégorie : Conflit armé · pays : Territoires palestiniens · analyse Gemini, confiance élevée
@@ -126,17 +126,17 @@
 
 | Pays | Score | Niveau | Variation 7 j |
 |---|---|---|---|
-| États-Unis | 68 | élevé | +2.0 |
+| États-Unis | 67 | élevé | +1.0 |
 | Arabie saoudite | 64 | élevé | -8.0 |
 | Chine | 57 | modéré | -3.0 |
 | Royaume-Uni | 47 | modéré | -3.0 |
-| Brésil | 41 | modéré | -5.0 |
+| Brésil | 42 | modéré | -4.0 |
 | Japon | 39 | modéré | -5.0 |
 | Suisse | 37 | modéré | -10.0 |
 | Émirats arabes unis | 36 | modéré | +22.0 |
+| Australie | 34 | faible | +2.0 |
+| Turquie | 34 | faible | +4.0 |
 | Mexique | 33 | faible | -3.0 |
-| Australie | 33 | faible | +1.0 |
-| Turquie | 33 | faible | +3.0 |
 | France | 32 | faible | -1.0 |
 | Taïwan | 32 | faible | +16.0 |
 | Inde | 31 | faible | -8.0 |
@@ -144,13 +144,13 @@
 | Espagne | 31 | faible | +5.0 |
 | Chili | 24 | faible | +11.0 |
 | Canada | 22 | faible | -12.0 |
-| Pologne | 22 | faible | -11.0 |
 | Indonésie | 22 | faible | -3.0 |
-| Colombie | 21 | faible | -6.0 |
+| Colombie | 22 | faible | -5.0 |
+| Pologne | 21 | faible | -12.0 |
 | Afrique du Sud | 20 | faible | -9.0 |
 | Corée du Sud | 18 | faible | -11.0 |
-| Pays-Bas | 18 | faible | +3.0 |
 | Allemagne | 17 | faible | -1.0 |
+| Pays-Bas | 17 | faible | +2.0 |
 | Singapour | 17 | faible | -3.0 |
 | Égypte | 16 | faible | -4.0 |
 | Argentine | 11 | faible | -1.0 |
@@ -171,8 +171,9 @@
 
 ## Analyse par IA
 
-- Modèles : gemini-flash-latest 6/6, gemini-3.5-flash-lite 40/800, gemini-3.6-flash 3/19 (appels du jour du Pacifique / limite avec marge de 20 %)
+- Modèles : gemini-flash-latest 6/6, gemini-3.5-flash-lite 41/800, gemini-3.6-flash 3/19 (appels du jour du Pacifique / limite avec marge de 20 %)
 
 ## Sources en échec
 
+- GDELT, API DOC 2.0 (articles par thème) : échec (0 articles ; source secondaire (information) : HTTP 429 après 1 essai(s))
 - The Guardian, monde (RSS) : échec (https://www.theguardian.com/world/rss : HTTP 403)
