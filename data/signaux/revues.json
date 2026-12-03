@@ -1,13 +1,281 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-03T21:51:51Z",
+    "genere_le": "2026-12-03T23:03:56Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|guidance_relevee|VEEV|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "VEEV",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Veeva Systems Inc. : guidance relevée (03/12/2026)"
+      },
+      "objection": "Malgré la guidance relevée, le PER de 42,7 dépasse la médiane du secteur de 55,3 %, traduisant une valorisation excessive selon [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Veeva Systems Inc. : PER vs secteur +55,3 % (PER 42,7 ; médiane du secteur 27,5)",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|DG|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "DG",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Dollar General Corporation : guidance relevée (03/12/2026)"
+      },
+      "objection": "Cette progression des ventes s'accompagne d'un levier financier élevé, avec une dette nette sur EBITDA atteignant 4,5× [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Dollar General Corporation : dette nette / EBITDA de 4,5×",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|DOCU|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "DOCU",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "DocuSign, Inc. : guidance relevée (03/12/2026)"
+      },
+      "objection": "La croissance du bénéfice s'effondre de −71,1 %, tandis que le PER de 43,5 surpasse la médiane du secteur de 39,6 % [F1, F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "DocuSign, Inc. : PER vs secteur +39,6 % (PER 43,5 ; médiane du secteur 31,1)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "DocuSign, Inc. : croissance du bénéfice −71,1 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|GWRE|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "GWRE",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Guidewire Software, Inc. : guidance relevée (03/12/2026)"
+      },
+      "objection": "Les créances progressent anormalement de 37,7 % pour un chiffre d'affaires en hausse de 22,7 %, complétées par un momentum à 12 mois de −30,0 % et un PER de 89,6 supérieur de 188,0 % à la médiane du secteur [F1, F2, F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Guidewire Software, Inc. : PER vs secteur +188,0 % (PER 89,6 ; médiane du secteur 31,1)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Guidewire Software, Inc. : momentum 12 mois −30,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Guidewire Software, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 37,7 % pour un CA en hausse de 22,7 %",
+          "source": "agent entreprises (fiche)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|NXT.L|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "NXT.L",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "NEXT plc entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré de bons fondamentaux, le ratio VE/EBITDA de NEXT plc présente une surévaluation de +36,0 % par rapport au secteur [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "NEXT plc : VE/EBITDA vs secteur +36,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_abaissee|PVH|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_abaissee",
+        "cle": "PVH",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "PVH Corp. : guidance abaissée (03/12/2026)"
+      },
+      "objection": "La baisse de guidance s'accompagne d'un levier d'endettement élevé avec une dette nette sur EBITDA de 6,9× [F2] et une contraction de la croissance du bénéfice de −95,8 % [F3], couplée à une surévaluation du VE/EBITDA de +32,5 % [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "PVH Corp. : VE/EBITDA vs secteur +32,5 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "PVH Corp. : dette nette / EBITDA de 6,9×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "PVH Corp. : croissance du bénéfice −95,8 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|VSXY|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "VSXY",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Victorias Secret & Co. : guidance relevée (03/12/2026)"
+      },
+      "objection": "La révision à la hausse de la guidance intervient alors que l'entreprise supporte une dette nette sur EBITDA de 4,5× [F1] et une couverture des intérêts limitée à 3,9× [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Victorias Secret & Co. : dette nette / EBITDA de 4,5×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Victorias Secret & Co. : couverture des intérêts de 3,9×",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|SAIC|2026-12-03",
+      "revu_le": "2026-12-03T23:02:07Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "SAIC",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Science Applications International Corporation : guidance relevée (03/12/2026)"
+      },
+      "objection": "Malgré l'amélioration des perspectives de revenus, l'entreprise reste exposée à un risque de levier avec une dette nette sur EBITDA de 3,8× [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Science Applications International Corporation : dette nette / EBITDA de 3,8×",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "matieres_premieres|retournement_courbe|palladium|2026-12-03",
       "revu_le": "2026-12-03T21:50:55Z",
