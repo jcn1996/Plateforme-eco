@@ -32,14 +32,14 @@ Horizon : 3 à 12 mois.
 
 ## Publications prises en compte
 
-- EIA, stocks pétroliers hebdomadaires : donnée du 27/11/2026 (nouvelle)
-- EIA, stocks de gaz naturel : donnée du 27/11/2026 (nouvelle)
+- EIA, stocks pétroliers hebdomadaires : donnée du 27/11/2026
+- EIA, stocks de gaz naturel : donnée du 27/11/2026
 - CFTC, Commitments of Traders : donnée du 24/11/2026
 - USDA, WASDE et base PSD : donnée du 11/2026
 
 ## Signaux détectés aujourd'hui
 
-- [moyenne] Palladium : la courbe passe de backwardation à contango
+- aucun
 
 ## Sources en échec
 
