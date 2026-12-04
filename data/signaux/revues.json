@@ -1,13 +1,260 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-03T23:03:56Z",
+    "genere_le": "2026-12-04T07:09:26Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|GPRE|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "GPRE",
+        "date": "2026-12-04",
+        "importance": "forte",
+        "titre": "Green Plains Inc. : 6 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|BNGO|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "BNGO",
+        "date": "2026-12-04",
+        "importance": "forte",
+        "titre": "Bionano Genomics, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 95/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 32/100, +15 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AE|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AE",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Émirats arabes unis : score de risque géopolitique 34/100, +20 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AR|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 25/100, +15 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-fec31a0ef7cc|2026-12-04",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-fec31a0ef7cc",
+        "date": "2026-12-04",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Conflit armé au Yémen et frappes de la coalition saoudienne"
+      },
+      "objection": "Malgré les réserves de 15,6 mois et une dette de 35 % du PIB [F1], le pays reste exposé aux impacts directs du conflit armé au Yémen et des frappes de la coalition.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SA": {
+          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|TR|2026-12-03",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "TR",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Turquie : les flux de l'ETF TUR passent des entrées aux sorties"
+      },
+      "objection": "L'inflation turque s'établit à 29,7 % pour une cible de 5,0 % [F1], tandis que l'ETF TUR évolue à −32,2 % de son plus haut sur 12 mois avec une volatilité à 3 mois de 32,4 % [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Turquie : inflation à 29,7 %, cible de 5,0 %",
+          "source": "agent pays / FMI"
+        },
+        {
+          "id": "F2",
+          "texte": "Turquie : ETF TUR à −32,2 % de son plus haut sur 12 mois, volatilité à 3 mois de 32,4 %",
+          "source": "Yahoo Finance via yfinance, ETF TUR"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "TR": {
+          "objection": "Objections spécifiques : inflation à 29,7 % pour une cible de 5,0 % [F1] ; ETF TUR à −32,2 % de son plus haut sur 12 mois [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|MX|2026-12-03",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "MX",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
+      },
+      "objection": "Le MXN affiche une volatilité à 1 mois de 12,7 % et une baisse de −14,4 % contre le dollar sur 3 mois [F1], dans un contexte de taux à 10 ans à 9,25 % [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 12,7 %, −14,4 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
+          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "MX": {
+          "objection": "Objections spécifiques : devise à −14,4 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,7 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|VOD.JO|2026-12-03",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "VOD.JO",
+        "date": "2026-12-03",
+        "importance": "moyenne",
+        "titre": "Vodacom Group Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "L'Afrique du Sud présente un score de risque de 48/100 [F2], combiné à une volatilité du ZAR à 1 mois de 11,9 % et un recul de −8,8 % contre le dollar sur 3 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 11,9 %, −8,8 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Afrique du Sud : score de risque 48/100",
+          "source": "agent risque (data/risque.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "entreprises|guidance_relevee|VEEV|2026-12-03",
       "revu_le": "2026-12-03T23:02:07Z",
@@ -362,25 +609,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|TW|2026-12-03",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TW",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Taïwan : score de risque géopolitique 33/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|CL|2026-12-03",
       "revu_le": "2026-12-03T07:31:47Z",
       "signal": {
@@ -390,25 +618,6 @@
         "date": "2026-12-03",
         "importance": "moyenne",
         "titre": "Chili : score de risque géopolitique 30/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AE|2026-12-03",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AE",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Émirats arabes unis : score de risque géopolitique 35/100, +21 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -2529,6 +2738,76 @@
       "version_regles": 3
     },
     {
+      "id": "geopolitique|hausse_score|CN|2026-11-30",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CN",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Chine : score de risque géopolitique 59/100, +10 pts sur 7 jours"
+      },
+      "objection": "La baisse de l'ETF MCHI de −1,9 % depuis la veille du signal montre une vulnérabilité immédiate face à ce risque géopolitique.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF MCHI (Chine) : −1,9 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, MCHI"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Chine (ETF MCHI à −1,9 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|SG|2026-11-30",
+      "revu_le": "2026-12-04T07:09:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SG",
+        "date": "2026-11-30",
+        "importance": "moyenne",
+        "titre": "Singapour : score de risque géopolitique 27/100, +12 pts sur 7 jours"
+      },
+      "objection": "Le recul limité de l'ETF EWS de −0,1 % depuis la veille du signal indique une sensibilité très faible aux tensions géopolitiques.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWS (Singapour) : −0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWS"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SG": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Singapour (ETF EWS à −0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "matieres_premieres|positionnement_extreme|wti|2026-11-30",
       "revu_le": "2026-11-30T23:02:02Z",
       "signal": {
@@ -2673,72 +2952,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-6615860e6f7a|2026-11-29",
-      "revu_le": "2026-11-29T23:01:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-6615860e6f7a",
-        "date": "2026-11-29",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Offensive des Houthis et tensions régionales en Arabie saoudite et au Yémen"
-      },
-      "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-6615860e6f7a|2026-11-28",
-      "revu_le": "2026-11-28T23:01:50Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-6615860e6f7a",
-        "date": "2026-11-28",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Attaques des Houthis contre des infrastructures pétrolières saoudiennes"
-      },
-      "objection": "Malgré les réserves de 15,6 mois et la dette à 35 % du PIB [F1], le pays reste exposé aux attaques de gravité 4 contre ses infrastructures pétrolières.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|theme-evt-5a8c8e0eefff|2026-11-28",
@@ -2903,44 +3116,6 @@
         "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-f3979931ce5f|2026-11-27",
-      "revu_le": "2026-11-27T16:31:29Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-f3979931ce5f",
-        "date": "2026-11-27",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Israël achève son offensive terrestre dans le centre de Gaza"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-f3979931ce5f|2026-11-27",
-      "revu_le": "2026-11-27T12:31:36Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-f3979931ce5f",
-        "date": "2026-11-27",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Offensive militaire israélienne dans la bande de Gaza"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     }
   ]
 }
