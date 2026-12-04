@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-04T06:47:03Z",
+    "genere_le": "2026-12-04T15:18:46Z",
     "source": "agent-macro",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-03T08:09:59Z",
+    "mise_a_jour_precedente": "2026-12-04T06:47:03Z",
     "etat_des_sources": {
       "FRED, écart 10 ans − 2 ans (T10Y2Y)": "ok",
       "FRED, écart 10 ans − 3 mois (T10Y3M)": "ok",
@@ -797,13 +797,13 @@
         {
           "cle": "courbe_allemagne_10_2",
           "libelle": "Courbe Allemagne 10 ans − 2 ans",
-          "valeur": 0.25,
-          "date": "2026-12-03",
+          "valeur": 0.24,
+          "date": "2026-12-04",
           "inversee": false,
           "desinversion": "2024-09-09",
           "duree_inversion": 654,
-          "niveau": "vert",
-          "texte": "positive ; dernière inversion terminée le 09/09/2024",
+          "niveau": "orange",
+          "texte": "positive mais proche de zéro",
           "source": "Bundesbank, rendements de l'État fédéral à 10 et 2 ans",
           "verification": "concordant",
           "note_verification": "BCE, courbe AAA de la zone euro : +0,26 pt"
@@ -811,14 +811,14 @@
         {
           "cle": "sahm",
           "libelle": "Règle de Sahm (États-Unis)",
-          "valeur": 0.0,
-          "date": "2026-10-01",
+          "valeur": -0.03,
+          "date": "2026-11-01",
           "niveau": "vert",
-          "chomage": 4.1,
-          "texte": "règle de Sahm à 0,00 pt (octobre 2026), seuil de déclenchement à 0,5 ; chômage à 4,1 % (octobre 2026), −0,3 pt sur 12 mois",
+          "chomage": 4.0,
+          "texte": "règle de Sahm à −0,03 pt (novembre 2026), seuil de déclenchement à 0,5 ; chômage à 4,0 % (novembre 2026), −0,5 pt sur 12 mois",
           "source": "FRED, règle de Sahm en temps réel (SAHMREALTIME), API ; FRED, taux de chômage (UNRATE), API",
           "verification": "concordant",
-          "note_verification": "recalculée à partir du chômage (UNRATE) : 0,00 pt"
+          "note_verification": "recalculée à partir du chômage (UNRATE) : −0,03 pt"
         },
         {
           "cle": "cli_monde",
@@ -843,7 +843,7 @@
           "verification": "source_unique"
         }
       ],
-      "synthese": "1 signal rouge, 1 orange sur 6. En rouge : Indicateur avancé de l'OCDE, G20.",
+      "synthese": "1 signal rouge, 2 oranges sur 6. En rouge : Indicateur avancé de l'OCDE, G20.",
       "confiance": "élevé"
     },
     "banques_centrales": [
@@ -852,7 +852,7 @@
         "nom": "Fed",
         "pays": "États-Unis",
         "taux": 3.875,
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "source": "Réserve fédérale via FRED, milieu de la fourchette cible (DFEDTARL, DFEDTARU)",
         "dernier_mouvement": {
           "date": "2026-09-17",
@@ -981,7 +981,7 @@
         "nom": "Banque du Canada",
         "pays": "Canada",
         "taux": 2.5,
-        "date": "2026-12-02",
+        "date": "2026-12-03",
         "source": "Banque du Canada, taux cible du financement à un jour (Valet V39079)",
         "dernier_mouvement": {
           "date": "2026-10-29",
@@ -1986,7 +1986,7 @@
         "passe": {
           "valeur": 0.14,
           "taux_directeur": 3.875,
-          "date_taux": "2026-12-03",
+          "date_taux": "2026-12-04",
           "inflation": 3.74,
           "date_inflation": "2026-09",
           "variation_12m": -0.82,
@@ -2036,40 +2036,40 @@
         "symbole": "HG=F",
         "nom": "Cuivre",
         "unite": "$/livre",
-        "valeur": 5.53,
+        "valeur": 5.619,
         "date": "2026-12-04",
-        "variation_3m": -16.17,
-        "variation_12m": 4.51,
+        "variation_3m": -14.82,
+        "variation_12m": 6.19,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "CL=F",
         "nom": "Pétrole WTI",
         "unite": "$/baril",
-        "valeur": 83.95,
+        "valeur": 82.23,
         "date": "2026-12-04",
-        "variation_3m": -8.23,
-        "variation_12m": 40.69,
+        "variation_3m": -10.11,
+        "variation_12m": 37.81,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "DX-Y.NYB",
         "nom": "Indice dollar (DXY)",
         "unite": "pts",
-        "valeur": 105.115,
+        "valeur": 104.876,
         "date": "2026-12-04",
-        "variation_3m": 6.01,
-        "variation_12m": 6.19,
+        "variation_3m": 5.76,
+        "variation_12m": 5.95,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "GC=F",
         "nom": "Or",
         "unite": "$/once",
-        "valeur": 3675.3,
+        "valeur": 3747.8,
         "date": "2026-12-04",
-        "variation_3m": -17.9,
-        "variation_12m": -13.38,
+        "variation_3m": -16.28,
+        "variation_12m": -11.67,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       }
     ],
@@ -2082,7 +2082,7 @@
     ],
     "lectures_pays": {
       "US": {
-        "texte": "Fourchette cible de la Fed à 3,75–4,00 % (03/12/2026), dernier mouvement : hausse de 0,25 pt le 17/09/2026 ; inchangé sur 12 mois. Indicateur avancé de l'OCDE à 101,0 (octobre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle américain : phase « Surchauffe ».",
+        "texte": "Fourchette cible de la Fed à 3,75–4,00 % (04/12/2026), dernier mouvement : hausse de 0,25 pt le 17/09/2026 ; inchangé sur 12 mois. Indicateur avancé de l'OCDE à 101,0 (octobre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle américain : phase « Surchauffe ».",
         "date": "2026-12-04",
         "sources": [
           "Réserve fédérale via FRED, milieu de la fourchette cible (DFEDTARL, DFEDTARU)",
@@ -2091,7 +2091,7 @@
         ]
       },
       "CA": {
-        "texte": "Taux directeur de la Banque du Canada à 2,50 % (02/12/2026), dernier mouvement : hausse de 0,25 pt le 29/10/2026 ; +0,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,8 (octobre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Expansion sans inflation ».",
+        "texte": "Taux directeur de la Banque du Canada à 2,50 % (03/12/2026), dernier mouvement : hausse de 0,25 pt le 29/10/2026 ; +0,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,8 (octobre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Expansion sans inflation ».",
         "date": "2026-12-04",
         "sources": [
           "Banque du Canada, taux cible du financement à un jour (Valet V39079)",
