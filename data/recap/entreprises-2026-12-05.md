@@ -1,6 +1,6 @@
 # Agent entreprises — récapitulatif du 05/12/2026
 
-- Sociétés analysées : 3036
+- Sociétés analysées : 3038
 - Comptes vérifiés avec une source officielle : 1750
 - Écarts entre source officielle et Yahoo : 191
 - Sociétés remplissant tous les critères : 76 ; retenues : 11 pépites (300 M$ à 20 Md$, peu suivies) et 15 en « qualité à prix raisonnable » ; au plus 3 par secteur
@@ -26,7 +26,7 @@
 - [QPR] Adobe Inc. (ADBE, US) : 77/100, ajustement de contexte +0.2 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 36,6 %, couverture des intérêts : 33,1× ; point faible : momentum 12 mois : −33,5 %.
 - [QPR] Prudential plc (PRU.L, GB) : 75/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : croissance du ca : +69,0 %, croissance du bénéfice : +74,1 % ; point faible : momentum 12 mois : −12,3 %.
 - [QPR] Arch Capital Group Ltd. (ACGL, US) : 75/100, ajustement de contexte +0.2 — Dossier solide sur les comptes ; points forts : per vs secteur : −35,0 %, croissance du ca : +17,7 %.
-- [QPR] NEXT plc (NXT.L, GB) : 72/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : roic : 38,9 %, f-score de piotroski : 8/9 ; point faible : ve/ebitda vs secteur : +36,3 %.
+- [QPR] NEXT plc (NXT.L, GB) : 72/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : roic : 38,9 %, f-score de piotroski : 8/9 ; point faible : ve/ebitda vs secteur : +36,2 %.
 - [QPR] Paychex, Inc. (PAYX, US) : 73/100, ajustement de contexte +0.2 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 39,8 %, conversion du bénéfice en cash : 131,9 %.
 - [QPR] Tencent Holdings Limited (0700.HK, CN) : 70/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 33,1 %, dette nette / ebitda : trésorerie nette ; point faible : momentum 12 mois : −44,7 %.
 - [QPR] Midea Group Co., Ltd. (000333.SZ, CN) : 70/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 20,9×, dette nette / ebitda : trésorerie nette.
@@ -36,17 +36,27 @@
 
 ## Signaux du jour
 
-- [faible] Nippon Steel Corporation : estimations de BPA +14,5 % sur 30 jours
-- [faible] South32 Limited : estimations de BPA −11,8 % sur 30 jours
+- [faible] SL Green Realty Corp. : estimations de BPA +33,7 % sur 30 jours
+- [faible] California Resources Corporation : estimations de BPA −11,1 % sur 30 jours
 
 ## Sources
 
+- US : iShares IVV + iShares IJH ; petites et moyennes valeurs : iShares IJR (664) (1574)
 - CA : iShares EWC (40)
 - MX : iShares EWW (15)
 - BR : iShares EWZ ; petites et moyennes valeurs : iShares EWZS (7) (10)
 - AR : filtre d'actions Yahoo (plus grosses capitalisations) (6)
 - CL : iShares ECH (8)
 - CO : Global X COLO (5)
+- GB : iShares EWU ; petites et moyennes valeurs : iShares EWUS (100) (150)
+- FR : iShares EWQ ; petites et moyennes valeurs : iShares IEUS (50) (90)
+- DE : iShares EWG ; petites et moyennes valeurs : iShares IEUS (50) (90)
+- CH : iShares EWL ; petites et moyennes valeurs : iShares IEUS (40) (70)
+- IT : iShares EWI ; petites et moyennes valeurs : iShares IEUS (40) (60)
+- ES : iShares EWP ; petites et moyennes valeurs : iShares IEUS (30) (50)
+- NL : iShares EWN ; petites et moyennes valeurs : iShares IEUS (25) (45)
+- SE : iShares EWD ; petites et moyennes valeurs : iShares IEUS (50) (70)
+- PL : iShares EPOL ; petites et moyennes valeurs : iShares IEUS (15) (25)
 - JP : iShares EWJ ; petites et moyennes valeurs : iShares SCJ (150) (230)
 - CN : iShares MCHI ; petites et moyennes valeurs : iShares ECNS (80) (140)
 - IN : iShares INDA ; petites et moyennes valeurs : iShares SMIN (100) (150)
@@ -57,16 +67,6 @@
 - SG : iShares EWS (10)
 - TH : iShares THD (12)
 - VN : liste manuelle (vérifiée le 03/11/2026) (6)
-- US : iShares IVV + iShares IJH ; petites et moyennes valeurs : iShares IJR (664) (1574)
-- GB : iShares EWU ; petites et moyennes valeurs : iShares EWUS (100) (150)
-- FR : iShares EWQ ; petites et moyennes valeurs : iShares IEUS (50) (90)
-- DE : iShares EWG ; petites et moyennes valeurs : iShares IEUS (50) (90)
-- CH : iShares EWL ; petites et moyennes valeurs : iShares IEUS (40) (70)
-- IT : iShares EWI ; petites et moyennes valeurs : iShares IEUS (40) (60)
-- ES : iShares EWP ; petites et moyennes valeurs : iShares IEUS (30) (50)
-- NL : iShares EWN ; petites et moyennes valeurs : iShares IEUS (25) (45)
-- SE : iShares EWD ; petites et moyennes valeurs : iShares IEUS (50) (70)
-- PL : iShares EPOL ; petites et moyennes valeurs : iShares IEUS (15) (25)
 - SA : iShares KSA (20)
 - AE : iShares UAE (8)
 - TR : iShares TUR (10)
