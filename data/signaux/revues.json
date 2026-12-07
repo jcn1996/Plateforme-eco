@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-07T10:31:55Z",
+    "genere_le": "2026-12-07T11:31:48Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -351,6 +351,41 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AR|2026-12-04",
+      "revu_le": "2026-12-07T11:31:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 25/100, +15 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score géopolitique, l'ETF ARGT progresse de 0,3 % depuis la veille du signal [F1]. Cette stabilité des marchés invite à relativiser l'impact immédiat de cette alerte.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF ARGT (Argentine) : +0,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, ARGT"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,3 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|inversion_flux|TR|2026-12-04",
