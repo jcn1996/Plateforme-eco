@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-06T23:02:40Z",
+    "genere_le": "2026-12-07T03:49:45Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -9,15 +9,15 @@
   },
   "donnees": [
     {
-      "id": "geopolitique|hausse_score|FR|2026-12-06",
-      "revu_le": "2026-12-06T23:01:56Z",
+      "id": "geopolitique|hausse_score|GB|2026-12-07",
+      "revu_le": "2026-12-07T03:49:01Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
-        "cle": "FR",
-        "date": "2026-12-06",
+        "cle": "GB",
+        "date": "2026-12-07",
         "importance": "moyenne",
-        "titre": "France : score de risque géopolitique 43/100, +10 pts sur 7 jours"
+        "titre": "Royaume-Uni : score de risque géopolitique 53/100, +12 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -26,6 +26,98 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|FR|2026-12-07",
+      "revu_le": "2026-12-07T03:49:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "FR",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "France : score de risque géopolitique 42/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|JP|2026-12-07",
+      "revu_le": "2026-12-07T03:49:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "JP",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Japon : score de risque géopolitique 47/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AE|2026-12-07",
+      "revu_le": "2026-12-07T03:49:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AE",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Émirats arabes unis : score de risque géopolitique 27/100, +17 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CO|2026-12-07",
+      "revu_le": "2026-12-07T03:49:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CO",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Colombie : score de risque géopolitique 33/100, +11 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse de 11 points du score de risque géopolitique, la Colombie dispose de réserves de 7,3 mois et d'une dette publique s'élevant à 60 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CO": {
+          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|theme-evt-7051a21c46e2|2026-12-06",
@@ -56,63 +148,6 @@
         "date": "2026-12-06",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Conséquences et évaluation du conflit armé en Ukraine"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|GB|2026-12-06",
-      "revu_le": "2026-12-06T03:30:30Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "GB",
-        "date": "2026-12-06",
-        "importance": "moyenne",
-        "titre": "Royaume-Uni : score de risque géopolitique 60/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|SE|2026-12-06",
-      "revu_le": "2026-12-06T03:30:30Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SE",
-        "date": "2026-12-06",
-        "importance": "moyenne",
-        "titre": "Suède : score de risque géopolitique 24/100, +13 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AE|2026-12-06",
-      "revu_le": "2026-12-06T03:30:30Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AE",
-        "date": "2026-12-06",
-        "importance": "moyenne",
-        "titre": "Émirats arabes unis : score de risque géopolitique 29/100, +16 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -802,41 +837,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|JP|2026-12-02",
-      "revu_le": "2026-12-06T23:01:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 39/100, +13 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, l'ETF EWJ (Japon) affiche une variation quasi nulle de −0,1 % depuis la veille du signal [F1]. Cette stabilité contredit l'impact immédiat de la vulnérabilité invoquée.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWJ (Japon) : −0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWJ"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Japon (ETF EWJ à −0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|guidance_relevee|CRM|2026-12-02",
@@ -2859,158 +2859,6 @@
         "date": "2026-12-01",
         "importance": "forte",
         "titre": "PRF Technologies Ltd. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|KR|2026-11-30",
-      "revu_le": "2026-12-06T23:01:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "KR",
-        "date": "2026-11-30",
-        "importance": "moyenne",
-        "titre": "Corée du Sud : score de risque géopolitique 28/100, +14 pts sur 7 jours"
-      },
-      "objection": "La Corée du Sud dispose de réserves de 6,5 mois et d'une dette limitée à 47 % du PIB [F2], ce qui relativise le risque. De plus, l'ETF EWY a progressé de +9,0 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWY (Corée du Sud) : +9,0 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWY"
-        },
-        {
-          "id": "F2",
-          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "KR": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Corée du Sud (ETF EWY à +9,0 % depuis la veille du signal) [F1] ; Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|SG|2026-11-30",
-      "revu_le": "2026-12-04T07:09:08Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SG",
-        "date": "2026-11-30",
-        "importance": "moyenne",
-        "titre": "Singapour : score de risque géopolitique 27/100, +12 pts sur 7 jours"
-      },
-      "objection": "Le recul limité de l'ETF EWS de −0,1 % depuis la veille du signal indique une sensibilité très faible aux tensions géopolitiques.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWS (Singapour) : −0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWS"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SG": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Singapour (ETF EWS à −0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|positionnement_extreme|wti|2026-11-30",
-      "revu_le": "2026-11-30T23:02:02Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "positionnement_extreme",
-        "cle": "wti",
-        "date": "2026-11-30",
-        "importance": "moyenne",
-        "titre": "Pétrole WTI : positionnement très vendeur (percentile 9 sur 3 ans)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "matieres_premieres|retournement_courbe|cacao|2026-11-30",
-      "revu_le": "2026-11-30T23:02:02Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "retournement_courbe",
-        "cle": "cacao",
-        "date": "2026-11-30",
-        "importance": "moyenne",
-        "titre": "Cacao : la courbe passe de contango à backwardation"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-01a0552af9f5|2026-11-30",
-      "revu_le": "2026-11-30T16:31:59Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-01a0552af9f5",
-        "date": "2026-11-30",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Frappes israéliennes continues et victimes signalées dans la bande de Gaza"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-19fbd676c4b0|2026-11-30",
-      "revu_le": "2026-11-30T14:31:42Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-19fbd676c4b0",
-        "date": "2026-11-30",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Frappes aériennes de l'armée birmane au Myanmar"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
