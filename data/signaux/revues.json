@@ -1,13 +1,113 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-07T03:49:45Z",
+    "genere_le": "2026-12-07T07:31:47Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|NONE|2026-12-07",
+      "revu_le": "2026-12-07T07:31:36Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "NONE",
+        "date": "2026-12-07",
+        "importance": "forte",
+        "titre": "Keenova Therapeutics plc : 18 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|UPBD|2026-12-07",
+      "revu_le": "2026-12-07T07:31:36Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "UPBD",
+        "date": "2026-12-07",
+        "importance": "forte",
+        "titre": "Upbound Group, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 88/100)"
+      },
+      "objection": "Malgré les achats des dirigeants, la croissance du bénéfice s'établit à −40,7 % [F2] et le nombre d'actions est en hausse de 5,8 % sur un an [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Upbound Group, Inc. : couverture des intérêts de 2,0×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Upbound Group, Inc. : croissance du bénéfice −40,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Upbound Group, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 5,8 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-07",
+      "revu_le": "2026-12-07T07:31:36Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les données officielles sur les réserves d'or présentent un décalage de 1 à 2 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|GB|2026-12-07",
       "revu_le": "2026-12-07T03:49:01Z",
@@ -1241,6 +1341,62 @@
       "version_regles": 3
     },
     {
+      "id": "anticipation|revisions_sous_mm200|SMCI|2026-12-01",
+      "revu_le": "2026-12-07T07:31:36Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "revisions_sous_mm200",
+        "cle": "SMCI",
+        "date": "2026-12-01",
+        "importance": "moyenne",
+        "titre": "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours sous sa MM200"
+      },
+      "objection": "Malgré la révision des attentes, la conversion du bénéfice en cash est de −312,6 % [F3] et le momentum sur 12 mois atteint −28,3 % [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Super Micro Computer, Inc. : momentum 12 mois −28,3 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Super Micro Computer, Inc. : croissance du bénéfice +112,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Super Micro Computer, Inc. : conversion du bénéfice en cash de −312,6 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Super Micro Computer, Inc. : alerte « Bénéfice peu converti en cash » : flux d'exploitation égal à −305 % du résultat net",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F5",
+          "texte": "Super Micro Computer, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 10,6 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F6",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "entreprises|guidance_relevee|NTAP|2026-12-01",
       "revu_le": "2026-12-02T07:31:29Z",
       "signal": {
@@ -1672,42 +1828,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "anticipation|revisions_sous_mm200|DIOD|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "DIOD",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Diodes Incorporated : BPA attendu relevé de +13,4 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Le cours affiche une baisse de −8,3% sur 3 mois et de −18,3% sur 6 mois, malgré une hausse sur 12 mois de +80,2% [F1]. Cette configuration intervient dans un climat de tension mondiale avec un score de stress de 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Diodes Incorporated : cours −8,3 % sur 3 mois, −18,3 % sur 6 mois, +80,2 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "anticipation|rachats_importants|DXC|2026-12-01",
       "revu_le": "2026-12-01T09:23:06Z",
       "signal": {
@@ -1884,67 +2004,6 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|achats_groupes|LUMN|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "achats_groupes",
-        "cle": "LUMN",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Lumen Technologies, Inc. : achats groupés d'initiés ou de super-investisseurs"
-      },
-      "objection": "Objections spécifiques : VE/EBITDA supérieur de 71 % à la médiane du secteur [F1] ; dette nette de 12,7× l'EBITDA [F2] ; couverture des intérêts de −0,1× seulement [F3] ; cours à −50,7 % sur 12 mois : le marché ne valide pas la qualité affichée [F4] ; bénéfice en baisse de 3 062 % [F5] ; chiffre d'affaires en baisse de 14 % [F6] ; signal d'alerte comptable : hausse anormale des créances (créances en hausse de 10,6 % pour un CA en hausse de −13,6 %) [F7]. Contexte : palier de risque mondial « Tension » [F8].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Lumen Technologies, Inc. : VE/EBITDA vs secteur +71,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Lumen Technologies, Inc. : dette nette / EBITDA de 12,7×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Lumen Technologies, Inc. : couverture des intérêts de −0,1×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Lumen Technologies, Inc. : momentum 12 mois −50,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Lumen Technologies, Inc. : croissance du bénéfice −3061,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Lumen Technologies, Inc. : croissance du CA −13,6 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F7",
-          "texte": "Lumen Technologies, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 10,6 % pour un CA en hausse de −13,6 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F8",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "anticipation|rachats_importants|LYFT|2026-12-01",
       "revu_le": "2026-12-01T09:23:06Z",
       "signal": {
@@ -2083,42 +2142,6 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|rachats_importants|NEM|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "NEM",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Newmont Corporation : rachats d'actions de 5,2 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : cours à −15,9 % sur 3 mois [F1] ; bénéfice en hausse de 112 % sur un exercice, difficilement reproductible [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Newmont Corporation : cours −15,9 % sur 3 mois, −2,0 % sur 6 mois, +17,4 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Newmont Corporation : croissance du bénéfice +111,6 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "anticipation|revisions_sous_mm200|NTNX|2026-12-01",
       "revu_le": "2026-12-01T09:23:06Z",
       "signal": {
@@ -2170,47 +2193,6 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|revisions_sous_mm200|PARR|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "PARR",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Par Pacific Holdings, Inc. : BPA attendu relevé de +39,6 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −22,6 % sur 3 mois [F1] ; bénéfice en hausse de 1 209 % sur un exercice, difficilement reproductible [F2] ; signal d'alerte comptable : hausse anormale des stocks (stocks en hausse de 12,8 % pour un CA en hausse de −6,4 %) [F3]. Contexte : palier de risque mondial « Tension » [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Par Pacific Holdings, Inc. : cours −22,6 % sur 3 mois, +8,3 % sur 6 mois, +35,5 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Par Pacific Holdings, Inc. : croissance du bénéfice +1208,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Par Pacific Holdings, Inc. : alerte « Hausse anormale des stocks » : stocks en hausse de 12,8 % pour un CA en hausse de −6,4 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "anticipation|revisions_sous_mm200|POWL|2026-12-01",
       "revu_le": "2026-12-01T09:23:06Z",
       "signal": {
@@ -2249,37 +2231,6 @@
       "specifique": true,
       "methode": "règles",
       "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|R|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "R",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Ryder System, Inc. : rachats d'actions de 5,0 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : couverture des intérêts de 2,7× seulement [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Ryder System, Inc. : couverture des intérêts de 2,7×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
       "version_regles": 3
     },
     {
@@ -2535,37 +2486,6 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|rachats_importants|8729.T|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "8729.T",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Sony Financial Group Inc. : rachats d'actions de 7,0 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : valorisation supérieure de 41 % à la médiane du secteur (PER 18,0 ; médiane du secteur 12,8) [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Sony Financial Group Inc. : PER vs secteur +40,8 % (PER 18,0 ; médiane du secteur 12,8)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
       "id": "anticipation|rachats_importants|601919.SS|2026-12-01",
       "revu_le": "2026-12-01T09:23:06Z",
       "signal": {
@@ -2672,47 +2592,6 @@
         },
         {
           "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|DELL|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "DELL",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Dell Technologies Inc. : BPA attendu relevé de +58,3 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −29,3 % sur 6 mois [F1] ; signal d'alerte comptable : hausse anormale des créances (créances en hausse de 70,8 % pour un CA en hausse de 18,8 %) [F2] ; signal d'alerte comptable : hausse anormale des stocks (stocks en hausse de 55,4 % pour un CA en hausse de 18,8 %) [F3]. Contexte : palier de risque mondial « Tension » [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Dell Technologies Inc. : cours −27,9 % sur 3 mois, −29,3 % sur 6 mois, +148,9 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Dell Technologies Inc. : alerte « Hausse anormale des créances » : créances en hausse de 70,8 % pour un CA en hausse de 18,8 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Dell Technologies Inc. : alerte « Hausse anormale des stocks » : stocks en hausse de 55,4 % pour un CA en hausse de 18,8 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
           "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
           "source": "agent risque (data/risque.json)",
           "contexte": true
