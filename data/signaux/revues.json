@@ -1,13 +1,54 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-07T19:36:43Z",
+    "genere_le": "2026-12-07T20:31:51Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "anticipation|signal_fort|CHRD|2026-12-07",
+      "revu_le": "2026-12-07T20:31:39Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "CHRD",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Malgré les rachats d'actions, la croissance du bénéfice s'établit à −94,7 % [F2], tandis que la couverture des intérêts reste limitée à 2,4× [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 77/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|mesure_officielle|evt-4e888be319a9|2026-12-07",
       "revu_le": "2026-12-07T10:31:46Z",
@@ -1339,62 +1380,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|SMCI|2026-12-01",
-      "revu_le": "2026-12-07T07:31:36Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "SMCI",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Malgré la révision des attentes, la conversion du bénéfice en cash est de −312,6 % [F3] et le momentum sur 12 mois atteint −28,3 % [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Super Micro Computer, Inc. : momentum 12 mois −28,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Super Micro Computer, Inc. : croissance du bénéfice +112,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Super Micro Computer, Inc. : conversion du bénéfice en cash de −312,6 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Super Micro Computer, Inc. : alerte « Bénéfice peu converti en cash » : flux d'exploitation égal à −305 % du résultat net",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F5",
-          "texte": "Super Micro Computer, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 10,6 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|guidance_relevee|NTAP|2026-12-01",
