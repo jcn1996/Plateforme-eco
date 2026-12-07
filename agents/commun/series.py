@@ -38,3 +38,19 @@ def serie_graphique(points, jours: int = 372, hebdo: bool = False, decimales: in
             par_semaine[d.isocalendar()[:2]] = (d, c)  # la dernière séance de la semaine l'emporte
         propres = sorted(par_semaine.values())
     return [[d.isoformat(), round(c, decimales)] for d, c in propres]
+
+
+def filtrer_ancrage(serie, devise: dict | None):
+    """Retire d'une série de change Yahoo les cotations impossibles pour une devise ancrée au dollar.
+
+    `devise` est le bloc « devise » de la config de l'agent pays ; s'il contient
+    « ancrage » : {"parite": 3.75, "tolerance_pct": 2}, tout point éloigné de plus de tolerance_pct %
+    de la parité (unités de devise pour 1 dollar) est une erreur de cotation et est écarté.
+    Cas réel (07/12/2026) : SAR=X publié vers 3,86 au lieu de 3,75 → −3 % « sur 3 mois » pour un riyal ancré.
+    Renvoie (série filtrée, nombre de points retirés)."""
+    anc = (devise or {}).get("ancrage")
+    if not serie or not anc:
+        return serie, 0
+    parite, tol = float(anc["parite"]), float(anc.get("tolerance_pct", 2)) / 100
+    garde = [pt for pt in serie if pt[1] and abs(float(pt[1]) / parite - 1) <= tol]
+    return garde, len(serie) - len(garde)

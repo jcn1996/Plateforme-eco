@@ -34,7 +34,7 @@ from statistics import median
 
 from ..commun import sante
 from ..commun.journal import journal
-from ..commun.series import serie_graphique
+from ..commun.series import filtrer_ancrage, serie_graphique
 from ..commun.sortie import ecrire_json, enveloppe, lire_json, maintenant_iso
 from . import croisement, flux_etf, notation, recap, textes
 from .sources_flux import MARQUE_MANQUANTE
@@ -460,7 +460,8 @@ def candidats_marche(cfg: dict, src: dict, config: dict, code: str | None = None
             c["devise_3m"].append(_echec("yahoo_cours", nom, "marche", f"aucun cours pour {devise['symbole']}"))
         else:
             # « inverse » : la paire est cotée en devise locale pour 1 dollar (hausse = la devise faiblit)
-            r = _variation_quotidienne(cours[devise["symbole"]], 91, devise["inverse"])
+            serie_dv, _ = filtrer_ancrage(cours[devise["symbole"]], devise)
+            r = _variation_quotidienne(serie_dv, 91, devise["inverse"]) if serie_dv else None
             if r:
                 c["devise_3m"].append(_cand("yahoo_cours", nom, "marche", r[1], r[0], "quotidienne"))
     return c

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+from ..commun.series import filtrer_ancrage
+
 from . import calculs as C
 
 LIBELLES = {"marche": "marché", "devise": "devise", "souverain": "souverain", "macro": "vulnérabilité macro", "geopolitique": "géopolitique"}
@@ -52,7 +54,7 @@ def composantes_pays(code: str, p: dict, ctx: dict, config: dict) -> dict:
 
     # Devise
     dv = p.get("devise") or {}
-    brut = ctx["cours"].get(dv.get("symbole"))
+    brut, _ = filtrer_ancrage(ctx["cours"].get(dv.get("symbole")), dv)
     if brut and len(brut) > 70:
         serie = valeur_devise(brut, dv.get("inverse", False))
         vol1 = C.volatilite(serie, 21)
