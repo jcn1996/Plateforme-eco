@@ -1,13 +1,49 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-08T07:55:05Z",
+    "genere_le": "2026-12-08T08:32:09Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|nouvelle_pepite|ADBE|2026-12-08",
+      "revu_le": "2026-12-08T08:31:45Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "ADBE",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Adobe Inc. entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Objections spécifiques : cours à −37,9 % sur 12 mois : le marché ne valide pas la qualité affichée [F1] ; piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul [F2]. Contexte : palier de risque mondial « Tension » [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Adobe Inc. : momentum 12 mois −37,9 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Adobe Inc. : piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul (revue critique)",
+          "source": "agent entreprises (data/pepites.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "matieres_premieres|retournement_courbe|aluminium|2026-12-08",
       "revu_le": "2026-12-08T07:53:23Z",
@@ -316,90 +352,6 @@
       "faits_cites": [
         "F1",
         "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|EQT|2026-12-07",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "EQT",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "EQT Corporation entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré une croissance du bénéfice de +784,4 % [F1], l'entreprise reste exposée au palier de risque mondial « Tension » affichant un score de stress de 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "EQT Corporation : croissance du bénéfice +784,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|2345.TW|2026-12-07",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "2345.TW",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Accton Technology Corporation entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Accton Technology Corporation affiche un VE/EBITDA supérieur au secteur de +53,4 % [F1] ainsi qu'une baisse de son cours de −30,7 % sur 3 mois et −39,4 % sur 6 mois [F2]. Ces valorisations et la croissance du bénéfice de +119,5 % [F3] s'inscrivent dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Accton Technology Corporation : VE/EBITDA vs secteur +53,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Accton Technology Corporation : cours −30,7 % sur 3 mois, −39,4 % sur 6 mois, +48,1 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Accton Technology Corporation : croissance du bénéfice +119,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
