@@ -15,7 +15,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 - Corée du Sud : pas de score (1 indicateur à jour : au moins 2 sont nécessaires pour conclure)
 - Pays-Bas : pas de score (0 indicateur à jour : au moins 2 sont nécessaires pour conclure)
 - Taïwan : pas de score (0 indicateur à jour : au moins 2 sont nécessaires pour conclure)
-- **États-Unis** : « ralentissement », score 35/100, confiance élevé
+- **États-Unis** : « ralentissement », score 34/100, confiance élevé
 
 ## Indicateurs mondiaux
 
@@ -25,15 +25,15 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 - Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (372 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (372 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Fret conteneurs (Drewry WCI) : −1,9 % sur 1 mois. (donnée du 03/12/2026)
-- Fret vrac sec (Baltic Dry, approximation) : +45,5 % sur 12 mois, +3,2 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique. (donnée du 07/12/2026)
+- Fret vrac sec (Baltic Dry, approximation) : +45,5 % sur 12 mois, +3,3 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique. (donnée du 08/12/2026)
 - Tonnage du transport routier : 0,0 % sur 12 mois, +0,5 % sur 1 mois, écart à la tendance −0,7 %, percentile 33 de l'historique. (donnée du 01/09/2026)
-- Passagers contrôlés dans les aéroports : −0,0 % sur 12 mois, −1,9 % sur 1 mois, écart à la tendance −1,6 %, percentile 29 de l'historique. (donnée du 06/12/2026)
+- Passagers contrôlés dans les aéroports : −0,4 % sur 12 mois, −1,9 % sur 1 mois, écart à la tendance −1,6 %, percentile 23 de l'historique. (donnée du 07/12/2026)
 - Mises en chantier de logements : +2,8 % sur 12 mois, +9,9 % sur 1 mois, écart à la tendance −6,3 %, percentile 55 de l'historique. (donnée du 01/10/2026)
 - Expéditions de ciment : +2,9 % sur 12 mois, −2,0 % sur 1 mois. (donnée du 01/08/2026)
 
 ## Signaux détectés aujourd'hui
 
-- [faible] Vodacom Group Limited : attention du public en forte hausse (+493 %)
+- [faible] Volution Group plc : attention du public en forte hausse (+343 %)
 
 ## Sources de secours utilisées
 
@@ -43,6 +43,6 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Sources en échec
 
-- attention_trends : erreur : 1 échec(s)
+- aucune
 
 Sources ignorées (clé ou adresse absente) : commandes_export_tw, electricite_ch, electricite_de, electricite_es, electricite_fr, electricite_it, electricite_nl, electricite_pl, electricite_se, exportations_kr_20j.
