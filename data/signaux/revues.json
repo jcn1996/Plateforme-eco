@@ -1,13 +1,450 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-07T23:03:07Z",
+    "genere_le": "2026-12-08T07:06:24Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|GB|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "GB",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Royaume-Uni : score de risque géopolitique 50/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|JP|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "JP",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Japon : score de risque géopolitique 49/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ID|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ID",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Indonésie : score de risque géopolitique 23/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AE|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AE",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Émirats arabes unis : score de risque géopolitique 21/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|CHRD|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "CHRD",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Malgré les révisions, la croissance du bénéfice s'établit à −94,7 % [F2], ce qui fragilise la structure financière avec une couverture des intérêts limitée à 2,4× [F1]. Cette situation intervient dans un contexte mondial marqué par un palier de risque de tension et un score de stress de 78/100 [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-08",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "L'analyse des réserves d'or officielles souffre d'un décalage d'1 à 2 mois dans les publications mensuelles du FMI [F1]. Le palier de risque mondial « Tension » avec un score de stress de 78/100 [F2] appelle à la prudence sur la robustesse de ces flux.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|entrees_inhabituelles|TR|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "pays",
+        "type": "entrees_inhabituelles",
+        "cle": "TR",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Turquie : entrées inhabituelles sur l'ETF TUR"
+      },
+      "objection": "Cet afflux sur l'ETF intervient alors que l'inflation atteint 29,8 % pour une cible de 5,0 % [F1], tandis que l'ETF TUR évolue à −33,6 % de son plus haut sur 12 mois avec une volatilité à 3 mois de 31,6 % [F2]. Le palier de risque mondial de tension à 78/100 [F3] accentue la vulnérabilité de cette position.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Turquie : inflation à 29,8 %, cible de 5,0 %",
+          "source": "agent pays / FMI"
+        },
+        {
+          "id": "F2",
+          "texte": "Turquie : ETF TUR à −33,6 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,6 %",
+          "source": "Yahoo Finance via yfinance, ETF TUR"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "TR": {
+          "objection": "Objections spécifiques : inflation à 29,8 % pour une cible de 5,0 % [F1] ; ETF TUR à −33,6 % de son plus haut sur 12 mois [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|MX|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "MX",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
+      },
+      "objection": "Ce retour des flux positifs coïncide avec une devise affichant une volatilité à 1 mois de 11,5 % et une baisse de −14,6 % contre le dollar sur 3 mois [F1], malgré un taux à 10 ans de 9,25 % [F2]. Le palier de risque mondial « Tension » (score de stress 78/100) [F3] pèse sur la robustesse de ce changement de phase.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 11,5 %, −14,6 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
+          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "MX": {
+          "objection": "Objections spécifiques : devise à −14,6 % contre le dollar sur 3 mois (volatilité à 1 mois de 11,5 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|JP|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "JP",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
+      },
+      "objection": "Le Japon supporte une dette publique de 199 % du PIB [F1], ce qui constitue une vulnérabilité structurelle majeure face à toute variation des flux. Cette tension est accentuée par un palier de risque mondial en tension avec un score de stress de 78/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Japon : dette publique de 199 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "JP": {
+          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|EQT|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "EQT",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "EQT Corporation entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré une croissance du bénéfice de +784,4 % [F1], l'entreprise reste exposée au palier de risque mondial « Tension » affichant un score de stress de 78/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "EQT Corporation : croissance du bénéfice +784,4 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|2345.TW|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "2345.TW",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Accton Technology Corporation entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Accton Technology Corporation affiche un VE/EBITDA supérieur au secteur de +53,4 % [F1] ainsi qu'une baisse de son cours de −30,7 % sur 3 mois et −39,4 % sur 6 mois [F2]. Ces valorisations et la croissance du bénéfice de +119,5 % [F3] s'inscrivent dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Accton Technology Corporation : VE/EBITDA vs secteur +53,4 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Accton Technology Corporation : cours −30,7 % sur 3 mois, −39,4 % sur 6 mois, +48,1 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "Accton Technology Corporation : croissance du bénéfice +119,5 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|VOD.JO|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "VOD.JO",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "Vodacom Group Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Vodacom Group Limited opère en Afrique du Sud, pays marqué par une volatilité du ZAR à 1 mois de 11,8 % et une baisse de −7,5 % contre le dollar sur 3 mois [F1], ainsi qu'un score de risque de 48/100 [F2]. Le tout évolue sous un palier de risque mondial « Tension » avec un score de stress de 78/100 [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 11,8 %, −7,5 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Afrique du Sud : score de risque 48/100",
+          "source": "agent risque (data/risque.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|NHC|2026-12-07",
+      "revu_le": "2026-12-08T07:06:08Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "NHC",
+        "date": "2026-12-07",
+        "importance": "moyenne",
+        "titre": "National HealthCare Corporation entre dans la liste « Pépites »"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "matieres_premieres|retournement_courbe|aluminium|2026-12-07",
       "revu_le": "2026-12-07T23:02:05Z",
@@ -26,47 +463,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|CHRD|2026-12-07",
-      "revu_le": "2026-12-07T20:31:39Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "CHRD",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "Malgré les rachats d'actions, la croissance du bénéfice s'établit à −94,7 % [F2], tandis que la couverture des intérêts reste limitée à 2,4× [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 77/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|mesure_officielle|evt-4e888be319a9|2026-12-07",
@@ -153,60 +549,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "anticipation|signal_fort|or|2026-12-07",
-      "revu_le": "2026-12-07T07:31:36Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les données officielles sur les réserves d'or présentent un décalage de 1 à 2 mois [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|GB|2026-12-07",
-      "revu_le": "2026-12-07T03:49:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "GB",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Royaume-Uni : score de risque géopolitique 53/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|FR|2026-12-07",
       "revu_le": "2026-12-07T03:49:01Z",
       "signal": {
@@ -216,44 +558,6 @@
         "date": "2026-12-07",
         "importance": "moyenne",
         "titre": "France : score de risque géopolitique 42/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|JP|2026-12-07",
-      "revu_le": "2026-12-07T03:49:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 47/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AE|2026-12-07",
-      "revu_le": "2026-12-07T03:49:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AE",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Émirats arabes unis : score de risque géopolitique 27/100, +17 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -457,96 +761,6 @@
         "F1",
         "F2",
         "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|MX|2026-12-04",
-      "revu_le": "2026-12-05T03:50:16Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "MX",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
-      },
-      "objection": "Ce retour des flux positifs contraste avec la situation de la devise, le MXN affichant une baisse de 14,0 % contre le dollar sur 3 mois et une volatilité à 1 mois de 12,3 % [F1]. Le taux à 10 ans s'établit à 9,25 % avec un écart de +4,12 pt par rapport aux États-Unis [F2], dans un climat mondial de tension évalué à 76/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 12,3 %, −14,0 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
-          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "MX": {
-          "objection": "Objections spécifiques : devise à −14,0 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,3 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|JP|2026-12-04",
-      "revu_le": "2026-12-05T03:50:16Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "JP",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
-      },
-      "objection": "Ce léger désengagement sur les ETF cotés aux États-Unis s'inscrit dans un pays où la dette publique atteint 199 % du PIB [F1]. Cette vulnérabilité structurelle demeure surveillée alors que le palier de risque mondial atteint un score de stress de 76/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Japon : dette publique de 199 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -1391,1357 +1605,6 @@
         "date": "2026-12-02",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Frappes aériennes de l'armée birmane au Myanmar"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_relevee|NTAP|2026-12-01",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "NTAP",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "NetApp, Inc. : guidance relevée (01/12/2026)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|ACGL|2026-12-01",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "ACGL",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Arch Capital Group Ltd. entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_relevee|TREX|2026-12-01",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "TREX",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Trex Company, Inc. : guidance relevée (01/12/2026)"
-      },
-      "objection": "La croissance du bénéfice s'établit à −20,1 % [F2] et la conversion du bénéfice en cash atteint seulement 65,4 % [F3], tandis que le PER dépasse la médiane du secteur de 20,2 % [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Trex Company, Inc. : PER vs secteur +20,2 % (PER 30,3 ; médiane du secteur 25,2)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Trex Company, Inc. : croissance du bénéfice −20,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Trex Company, Inc. : conversion du bénéfice en cash de 65,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|HQY|2026-12-01",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "HQY",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "HealthEquity, Inc. : guidance relevée (01/12/2026)"
-      },
-      "objection": "Le PER de l'entreprise s'affiche 20,5 % au-dessus de la médiane du secteur (33,0 contre 27,4) [F1], malgré la croissance du bénéfice de +122,5 % [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "HealthEquity, Inc. : PER vs secteur +20,5 % (PER 33,0 ; médiane du secteur 27,4)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "HealthEquity, Inc. : croissance du bénéfice +122,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|BOX|2026-12-01",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "BOX",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Box, Inc. : guidance relevée (01/12/2026)"
-      },
-      "objection": "La croissance du bénéfice accuse une baisse de −42,8 % [F2], alors que le PER dépasse de 98,8 % la médiane du secteur avec un ratio de 62,4 [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Box, Inc. : PER vs secteur +98,8 % (PER 62,4 ; médiane du secteur 31,4)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Box, Inc. : croissance du bénéfice −42,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|changement_verdict|or|2026-12-01",
-      "revu_le": "2026-12-01T11:13:47Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "changement_verdict",
-        "cle": "or",
-        "date": "2026-12-01",
-        "importance": "forte",
-        "titre": "Or : passage de « Sous-pondérer » à « Neutre »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|ABNB|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "ABNB",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Airbnb, Inc. : rachats d'actions de 5,2 % de la capitalisation par an"
-      },
-      "objection": "Le PER d'Airbnb, Inc. dépasse la médiane du secteur de 35,4 % [F2], ce qui relativise la portée des rachats d'actions dans un contexte de tension mondiale évalué à 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Airbnb, Inc. : note 69/100, mais cours +17,3 % au-dessus de sa MM200, RSI 53",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Airbnb, Inc. : PER vs secteur +35,4 % (PER 23,6 ; médiane du secteur 17,4)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|ADBE|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "ADBE",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Adobe Inc. : rachats d'actions de 10,6 % de la capitalisation par an"
-      },
-      "objection": "Malgré les rachats, Adobe Inc. affiche un momentum sur 12 mois de −29,3 % [F1] et présente un profil de piège de valeur [F2] sur fond de tension mondiale à 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Adobe Inc. : momentum 12 mois −29,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Adobe Inc. : piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul (revue critique)",
-          "source": "agent entreprises (data/pepites.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|CARG|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "CARG",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "CarGurus, Inc. : rachats d'actions de 11,5 % de la capitalisation par an"
-      },
-      "objection": "La forte croissance du bénéfice de CarGurus, Inc. (+643,4 %) [F1] soutient la politique de rachat, malgré un palier de risque mondial en tension à 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "CarGurus, Inc. : croissance du bénéfice +643,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|CHRD|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "CHRD",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Chord Energy Corporation : rachats d'actions de 5,9 % de la capitalisation par an"
-      },
-      "objection": "Chord Energy Corporation subit une chute de sa croissance du bénéfice de −94,7 % [F2] avec une couverture des intérêts limitée à 2,4× [F1], dans un contexte de tension mondiale à 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|CHWY|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "CHWY",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Chewy, Inc. : rachats d'actions de 11,3 % de la capitalisation par an"
-      },
-      "objection": "Malgré les rachats, la croissance du bénéfice s'établit à −43,3% et le momentum à −42,7% [F1, F2]. Le contexte mondial affiche un palier de risque \"Tension\" avec un score de stress de 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chewy, Inc. : momentum 12 mois −42,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chewy, Inc. : croissance du bénéfice −43,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|COLM|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "COLM",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Columbia Sportswear Company : rachats d'actions de 5,8 % de la capitalisation par an"
-      },
-      "objection": "La croissance du bénéfice recule de −20,6% malgré un cours situé +28,0% au-dessus de sa MM200 [F1, F2]. L'environnement global reste marqué par une tension avec un score de stress de 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Columbia Sportswear Company : cours +28,0 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Columbia Sportswear Company : croissance du bénéfice −20,6 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|DXC|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "DXC",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "DXC Technology Company : rachats d'actions de 11,2 % de la capitalisation par an"
-      },
-      "objection": "La croissance du bénéfice chute de −95,4% pour une couverture des intérêts de seulement 1,4× et un PER supérieur au secteur de +193,5% [F2, F3, F4]. De plus, le cours évolue +29,6% au-dessus de sa MM200 dans un marché sous tension (score de 78/100) [F1, F5].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "DXC Technology Company : cours +29,6 % au-dessus de sa MM200 (au-delà de 20 %)",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "DXC Technology Company : PER vs secteur +193,5 % (PER 89,6 ; médiane du secteur 30,5)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "DXC Technology Company : couverture des intérêts de 1,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "DXC Technology Company : croissance du bénéfice −95,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4",
-        "F5"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|rachats_importants|EAT|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "EAT",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Brinker International, Inc. : rachats d'actions de 5,5 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : point d'entrée « attendre un repli » : note 72/100, mais cours +17,4 % au-dessus de sa MM200, RSI 56 [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Brinker International, Inc. : note 72/100, mais cours +17,4 % au-dessus de sa MM200, RSI 56",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|FTI|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "FTI",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "TechnipFMC plc : BPA attendu relevé de +5,9 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : valorisation supérieure de 34 % à la médiane du secteur (PER 18,4 ; médiane du secteur 13,8) [F1] ; cours à −22,0 % sur 3 mois [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "TechnipFMC plc : PER vs secteur +34,1 % (PER 18,4 ; médiane du secteur 13,8)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "TechnipFMC plc : cours −22,0 % sur 3 mois, −10,8 % sur 6 mois, +35,0 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|GAP|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "GAP",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "The Gap, Inc. : rachats d'actions de 7,4 % de la capitalisation par an"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|LULU|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "LULU",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "lululemon athletica inc. : rachats d'actions de 10,8 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : cours à −45,1 % sur 12 mois : le marché ne valide pas la qualité affichée [F1] ; bénéfice converti en cash à 58,4 % seulement [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "lululemon athletica inc. : momentum 12 mois −45,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "lululemon athletica inc. : conversion du bénéfice en cash de 58,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|LYFT|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "LYFT",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Lyft, Inc. : rachats d'actions de 8,3 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : VE/EBITDA supérieur de 294 % à la médiane du secteur [F1] ; couverture des intérêts de −9,1× seulement [F2] ; bénéfice en hausse de 12 382 % sur un exercice, difficilement reproductible [F3] ; bénéfice converti en cash à 39,2 % seulement [F4] ; signal d'alerte comptable : bénéfice peu converti en cash (flux d'exploitation égal à 41 % du résultat net) [F5]. Contexte : palier de risque mondial « Tension » [F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Lyft, Inc. : VE/EBITDA vs secteur +293,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Lyft, Inc. : couverture des intérêts de −9,1×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Lyft, Inc. : croissance du bénéfice +12382,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Lyft, Inc. : conversion du bénéfice en cash de 39,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Lyft, Inc. : alerte « Bénéfice peu converti en cash » : flux d'exploitation égal à 41 % du résultat net",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|MU|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "MU",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Micron Technology, Inc. : BPA attendu relevé de +11,9 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −33,3 % sur 6 mois [F1] ; bénéfice en hausse de 895 % sur un exercice, difficilement reproductible [F2] ; bénéfice converti en cash à 69,4 % seulement [F3] ; signal d'alerte comptable : hausse anormale des créances (créances en hausse de 343,9 % pour un CA en hausse de 256,3 %) [F4] ; signal d'alerte comptable : m-score de beneish suspect (M-score de 0,47, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel) [F5]. Contexte : palier de risque mondial « Tension » [F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Micron Technology, Inc. : cours −28,0 % sur 3 mois, −33,3 % sur 6 mois, +192,3 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Micron Technology, Inc. : croissance du bénéfice +895,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Micron Technology, Inc. : conversion du bénéfice en cash de 69,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Micron Technology, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 343,9 % pour un CA en hausse de 256,3 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F5",
-          "texte": "Micron Technology, Inc. : alerte « M-score de Beneish suspect » : M-score de 0,47, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|MYRG|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "MYRG",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −37,9 % sur 6 mois [F1] ; bénéfice en hausse de 291 % sur un exercice, difficilement reproductible [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "MYR Group Inc. : cours −4,1 % sur 3 mois, −37,9 % sur 6 mois, +24,6 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "MYR Group Inc. : croissance du bénéfice +291,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|NTNX|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "NTNX",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : VE/EBITDA supérieur de 54 % à la médiane du secteur [F1] ; cours à −31,7 % sur 3 mois [F2] ; bénéfice en hausse de 700 % sur un exercice, difficilement reproductible [F3] ; bénéfice converti en cash à 55,8 % seulement [F4] ; signal d'alerte comptable : m-score de beneish suspect (M-score de −1,24, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel) [F5]. Contexte : palier de risque mondial « Tension » [F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Nutanix, Inc. : VE/EBITDA vs secteur +53,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Nutanix, Inc. : cours −31,7 % sur 3 mois, −16,2 % sur 6 mois, −2,1 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Nutanix, Inc. : croissance du bénéfice +700,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Nutanix, Inc. : conversion du bénéfice en cash de 55,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Nutanix, Inc. : alerte « M-score de Beneish suspect » : M-score de −1,24, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|POWL|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "POWL",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Powell Industries, Inc. : BPA attendu relevé de +12,7 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −42,8 % sur 6 mois [F1] ; signal d'alerte comptable : hausse anormale des créances (créances en hausse de 61,9 % pour un CA en hausse de 13,8 %) [F2] ; signal d'alerte comptable : hausse anormale des stocks (stocks en hausse de 37,7 % pour un CA en hausse de 13,8 %) [F3]. Contexte : palier de risque mondial « Tension » [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Powell Industries, Inc. : cours −8,4 % sur 3 mois, −42,8 % sur 6 mois, +53,0 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Powell Industries, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 61,9 % pour un CA en hausse de 13,8 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Powell Industries, Inc. : alerte « Hausse anormale des stocks » : stocks en hausse de 37,7 % pour un CA en hausse de 13,8 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|RNG|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "RNG",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "RingCentral, Inc. : rachats d'actions de 6,3 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : point d'entrée « Étiré » : cours +29,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (68/100) [F1] ; dette nette de 3,4× l'EBITDA [F2] ; couverture des intérêts de 2,0× seulement [F3] ; bénéfice en hausse de 174 % sur un exercice, difficilement reproductible [F4]. Contexte : palier de risque mondial « Tension » [F5].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "RingCentral, Inc. : cours +29,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (68/100)",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "RingCentral, Inc. : dette nette / EBITDA de 3,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "RingCentral, Inc. : couverture des intérêts de 2,0×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "RingCentral, Inc. : croissance du bénéfice +174,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|SANM|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "SANM",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Sanmina Corporation : BPA attendu relevé de +20,7 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −42,8 % sur 6 mois [F1] ; chiffre d'affaires en hausse de 79 % sur un exercice (tendance sur 3 ans : +17,6 % par an) : à vérifier (acquisition, élément non récurrent) [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Sanmina Corporation : cours −23,0 % sur 3 mois, −42,8 % sur 6 mois, −3,0 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Sanmina Corporation : croissance du CA +78,7 % (tendance sur 3 ans : +17,6 % par an)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|SIG|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "SIG",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Signet Jewelers Limited : rachats d'actions de 5,2 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : point d'entrée « Étiré » : cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100) [F1] ; bénéfice en hausse de 927 % sur un exercice, difficilement reproductible [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Signet Jewelers Limited : cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100)",
-          "source": "agent anticipation (data/anticipation.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Signet Jewelers Limited : croissance du bénéfice +927,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|TMUS|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "TMUS",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "T-Mobile US, Inc. : rachats d'actions de 6,7 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : dette nette de 3,7× l'EBITDA [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "T-Mobile US, Inc. : dette nette / EBITDA de 3,7×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|TTD|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "TTD",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "The Trade Desk, Inc. : BPA attendu relevé de +14,0 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : valorisation supérieure de 39 % à la médiane du secteur (PER 19,1 ; médiane du secteur 13,7) [F1] ; cours à −63,1 % sur 12 mois : le marché ne valide pas la qualité affichée [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "The Trade Desk, Inc. : PER vs secteur +38,6 % (PER 19,1 ; médiane du secteur 13,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "The Trade Desk, Inc. : momentum 12 mois −63,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|VLO|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "VLO",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Valero Energy Corporation : rachats d'actions de 7,7 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : VE/EBITDA supérieur de 85 % à la médiane du secteur [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Valero Energy Corporation : VE/EBITDA vs secteur +84,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|revisions_sous_mm200|WFRD|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "revisions_sous_mm200",
-        "cle": "WFRD",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Weatherford International Corp : BPA attendu relevé de +15,2 % en 90 jours, cours sous sa MM200"
-      },
-      "objection": "Objections spécifiques : cours à −21,8 % sur 6 mois [F1] ; chiffre d'affaires en baisse de 11 % [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Weatherford International Corp : cours −18,1 % sur 3 mois, −21,8 % sur 6 mois, +7,9 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Weatherford International Corp : croissance du CA −10,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|601919.SS|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "601919.SS",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "COSCO SHIPPING Holdings Co., Ltd. : rachats d'actions de 14,1 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : bénéfice en baisse de 37 % [F1] ; bénéfice converti en cash à 66,5 % seulement [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "COSCO SHIPPING Holdings Co., Ltd. : croissance du bénéfice −37,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "COSCO SHIPPING Holdings Co., Ltd. : conversion du bénéfice en cash de 66,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|rachats_importants|DINO|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "rachats_importants",
-        "cle": "DINO",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "HF Sinclair Corporation : rachats d'actions de 5,7 % de la capitalisation par an"
-      },
-      "objection": "Objections spécifiques : bénéfice en hausse de 231 % sur un exercice, difficilement reproductible [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "HF Sinclair Corporation : croissance du bénéfice +230,9 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|achats_groupes|SEI|2026-12-01",
-      "revu_le": "2026-12-01T09:23:06Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "achats_groupes",
-        "cle": "SEI",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Solaris Energy Infrastructure, Inc. : achats groupés d'initiés ou de super-investisseurs"
-      },
-      "objection": "Objections spécifiques : valorisation supérieure de 350 % à la médiane du secteur (PER 61,9 ; médiane du secteur 13,8) [F1] ; dette nette de 3,9× l'EBITDA [F2] ; bénéfice en hausse de 104 % sur un exercice, difficilement reproductible [F3] ; bénéfice converti en cash à −1450,7 % seulement [F4] ; signal d'alerte comptable : dilution forte (nombre d'actions en hausse de 39,6 % sur un an) [F5]. Contexte : palier de risque mondial « Tension » [F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Solaris Energy Infrastructure, Inc. : PER vs secteur +350,0 % (PER 61,9 ; médiane du secteur 13,8)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Solaris Energy Infrastructure, Inc. : dette nette / EBITDA de 3,9×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Solaris Energy Infrastructure, Inc. : croissance du bénéfice +104,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Solaris Energy Infrastructure, Inc. : conversion du bénéfice en cash de −1450,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Solaris Energy Infrastructure, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 39,6 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F6",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|DRIO|2026-12-01",
-      "revu_le": "2026-12-01T07:31:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "DRIO",
-        "date": "2026-12-01",
-        "importance": "forte",
-        "titre": "DarioHealth Corp. : 4 dirigeants achètent sur le marché en 30 jours (score 89/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|LUMN|2026-12-01",
-      "revu_le": "2026-12-01T07:31:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "LUMN",
-        "date": "2026-12-01",
-        "importance": "forte",
-        "titre": "Lumen Technologies, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
-      },
-      "objection": "Malgré ces achats, l'entreprise affiche une dette nette / EBITDA de 12,7× [F2] et une couverture des intérêts de −0,1× [F3]. De plus, le momentum 12 mois est de −50,7 % [F4] dans un contexte mondial de tension marqué par un score de stress de 79/100 [F8].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Lumen Technologies, Inc. : VE/EBITDA vs secteur +71,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Lumen Technologies, Inc. : dette nette / EBITDA de 12,7×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Lumen Technologies, Inc. : couverture des intérêts de −0,1×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Lumen Technologies, Inc. : momentum 12 mois −50,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Lumen Technologies, Inc. : croissance du bénéfice −3061,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Lumen Technologies, Inc. : croissance du CA −13,6 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F7",
-          "texte": "Lumen Technologies, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 10,6 % pour un CA en hausse de −13,6 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F8",
-          "texte": "Palier de risque mondial « Tension » (score de stress 79/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F2",
-        "F3",
-        "F4",
-        "F8"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|WKHS|2026-12-01",
-      "revu_le": "2026-12-01T07:31:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "WKHS",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "Workhorse Group Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 72/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|MNR|2026-12-01",
-      "revu_le": "2026-12-01T07:31:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "MNR",
-        "date": "2026-12-01",
-        "importance": "moyenne",
-        "titre": "MACH NATURAL RESOURCES LP : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|PRFX|2026-12-01",
-      "revu_le": "2026-12-01T07:31:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "PRFX",
-        "date": "2026-12-01",
-        "importance": "forte",
-        "titre": "PRF Technologies Ltd. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
