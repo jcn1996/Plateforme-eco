@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-07T22:10:33Z",
+    "genere_le": "2026-12-08T07:31:36Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,9 +9,9 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-07T22:10:33Z",
-      "prochaine_prevue": "2026-12-08T07:15:00Z",
-      "intervalle_min": 565,
+      "derniere_execution": "2026-12-08T07:31:36Z",
+      "prochaine_prevue": "2026-12-08T07:45:00Z",
+      "intervalle_min": 30,
       "planning": {
         "crons": [
           "15 7 * * *",
@@ -20,80 +20,104 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 15,
+      "sources_ok": 15,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "ok",
+          "detail": "33/33 ETF sectoriels",
+          "derniere_donnee_valide": "2026-12-08T07:31:36Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 11, yahoo_parts : 8",
+          "derniere_donnee_valide": "2026-12-08T07:31:36Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (3 h) ; agent dégradé : pèse moins",
-          "derniere_donnee_valide": "2026-12-07T19:09:51Z"
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2026-12-08T06:18:37Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
-          "derniere_donnee_valide": "2026-12-07T20:10:09Z"
+          "detail": "à jour (1 h)",
+          "derniere_donnee_valide": "2026-12-08T06:46:52Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-07T22:02:02Z"
+          "derniere_donnee_valide": "2026-12-08T07:29:52Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
-          "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-07T21:31:46Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-08T07:06:08Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
-          "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-07T21:16:52Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-08T07:16:42Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "à jour (66 h)",
-          "derniere_donnee_valide": "2026-12-05T03:39:29Z"
+          "detail": "à jour (9 h)",
+          "derniere_donnee_valide": "2026-12-07T22:32:18Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (56 h)",
-          "derniere_donnee_valide": "2026-12-05T13:44:56Z"
+          "detail": "à jour (8 h)",
+          "derniere_donnee_valide": "2026-12-07T23:08:30Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (56 h)",
-          "derniere_donnee_valide": "2026-12-05T13:44:56Z"
+          "detail": "à jour (8 h)",
+          "derniere_donnee_valide": "2026-12-07T23:08:30Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
-          "derniere_donnee_valide": "2026-12-07T20:11:43Z"
+          "detail": "à jour (1 h)",
+          "derniere_donnee_valide": "2026-12-08T06:48:29Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (825 h)",
+          "detail": "à jour (834 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
-          "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-07T21:31:56Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-08T07:06:24Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
-          "detail": "briefing rédigé par gemini-flash-latest",
-          "derniere_donnee_valide": "2026-12-07T22:10:33Z"
+          "detail": "briefing rédigé par gemini-3.5-flash-lite ; 4/16 appels aujourd'hui (budget propre au chef d'orchestre)",
+          "derniere_donnee_valide": "2026-12-08T07:31:36Z"
+        },
+        {
+          "nom": "Google Drive (dépôt du briefing, facultatif)",
+          "etat": "non configurée",
+          "detail": "secrets GOOGLE_SERVICE_ACCOUNT_JSON et DRIVE_FOLDER_ID absents : dépôt ignoré",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance (suivi de performance des verdicts)",
+          "etat": "ok",
+          "detail": "73 mesure(s) ; 73 verdict(s) arrivé(s) à échéance",
+          "derniere_donnee_valide": "2026-12-08T07:31:36Z"
         }
       ],
       "degrade": false,
@@ -103,65 +127,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-24T10:01:52Z",
-      "mode": "leger",
-      "recalcul": false,
-      "declencheurs": [],
-      "palier": "Vigilance",
-      "opportunites": 168,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "inities · Crescent Capital BDC, Inc. : 4 dirigeants achètent sur le marché en 30 jours (score 82/100 : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · Webull Corp : 3 dirigeants achètent sur le marché en 30 jours (score 78/100) : société hors de l'univers analysé ou sans note",
-        "inities · Kayne Anderson Energy Infrastructure Fund, Inc. : 3 dirigeants achètent sur le marché en 3 : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · Tronox Holdings plc : 3 dirigeants achètent sur le marché en 30 jours (score 76/100) : société hors de l'univers analysé ou sans note",
-        "inities · PureCycle Technologies, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 76/1 : société hors de l'univers analysé ou sans note",
-        "inities · ARKO Petroleum Corp. : 3 dirigeants achètent sur le marché en 30 jours (score 89/100) : société hors de l'univers analysé ou sans note",
-        "inities · Teamshares Inc : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · BROOKFIELD Corp /ON/ déclare 26,4 % de Brookfield Infrastructure Partners Inc. (13D, inten : société hors de l'univers analysé ou sans note",
-        "inities · ORBIMED ADVISORS LLC déclare 12,2 % de WINDWARD BIO GROUP AG (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · OA3, LLC déclare 10,6 % de Momentus Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · VA Partners I, LLC déclare 7,0 % de Wix.com Ltd. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · PT Danantara Energy International déclare 17,2 % de HighPeak Energy, Inc. (13D, intention  : société hors de l'univers analysé ou sans note",
-        "inities · PT Tunas Harapan Perkasa déclare 14,3 % de HighPeak Energy, Inc. (13D, intention d'influen : société hors de l'univers analysé ou sans note",
-        "inities · SR ONE CAPITAL MANAGEMENT, LLC déclare 8,2 % de WINDWARD BIO GROUP AG (13D, intention d'in : société hors de l'univers analysé ou sans note",
-        "inities · Wall Douglas Scott déclare 16,6 % de House of Doge Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note"
-      ],
-      "exclues": [],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": null,
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 0,
-        "reussites": 0,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": []
-      },
-      "suivi": {
-        "ajoutes": null,
-        "mesures": null,
-        "en_attente": null,
-        "total": 300,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "à jour",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-11-24T11:01:47Z",
       "mode": "leger",
@@ -11904,11 +11869,101 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-08T07:31:36Z",
+      "mode": "complet",
+      "recalcul": true,
+      "declencheurs": [],
+      "palier": "Tension",
+      "opportunites": 162,
+      "changements": [
+        "Corée du Sud : « Renforcer » → « Neutre »",
+        "EQT Corporation : « Renforcer » → « Neutre »",
+        "Thai Oil Public Company Limited : « Renforcer » → « Neutre »"
+      ],
+      "alertes": 4,
+      "alertes_ecartees": [
+        "anticipation · Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : 4 constat(s) favorable(s) sur les achats officiels et les flux : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : commerciaux à un extrême (percentile 98 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Argent : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Platine : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Palladium : commerciaux à un extrême (percentile 94 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Cuivre : commerciaux à un extrême (percentile 90 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole Brent : commerciaux à un extrême (percentile 90 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Gaz naturel américain : commerciaux à un extrême (percentile 98 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Café : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Sucre : commerciaux à un extrême (percentile 9 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Airbnb, Inc. : rachats de 5,2 % de la capitalisation, payés par le cash-flow, actions −3,1 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Arch Capital Group Ltd. : rachats de 12,2 % de la capitalisation, payés par le cash-flow,  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Adobe Inc. : rachats de 10,9 % de la capitalisation, payés par le cash-flow, actions −6,9  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · CarGurus, Inc. : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions − : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chord Energy Corporation : rachats de 6,3 % de la capitalisation, payés par le cash-flow,  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chewy, Inc. : rachats de 11,2 % de la capitalisation, payés par le cash-flow, actions −3,1 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": "gemini",
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 3,
+        "reussites": 1,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": [
+          "gemini-flash-latest : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu (après"
+        ]
+      },
+      "suivi": {
+        "ajoutes": 4,
+        "mesures": 73,
+        "en_attente": 73,
+        "total": 351,
+        "erreur": null
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "à jour",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "à jour",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "à jour",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-07T22:10:33Z",
-  "prochaine_prevue": "2026-12-08T07:15:00Z",
-  "intervalle_min": 565,
+  "derniere_execution": "2026-12-08T07:31:36Z",
+  "prochaine_prevue": "2026-12-08T07:45:00Z",
+  "intervalle_min": 30,
   "planning": {
     "crons": [
       "15 7 * * *",
