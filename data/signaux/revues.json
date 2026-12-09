@@ -1,13 +1,347 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-08T23:03:15Z",
+    "genere_le": "2026-12-09T04:46:02Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|IN|2026-12-09",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "IN",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Inde : score de risque géopolitique 43/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|JP|2026-12-09",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "JP",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Japon : score de risque géopolitique 49/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-10cb24e4a55c|2026-12-09",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-10cb24e4a55c",
+        "date": "2026-12-09",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Frappes aériennes pakistanaises en territoire afghan"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "pays|inversion_flux|MX|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "MX",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
+      },
+      "objection": "Malgré ces entrées, le peso mexicain accuse une baisse de -14,4 % contre le dollar sur trois mois avec une volatilité à 1 mois de 11,1 % [F1], tandis que le taux à 10 ans atteint 9,25 % [F2]. Le palier de risque mondial « Tension » à 78/100 nuance l'attractivité de ces flux [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 11,1 %, −14,4 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
+          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "MX": {
+          "objection": "Objections spécifiques : devise à −14,4 % contre le dollar sur 3 mois (volatilité à 1 mois de 11,1 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|JP|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "JP",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
+      },
+      "objection": "Ces sorties interviennent alors que la dette publique du Japon atteint 199 % du PIB [F1], dans un contexte de tension mondiale évalué à 78/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Japon : dette publique de 199 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "JP": {
+          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-78d13385ed8f|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-78d13385ed8f",
+        "date": "2026-12-08",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Frappes aériennes pakistanaises en territoire afghan"
+      },
+      "objection": "L'ETF INDA affiche une variation limitée de +0,5 % [F1], et le VIX recule de -1,4 pt [F2], montrant un impact régionalisé sans contagion majeure.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF INDA (Inde) : +0,5 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, INDA"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : −1,4 pts depuis la veille du signal (07/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "IN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à +0,5 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|CASY|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "CASY",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Casey's General Stores, Inc. : guidance relevée (08/12/2026)"
+      },
+      "objection": "Cette révision s'accompagne d'un PER supérieur de +48,1 % à la médiane du secteur (34,5 contre 23,3) [F1], dans un palier de risque mondial de 78/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Casey's General Stores, Inc. : PER vs secteur +48,1 % (PER 34,5 ; médiane du secteur 23,3)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|AVAV|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "AVAV",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "AeroVironment, Inc. : guidance relevée (08/12/2026)"
+      },
+      "objection": "Malgré la croissance, la couverture des intérêts de −12,5× [F2] et la dilution forte de 79,0 % [F6] pèsent sur la structure. La hausse des créances de 210,1 % [F7] tempère l'optimisme de la guidance dans un contexte mondial de tension [F8].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "AeroVironment, Inc. : dette nette / EBITDA de EBITDA négatif",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "AeroVironment, Inc. : couverture des intérêts de −12,5×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "AeroVironment, Inc. : momentum 12 mois −63,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "AeroVironment, Inc. : croissance du bénéfice −707,8 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "AeroVironment, Inc. : croissance du CA +140,9 % (tendance sur 3 ans : +54,1 % par an)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F6",
+          "texte": "AeroVironment, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 79,0 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F7",
+          "texte": "AeroVironment, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 210,1 % pour un CA en hausse de 140,9 %",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F8",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F2",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_relevee|ASO|2026-12-08",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "ASO",
+        "date": "2026-12-08",
+        "importance": "moyenne",
+        "titre": "Academy Sports and Outdoors, Inc. : guidance relevée (08/12/2026)"
+      },
+      "objection": "Le M-score de Beneish suspect de −1,61 [F2] indique une manipulation possible des résultats nécessitant la plus grande prudence. Cette incertitude pèse sur la solidité de la guidance dans un contexte mondial de tension [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Academy Sports and Outdoors, Inc. : conversion du bénéfice en cash de 58,8 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Academy Sports and Outdoors, Inc. : alerte « M-score de Beneish suspect » : M-score de −1,61, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|FR|2026-12-08",
       "revu_le": "2026-12-08T10:31:43Z",
@@ -102,25 +436,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|JP|2026-12-08",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 49/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|ID|2026-12-08",
       "revu_le": "2026-12-08T07:06:08Z",
       "signal": {
@@ -130,25 +445,6 @@
         "date": "2026-12-08",
         "importance": "moyenne",
         "titre": "Indonésie : score de risque géopolitique 23/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AE|2026-12-08",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AE",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Émirats arabes unis : score de risque géopolitique 21/100, +11 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -281,96 +577,6 @@
         "F1",
         "F2",
         "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|MX|2026-12-07",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "MX",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
-      },
-      "objection": "Ce retour des flux positifs coïncide avec une devise affichant une volatilité à 1 mois de 11,5 % et une baisse de −14,6 % contre le dollar sur 3 mois [F1], malgré un taux à 10 ans de 9,25 % [F2]. Le palier de risque mondial « Tension » (score de stress 78/100) [F3] pèse sur la robustesse de ce changement de phase.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 11,5 %, −14,6 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
-          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "MX": {
-          "objection": "Objections spécifiques : devise à −14,6 % contre le dollar sur 3 mois (volatilité à 1 mois de 11,5 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|JP|2026-12-07",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "JP",
-        "date": "2026-12-07",
-        "importance": "moyenne",
-        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
-      },
-      "objection": "Le Japon supporte une dette publique de 199 % du PIB [F1], ce qui constitue une vulnérabilité structurelle majeure face à toute variation des flux. Cette tension est accentuée par un palier de risque mondial en tension avec un score de stress de 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Japon : dette publique de 199 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -520,6 +726,41 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
+      "id": "geopolitique|hausse_score|SE|2026-12-06",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SE",
+        "date": "2026-12-06",
+        "importance": "moyenne",
+        "titre": "Suède : score de risque géopolitique 24/100, +13 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse de l'ETF EWD de +1,5 % [F1], l'augmentation rapide du score de risque géopolitique fragilise la stabilité du pays.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWD (Suède) : +1,5 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWD"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SE": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Suède (ETF EWD à +1,5 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "geopolitique|evenement_grave|theme-evt-e5e08d659440|2026-12-06",
       "revu_le": "2026-12-06T23:01:56Z",
       "signal": {
@@ -624,6 +865,25 @@
         "date": "2026-12-05",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Poursuite des frappes et des opérations militaires en cours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2026-12-04",
+      "revu_le": "2026-12-09T04:45:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 32/100, +15 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -1109,408 +1369,6 @@
         "F4"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|CRM|2026-12-02",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "CRM",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Salesforce, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "Cette révision à la hausse intervient alors que le cours de l'action enregistre une baisse de 25,0 % sur 3 mois et de 17,3 % sur 12 mois [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Salesforce, Inc. : cours −25,0 % sur 3 mois, +1,4 % sur 6 mois, −17,3 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|FIVE|2026-12-02",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "FIVE",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Five Below, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "Cette perspective favorable s'accompagne d'une valorisation exigeante, avec un multiple VE/EBITDA supérieur de 58,7 % par rapport au secteur [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Five Below, Inc. : VE/EBITDA vs secteur +58,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|AEO|2026-12-02",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "AEO",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "American Eagle Outfitters, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "Cet optimisme sur les ventes contraste avec une contraction de la croissance du bénéfice s'établissant à -41,7 % [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "American Eagle Outfitters, Inc. : croissance du bénéfice −41,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|DCI|2026-12-02",
-      "revu_le": "2026-12-02T18:31:49Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "DCI",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Donaldson Company, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_relevee|M|2026-12-02",
-      "revu_le": "2026-12-02T18:31:49Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "M",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Macy's, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "Le M-score de Beneish s'établit à −1,61, signalant une manipulation des résultats possible [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Macy's, Inc. : alerte « M-score de Beneish suspect » : M-score de −1,61, au-dessus du seuil de détection : manipulation des résultats possible, à vérifier dans le rapport annuel",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_abaissee|SIG|2026-12-02",
-      "revu_le": "2026-12-02T18:31:49Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_abaissee",
-        "cle": "SIG",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Signet Jewelers Limited : guidance abaissée (02/12/2026)"
-      },
-      "objection": "Malgré une croissance du bénéfice de +927,0 %, le contexte de tension globale (score de stress 75/100) maintient l'exposition [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Signet Jewelers Limited : croissance du bénéfice +927,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|CBRL|2026-12-02",
-      "revu_le": "2026-12-02T18:31:49Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "CBRL",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Cracker Barrel Old Country Store, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "La couverture des intérêts est de −0,1× pour une dette nette sur EBITDA de 5,9×, tandis que le bénéfice recule de −31,7 % [F2, F3, F4]. Le PER dépasse de +200,0 % la médiane du secteur [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Cracker Barrel Old Country Store, Inc. : PER vs secteur +200,0 % (PER 52,7 ; médiane du secteur 17,6)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Cracker Barrel Old Country Store, Inc. : dette nette / EBITDA de 5,9×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Cracker Barrel Old Country Store, Inc. : couverture des intérêts de −0,1×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Cracker Barrel Old Country Store, Inc. : croissance du bénéfice −31,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|CXM|2026-12-02",
-      "revu_le": "2026-12-02T18:31:49Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "CXM",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Sprinklr, Inc. : guidance relevée (02/12/2026)"
-      },
-      "objection": "La croissance du bénéfice affiche une baisse de −81,2 % [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Sprinklr, Inc. : croissance du bénéfice −81,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-7632abfbc2e2|2026-12-02",
-      "revu_le": "2026-12-02T17:31:36Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-7632abfbc2e2",
-        "date": "2026-12-02",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Les Émirats arabes unis se retirent des négociations sur le Soudan"
-      },
-      "objection": "Le retrait des Émirats arabes unis des négociations sur le Soudan n'impacte pas immédiatement la zone, l'ETF UAE affichant une hausse de +0,1 % depuis la veille [F1]. Cette stabilité régionale est confirmée par le recul du VIX de −0,5 pts [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF UAE (Émirats arabes unis) : +0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, UAE"
-        },
-        {
-          "id": "F2",
-          "texte": "VIX : −0,5 pts depuis la veille du signal (01/12/2026)",
-          "source": "Yahoo Finance via yfinance, ^VIX",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "AE": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Émirats arabes unis (ETF UAE à +0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|BKD|2026-12-02",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "BKD",
-        "date": "2026-12-02",
-        "importance": "forte",
-        "titre": "Brookdale Senior Living Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 95/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|BHR|2026-12-02",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "BHR",
-        "date": "2026-12-02",
-        "importance": "forte",
-        "titre": "Braemar Hotels & Resorts Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|SRTA|2026-12-02",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "SRTA",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Strata Critical Medical, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|NRGV|2026-12-02",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "NRGV",
-        "date": "2026-12-02",
-        "importance": "moyenne",
-        "titre": "Energy Vault Holdings, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-3d88f7d52db6|2026-12-02",
-      "revu_le": "2026-12-02T07:31:29Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-3d88f7d52db6",
-        "date": "2026-12-02",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Frappes aériennes de l'armée birmane au Myanmar"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     }
   ]
 }
