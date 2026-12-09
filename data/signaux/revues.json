@@ -1,13 +1,91 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T04:46:02Z",
+    "genere_le": "2026-12-09T07:12:37Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "anticipation|signal_fort|CHRD|2026-12-09",
+      "revu_le": "2026-12-09T07:10:51Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "CHRD",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Malgré les révisions de bénéfices, la croissance du bénéfice s'établit à −94,7 % [F2], tandis que la couverture des intérêts est limitée à 2,4× [F1], le tout dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-09",
+      "revu_le": "2026-12-09T07:10:51Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les réserves d'or officielles comportent un décalage de 1 à 2 mois selon la publication mensuelle du FMI [F1], ce qui intervient dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|IN|2026-12-09",
       "revu_le": "2026-12-09T04:45:47Z",
@@ -453,84 +531,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|CHRD|2026-12-08",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "CHRD",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "Malgré les révisions, la croissance du bénéfice s'établit à −94,7 % [F2], ce qui fragilise la structure financière avec une couverture des intérêts limitée à 2,4× [F1]. Cette situation intervient dans un contexte mondial marqué par un palier de risque de tension et un score de stress de 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-08",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "L'analyse des réserves d'or officielles souffre d'un décalage d'1 à 2 mois dans les publications mensuelles du FMI [F1]. Le palier de risque mondial « Tension » avec un score de stress de 78/100 [F2] appelle à la prudence sur la robustesse de ces flux.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|entrees_inhabituelles|TR|2026-12-07",
