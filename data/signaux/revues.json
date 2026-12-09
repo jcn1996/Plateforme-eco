@@ -1,13 +1,67 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T08:32:03Z",
+    "genere_le": "2026-12-09T09:32:05Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|mesure_officielle|evt-00fefc4ffb2f|2026-12-09",
+      "revu_le": "2026-12-09T09:31:49Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "mesure_officielle",
+        "cle": "evt-00fefc4ffb2f",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Sanctions (source officielle) : Alignement de pays tiers sur les mesures restrictives de l'Union européenne"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|KR|2026-12-09",
+      "revu_le": "2026-12-09T09:31:49Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "KR",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Corée du Sud : score de risque géopolitique 28/100, +10 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score géopolitique, les fondamentaux macroéconomiques restent solides avec des réserves de 6,5 mois et une dette publique limitée à 47 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "anticipation|signal_fort|CHRD|2026-12-09",
       "revu_le": "2026-12-09T07:10:51Z",
@@ -96,25 +150,6 @@
         "date": "2026-12-09",
         "importance": "moyenne",
         "titre": "Inde : score de risque géopolitique 43/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|JP|2026-12-09",
-      "revu_le": "2026-12-09T04:45:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 49/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
