@@ -1,13 +1,32 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T17:31:57Z",
+    "genere_le": "2026-12-09T18:32:18Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-598f6456b45b|2026-12-09",
+      "revu_le": "2026-12-09T18:32:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-598f6456b45b",
+        "date": "2026-12-09",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Évolution du conflit armé entre la Russie et l'Ukraine"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-79cae022ca0a|2026-12-09",
       "revu_le": "2026-12-09T10:31:46Z",
@@ -908,6 +927,41 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AR|2026-12-04",
+      "revu_le": "2026-12-09T18:32:01Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 25/100, +15 pts sur 7 jours"
+      },
+      "objection": "La hausse du score géopolitique ne trouve aucune traduction concrète sur les marchés, l'ETF ARGT affichant une variation nulle de 0,0 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF ARGT (Argentine) : +0,0 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, ARGT"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,0 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|hausse_score|TW|2026-12-04",
