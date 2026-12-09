@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T12:31:44Z",
+    "genere_le": "2026-12-09T13:31:43Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-09T11:31:47Z",
+    "mise_a_jour_precedente": "2026-12-09T12:31:44Z",
     "etat_des_sources": {
       "FRED, CBOE Volatility Index (VIXCLS)": "ok",
       "FRED, ICE BofA US High Yield OAS (BAMLH0A0HYM2)": "ok",
@@ -29,7 +29,7 @@
     "mode": "horaire",
     "mondial": {
       "score": 78,
-      "score_precis": 78.3,
+      "score_precis": 78.0,
       "palier": "Tension",
       "palier_brut": "Tension",
       "palier_precedent": "Vigilance",
@@ -37,10 +37,10 @@
       "changement_le": "2026-12-04",
       "changement_en_attente": null,
       "date_donnees": "2026-12-09",
-      "explication": "Score de stress financier mondial : 78/100 au 09/12/2026 (palier « Tension » depuis le 04/12/2026, précédent : « Vigilance »). Indicateurs qui pèsent le plus : Écart high yield américain à 3,63 pt (percentile 97 sur 3 ans) ; VIX (volatilité implicite du S&P 500) à 22,6 (percentile 79 sur 10 ans) ; Écart investment grade américain à 0,96 pt (percentile 92 sur 3 ans).",
+      "explication": "Score de stress financier mondial : 78/100 au 09/12/2026 (palier « Tension » depuis le 04/12/2026, précédent : « Vigilance »). Indicateurs qui pèsent le plus : Écart high yield américain à 3,63 pt (percentile 97 sur 3 ans) ; Écart investment grade américain à 0,96 pt (percentile 92 sur 3 ans) ; Écart high yield européen à 3,57 pt (percentile 92 sur 3 ans).",
       "faits": [
         "Score de stress financier mondial : 78/100 au 09/12/2026 (palier « Tension » depuis le 04/12/2026, précédent : « Vigilance »).",
-        "Indicateurs qui pèsent le plus : Écart high yield américain à 3,63 pt (percentile 97 sur 3 ans) ; VIX (volatilité implicite du S&P 500) à 22,6 (percentile 79 sur 10 ans) ; Écart investment grade américain à 0,96 pt (percentile 92 sur 3 ans)."
+        "Indicateurs qui pèsent le plus : Écart high yield américain à 3,63 pt (percentile 97 sur 3 ans) ; Écart investment grade américain à 0,96 pt (percentile 92 sur 3 ans) ; Écart high yield européen à 3,57 pt (percentile 92 sur 3 ans)."
       ],
       "interpretations": [
         "Le stress se concentre sur la famille « devises » (percentile moyen 95), alors que la famille « écarts souverains » reste à un niveau bas (percentile moyen 29)."
@@ -64,26 +64,26 @@
           "contribution": 7.4
         },
         {
-          "cle": "vix",
-          "nom": "VIX (volatilité implicite du S&P 500)",
-          "famille": "volatilite",
-          "percentile": 78.6,
-          "contribution": 4.5
-        },
-        {
           "cle": "ig_us",
           "nom": "Écart investment grade américain",
           "famille": "credit",
           "percentile": 91.9,
           "contribution": 4.4
+        },
+        {
+          "cle": "hy_eu",
+          "nom": "Écart high yield européen",
+          "famille": "credit",
+          "percentile": 91.7,
+          "contribution": 4.4
         }
       ],
       "familles": {
-        "volatilité": 72.7,
+        "volatilité": 71.8,
         "crédit": 93.5,
         "indices officiels de stress": 68.3,
         "écarts souverains": 29.2,
-        "devises": 95.2
+        "devises": 94.8
       }
     },
     "paliers": [
@@ -109,15 +109,15 @@
         "poids": 15,
         "unite": "pts",
         "decimales": 1,
-        "valeur": 22.59,
+        "valeur": 22.01,
         "date": "2026-12-09",
-        "percentile": 78.6,
-        "score": 78.6,
+        "percentile": 76.7,
+        "score": 76.7,
         "historique_annees": 10.0,
         "min_historique": 9.14,
         "max_historique": 82.69,
         "mediane_historique": 17.09,
-        "variation_1m": 2.67,
+        "variation_1m": 2.09,
         "tendance": "hausse",
         "source": "Yahoo Finance via yfinance, ^VIX",
         "secours": false,
@@ -129,7 +129,7 @@
           "date": "2026-12-07",
           "valeur_principale": 23.26
         },
-        "texte": "22,6",
+        "texte": "22,0",
         "palier": "Tension"
       },
       {
@@ -370,15 +370,15 @@
         "poids": 5,
         "unite": "%",
         "decimales": 1,
-        "valeur": 5.686,
+        "valeur": 5.593,
         "date": "2026-12-09",
-        "percentile": 95.2,
-        "score": 95.2,
+        "percentile": 94.8,
+        "score": 94.8,
         "historique_annees": 9.7,
         "min_historique": -10.123,
         "max_historique": 9.775,
         "mediane_historique": 0.246,
-        "variation_1m": 3.853,
+        "variation_1m": 3.76,
         "tendance": "hausse",
         "source": "Yahoo Finance via yfinance, DX-Y.NYB",
         "secours": false,
@@ -390,7 +390,7 @@
           "date": "2026-12-04",
           "valeur_principale": 5.789
         },
-        "texte": "+5,7 %",
+        "texte": "+5,6 %",
         "palier": "Crise"
       }
     ],
@@ -609,7 +609,7 @@
       ],
       [
         "2026-12-09",
-        78.3
+        78.0
       ]
     ],
     "correlations": {
@@ -682,15 +682,15 @@
             "source": "Yahoo Finance via yfinance, ETF SPY"
           },
           "devise": {
-            "score": 3.4,
-            "volatilite_1m": 4.48,
-            "variation_3m": 5.69,
-            "variation_1m": 3.02,
+            "score": 3.5,
+            "volatilite_1m": 4.53,
+            "variation_3m": 5.59,
+            "variation_1m": 2.93,
             "libelle": "indice du dollar (DXY)",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": 6.07,
-            "texte": "indice du dollar (DXY) : volatilité à 1 mois de 4,5 %, +5,7 % contre le dollar sur 3 mois",
+            "texte": "indice du dollar (DXY) : volatilité à 1 mois de 4,5 %, +5,6 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, DX-Y.NYB (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -733,7 +733,7 @@
         "nom": "Canada",
         "score": 21,
         "niveau": "faible",
-        "variation_7j": -0.2,
+        "variation_7j": -0.3,
         "composantes": {
           "marche": {
             "score": 19.2,
@@ -745,15 +745,15 @@
             "source": "Yahoo Finance via yfinance, ETF EWC"
           },
           "devise": {
-            "score": 14.1,
-            "volatilite_1m": 4.29,
-            "variation_3m": -2.91,
-            "variation_1m": -0.92,
+            "score": 13.9,
+            "volatilite_1m": 4.32,
+            "variation_3m": -2.8,
+            "variation_1m": -0.81,
             "libelle": "CAD",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -3.21,
-            "texte": "CAD : volatilité à 1 mois de 4,3 %, −2,9 % contre le dollar sur 3 mois",
+            "texte": "CAD : volatilité à 1 mois de 4,3 %, −2,8 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, CAD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -796,7 +796,7 @@
         "nom": "Mexique",
         "score": 42,
         "niveau": "modéré",
-        "variation_7j": -1.0,
+        "variation_7j": -1.1,
         "composantes": {
           "marche": {
             "score": 27.5,
@@ -808,15 +808,15 @@
             "source": "Yahoo Finance via yfinance, ETF EWW"
           },
           "devise": {
-            "score": 55.5,
-            "volatilite_1m": 11.13,
-            "variation_3m": -14.29,
-            "variation_1m": -6.48,
+            "score": 55.4,
+            "volatilite_1m": 11.21,
+            "variation_3m": -14.15,
+            "variation_1m": -6.33,
             "libelle": "MXN",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -14.8,
-            "texte": "MXN : volatilité à 1 mois de 11,1 %, −14,3 % contre le dollar sur 3 mois",
+            "texte": "MXN : volatilité à 1 mois de 11,2 %, −14,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -840,8 +840,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 27.0,
-            "texte": "score de risque géopolitique de 27/100",
+            "score": 26.0,
+            "texte": "score de risque géopolitique de 26/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -853,13 +853,13 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Mexique : score de risque de 42/100 (−1 pt sur 7 jours), porté surtout par la composante souverain (69/100 : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis). Composante la plus basse : géopolitique (27/100 : score de risque géopolitique de 27/100)."
+        "texte": "Mexique : score de risque de 42/100 (−1 pt sur 7 jours), porté surtout par la composante souverain (69/100 : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis). Composante la plus basse : géopolitique (26/100 : score de risque géopolitique de 26/100)."
       },
       "BR": {
         "nom": "Brésil",
         "score": 61,
         "niveau": "élevé",
-        "variation_7j": -0.3,
+        "variation_7j": -0.5,
         "composantes": {
           "marche": {
             "score": 99.2,
@@ -871,15 +871,15 @@
             "source": "Yahoo Finance via yfinance, ETF EWZ"
           },
           "devise": {
-            "score": 64.0,
-            "volatilite_1m": 18.52,
-            "variation_3m": -10.67,
-            "variation_1m": -3.56,
+            "score": 63.2,
+            "volatilite_1m": 18.5,
+            "variation_3m": -10.31,
+            "variation_1m": -3.18,
             "libelle": "BRL",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -11.32,
-            "texte": "BRL : volatilité à 1 mois de 18,5 %, −10,7 % contre le dollar sur 3 mois",
+            "texte": "BRL : volatilité à 1 mois de 18,5 %, −10,3 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, BRL=X (devise suivie par l'agent pays)"
           },
           "macro": {
@@ -927,14 +927,14 @@
           },
           "devise": {
             "score": 46.9,
-            "volatilite_1m": 14.97,
-            "variation_3m": -6.66,
-            "variation_1m": -4.63,
+            "volatilite_1m": 14.98,
+            "variation_3m": -6.62,
+            "variation_1m": -4.59,
             "libelle": "ARS",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.74,
-            "texte": "ARS : volatilité à 1 mois de 15,0 %, −6,7 % contre le dollar sur 3 mois",
+            "texte": "ARS : volatilité à 1 mois de 15,0 %, −6,6 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, ARS=X (devise suivie par l'agent pays)"
           },
           "macro": {
@@ -982,14 +982,14 @@
           },
           "devise": {
             "score": 17.1,
-            "volatilite_1m": 5.03,
-            "variation_3m": -3.51,
-            "variation_1m": -3.02,
+            "volatilite_1m": 5.1,
+            "variation_3m": -3.45,
+            "variation_1m": -2.96,
             "libelle": "GBP",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -4.1,
-            "texte": "GBP : volatilité à 1 mois de 5,0 %, −3,5 % contre le dollar sur 3 mois",
+            "texte": "GBP : volatilité à 1 mois de 5,1 %, −3,5 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, GBPUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1032,7 +1032,7 @@
         "nom": "France",
         "score": 32,
         "niveau": "faible",
-        "variation_7j": 0.6,
+        "variation_7j": 0.7,
         "composantes": {
           "marche": {
             "score": 24.4,
@@ -1045,14 +1045,14 @@
           },
           "devise": {
             "score": 22.9,
-            "volatilite_1m": 4.77,
-            "variation_3m": -6.33,
-            "variation_1m": -3.09,
+            "volatilite_1m": 4.82,
+            "variation_3m": -6.25,
+            "variation_1m": -3.02,
             "libelle": "EUR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.61,
-            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois",
+            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1076,8 +1076,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 41.0,
-            "texte": "score de risque géopolitique de 41/100",
+            "score": 42.0,
+            "texte": "score de risque géopolitique de 42/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1089,7 +1089,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "France : score de risque de 32/100 (+1 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (49/100 : dette publique de 118 % du PIB (2026), solde courant de −0,7 % du PIB, inflation à 3,1 % pour une cible de 2,0 %, réserves de change de 3,4 mois d'importations). Composante la plus basse : devise (23/100 : EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois)."
+        "texte": "France : score de risque de 32/100 (+1 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (49/100 : dette publique de 118 % du PIB (2026), solde courant de −0,7 % du PIB, inflation à 3,1 % pour une cible de 2,0 %, réserves de change de 3,4 mois d'importations). Composante la plus basse : devise (23/100 : EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois)."
       },
       "DE": {
         "nom": "Allemagne",
@@ -1108,14 +1108,14 @@
           },
           "devise": {
             "score": 22.9,
-            "volatilite_1m": 4.77,
-            "variation_3m": -6.33,
-            "variation_1m": -3.09,
+            "volatilite_1m": 4.82,
+            "variation_3m": -6.25,
+            "variation_1m": -3.02,
             "libelle": "EUR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.61,
-            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois",
+            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1170,10 +1170,10 @@
             "source": "Yahoo Finance via yfinance, ETF EWL"
           },
           "devise": {
-            "score": 23.1,
-            "volatilite_1m": 6.29,
-            "variation_3m": -4.88,
-            "variation_1m": -4.14,
+            "score": 23.2,
+            "volatilite_1m": 6.3,
+            "variation_3m": -4.9,
+            "variation_1m": -4.16,
             "libelle": "CHF",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -1276,7 +1276,7 @@
         "nom": "Afrique du Sud",
         "score": 47,
         "niveau": "modéré",
-        "variation_7j": -1.3,
+        "variation_7j": -1.2,
         "composantes": {
           "marche": {
             "score": 66.5,
@@ -1288,15 +1288,15 @@
             "source": "Yahoo Finance via yfinance, ETF EZA"
           },
           "devise": {
-            "score": 38.5,
-            "volatilite_1m": 10.91,
-            "variation_3m": -7.04,
-            "variation_1m": -6.01,
+            "score": 38.2,
+            "volatilite_1m": 10.94,
+            "variation_3m": -6.85,
+            "variation_1m": -5.82,
             "libelle": "ZAR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -8.03,
-            "texte": "ZAR : volatilité à 1 mois de 10,9 %, −7,0 % contre le dollar sur 3 mois",
+            "texte": "ZAR : volatilité à 1 mois de 10,9 %, −6,8 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1320,8 +1320,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 25.0,
-            "texte": "score de risque géopolitique de 25/100",
+            "score": 26.0,
+            "texte": "score de risque géopolitique de 26/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1333,7 +1333,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Afrique du Sud : score de risque de 47/100 (−1 pt sur 7 jours), porté surtout par la composante marché (66/100 : ETF EZA à −22,7 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,0 %). Composante la plus basse : géopolitique (25/100 : score de risque géopolitique de 25/100)."
+        "texte": "Afrique du Sud : score de risque de 47/100 (−1 pt sur 7 jours), porté surtout par la composante marché (66/100 : ETF EZA à −22,7 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,0 %). Composante la plus basse : géopolitique (26/100 : score de risque géopolitique de 26/100)."
       },
       "IN": {
         "nom": "Inde",
@@ -1415,9 +1415,9 @@
           },
           "devise": {
             "score": 3.0,
-            "volatilite_1m": 1.14,
+            "volatilite_1m": 1.15,
             "variation_3m": 0.65,
-            "variation_1m": 0.14,
+            "variation_1m": 0.15,
             "libelle": "CNY",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -1457,7 +1457,7 @@
         "nom": "Corée du Sud",
         "score": 34,
         "niveau": "faible",
-        "variation_7j": 0.3,
+        "variation_7j": 0.4,
         "composantes": {
           "marche": {
             "score": 100.0,
@@ -1469,15 +1469,15 @@
             "source": "Yahoo Finance via yfinance, ETF EWY"
           },
           "devise": {
-            "score": 7.7,
-            "volatilite_1m": 6.36,
-            "variation_3m": 2.05,
-            "variation_1m": 1.72,
+            "score": 7.3,
+            "volatilite_1m": 6.22,
+            "variation_3m": 2.15,
+            "variation_1m": 1.82,
             "libelle": "KRW",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": 1.72,
-            "texte": "KRW : volatilité à 1 mois de 6,4 %, +2,0 % contre le dollar sur 3 mois",
+            "texte": "KRW : volatilité à 1 mois de 6,2 %, +2,1 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, KRW=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1501,8 +1501,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 27.0,
-            "texte": "score de risque géopolitique de 27/100",
+            "score": 28.0,
+            "texte": "score de risque géopolitique de 28/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1533,9 +1533,9 @@
           },
           "devise": {
             "score": 17.9,
-            "volatilite_1m": 4.69,
-            "variation_3m": -4.2,
-            "variation_1m": -2.03,
+            "volatilite_1m": 4.67,
+            "variation_3m": -4.18,
+            "variation_1m": -2.01,
             "libelle": "JPY",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -1583,7 +1583,7 @@
         "nom": "Australie",
         "score": 24,
         "niveau": "faible",
-        "variation_7j": -1.5,
+        "variation_7j": -1.6,
         "composantes": {
           "marche": {
             "score": 19.4,
@@ -1596,14 +1596,14 @@
           },
           "devise": {
             "score": 27.4,
-            "volatilite_1m": 5.06,
-            "variation_3m": -7.98,
-            "variation_1m": -4.86,
+            "volatilite_1m": 5.2,
+            "variation_3m": -7.85,
+            "variation_1m": -4.72,
             "libelle": "AUD",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -8.82,
-            "texte": "AUD : volatilité à 1 mois de 5,1 %, −8,0 % contre le dollar sur 3 mois",
+            "texte": "AUD : volatilité à 1 mois de 5,2 %, −7,8 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, AUDUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1627,8 +1627,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 29.0,
-            "texte": "score de risque géopolitique de 29/100",
+            "score": 28.0,
+            "texte": "score de risque géopolitique de 28/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1646,7 +1646,7 @@
         "nom": "Italie",
         "score": 29,
         "niveau": "faible",
-        "variation_7j": -3.2,
+        "variation_7j": -3.3,
         "composantes": {
           "marche": {
             "score": 35.4,
@@ -1659,14 +1659,14 @@
           },
           "devise": {
             "score": 22.9,
-            "volatilite_1m": 4.77,
-            "variation_3m": -6.33,
-            "variation_1m": -3.09,
+            "volatilite_1m": 4.82,
+            "variation_3m": -6.25,
+            "variation_1m": -3.02,
             "libelle": "EUR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.61,
-            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois",
+            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1690,8 +1690,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 13.0,
-            "texte": "score de risque géopolitique de 13/100",
+            "score": 12.0,
+            "texte": "score de risque géopolitique de 12/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1703,7 +1703,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Italie : score de risque de 29/100 (−3 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (49/100 : dette publique de 138 % du PIB (2026), solde courant de +0,7 % du PIB, inflation à 5,6 % pour une cible de 2,0 %, réserves de change de 5,7 mois d'importations). Composante la plus basse : géopolitique (13/100 : score de risque géopolitique de 13/100)."
+        "texte": "Italie : score de risque de 29/100 (−3 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (49/100 : dette publique de 138 % du PIB (2026), solde courant de +0,7 % du PIB, inflation à 5,6 % pour une cible de 2,0 %, réserves de change de 5,7 mois d'importations). Composante la plus basse : géopolitique (12/100 : score de risque géopolitique de 12/100)."
       },
       "ES": {
         "nom": "Espagne",
@@ -1722,14 +1722,14 @@
           },
           "devise": {
             "score": 22.9,
-            "volatilite_1m": 4.77,
-            "variation_3m": -6.33,
-            "variation_1m": -3.09,
+            "volatilite_1m": 4.82,
+            "variation_3m": -6.25,
+            "variation_1m": -3.02,
             "libelle": "EUR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.61,
-            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois",
+            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1772,7 +1772,7 @@
         "nom": "Pays-Bas",
         "score": 23,
         "niveau": "faible",
-        "variation_7j": -1.8,
+        "variation_7j": -1.9,
         "composantes": {
           "marche": {
             "score": 40.4,
@@ -1785,14 +1785,14 @@
           },
           "devise": {
             "score": 22.9,
-            "volatilite_1m": 4.77,
-            "variation_3m": -6.33,
-            "variation_1m": -3.09,
+            "volatilite_1m": 4.82,
+            "variation_3m": -6.25,
+            "variation_1m": -3.02,
             "libelle": "EUR",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -6.61,
-            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,3 % contre le dollar sur 3 mois",
+            "texte": "EUR : volatilité à 1 mois de 4,8 %, −6,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1816,8 +1816,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 14.0,
-            "texte": "score de risque géopolitique de 14/100",
+            "score": 13.0,
+            "texte": "score de risque géopolitique de 13/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1847,15 +1847,15 @@
             "source": "Yahoo Finance via yfinance, ETF EWD"
           },
           "devise": {
-            "score": 24.9,
-            "volatilite_1m": 5.57,
-            "variation_3m": -6.37,
-            "variation_1m": -5.27,
+            "score": 24.6,
+            "volatilite_1m": 5.6,
+            "variation_3m": -6.26,
+            "variation_1m": -5.16,
             "libelle": "SEK",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -7.27,
-            "texte": "SEK : volatilité à 1 mois de 5,6 %, −6,4 % contre le dollar sur 3 mois",
+            "texte": "SEK : volatilité à 1 mois de 5,6 %, −6,3 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, SEK=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1879,8 +1879,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 15.0,
-            "texte": "score de risque géopolitique de 15/100",
+            "score": 16.0,
+            "texte": "score de risque géopolitique de 16/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1898,7 +1898,7 @@
         "nom": "Pologne",
         "score": 28,
         "niveau": "faible",
-        "variation_7j": -0.9,
+        "variation_7j": -0.8,
         "composantes": {
           "marche": {
             "score": 36.9,
@@ -1910,15 +1910,15 @@
             "source": "Yahoo Finance via yfinance, ETF EPOL"
           },
           "devise": {
-            "score": 33.0,
-            "volatilite_1m": 6.51,
-            "variation_3m": -9.02,
-            "variation_1m": -4.56,
+            "score": 32.5,
+            "volatilite_1m": 6.43,
+            "variation_3m": -8.89,
+            "variation_1m": -4.42,
             "libelle": "PLN",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -9.35,
-            "texte": "PLN : volatilité à 1 mois de 6,5 %, −9,0 % contre le dollar sur 3 mois",
+            "texte": "PLN : volatilité à 1 mois de 6,4 %, −8,9 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, PLN=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -1942,8 +1942,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 8.0,
-            "texte": "score de risque géopolitique de 8/100",
+            "score": 9.0,
+            "texte": "score de risque géopolitique de 9/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -1955,13 +1955,13 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Pologne : score de risque de 28/100 (−1 pt sur 7 jours), porté surtout par la composante marché (37/100 : ETF EPOL à −9,8 % de son plus haut sur 12 mois, volatilité à 3 mois de 25,6 %). Composante la plus basse : géopolitique (8/100 : score de risque géopolitique de 8/100)."
+        "texte": "Pologne : score de risque de 28/100 (−1 pt sur 7 jours), porté surtout par la composante marché (37/100 : ETF EPOL à −9,8 % de son plus haut sur 12 mois, volatilité à 3 mois de 25,6 %). Composante la plus basse : géopolitique (9/100 : score de risque géopolitique de 9/100)."
       },
       "TW": {
         "nom": "Taïwan",
         "score": 41,
         "niveau": "modéré",
-        "variation_7j": 1.9,
+        "variation_7j": 1.8,
         "composantes": {
           "marche": {
             "score": 95.2,
@@ -1973,10 +1973,10 @@
             "source": "Yahoo Finance via yfinance, ETF EWT"
           },
           "devise": {
-            "score": 20.2,
-            "volatilite_1m": 5.68,
-            "variation_3m": -4.21,
-            "variation_1m": -0.72,
+            "score": 20.1,
+            "volatilite_1m": 5.66,
+            "variation_3m": -4.17,
+            "variation_1m": -0.68,
             "libelle": "TWD",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -2016,7 +2016,7 @@
         "nom": "Indonésie",
         "score": 58,
         "niveau": "modéré",
-        "variation_7j": 1.9,
+        "variation_7j": 1.7,
         "composantes": {
           "marche": {
             "score": 97.9,
@@ -2050,8 +2050,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 23.0,
-            "texte": "score de risque géopolitique de 23/100",
+            "score": 22.0,
+            "texte": "score de risque géopolitique de 22/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -2065,7 +2065,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Indonésie : score de risque de 58/100 (+2 pt sur 7 jours), porté surtout par la composante marché (98/100 : ETF EIDO à −43,4 % de son plus haut sur 12 mois, volatilité à 3 mois de 43,6 %). Composante la plus basse : géopolitique (23/100 : score de risque géopolitique de 23/100) ; non disponible : souverain."
+        "texte": "Indonésie : score de risque de 58/100 (+2 pt sur 7 jours), porté surtout par la composante marché (98/100 : ETF EIDO à −43,4 % de son plus haut sur 12 mois, volatilité à 3 mois de 43,6 %). Composante la plus basse : géopolitique (22/100 : score de risque géopolitique de 22/100) ; non disponible : souverain."
       },
       "VN": {
         "nom": "Vietnam",
@@ -2126,7 +2126,7 @@
         "nom": "Singapour",
         "score": 29,
         "niveau": "faible",
-        "variation_7j": 0.8,
+        "variation_7j": 1.0,
         "composantes": {
           "marche": {
             "score": 37.7,
@@ -2138,10 +2138,10 @@
             "source": "Yahoo Finance via yfinance, ETF EWS"
           },
           "devise": {
-            "score": 8.9,
-            "volatilite_1m": 1.99,
-            "variation_3m": -1.94,
-            "variation_1m": -1.1,
+            "score": 8.8,
+            "volatilite_1m": 2.0,
+            "variation_3m": -1.89,
+            "variation_1m": -1.06,
             "libelle": "SGD",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -2160,8 +2160,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 19.0,
-            "texte": "score de risque géopolitique de 19/100",
+            "score": 20.0,
+            "texte": "score de risque géopolitique de 20/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -2193,10 +2193,10 @@
             "source": "Yahoo Finance via yfinance, ETF THD"
           },
           "devise": {
-            "score": 13.8,
+            "score": 13.7,
             "volatilite_1m": 4.93,
-            "variation_3m": -2.15,
-            "variation_1m": -1.45,
+            "variation_3m": -2.1,
+            "variation_1m": -1.39,
             "libelle": "THB",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -2234,9 +2234,9 @@
       },
       "CL": {
         "nom": "Chili",
-        "score": 41,
+        "score": 40,
         "niveau": "modéré",
-        "variation_7j": -0.9,
+        "variation_7j": -1.0,
         "composantes": {
           "marche": {
             "score": 61.8,
@@ -2248,15 +2248,15 @@
             "source": "Yahoo Finance via yfinance, ETF ECH"
           },
           "devise": {
-            "score": 73.7,
-            "volatilite_1m": 27.06,
-            "variation_3m": -8.43,
-            "variation_1m": -5.61,
+            "score": 73.2,
+            "volatilite_1m": 27.1,
+            "variation_3m": -8.23,
+            "variation_1m": -5.4,
             "libelle": "CLP",
             "date": "2026-12-09",
             "verification": "divergent",
             "controle_agent_pays": -10.08,
-            "texte": "CLP : volatilité à 1 mois de 27,1 %, −8,4 % contre le dollar sur 3 mois",
+            "texte": "CLP : volatilité à 1 mois de 27,1 %, −8,2 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, CLP=X (devise suivie par l'agent pays)"
           },
           "souverain": {
@@ -2293,13 +2293,13 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Chili : score de risque de 41/100 (−1 pt sur 7 jours), porté surtout par la composante devise (74/100 : CLP : volatilité à 1 mois de 27,1 %, −8,4 % contre le dollar sur 3 mois). Composante la plus basse : géopolitique (12/100 : score de risque géopolitique de 12/100)."
+        "texte": "Chili : score de risque de 40/100 (−1 pt sur 7 jours), porté surtout par la composante devise (73/100 : CLP : volatilité à 1 mois de 27,1 %, −8,2 % contre le dollar sur 3 mois). Composante la plus basse : géopolitique (12/100 : score de risque géopolitique de 12/100)."
       },
       "CO": {
         "nom": "Colombie",
         "score": 49,
         "niveau": "modéré",
-        "variation_7j": 1.1,
+        "variation_7j": 1.3,
         "composantes": {
           "marche": {
             "score": 51.5,
@@ -2311,15 +2311,15 @@
             "source": "Yahoo Finance via yfinance, ETF COLO"
           },
           "devise": {
-            "score": 80.2,
-            "volatilite_1m": 44.66,
-            "variation_3m": -11.31,
-            "variation_1m": -6.36,
+            "score": 81.2,
+            "volatilite_1m": 44.63,
+            "variation_3m": -11.73,
+            "variation_1m": -6.81,
             "libelle": "COP",
             "date": "2026-12-09",
             "verification": "concordant",
             "controle_agent_pays": -10.75,
-            "texte": "COP : volatilité à 1 mois de 44,7 %, −11,3 % contre le dollar sur 3 mois",
+            "texte": "COP : volatilité à 1 mois de 44,6 %, −11,7 % contre le dollar sur 3 mois",
             "source": "Yahoo Finance via yfinance, COP=X (devise suivie par l'agent pays)"
           },
           "macro": {
@@ -2348,7 +2348,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Colombie : score de risque de 49/100 (+1 pt sur 7 jours), porté surtout par la composante devise (80/100 : COP : volatilité à 1 mois de 44,7 %, −11,3 % contre le dollar sur 3 mois). Composante la plus basse : géopolitique (20/100 : score de risque géopolitique de 20/100) ; non disponible : souverain."
+        "texte": "Colombie : score de risque de 49/100 (+1 pt sur 7 jours), porté surtout par la composante devise (81/100 : COP : volatilité à 1 mois de 44,6 %, −11,7 % contre le dollar sur 3 mois). Composante la plus basse : géopolitique (20/100 : score de risque géopolitique de 20/100) ; non disponible : souverain."
       },
       "AE": {
         "nom": "Émirats arabes unis",
@@ -2422,9 +2422,9 @@
           },
           "devise": {
             "score": 15.6,
-            "volatilite_1m": 1.01,
-            "variation_3m": -4.85,
-            "variation_1m": -1.67,
+            "volatilite_1m": 1.0,
+            "variation_3m": -4.84,
+            "variation_1m": -1.66,
             "libelle": "TRY",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -2464,13 +2464,13 @@
         "nom": "Égypte",
         "score": 41,
         "niveau": "modéré",
-        "variation_7j": -1.8,
+        "variation_7j": -1.6,
         "composantes": {
           "devise": {
-            "score": 42.0,
-            "volatilite_1m": 14.41,
-            "variation_3m": -5.04,
-            "variation_1m": -0.37,
+            "score": 41.8,
+            "volatilite_1m": 14.4,
+            "variation_3m": -5.02,
+            "variation_1m": -0.35,
             "libelle": "EGP",
             "date": "2026-12-09",
             "verification": "concordant",
@@ -2489,8 +2489,8 @@
             "source": "FMI (GGXWDG_NGDP, BCA_NGDPD), inflation : agent pays, Banque mondiale (FI.RES.TOTL.MO)"
           },
           "geopolitique": {
-            "score": 14.0,
-            "texte": "score de risque géopolitique de 14/100",
+            "score": 15.0,
+            "texte": "score de risque géopolitique de 15/100",
             "source": "agent géopolitique (data/geopolitique.json)"
           }
         },
@@ -2505,7 +2505,7 @@
           "macro": 20,
           "geopolitique": 15
         },
-        "texte": "Égypte : score de risque de 41/100 (−2 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (60/100 : dette publique de 84 % du PIB (2026), solde courant de −4,4 % du PIB, inflation à 13,3 % pour une cible de 7,0 %, réserves de change de 4,4 mois d'importations). Composante la plus basse : géopolitique (14/100 : score de risque géopolitique de 14/100) ; non disponibles : marché, souverain."
+        "texte": "Égypte : score de risque de 41/100 (−2 pt sur 7 jours), porté surtout par la composante vulnérabilité macro (60/100 : dette publique de 84 % du PIB (2026), solde courant de −4,4 % du PIB, inflation à 13,3 % pour une cible de 7,0 %, réserves de change de 4,4 mois d'importations). Composante la plus basse : géopolitique (15/100 : score de risque géopolitique de 15/100) ; non disponibles : marché, souverain."
       }
     },
     "objections": [
