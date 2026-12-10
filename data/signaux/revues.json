@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-10T16:31:58Z",
+    "genere_le": "2026-12-10T17:32:31Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -290,6 +290,53 @@
         "F1"
       ],
       "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|US|2026-12-09",
+      "revu_le": "2026-12-10T17:31:53Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "États-Unis : les flux de l'ETF SPY passent des entrées aux sorties"
+      },
+      "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3]. Contexte : palier de risque mondial « Tension » [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3
     },
     {
       "id": "pays|inversion_flux|MX|2026-12-09",
