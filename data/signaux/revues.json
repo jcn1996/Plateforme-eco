@@ -1,13 +1,413 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T23:02:48Z",
+    "genere_le": "2026-12-10T07:46:57Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|N/A|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "N/A",
+        "date": "2026-12-10",
+        "importance": "forte",
+        "titre": "Calamos Aksia Hedged Strategies Fund : 6 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|TRTX|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "TRTX",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "TPG RE Finance Trust, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 72/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|IN|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "IN",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Inde : score de risque géopolitique 42/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|KR|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "KR",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Corée du Sud : score de risque géopolitique 34/100, +17 pts sur 7 jours"
+      },
+      "objection": "La hausse du score géopolitique doit être nuancée par une dette de 47 % du PIB et des réserves de 6,5 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|SE|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SE",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Suède : score de risque géopolitique 20/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CO|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CO",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Colombie : score de risque géopolitique 39/100, +19 pts sur 7 jours"
+      },
+      "objection": "Malgré la tension géopolitique, le pays dispose de réserves de 7,3 mois pour une dette de 60 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CO": {
+          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|TH|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TH",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Thaïlande : score de risque géopolitique 23/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|evenement_grave|evt-118ffb7bb23f|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-118ffb7bb23f",
+        "date": "2026-12-10",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Menace de droits de douane élevés par les États-Unis sur la Corée du Sud"
+      },
+      "objection": "Face à la menace douanière, la structure financière présente des réserves de 6,5 mois et une dette de 47 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|CHRD|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "CHRD",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Malgré les rachats d'actions, la croissance du bénéfice s'établit à −94,7 % pour une couverture des intérêts de 2,4× [F1, F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-10",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les réserves d'or officielles présentent un décalage d'un à deux mois selon la publication mensuelle du FMI [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|MX|2026-12-09",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "MX",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
+      },
+      "objection": "Le Mexique affiche une volatilité à un mois de 11,2 % et une baisse de 14,3 % contre le dollar sur trois mois [F1], ainsi qu'un taux à 10 ans de 9,25 % [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 11,2 %, −14,3 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
+          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "MX": {
+          "objection": "Objections spécifiques : devise à −14,3 % contre le dollar sur 3 mois (volatilité à 1 mois de 11,2 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|JP|2026-12-09",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "JP",
+        "date": "2026-12-09",
+        "importance": "moyenne",
+        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
+      },
+      "objection": "Le Japon supporte une dette publique atteignant 199 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Japon : dette publique de 199 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "JP": {
+          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|evenement_grave|evt-75eedcd584e1|2026-12-09",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-75eedcd584e1",
+        "date": "2026-12-09",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Le commandant américain pour le Pacifique évoque le calendrier chinois pour Taïwan"
+      },
+      "objection": "L'ETF MCHI en Chine enregistre une variation de −0,1 % depuis la veille [F1], tandis que le VIX a reculé de 1,1 pt [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF MCHI (Chine) : −0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, MCHI"
+        },
+        {
+          "id": "F2",
+          "texte": "ETF EWT (Taïwan) : +2,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWT"
+        },
+        {
+          "id": "F3",
+          "texte": "ETF SPY (États-Unis) : +0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, SPY"
+        },
+        {
+          "id": "F4",
+          "texte": "VIX : −1,1 pts depuis la veille du signal (08/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Chine (ETF MCHI à −0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        },
+        "TW": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Taïwan (ETF EWT à +2,1 % depuis la veille du signal) [F2].",
+          "ajustement": "abaisser"
+        },
+        "US": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,1 % depuis la veille du signal) [F3].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "matieres_premieres|changement_verdict|brent|2026-12-09",
       "revu_le": "2026-12-09T23:01:55Z",
@@ -121,228 +521,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|KR|2026-12-09",
-      "revu_le": "2026-12-09T09:31:49Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "KR",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Corée du Sud : score de risque géopolitique 28/100, +10 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score géopolitique, les fondamentaux macroéconomiques restent solides avec des réserves de 6,5 mois et une dette publique limitée à 47 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "KR": {
-          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|CHRD|2026-12-09",
-      "revu_le": "2026-12-09T07:10:51Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "CHRD",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "Malgré les révisions de bénéfices, la croissance du bénéfice s'établit à −94,7 % [F2], tandis que la couverture des intérêts est limitée à 2,4× [F1], le tout dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-09",
-      "revu_le": "2026-12-09T07:10:51Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les réserves d'or officielles comportent un décalage de 1 à 2 mois selon la publication mensuelle du FMI [F1], ce qui intervient dans un palier de risque mondial « Tension » avec un score de stress de 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|IN|2026-12-09",
-      "revu_le": "2026-12-09T04:45:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "IN",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Inde : score de risque géopolitique 43/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|MX|2026-12-08",
-      "revu_le": "2026-12-09T04:45:47Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "MX",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Mexique : les flux de l'ETF EWW passent des sorties aux entrées"
-      },
-      "objection": "Malgré ces entrées, le peso mexicain accuse une baisse de -14,4 % contre le dollar sur trois mois avec une volatilité à 1 mois de 11,1 % [F1], tandis que le taux à 10 ans atteint 9,25 % [F2]. Le palier de risque mondial « Tension » à 78/100 nuance l'attractivité de ces flux [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 11,1 %, −14,4 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
-          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "MX": {
-          "objection": "Objections spécifiques : devise à −14,4 % contre le dollar sur 3 mois (volatilité à 1 mois de 11,1 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|JP|2026-12-08",
-      "revu_le": "2026-12-09T04:45:47Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "JP",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
-      },
-      "objection": "Ces sorties interviennent alors que la dette publique du Japon atteint 199 % du PIB [F1], dans un contexte de tension mondiale évalué à 78/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Japon : dette publique de 199 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 78/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|theme-evt-78d13385ed8f|2026-12-08",
@@ -818,41 +996,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|SE|2026-12-06",
-      "revu_le": "2026-12-09T04:45:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SE",
-        "date": "2026-12-06",
-        "importance": "moyenne",
-        "titre": "Suède : score de risque géopolitique 24/100, +13 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse de l'ETF EWD de +1,5 % [F1], l'augmentation rapide du score de risque géopolitique fragilise la stabilité du pays.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWD (Suède) : +1,5 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWD"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SE": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Suède (ETF EWD à +1,5 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|evenement_grave|theme-evt-e5e08d659440|2026-12-06",
       "revu_le": "2026-12-06T23:01:56Z",
       "signal": {
@@ -965,6 +1108,41 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AR|2026-12-04",
+      "revu_le": "2026-12-10T07:46:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-04",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 25/100, +15 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score géopolitique, l'ETF ARGT n'a progressé que de +0,2 % depuis la veille du signal [F1]. Cette réaction de marché limitée traduit une vulnérabilité contenue face aux tensions actuelles.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF ARGT (Argentine) : +0,2 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, ARGT"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,2 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|inversion_flux|TR|2026-12-04",
@@ -1089,359 +1267,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_relevee|VEEV|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "VEEV",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Veeva Systems Inc. : guidance relevée (03/12/2026)"
-      },
-      "objection": "Malgré la guidance relevée, le PER de 42,7 dépasse la médiane du secteur de 55,3 %, traduisant une valorisation excessive selon [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Veeva Systems Inc. : PER vs secteur +55,3 % (PER 42,7 ; médiane du secteur 27,5)",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|DG|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "DG",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Dollar General Corporation : guidance relevée (03/12/2026)"
-      },
-      "objection": "Cette progression des ventes s'accompagne d'un levier financier élevé, avec une dette nette sur EBITDA atteignant 4,5× [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Dollar General Corporation : dette nette / EBITDA de 4,5×",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|DOCU|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "DOCU",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "DocuSign, Inc. : guidance relevée (03/12/2026)"
-      },
-      "objection": "La croissance du bénéfice s'effondre de −71,1 %, tandis que le PER de 43,5 surpasse la médiane du secteur de 39,6 % [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "DocuSign, Inc. : PER vs secteur +39,6 % (PER 43,5 ; médiane du secteur 31,1)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "DocuSign, Inc. : croissance du bénéfice −71,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|GWRE|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "GWRE",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Guidewire Software, Inc. : guidance relevée (03/12/2026)"
-      },
-      "objection": "Les créances progressent anormalement de 37,7 % pour un chiffre d'affaires en hausse de 22,7 %, complétées par un momentum à 12 mois de −30,0 % et un PER de 89,6 supérieur de 188,0 % à la médiane du secteur [F1, F2, F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Guidewire Software, Inc. : PER vs secteur +188,0 % (PER 89,6 ; médiane du secteur 31,1)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Guidewire Software, Inc. : momentum 12 mois −30,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Guidewire Software, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 37,7 % pour un CA en hausse de 22,7 %",
-          "source": "agent entreprises (fiche)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|NXT.L|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "NXT.L",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "NEXT plc entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré de bons fondamentaux, le ratio VE/EBITDA de NEXT plc présente une surévaluation de +36,0 % par rapport au secteur [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "NEXT plc : VE/EBITDA vs secteur +36,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_abaissee|PVH|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_abaissee",
-        "cle": "PVH",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "PVH Corp. : guidance abaissée (03/12/2026)"
-      },
-      "objection": "La baisse de guidance s'accompagne d'un levier d'endettement élevé avec une dette nette sur EBITDA de 6,9× [F2] et une contraction de la croissance du bénéfice de −95,8 % [F3], couplée à une surévaluation du VE/EBITDA de +32,5 % [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "PVH Corp. : VE/EBITDA vs secteur +32,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "PVH Corp. : dette nette / EBITDA de 6,9×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "PVH Corp. : croissance du bénéfice −95,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|VSXY|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "VSXY",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Victorias Secret & Co. : guidance relevée (03/12/2026)"
-      },
-      "objection": "La révision à la hausse de la guidance intervient alors que l'entreprise supporte une dette nette sur EBITDA de 4,5× [F1] et une couverture des intérêts limitée à 3,9× [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Victorias Secret & Co. : dette nette / EBITDA de 4,5×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Victorias Secret & Co. : couverture des intérêts de 3,9×",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|SAIC|2026-12-03",
-      "revu_le": "2026-12-03T23:02:07Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "SAIC",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Science Applications International Corporation : guidance relevée (03/12/2026)"
-      },
-      "objection": "Malgré l'amélioration des perspectives de revenus, l'entreprise reste exposée à un risque de levier avec une dette nette sur EBITDA de 3,8× [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Science Applications International Corporation : dette nette / EBITDA de 3,8×",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|retournement_courbe|palladium|2026-12-03",
-      "revu_le": "2026-12-03T21:50:55Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "retournement_courbe",
-        "cle": "palladium",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Palladium : la courbe passe de backwardation à contango"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|mesure_officielle|evt-859dec32299b|2026-12-03",
-      "revu_le": "2026-12-03T10:31:45Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "mesure_officielle",
-        "cle": "evt-859dec32299b",
-        "date": "2026-12-03",
-        "importance": "moyenne",
-        "titre": "Commerce et droits de douane (source officielle) : Les États-Unis annoncent de nouveaux droits de douane ciblés"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|IESC|2026-12-03",
-      "revu_le": "2026-12-03T07:31:47Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "IESC",
-        "date": "2026-12-03",
-        "importance": "forte",
-        "titre": "IES Holdings, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
-      },
-      "objection": "Malgré ces achats, le cours affiche une baisse de 32,3 % sur 3 mois et de 43,4 % sur 6 mois [F1], tandis que les créances augmentent de 60,7 % pour un CA en hausse de 32,8 % [F4]. La conversion du bénéfice en cash est limitée à 37,5 % [F2] et l'entreprise fait face à une dilution forte avec une hausse des actions de 6,8 % sur un an [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "IES Holdings, Inc. : cours −32,3 % sur 3 mois, −43,4 % sur 6 mois, −1,7 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "IES Holdings, Inc. : conversion du bénéfice en cash de 37,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "IES Holdings, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 6,8 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "IES Holdings, Inc. : alerte « Hausse anormale des créances » : créances en hausse de 60,7 % pour un CA en hausse de 32,8 %",
-          "source": "agent entreprises (fiche)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     }
   ]
 }
