@@ -1,46 +1,49 @@
 # Agent entreprises — récapitulatif du 10/12/2026
 
-- Sociétés analysées : 3039
-- Comptes vérifiés avec une source officielle : 1750
-- Écarts entre source officielle et Yahoo : 192
-- Sociétés remplissant tous les critères : 79 ; retenues : 11 pépites (300 M$ à 20 Md$, peu suivies) et 16 en « qualité à prix raisonnable » ; au plus 3 par secteur
+- Sociétés analysées : 3037
+- Comptes vérifiés avec une source officielle : 1749
+- Écarts entre source officielle et Yahoo : 191
+- Sociétés remplissant tous les critères : 78 ; retenues : 11 pépites (300 M$ à 20 Md$, peu suivies) et 17 en « qualité à prix raisonnable » ; au plus 3 par secteur
 
 ## Pépites candidates
 
-- [pépite] Consun Pharmaceutical Group Limited (1681.HK, CN) : 80/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 33,7 %, dette nette / ebitda : trésorerie nette.
+- [pépite] Consun Pharmaceutical Group Limited (1681.HK, CN) : 80/100, ajustement de contexte +1.4 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 33,7 %, dette nette / ebitda : trésorerie nette.
 - [pépite] TBC Bank Group PLC (TBCG.L, GB) : 79/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : roe : 22,6 %, coût / revenu : 39,7 %.
-- [pépite] Pan African Resources PLC (PAF.L, GB) : 78/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 47,4 %, f-score de piotroski : 9/9 ; point faible : momentum 12 mois : −6,3 %.
-- [pépite] Enova International, Inc. (ENVA, US) : 79/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : croissance du bénéfice : +47,2 %, roe : 23,1 %.
-- [pépite] Federated Hermes, Inc. (FHI, US) : 77/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : roe : 33,7 %, croissance du bénéfice : +57,1 %.
-- [pépite] Mueller Industries, Inc. (MLI, US) : 76/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, couverture des intérêts : pas de charge d'intérêts ; point faible : momentum 12 mois : −3,6 %.
-- [pépite] Adeia Inc. (ADEA, US) : 75/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 45,0 %, croissance du bénéfice : +71,9 %.
-- [pépite] National HealthCare Corporation (NHC, US) : 74/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 20,1×, dette nette / ebitda : trésorerie nette.
+- [pépite] Pan African Resources PLC (PAF.L, GB) : 78/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 47,4 %, f-score de piotroski : 9/9 ; point faible : momentum 12 mois : −7,9 %.
+- [pépite] Enova International, Inc. (ENVA, US) : 78/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : croissance du bénéfice : +47,2 %, roe : 23,1 %.
+- [pépite] Mueller Industries, Inc. (MLI, US) : 76/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, couverture des intérêts : pas de charge d'intérêts ; point faible : momentum 12 mois : −9,3 %.
+- [pépite] Federated Hermes, Inc. (FHI, US) : 76/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : roe : 33,7 %, croissance du bénéfice : +57,1 %.
+- [pépite] Adeia Inc. (ADEA, US) : 76/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 45,0 %, croissance du bénéfice : +71,9 %.
+- [pépite] National HealthCare Corporation (NHC, US) : 74/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 20,1×, dette nette / ebitda : trésorerie nette.
 - [pépite] Volution Group plc (FAN.L, GB) : 70/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : croissance du bénéfice : +50,6 %, conversion du bénéfice en cash : 158,6 %.
-- [pépite] Simcere Pharmaceutical Group Limited (2096.HK, CN) : 68/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, croissance du bénéfice : +86,2 % ; point faible : momentum 12 mois : −19,1 %.
-- [pépite] EXEO Group, Inc. (1951.T, JP) : 65/100, ajustement de contexte +0.6 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 38,7×, croissance du ca : +17,4 % ; point faible : marge opérationnelle : 6,6 %.
+- [pépite] Simcere Pharmaceutical Group Limited (2096.HK, CN) : 68/100, ajustement de contexte +1.4 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, croissance du bénéfice : +86,2 % ; point faible : momentum 12 mois : −19,1 %.
+- [pépite] EXEO Group, Inc. (1951.T, JP) : 65/100, ajustement de contexte +0.5 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 38,7×, croissance du ca : +17,4 % ; point faible : marge opérationnelle : 6,6 %.
 - [QPR] Apple Inc. (AAPL.BA, AR) : 83/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : f-score de piotroski : 9/9, marge opérationnelle : 33,0 %.
 - [QPR] Emaar Properties PJSC (EMAAR.AE, AE) : 80/100, ajustement de contexte +1.0 — Dossier solide sur les comptes ; points forts : croissance du ca : +39,6 %, marge opérationnelle : 45,5 %.
-- [QPR] Nongfu Spring Co., Ltd. (9633.HK, CN) : 79/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 38,6 %, couverture des intérêts : pas de charge d'intérêts.
-- [QPR] MS&AD Insurance Group Holdings, Inc. (8725.T, JP) : 77/100, ajustement de contexte +0.6 — Dossier solide sur les comptes ; points forts : momentum 12 mois : +57,0 %, per vs secteur : −32,5 %.
-- [QPR] HCL Technologies Limited (HCLTECH.NS, IN) : 76/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, couverture des intérêts : 47,0× ; point faible : croissance du bénéfice : −4,3 %.
-- [QPR] Adobe Inc. (ADBE, US) : 77/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 36,6 %, couverture des intérêts : 33,1× ; point faible : momentum 12 mois : −39,6 %.
+- [QPR] Nongfu Spring Co., Ltd. (9633.HK, CN) : 79/100, ajustement de contexte +1.4 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 38,6 %, couverture des intérêts : pas de charge d'intérêts.
+- [QPR] HCL Technologies Limited (HCLTECH.NS, IN) : 77/100, ajustement de contexte +1.7 — Dossier solide sur les comptes ; points forts : dette nette / ebitda : trésorerie nette, couverture des intérêts : 47,0× ; point faible : croissance du bénéfice : −4,3 %.
+- [QPR] MS&AD Insurance Group Holdings, Inc. (8725.T, JP) : 77/100, ajustement de contexte +0.5 — Dossier solide sur les comptes ; points forts : momentum 12 mois : +57,0 %, per vs secteur : −32,6 %.
 - [QPR] Vodacom Group Limited (VOD.JO, ZA) : 75/100, ajustement de contexte +2.1 — Dossier solide sur les comptes ; points forts : conversion du bénéfice en cash : 158,7 %, marge opérationnelle : 23,8 %.
-- [QPR] Prudential plc (PRU.L, GB) : 75/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : croissance du ca : +69,0 %, croissance du bénéfice : +74,1 % ; point faible : momentum 12 mois : −10,1 %.
-- [QPR] Arch Capital Group Ltd. (ACGL, US) : 75/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : per vs secteur : −35,6 %, croissance du ca : +17,7 %.
-- [QPR] NEXT plc (NXT.L, GB) : 73/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : roic : 38,9 %, f-score de piotroski : 8/9 ; point faible : ve/ebitda vs secteur : +26,2 %.
-- [QPR] Paychex, Inc. (PAYX, US) : 73/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 39,8 %, conversion du bénéfice en cash : 131,9 %.
-- [QPR] Tencent Holdings Limited (0700.HK, CN) : 70/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 33,1 %, dette nette / ebitda : trésorerie nette ; point faible : momentum 12 mois : −41,4 %.
-- [QPR] Midea Group Co., Ltd. (000333.SZ, CN) : 70/100, ajustement de contexte +1.6 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 20,9×, dette nette / ebitda : trésorerie nette.
-- [QPR] Booking Holdings Inc. (BKNG, US) : 70/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 34,5 %, roic : 55,8 % ; point faible : momentum 12 mois : −24,7 %.
-- [QPR] General Dynamics Corporation (GD, US) : 67/100, ajustement de contexte +0.1 — Dossier solide sur les comptes ; points forts : f-score de piotroski : 8/9, couverture des intérêts : 13,3× ; point faible : ve/ebitda vs secteur : +13,7 %.
-- [QPR] Japan Tobacco Inc. (2914.T, JP) : 65/100, ajustement de contexte +0.6 — Dossier solide sur les comptes ; points forts : croissance du bénéfice : +184,6 %, marge opérationnelle : 24,6 %.
+- [QPR] Adobe Inc. (ADBE, US) : 77/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 36,6 %, couverture des intérêts : 33,1× ; point faible : momentum 12 mois : −40,5 %.
+- [QPR] Prudential plc (PRU.L, GB) : 75/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : croissance du ca : +69,0 %, croissance du bénéfice : +74,1 % ; point faible : momentum 12 mois : −11,6 %.
+- [QPR] NEXT plc (NXT.L, GB) : 73/100, ajustement de contexte +2.0 — Dossier solide sur les comptes ; points forts : roic : 38,9 %, f-score de piotroski : 8/9 ; point faible : ve/ebitda vs secteur : +26,7 %.
+- [QPR] Grupo Financiero Banorte, S.A.B. de C.V. (GFNORTEO.MX, MX) : 72/100, ajustement de contexte +2.4 — Dossier solide sur les comptes ; points forts : roe : 23,6 %, croissance du ca : +13,5 %.
+- [QPR] Paychex, Inc. (PAYX, US) : 73/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 39,8 %, conversion du bénéfice en cash : 131,9 %.
+- [QPR] Tencent Holdings Limited (0700.HK, CN) : 70/100, ajustement de contexte +1.4 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 33,1 %, dette nette / ebitda : trésorerie nette ; point faible : momentum 12 mois : −41,4 %.
+- [QPR] Midea Group Co., Ltd. (000333.SZ, CN) : 70/100, ajustement de contexte +1.4 — Dossier solide sur les comptes ; points forts : couverture des intérêts : 20,9×, dette nette / ebitda : trésorerie nette.
+- [QPR] Booking Holdings Inc. (BKNG, US) : 70/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : marge opérationnelle : 34,5 %, roic : 55,8 % ; point faible : momentum 12 mois : −27,7 %.
+- [QPR] General Dynamics Corporation (GD, US) : 67/100, ajustement de contexte +0.0 — Dossier solide sur les comptes ; points forts : f-score de piotroski : 8/9, couverture des intérêts : 13,3× ; point faible : ve/ebitda vs secteur : +17,4 %.
+- [QPR] Japan Tobacco Inc. (2914.T, JP) : 65/100, ajustement de contexte +0.5 — Dossier solide sur les comptes ; points forts : croissance du bénéfice : +184,6 %, marge opérationnelle : 24,6 %.
+- [QPR] EQT Corporation (EQT, US) : 64/100, ajustement de contexte +0.0 — Dossier équilibré ; points forts : marge opérationnelle : 36,1 %, croissance du ca : +60,0 % ; point faible : momentum 12 mois : −10,0 %.
 
 ## Signaux du jour
 
-- [faible] Nan Ya Plastics Corporation : estimations de BPA +10,0 % sur 30 jours
-- [faible] Porsche Automobil Holding SE : estimations de BPA −21,6 % sur 30 jours
-- [faible] Sumitomo Forestry Co., Ltd. : estimations de BPA −11,1 % sur 30 jours
-- [faible] HUTCHMED (China) Limited : estimations de BPA +19,2 % sur 30 jours
+- [moyenne] EQT Corporation entre dans la liste « Qualité à prix raisonnable »
+- [moyenne] Grupo Financiero Banorte, S.A.B. de C.V. entre dans la liste « Qualité à prix raisonnable »
+- [faible] National Fuel Gas Company : estimations de BPA −10,1 % sur 30 jours
+- [faible] Comstock Resources, Inc. : estimations de BPA −11,6 % sur 30 jours
+- [faible] Drax Group plc : estimations de BPA +11,5 % sur 30 jours
+- [faible] Arch Capital Group Ltd. sort des pépites candidates
 
 ## Sources
 
