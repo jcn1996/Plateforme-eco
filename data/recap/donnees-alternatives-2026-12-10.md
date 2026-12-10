@@ -19,15 +19,15 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Indicateurs mondiaux
 
-- Kilomètres parcourus par les poids lourds sur autoroute : +1,2 % sur 12 mois, +0,1 % sur 1 mois, écart à la tendance +0,8 %, percentile 51 de l'historique. (donnée du 28/11/2026)
+- Kilomètres parcourus par les poids lourds sur autoroute : +0,8 % sur 12 mois, −0,7 % sur 1 mois, écart à la tendance +0,8 %, percentile 45 de l'historique. (donnée du 05/12/2026)
 - Exportations (mensuelles) : +84,7 % sur 12 mois, +16,2 % sur 1 mois, écart à la tendance +25,4 %, percentile 100 de l'historique. (donnée du 01/09/2026)
 - Exportations (mensuelles) : +38,7 % sur 12 mois, −14,6 % sur 1 mois, écart à la tendance +8,8 %, percentile 94 de l'historique. Dernière donnée disponible : avril 2026 (253 jours) ; trop ancienne, exclue du score. (donnée du 01/04/2026)
 - Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (374 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (374 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Fret conteneurs (Drewry WCI) : −1,9 % sur 1 mois. (donnée du 03/12/2026)
-- Fret vrac sec (Baltic Dry, approximation) : +45,5 % sur 12 mois, +3,2 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique. (donnée du 09/12/2026)
+- Fret vrac sec (Baltic Dry, approximation) : +45,5 % sur 12 mois, +2,9 % sur 1 mois, écart à la tendance +14,9 %, percentile 62 de l'historique. (donnée du 10/12/2026)
 - Tonnage du transport routier : 0,0 % sur 12 mois, +0,5 % sur 1 mois, écart à la tendance −0,7 %, percentile 33 de l'historique. (donnée du 01/09/2026)
-- Passagers contrôlés dans les aéroports : −0,4 % sur 12 mois, −1,4 % sur 1 mois, écart à la tendance −1,6 %, percentile 23 de l'historique. (donnée du 08/12/2026)
+- Passagers contrôlés dans les aéroports : −0,8 % sur 12 mois, −1,3 % sur 1 mois, écart à la tendance −1,6 %, percentile 17 de l'historique. (donnée du 09/12/2026)
 - Mises en chantier de logements : +2,8 % sur 12 mois, +9,9 % sur 1 mois, écart à la tendance −6,3 %, percentile 55 de l'historique. (donnée du 01/10/2026)
 - Expéditions de ciment : +2,9 % sur 12 mois, −2,0 % sur 1 mois. (donnée du 01/08/2026)
 
