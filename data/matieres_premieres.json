@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-09T22:32:30Z",
+    "genere_le": "2026-12-10T10:24:25Z",
     "source": "agent-matieres-premieres",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-09T06:45:39Z",
+    "mise_a_jour_precedente": "2026-12-09T22:32:30Z",
     "etat_des_sources": {
       "Yahoo Finance via yfinance (contrat le plus proche, 10 ans)": "ok",
       "Yahoo Finance via yfinance (contrats des échéances suivantes)": "ok",
@@ -13,22 +13,22 @@
       "CFTC, Commitments of Traders (API publique Socrata)": "ok",
       "EIA, stocks hebdomadaires (API v2, clé EIA_API_KEY)": "ok",
       "USDA, base PSD (fichiers CSV publics)": "ok",
-      "USDA, rapport WASDE (fichier texte mensuel)": "ok",
+      "USDA, rapport WASDE (fichier texte mensuel)": "erreur : USDA WASDE : rapport introuvable (https://www.usda.gov/oce/commodity/wasde/wasde1026.txt : HTTP 403)",
       "FRED, taux réel américain à 10 ans (DFII10)": "ok",
       "FRED, indice dollar large (DTWEXBGS)": "ok",
       "FRED, prix à la consommation américains (CPIAUCSL)": "ok"
     }
   },
   "donnees": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "horizon": "3 à 12 mois",
     "familles": [
       {
         "cle": "metaux_precieux",
         "nom": "Métaux précieux",
-        "note": 46.4,
+        "note": 46.9,
         "verdict": "Neutre",
-        "texte": "Métaux précieux : note moyenne 46/100 sur 4 matières premières ; la plus favorable : Palladium (51), la moins favorable : Argent (44).",
+        "texte": "Métaux précieux : note moyenne 47/100 sur 4 matières premières ; la plus favorable : Palladium (53), la moins favorable : Argent (43).",
         "matieres": [
           "or",
           "argent",
@@ -46,9 +46,9 @@
       {
         "cle": "metaux_industriels",
         "nom": "Métaux industriels",
-        "note": 39.6,
-        "verdict": "Neutre (biais négatif)",
-        "texte": "Métaux industriels : note moyenne 40/100 sur 3 matières premières ; la plus favorable : Aluminium (46), la moins favorable : Uranium (33).",
+        "note": 41.1,
+        "verdict": "Neutre",
+        "texte": "Métaux industriels : note moyenne 41/100 sur 3 matières premières ; la plus favorable : Aluminium (47), la moins favorable : Uranium (34).",
         "matieres": [
           "cuivre",
           "aluminium",
@@ -65,9 +65,9 @@
       {
         "cle": "energie",
         "nom": "Énergie",
-        "note": 58.0,
+        "note": 58.3,
         "verdict": "Surpondérer",
-        "texte": "Énergie : note moyenne 58/100 sur 4 matières premières ; la plus favorable : Pétrole WTI (61), la moins favorable : Gaz européen (TTF) (54).",
+        "texte": "Énergie : note moyenne 58/100 sur 4 matières premières ; la plus favorable : Pétrole WTI (61), la moins favorable : Gaz européen (TTF) (56).",
         "matieres": [
           "wti",
           "brent",
@@ -85,9 +85,9 @@
       {
         "cle": "agricoles",
         "nom": "Agricoles",
-        "note": 50.3,
+        "note": 50.1,
         "verdict": "Neutre",
-        "texte": "Agricoles : note moyenne 50/100 sur 7 matières premières ; la plus favorable : Café (56), la moins favorable : Sucre (44).",
+        "texte": "Agricoles : note moyenne 50/100 sur 7 matières premières ; la plus favorable : Café (55), la moins favorable : Sucre (44).",
         "matieres": [
           "ble",
           "mais",
@@ -115,10 +115,10 @@
         "unite": "$/once",
         "indirect": false,
         "mention": null,
-        "cours": 3858.8,
-        "date_cours": "2026-12-09",
-        "variation_1m": -6.21,
-        "variation_12m": -8.91,
+        "cours": 3793.8,
+        "date_cours": "2026-12-10",
+        "variation_1m": -5.87,
+        "variation_12m": -10.2,
         "serie": [
           [
             "2025-12-05",
@@ -333,11 +333,11 @@
             3783.3
           ],
           [
-            "2026-12-09",
-            3858.8
+            "2026-12-10",
+            3793.8
           ]
         ],
-        "note": 44.5,
+        "note": 44.0,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -348,74 +348,75 @@
         ],
         "signaux_defavorables": [
           "Tendance et momentum",
+          "Structure de la courbe",
           "Moteurs macro"
         ],
         "sous_notes": {
           "tendance": {
-            "note": 32,
-            "texte": "Cours −13,5 % sur 3 mois, −8,9 % sur 12 mois, en dessous de sa moyenne 200 jours (4 363,57)",
+            "note": 31,
+            "texte": "Cours −13,9 % sur 3 mois, −10,2 % sur 12 mois, en dessous de sa moyenne 200 jours (4 356,12)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -6.21,
-            "variation_3m": -13.49,
-            "variation_12m": -8.91,
-            "mm200": 4363.5685
+            "date": "2026-12-10",
+            "variation_1m": -5.87,
+            "variation_3m": -13.92,
+            "variation_12m": -10.2,
+            "mm200": 4356.1215
           },
           "courbe": {
-            "note": 41,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,5 % par an entre 2027-02 et 2028-02",
+            "note": 37,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,2 % par an entre 2027-02 et 2028-02",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -3.5,
+            "roulement_pct_an": -5.24,
             "points": [
               {
                 "echeance": "2027-02",
                 "symbole": "GCG27.CMX",
-                "prix": 3858.8,
-                "date": "2026-12-09"
+                "prix": 3793.8,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "GCJ27.CMX",
-                "prix": 3890.7,
-                "date": "2026-12-09"
+                "prix": 3814.2,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "GCM27.CMX",
-                "prix": 3933.3999,
-                "date": "2026-12-09"
+                "prix": 3849.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "GCQ27.CMX",
-                "prix": 3956.3999,
-                "date": "2026-12-09"
+                "prix": 3885.6001,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-10",
                 "symbole": "GCV27.CMX",
-                "prix": 3916.6001,
-                "date": "2026-12-09"
+                "prix": 3919.7,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "GCZ27.CMX",
-                "prix": 3970.2,
+                "prix": 3970.3,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-02",
                 "symbole": "GCG28.CMX",
-                "prix": 3998.7,
-                "date": "2026-12-08"
+                "prix": 4003.5,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-04",
                 "symbole": "GCJ28.CMX",
-                "prix": 4030.8999,
-                "date": "2026-12-08"
+                "prix": 4035.7,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -867,10 +868,10 @@
             "variation_dollar_3m": 5.52
           },
           "geopolitique": {
-            "note": 70,
-            "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine ») ; palier de risque mondial « Tension » (rôle de valeur refuge)",
+            "note": 65,
+            "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine ») ; palier de risque mondial « Vigilance » (rôle de valeur refuge)",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -879,7 +880,7 @@
                   "RU"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -891,7 +892,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "US"
@@ -969,11 +970,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 42,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 1 131,90, plus haut 5 318,40 en valeur nominale)",
+            "note": 43,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 62 de sa plage sur 10 ans (plus bas 1 131,90, plus haut 5 318,40 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 62.7,
+            "date": "2026-12-10",
+            "percentile": 61.9,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1131.9,
@@ -982,17 +983,17 @@
         },
         "arguments_pour": [
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de +92 294 contrats (+26,4 % de l’intérêt ouvert), percentile 10 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
-          "Contexte géopolitique (70/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine ») ; palier de risque mondial « Tension » (rôle de valeur refuge).",
+          "Contexte géopolitique (65/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine ») ; palier de risque mondial « Vigilance » (rôle de valeur refuge).",
           "Flux des ETF (50/100) : Flux nets sur 1 mois des ETF GLD, IAU : +0 M$ (+0,00 % de l'encours)."
         ],
         "arguments_contre": [
           "Moteurs macro (20/100) : Taux réel américain à 10 ans à 2,88 % (+0,45 pt sur 3 mois) ; dollar +5,5 % sur 3 mois.",
-          "Tendance et momentum (32/100) : Cours −13,5 % sur 3 mois, −8,9 % sur 12 mois, en dessous de sa moyenne 200 jours (4 363,57).",
-          "Structure de la courbe (41/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,5 % par an entre 2027-02 et 2028-02."
+          "Tendance et momentum (31/100) : Cours −13,9 % sur 3 mois, −10,2 % sur 12 mois, en dessous de sa moyenne 200 jours (4 356,12).",
+          "Structure de la courbe (37/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,2 % par an entre 2027-02 et 2028-02."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une remontée des taux réels américains ou un dollar plus fort.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (4 460,70 $/once) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (4 424,90 $/once) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (3 515,40 $/once) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
@@ -1192,12 +1193,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -1212,7 +1213,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -1222,11 +1223,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 44.4,
+          "note": 44.5,
           "verdict": "Neutre"
         }
       },
@@ -1238,10 +1239,10 @@
         "unite": "$/once",
         "indirect": false,
         "mention": null,
-        "cours": 47.155,
-        "date_cours": "2026-12-09",
-        "variation_1m": -10.29,
-        "variation_12m": -21.63,
+        "cours": 45.415,
+        "date_cours": "2026-12-10",
+        "variation_1m": -11.13,
+        "variation_12m": -24.78,
         "serie": [
           [
             "2025-12-05",
@@ -1456,11 +1457,11 @@
             45.683
           ],
           [
-            "2026-12-09",
-            47.155
+            "2026-12-10",
+            45.415
           ]
         ],
-        "note": 43.6,
+        "note": 43.0,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -1470,74 +1471,75 @@
         ],
         "signaux_defavorables": [
           "Tendance et momentum",
+          "Structure de la courbe",
           "Moteurs macro"
         ],
         "sous_notes": {
           "tendance": {
             "note": 14,
-            "texte": "Cours −30,6 % sur 3 mois, −21,6 % sur 12 mois, en dessous de sa moyenne 200 jours (65,33)",
+            "texte": "Cours −29,4 % sur 3 mois, −24,8 % sur 12 mois, en dessous de sa moyenne 200 jours (65,10)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -10.29,
-            "variation_3m": -30.6,
-            "variation_12m": -21.63,
-            "mm200": 65.3321
+            "date": "2026-12-10",
+            "variation_1m": -11.13,
+            "variation_3m": -29.35,
+            "variation_12m": -24.78,
+            "mm200": 65.096
           },
           "courbe": {
-            "note": 41,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,6 % par an entre 2027-03 et 2028-03",
+            "note": 35,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,9 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -3.57,
+            "roulement_pct_an": -5.93,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "SIH27.CMX",
-                "prix": 47.155,
-                "date": "2026-12-09"
+                "prix": 45.415,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "SIK27.CMX",
-                "prix": 47.325,
-                "date": "2026-12-09"
+                "prix": 45.825,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "SIN27.CMX",
-                "prix": 47.985,
-                "date": "2026-12-09"
+                "prix": 46.51,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "SIU27.CMX",
-                "prix": 48.38,
-                "date": "2026-12-09"
+                "prix": 46.35,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "SIZ27.CMX",
-                "prix": 48.02,
-                "date": "2026-12-09"
+                "prix": 46.88,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "SIH28.CMX",
-                "prix": 48.9,
+                "prix": 48.276,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "SIK28.CMX",
-                "prix": 48.124,
-                "date": "2026-12-08"
+                "prix": 48.684,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "SIN28.CMX",
-                "prix": 48.531,
-                "date": "2026-12-08"
+                "prix": 49.095,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -1989,55 +1991,55 @@
             "variation_dollar_3m": 5.52
           },
           "geopolitique": {
-            "note": 58,
-            "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours ; palier de risque mondial « Tension » (rôle de valeur refuge)",
+            "note": 53,
+            "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours ; palier de risque mondial « Vigilance » (rôle de valeur refuge)",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": []
           },
           "flux": {
             "note": null,
-            "texte": "Flux des ETF (SLV) en cours de constitution (28 jours d'historique sur 30)",
+            "texte": "Flux des ETF (SLV) en cours de constitution (29 jours d'historique sur 30)",
             "source": "Yahoo Finance (parts en circulation × valeur liquidative)",
             "date": null,
             "etf": {
               "SLV": {
                 "nom": "iShares Silver Trust",
-                "encours": 14002283378.867199,
-                "date": "2026-12-08",
+                "encours": 14071406513.62816,
+                "date": "2026-12-09",
                 "periodes": {
                   "1m": {
                     "jours": 30,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   },
                   "3m": {
                     "jours": 91,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   }
                 },
-                "releves": 9
+                "releves": 10
               }
             },
             "statut": "en cours de constitution"
           },
           "niveau": {
-            "note": 42,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 12,35, plus haut 115,08 en valeur nominale)",
+            "note": 43,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 62 de sa plage sur 10 ans (plus bas 12,35, plus haut 115,08 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 62.7,
+            "date": "2026-12-10",
+            "percentile": 62.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 12.349,
@@ -2046,17 +2048,17 @@
         },
         "arguments_pour": [
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −1 137 contrats (−1,1 % de l’intérêt ouvert), percentile 3 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
-          "Contexte géopolitique (58/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours ; palier de risque mondial « Tension » (rôle de valeur refuge).",
-          "Niveau historique (42/100) : Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 12,35, plus haut 115,08 en valeur nominale)."
+          "Contexte géopolitique (53/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours ; palier de risque mondial « Vigilance » (rôle de valeur refuge).",
+          "Niveau historique (43/100) : Cours corrigé de l’inflation américaine au percentile 62 de sa plage sur 10 ans (plus bas 12,35, plus haut 115,08 en valeur nominale)."
         ],
         "arguments_contre": [
-          "Tendance et momentum (14/100) : Cours −30,6 % sur 3 mois, −21,6 % sur 12 mois, en dessous de sa moyenne 200 jours (65,33).",
+          "Tendance et momentum (14/100) : Cours −29,4 % sur 3 mois, −24,8 % sur 12 mois, en dessous de sa moyenne 200 jours (65,10).",
           "Moteurs macro (29/100) : Taux réel américain à 10 ans à 2,88 % (+0,45 pt sur 3 mois) ; dollar +5,5 % sur 3 mois ; indicateur avancé de l'OCDE (G20) à 100,0.",
-          "Structure de la courbe (41/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,6 % par an entre 2027-03 et 2028-03."
+          "Structure de la courbe (35/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,9 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : un ralentissement industriel (la moitié de la demande est industrielle) ou une remontée des taux réels.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (67,94 $/once) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (66,56 $/once) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (40,05 $/once) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
@@ -2074,7 +2076,7 @@
             "ticker": "WPM.TO",
             "nom": "Wheaton Precious Metals Corp.",
             "pays": "CA",
-            "note": 66,
+            "note": 65,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/WPM.TO.json",
             "deja_detenue": false
@@ -2083,7 +2085,7 @@
             "ticker": "PE&OLES.MX",
             "nom": "Industrias Peñoles, S.A.B. de C.V.",
             "pays": "MX",
-            "note": 75,
+            "note": 76,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/PE_OLES.MX.json",
             "deja_detenue": false
@@ -2193,12 +2195,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -2213,7 +2215,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -2223,11 +2225,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 43.7,
+          "note": 43.6,
           "verdict": "Neutre"
         }
       },
@@ -2239,9 +2241,9 @@
         "unite": "$/once",
         "indirect": false,
         "mention": null,
-        "cours": 1377.3,
-        "date_cours": "2026-12-09",
-        "variation_1m": -11.78,
+        "cours": 1333.9,
+        "date_cours": "2026-12-10",
+        "variation_1m": -13.32,
         "variation_12m": -18.75,
         "serie": [
           [
@@ -2457,11 +2459,11 @@
             1351.1
           ],
           [
-            "2026-12-09",
-            1377.3
+            "2026-12-10",
+            1333.9
           ]
         ],
-        "note": 46.1,
+        "note": 47.7,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -2472,74 +2474,75 @@
         ],
         "signaux_defavorables": [
           "Tendance et momentum",
+          "Structure de la courbe",
           "Moteurs macro"
         ],
         "sous_notes": {
           "tendance": {
-            "note": 17,
-            "texte": "Cours −28,1 % sur 3 mois, −18,7 % sur 12 mois, en dessous de sa moyenne 200 jours (1 771,85)",
+            "note": 19,
+            "texte": "Cours −25,8 % sur 3 mois, −18,8 % sur 12 mois, en dessous de sa moyenne 200 jours (1 766,78)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -11.78,
-            "variation_3m": -28.06,
+            "date": "2026-12-10",
+            "variation_1m": -13.32,
+            "variation_3m": -25.77,
             "variation_12m": -18.75,
-            "mm200": 1771.851
+            "mm200": 1766.784
           },
           "courbe": {
-            "note": 50,
-            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +0,0 % par an entre 2027-01 et 2028-01",
+            "note": 37,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,1 % par an entre 2027-01 et 2028-01",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
-            "structure": "plate",
-            "roulement_pct_an": -0.04,
+            "date": "2026-12-10",
+            "structure": "contango",
+            "roulement_pct_an": -5.14,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "PLF27.NYM",
-                "prix": 1377.3,
-                "date": "2026-12-09"
+                "prix": 1333.9,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "PLJ27.NYM",
-                "prix": 1393.9,
-                "date": "2026-12-09"
+                "prix": 1349.4,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "PLN27.NYM",
-                "prix": 1412.3,
-                "date": "2026-12-09"
+                "prix": 1367.4,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-10",
                 "symbole": "PLV27.NYM",
-                "prix": 1369.0,
+                "prix": 1397.0,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-01",
                 "symbole": "PLF28.NYM",
-                "prix": 1377.8,
-                "date": "2026-12-08"
+                "prix": 1406.2,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-04",
                 "symbole": "PLJ28.NYM",
-                "prix": 1386.0,
-                "date": "2026-12-08"
+                "prix": 1414.5,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "PLN28.NYM",
-                "prix": 1394.8,
-                "date": "2026-12-08"
+                "prix": 1423.4,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-10",
                 "symbole": "PLV28.NYM",
-                "prix": 1403.5,
-                "date": "2026-12-08"
+                "prix": 1432.2,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -2983,9 +2986,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -2994,7 +2997,7 @@
             "note": 62,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -3003,7 +3006,7 @@
                   "RU"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -3015,7 +3018,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "US"
@@ -3027,11 +3030,11 @@
           },
           "flux": null,
           "niveau": {
-            "note": 46,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 57 de sa plage sur 10 ans (plus bas 621,60, plus haut 2 852,40 en valeur nominale)",
+            "note": 48,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 621,60, plus haut 2 852,40 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 56.9,
+            "date": "2026-12-10",
+            "percentile": 53.1,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 621.6,
@@ -3041,16 +3044,16 @@
         "arguments_pour": [
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −6 011 contrats (−5,5 % de l’intérêt ouvert), percentile 6 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
           "Contexte géopolitique (62/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »).",
-          "Structure de la courbe (50/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +0,0 % par an entre 2027-01 et 2028-01."
+          "Niveau historique (48/100) : Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 621,60, plus haut 2 852,40 en valeur nominale)."
         ],
         "arguments_contre": [
-          "Tendance et momentum (17/100) : Cours −28,1 % sur 3 mois, −18,7 % sur 12 mois, en dessous de sa moyenne 200 jours (1 771,85).",
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Niveau historique (46/100) : Cours corrigé de l’inflation américaine au percentile 57 de sa plage sur 10 ans (plus bas 621,60, plus haut 2 852,40 en valeur nominale)."
+          "Tendance et momentum (19/100) : Cours −25,8 % sur 3 mois, −18,8 % sur 12 mois, en dessous de sa moyenne 200 jours (1 766,78).",
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Structure de la courbe (37/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,1 % par an entre 2027-01 et 2028-01."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une demande automobile plus faible (pots catalytiques) ou un retour d'offre sud-africaine.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (1 914,40 $/once) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (1 822,60 $/once) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (1 241,40 $/once) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
@@ -3121,12 +3124,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -3135,22 +3138,22 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 47.0,
+          "note": 46.1,
           "verdict": "Neutre"
         }
       },
@@ -3162,10 +3165,10 @@
         "unite": "$/once",
         "indirect": false,
         "mention": null,
-        "cours": 944.5,
-        "date_cours": "2026-12-09",
-        "variation_1m": -7.3,
-        "variation_12m": -37.51,
+        "cours": 921.0,
+        "date_cours": "2026-12-10",
+        "variation_1m": -9.56,
+        "variation_12m": -36.84,
         "serie": [
           [
             "2025-12-05",
@@ -3380,11 +3383,11 @@
             956.3
           ],
           [
-            "2026-12-09",
-            944.5
+            "2026-12-10",
+            921.0
           ]
         ],
-        "note": 51.3,
+        "note": 52.7,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -3396,68 +3399,69 @@
         ],
         "signaux_defavorables": [
           "Tendance et momentum",
+          "Structure de la courbe",
           "Moteurs macro"
         ],
         "sous_notes": {
           "tendance": {
-            "note": 9,
-            "texte": "Cours −30,9 % sur 3 mois, −37,5 % sur 12 mois, en dessous de sa moyenne 200 jours (1 298,58)",
+            "note": 11,
+            "texte": "Cours −28,1 % sur 3 mois, −36,8 % sur 12 mois, en dessous de sa moyenne 200 jours (1 293,91)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -7.3,
-            "variation_3m": -30.92,
-            "variation_12m": -37.51,
-            "mm200": 1298.582
+            "date": "2026-12-10",
+            "variation_1m": -9.56,
+            "variation_3m": -28.12,
+            "variation_12m": -36.84,
+            "mm200": 1293.9115
           },
           "courbe": {
-            "note": 42,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,3 % par an entre 2027-03 et 2028-03",
+            "note": 36,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,6 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -3.31,
+            "roulement_pct_an": -5.64,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "PAH27.NYM",
-                "prix": 944.5,
-                "date": "2026-12-09"
+                "prix": 921.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "PAM27.NYM",
-                "prix": 958.0,
-                "date": "2026-12-09"
+                "prix": 946.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "PAU27.NYM",
-                "prix": 951.5,
+                "prix": 950.2,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "PAZ27.NYM",
-                "prix": 962.4,
-                "date": "2026-12-08"
+                "prix": 961.7,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "PAH28.NYM",
-                "prix": 976.8,
-                "date": "2026-12-08"
+                "prix": 976.1,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-06",
                 "symbole": "PAM28.NYM",
-                "prix": 992.7,
-                "date": "2026-12-08"
+                "prix": 992.0,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2028-12",
                 "symbole": "PAZ28.NYM",
-                "prix": 1116.5,
-                "date": "2026-12-08"
+                "prix": 1115.8,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -3901,9 +3905,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -3912,7 +3916,7 @@
             "note": 62,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -3921,7 +3925,7 @@
                   "RU"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -3933,7 +3937,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "US"
@@ -3946,10 +3950,10 @@
           "flux": null,
           "niveau": {
             "note": 79,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 2 de sa plage sur 10 ans (plus bas 655,35, plus haut 2 979,90 en valeur nominale)",
+            "texte": "Cours corrigé de l’inflation américaine au percentile 1 de sa plage sur 10 ans (plus bas 655,35, plus haut 2 979,90 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 2.1,
+            "date": "2026-12-10",
+            "percentile": 1.3,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 655.35,
@@ -3957,18 +3961,18 @@
           }
         },
         "arguments_pour": [
-          "Niveau historique (79/100) : Cours corrigé de l’inflation américaine au percentile 2 de sa plage sur 10 ans (plus bas 655,35, plus haut 2 979,90 en valeur nominale).",
+          "Niveau historique (79/100) : Cours corrigé de l’inflation américaine au percentile 1 de sa plage sur 10 ans (plus bas 655,35, plus haut 2 979,90 en valeur nominale).",
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −17 458 contrats (−61,0 % de l’intérêt ouvert), percentile 1 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
           "Contexte géopolitique (62/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)."
         ],
         "arguments_contre": [
-          "Tendance et momentum (9/100) : Cours −30,9 % sur 3 mois, −37,5 % sur 12 mois, en dessous de sa moyenne 200 jours (1 298,58).",
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Structure de la courbe (42/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,3 % par an entre 2027-03 et 2028-03."
+          "Tendance et momentum (11/100) : Cours −28,1 % sur 3 mois, −36,8 % sur 12 mois, en dessous de sa moyenne 200 jours (1 293,91).",
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Structure de la courbe (36/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,6 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : la baisse de la demande liée aux véhicules électriques ou une levée de sanctions sur l'offre russe.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (1 367,30 $/once) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (1 310,90 $/once) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (831,10 $/once) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
@@ -4039,12 +4043,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -4053,22 +4057,22 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 52.2,
+          "note": 51.3,
           "verdict": "Neutre"
         }
       },
@@ -4080,10 +4084,10 @@
         "unite": "$/livre",
         "indirect": false,
         "mention": null,
-        "cours": 5.6905,
-        "date_cours": "2026-12-09",
-        "variation_1m": -10.08,
-        "variation_12m": 8.59,
+        "cours": 5.625,
+        "date_cours": "2026-12-10",
+        "variation_1m": -9.56,
+        "variation_12m": 6.62,
         "serie": [
           [
             "2025-12-05",
@@ -4298,11 +4302,11 @@
             5.578
           ],
           [
-            "2026-12-09",
-            5.6905
+            "2026-12-10",
+            5.625
           ]
         ],
-        "note": 40.8,
+        "note": 42.2,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -4316,70 +4320,70 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 34,
-            "texte": "Cours −16,4 % sur 3 mois, +8,6 % sur 12 mois, en dessous de sa moyenne 200 jours (6,21)",
+            "note": 37,
+            "texte": "Cours −13,0 % sur 3 mois, +6,6 % sur 12 mois, en dessous de sa moyenne 200 jours (6,20)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -10.08,
-            "variation_3m": -16.36,
-            "variation_12m": 8.59,
-            "mm200": 6.2055
+            "date": "2026-12-10",
+            "variation_1m": -9.56,
+            "variation_3m": -13.02,
+            "variation_12m": 6.62,
+            "mm200": 6.2032
           },
           "courbe": {
-            "note": 39,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,6 % par an entre 2027-03 et 2028-03",
+            "note": 38,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,9 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -4.55,
+            "roulement_pct_an": -4.89,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "HGH27.CMX",
-                "prix": 5.6905,
-                "date": "2026-12-09"
+                "prix": 5.625,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "HGK27.CMX",
-                "prix": 5.74,
-                "date": "2026-12-09"
+                "prix": 5.6565,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "HGN27.CMX",
-                "prix": 5.7915,
-                "date": "2026-12-09"
+                "prix": 5.7065,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "HGU27.CMX",
-                "prix": 5.8485,
-                "date": "2026-12-09"
+                "prix": 5.7545,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "HGZ27.CMX",
-                "prix": 5.935,
-                "date": "2026-12-09"
+                "prix": 5.838,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "HGH28.CMX",
-                "prix": 5.962,
-                "date": "2026-12-09"
+                "prix": 5.914,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "HGK28.CMX",
-                "prix": 6.0605,
-                "date": "2026-12-09"
+                "prix": 6.002,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "HGN28.CMX",
-                "prix": 6.0395,
-                "date": "2026-12-08"
+                "prix": 6.12,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -4823,9 +4827,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -4834,7 +4838,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -4843,17 +4847,17 @@
                   "CN"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
           "flux": null,
           "niveau": {
-            "note": 38,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 71 de sa plage sur 10 ans (plus bas 2,19, plus haut 6,80 en valeur nominale)",
+            "note": 39,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 69 de sa plage sur 10 ans (plus bas 2,19, plus haut 6,80 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 70.8,
+            "date": "2026-12-10",
+            "percentile": 68.9,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 2.1905,
@@ -4863,28 +4867,28 @@
         "arguments_pour": [
           "Positionnement des investisseurs (55/100) : Position nette des gérants (managed money) de +18 341 contrats (+6,4 % de l’intérêt ouvert), percentile 27 sur 3 ans : position dans sa plage habituelle.",
           "Contexte géopolitique (53/100) : 1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »).",
-          "Structure de la courbe (39/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,6 % par an entre 2027-03 et 2028-03."
+          "Niveau historique (39/100) : Cours corrigé de l’inflation américaine au percentile 69 de sa plage sur 10 ans (plus bas 2,19, plus haut 6,80 en valeur nominale)."
         ],
         "arguments_contre": [
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Tendance et momentum (34/100) : Cours −16,4 % sur 3 mois, +8,6 % sur 12 mois, en dessous de sa moyenne 200 jours (6,21).",
-          "Niveau historique (38/100) : Cours corrigé de l’inflation américaine au percentile 71 de sa plage sur 10 ans (plus bas 2,19, plus haut 6,80 en valeur nominale)."
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Tendance et momentum (37/100) : Cours −13,0 % sur 3 mois, +6,6 % sur 12 mois, en dessous de sa moyenne 200 jours (6,20).",
+          "Structure de la courbe (38/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,9 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : un ralentissement chinois (environ la moitié de la demande mondiale).",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (6,80 $/livre) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (6,76 $/livre) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (5,33 $/livre) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. United States Copper Index Fund (CPER) : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 4,5 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 4,9 % par an"
           },
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Copper : même coût de roulement",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 4,5 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 4,9 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -4959,7 +4963,7 @@
             "ticker": "601899.SS",
             "nom": "Zijin Mining Group Company Limited",
             "pays": "CN",
-            "note": 70,
+            "note": 71,
             "recommandation": "Éviter",
             "fiche": "data/entreprises/fiches/601899.SS.json",
             "deja_detenue": false
@@ -4977,7 +4981,7 @@
             "ticker": "BOL.ST",
             "nom": "Boliden AB (publ)",
             "pays": "SE",
-            "note": 60,
+            "note": 59,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/BOL.ST.json",
             "deja_detenue": false
@@ -5069,12 +5073,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -5083,22 +5087,22 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 41.3,
+          "note": 40.8,
           "verdict": "Neutre"
         }
       },
@@ -5110,10 +5114,10 @@
         "unite": "$/tonne",
         "indirect": false,
         "mention": null,
-        "cours": 2810.0,
-        "date_cours": "2026-12-09",
-        "variation_1m": -13.01,
-        "variation_12m": 0.49,
+        "cours": 2787.25,
+        "date_cours": "2026-12-10",
+        "variation_1m": -12.22,
+        "variation_12m": -0.62,
         "serie": [
           [
             "2025-12-05",
@@ -5328,16 +5332,18 @@
             2929.25
           ],
           [
-            "2026-12-09",
-            2810.0
+            "2026-12-10",
+            2787.25
           ]
         ],
-        "note": 45.5,
+        "note": 47.1,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
         "confiance": "moyen",
-        "signaux_favorables": [],
+        "signaux_favorables": [
+          "Structure de la courbe"
+        ],
         "signaux_defavorables": [
           "Tendance et momentum",
           "Moteurs macro"
@@ -5345,57 +5351,57 @@
         "sous_notes": {
           "tendance": {
             "note": 29,
-            "texte": "Cours −20,0 % sur 3 mois, +0,5 % sur 12 mois, en dessous de sa moyenne 200 jours (3 401,55)",
+            "texte": "Cours −19,2 % sur 3 mois, −0,6 % sur 12 mois, en dessous de sa moyenne 200 jours (3 400,46)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -13.01,
-            "variation_3m": -19.97,
-            "variation_12m": 0.49,
-            "mm200": 3401.55
+            "date": "2026-12-10",
+            "variation_1m": -12.22,
+            "variation_3m": -19.24,
+            "variation_12m": -0.62,
+            "mm200": 3400.4625
           },
           "courbe": {
-            "note": 59,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +3,8 % par an entre 2027-01 et 2027-06",
+            "note": 63,
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +5,3 % par an entre 2027-01 et 2027-06",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 3.75,
+            "roulement_pct_an": 5.34,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "ALIF27.CMX",
-                "prix": 2807.75,
-                "date": "2026-12-08"
+                "prix": 2849.5,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2027-02",
                 "symbole": "ALIG27.CMX",
-                "prix": 2810.0,
-                "date": "2026-12-09"
+                "prix": 2787.25,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-03",
                 "symbole": "ALIH27.CMX",
-                "prix": 2799.75,
+                "prix": 2806.0,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "ALIJ27.CMX",
-                "prix": 2782.75,
-                "date": "2026-12-08"
+                "prix": 2805.75,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "ALIK27.CMX",
-                "prix": 2774.5,
-                "date": "2026-12-08"
+                "prix": 2797.5,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "ALIM27.CMX",
-                "prix": 2764.5,
-                "date": "2026-12-08"
+                "prix": 2787.5,
+                "date": "2026-12-09"
               }
             ]
           },
@@ -5839,19 +5845,28 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
           },
           "geopolitique": {
             "note": 56,
-            "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie »)",
+            "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
+              {
+                "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
+                "gravite": 3,
+                "pays": [
+                  "CN"
+                ],
+                "categorie": "Commerce et droits de douane",
+                "date": "2026-12-10"
+              },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
                 "gravite": 3,
@@ -5860,25 +5875,16 @@
                 ],
                 "categorie": "Sanctions",
                 "date": "2026-12-09"
-              },
-              {
-                "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
-                "gravite": 3,
-                "pays": [
-                  "CN"
-                ],
-                "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
               }
             ]
           },
           "flux": null,
           "niveau": {
-            "note": 57,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 39 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale)",
+            "note": 58,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 37 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 39.1,
+            "date": "2026-12-10",
+            "percentile": 37.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1460.25,
@@ -5886,25 +5892,25 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (59/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +3,8 % par an entre 2027-01 et 2027-06.",
-          "Niveau historique (57/100) : Cours corrigé de l’inflation américaine au percentile 39 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale).",
-          "Contexte géopolitique (56/100) : 2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie »)."
+          "Structure de la courbe (63/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +5,3 % par an entre 2027-01 et 2027-06.",
+          "Niveau historique (58/100) : Cours corrigé de l’inflation américaine au percentile 37 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale).",
+          "Contexte géopolitique (56/100) : 2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)."
         ],
         "arguments_contre": [
-          "Tendance et momentum (29/100) : Cours −20,0 % sur 3 mois, +0,5 % sur 12 mois, en dessous de sa moyenne 200 jours (3 401,55).",
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
+          "Tendance et momentum (29/100) : Cours −19,2 % sur 3 mois, −0,6 % sur 12 mois, en dessous de sa moyenne 200 jours (3 400,46).",
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
           "Positionnement des investisseurs (50/100) : Position nette des gérants (managed money) de −1 305 contrats (−4,1 % de l’intérêt ouvert), percentile 48 sur 3 ans : position dans sa plage habituelle."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une hausse des exportations chinoises ou une baisse du coût de l'énergie qui relance l'offre.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (3 511,25 $/tonne) avec au moins deux sous-notes favorables",
-          "une clôture sous le plus bas de 3 mois (2 810,00 $/tonne) avec au moins deux sous-notes défavorables"
+          "une clôture au-dessus du plus haut de 3 mois (3 474,75 $/tonne) avec au moins deux sous-notes favorables",
+          "une clôture sous le plus bas de 3 mois (2 787,25 $/tonne) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Aluminium : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 3,8 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 5,3 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -6026,12 +6032,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -6040,22 +6046,22 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 46.1,
+          "note": 45.5,
           "verdict": "Neutre"
         }
       },
@@ -6289,7 +6295,7 @@
             30.07
           ]
         ],
-        "note": 32.6,
+        "note": 34.1,
         "verdict": "Neutre (biais négatif)",
         "verdict_non_retenu": "« Sous-pondérer » non retenu : confiance « faible » (« moyen » ou « élevé » requis)",
         "horizon": "3 à 12 mois",
@@ -6314,9 +6320,9 @@
           "stocks": null,
           "positionnement": null,
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -6325,7 +6331,7 @@
             "note": 50,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": []
           },
           "flux": null,
@@ -6346,7 +6352,7 @@
         ],
         "arguments_contre": [
           "Tendance et momentum (5/100) : Cours −35,8 % sur 3 mois, −37,5 % sur 12 mois, en dessous de sa moyenne 200 jours (43,89).",
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
           "Niveau historique (49/100) : Cours corrigé de l’inflation américaine au percentile 51 de sa plage sur 10 ans (plus bas 7,40, plus haut 61,81 en valeur nominale)."
         ],
         "ce_qui_pourrait_me_donner_tort": "La note est défavorable, mais la recommandation n'est pas retenue (confiance ou signaux concordants insuffisants) : la lecture reste fragile. Risque propre : un report de mises en service de réacteurs ou une offre kazakhe plus forte que prévu.",
@@ -6435,13 +6441,13 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
@@ -6450,7 +6456,7 @@
           }
         ],
         "precedent": {
-          "note": 34.1,
+          "note": 32.6,
           "verdict": "Neutre (biais négatif)"
         }
       },
@@ -6462,10 +6468,10 @@
         "unite": "$/baril",
         "indirect": false,
         "mention": null,
-        "cours": 82.35,
-        "date_cours": "2026-12-09",
-        "variation_1m": -5.18,
-        "variation_12m": 41.37,
+        "cours": 82.43,
+        "date_cours": "2026-12-10",
+        "variation_1m": -4.2,
+        "variation_12m": 41.0,
         "serie": [
           [
             "2025-12-05",
@@ -6680,8 +6686,8 @@
             83.15
           ],
           [
-            "2026-12-09",
-            82.35
+            "2026-12-10",
+            82.43
           ]
         ],
         "note": 61.1,
@@ -6699,70 +6705,70 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 46,
-            "texte": "Cours −14,3 % sur 3 mois, +41,4 % sur 12 mois, en dessous de sa moyenne 200 jours (89,41)",
+            "note": 42,
+            "texte": "Cours −19,6 % sur 3 mois, +41,0 % sur 12 mois, en dessous de sa moyenne 200 jours (89,50)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -5.18,
-            "variation_3m": -14.26,
-            "variation_12m": 41.37,
-            "mm200": 89.4133
+            "date": "2026-12-10",
+            "variation_1m": -4.2,
+            "variation_3m": -19.56,
+            "variation_12m": 41.0,
+            "mm200": 89.4967
           },
           "courbe": {
             "note": 88,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +15,1 % par an entre 2027-01 et 2027-08",
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +15,3 % par an entre 2027-01 et 2027-08",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 15.08,
+            "roulement_pct_an": 15.33,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "CLF27.NYM",
-                "prix": 82.35,
-                "date": "2026-12-09"
+                "prix": 82.47,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-02",
                 "symbole": "CLG27.NYM",
-                "prix": 81.49,
-                "date": "2026-12-09"
+                "prix": 81.58,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-03",
                 "symbole": "CLH27.NYM",
-                "prix": 80.58,
-                "date": "2026-12-09"
+                "prix": 80.65,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "CLJ27.NYM",
-                "prix": 79.66,
-                "date": "2026-12-09"
+                "prix": 79.73,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "CLK27.NYM",
-                "prix": 78.77,
-                "date": "2026-12-09"
+                "prix": 78.79,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "CLM27.NYM",
-                "prix": 77.81,
-                "date": "2026-12-09"
+                "prix": 77.83,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "CLN27.NYM",
-                "prix": 76.82,
-                "date": "2026-12-09"
+                "prix": 76.83,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "CLQ27.NYM",
-                "prix": 75.69,
-                "date": "2026-12-09"
+                "prix": 75.7,
+                "date": "2026-12-10"
               }
             ]
           },
@@ -7667,9 +7673,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -7678,7 +7684,7 @@
             "note": 68,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -7687,7 +7693,7 @@
                   "RU"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Conflit au Yémen et opérations militaires de l'Arabie saoudite",
@@ -7697,7 +7703,7 @@
                   "YE"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -7709,7 +7715,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "IR",
@@ -7722,47 +7728,47 @@
           },
           "flux": {
             "note": null,
-            "texte": "Flux des ETF (USO) en cours de constitution (28 jours d'historique sur 30)",
+            "texte": "Flux des ETF (USO) en cours de constitution (29 jours d'historique sur 30)",
             "source": "Yahoo Finance (parts en circulation × valeur liquidative)",
             "date": null,
             "etf": {
               "USO": {
                 "nom": "United States Oil Fund",
-                "encours": 16200220199.999998,
-                "date": "2026-12-08",
+                "encours": 16356122099.999998,
+                "date": "2026-12-09",
                 "periodes": {
                   "1m": {
                     "jours": 30,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   },
                   "3m": {
                     "jours": 91,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   }
                 },
-                "releves": 9
+                "releves": 10
               }
             },
             "statut": "en cours de constitution"
           },
           "niveau": {
             "note": 48,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 16,94, plus haut 120,67 en valeur nominale)",
+            "texte": "Cours corrigé de l’inflation américaine au percentile 54 de sa plage sur 10 ans (plus bas 16,94, plus haut 120,67 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 53.4,
+            "date": "2026-12-10",
+            "percentile": 53.9,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 16.94,
@@ -7770,30 +7776,30 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (88/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +15,1 % par an entre 2027-01 et 2027-08.",
+          "Structure de la courbe (88/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +15,3 % par an entre 2027-01 et 2027-08.",
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de +11 962 contrats (+0,6 % de l’intérêt ouvert), percentile 10 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
           "Contexte géopolitique (68/100) : 4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)."
         ],
         "arguments_contre": [
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Tendance et momentum (46/100) : Cours −14,3 % sur 3 mois, +41,4 % sur 12 mois, en dessous de sa moyenne 200 jours (89,41).",
-          "Niveau historique (48/100) : Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 16,94, plus haut 120,67 en valeur nominale)."
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Tendance et momentum (42/100) : Cours −19,6 % sur 3 mois, +41,0 % sur 12 mois, en dessous de sa moyenne 200 jours (89,50).",
+          "Niveau historique (48/100) : Cours corrigé de l’inflation américaine au percentile 54 de sa plage sur 10 ans (plus bas 16,94, plus haut 120,67 en valeur nominale)."
         ],
-        "ce_qui_pourrait_me_donner_tort": "Le principal point faible : moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ». Le scénario serait contredit par une hausse de production de l'OPEP+ ou un ralentissement de la demande mondiale.",
+        "ce_qui_pourrait_me_donner_tort": "Le principal point faible : moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois. Le scénario serait contredit par une hausse de production de l'OPEP+ ou un ralentissement de la demande mondiale.",
         "invalidations": [
-          "une clôture sous la moyenne 200 jours (89,41 $/baril)",
-          "un passage de la courbe en contango au-delà de 2 % par an (aujourd'hui +15,1 %)"
+          "une clôture sous la moyenne 200 jours (89,50 $/baril)",
+          "un passage de la courbe en contango au-delà de 2 % par an (aujourd'hui +15,3 %)"
         ],
         "supports": [
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. United States Oil Fund (USO) : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 15,1 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 15,3 % par an"
           },
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree WTI Crude Oil : même coût de roulement",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 15,1 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 15,3 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -7850,7 +7856,7 @@
             "ticker": "DVN",
             "nom": "Devon Energy Corporation",
             "pays": "US",
-            "note": 66,
+            "note": 65,
             "recommandation": "Acheter",
             "fiche": "data/entreprises/fiches/DVN.json",
             "deja_detenue": false
@@ -7859,7 +7865,7 @@
             "ticker": "FANG",
             "nom": "Diamondback Energy, Inc.",
             "pays": "US",
-            "note": 52,
+            "note": 53,
             "recommandation": "Éviter",
             "fiche": "data/entreprises/fiches/FANG.json",
             "deja_detenue": false
@@ -8002,12 +8008,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
@@ -8021,13 +8027,13 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -8037,11 +8043,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 60.3,
+          "note": 61.1,
           "verdict": "Surpondérer"
         }
       },
@@ -8053,10 +8059,10 @@
         "unite": "$/baril",
         "indirect": false,
         "mention": null,
-        "cours": 88.13,
-        "date_cours": "2026-12-09",
-        "variation_1m": -4.8,
-        "variation_12m": 42.28,
+        "cours": 90.27,
+        "date_cours": "2026-12-10",
+        "variation_1m": -1.33,
+        "variation_12m": 45.11,
         "serie": [
           [
             "2025-12-05",
@@ -8271,8 +8277,8 @@
             91.63
           ],
           [
-            "2026-12-09",
-            88.13
+            "2026-12-10",
+            90.27
           ]
         ],
         "note": 57.5,
@@ -8289,40 +8295,40 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 47,
-            "texte": "Cours −12,9 % sur 3 mois, +42,3 % sur 12 mois, en dessous de sa moyenne 200 jours (95,98)",
+            "note": 46,
+            "texte": "Cours −16,1 % sur 3 mois, +45,1 % sur 12 mois, en dessous de sa moyenne 200 jours (96,08)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -4.8,
-            "variation_3m": -12.92,
-            "variation_12m": 42.28,
-            "mm200": 95.9781
+            "date": "2026-12-10",
+            "variation_1m": -1.33,
+            "variation_3m": -16.13,
+            "variation_12m": 45.11,
+            "mm200": 96.0831
           },
           "courbe": {
             "note": 90,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +22,2 % par an entre 2027-02 et 2027-08",
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +22,0 % par an entre 2027-02 et 2027-08",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 22.25,
+            "roulement_pct_an": 21.96,
             "points": [
               {
                 "echeance": "2027-02",
                 "symbole": "BZG27.NYM",
-                "prix": 90.11,
-                "date": "2026-12-09"
+                "prix": 90.27,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-03",
                 "symbole": "BZH27.NYM",
-                "prix": 88.13,
-                "date": "2026-12-09"
+                "prix": 88.27,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "BZJ27.NYM",
-                "prix": 86.55,
-                "date": "2026-12-09"
+                "prix": 86.69,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
@@ -8333,20 +8339,20 @@
               {
                 "echeance": "2027-06",
                 "symbole": "BZM27.NYM",
-                "prix": 83.82,
+                "prix": 83.56,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "BZN27.NYM",
-                "prix": 82.4,
-                "date": "2026-12-08"
+                "prix": 82.37,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "BZQ27.NYM",
-                "prix": 81.09,
-                "date": "2026-12-09"
+                "prix": 81.34,
+                "date": "2026-12-10"
               }
             ]
           },
@@ -9477,9 +9483,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -9488,7 +9494,7 @@
             "note": 68,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -9497,7 +9503,7 @@
                   "RU"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Conflit au Yémen et opérations militaires de l'Arabie saoudite",
@@ -9507,7 +9513,7 @@
                   "YE"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -9519,7 +9525,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "IR",
@@ -9532,47 +9538,47 @@
           },
           "flux": {
             "note": null,
-            "texte": "Flux des ETF (USO) en cours de constitution (28 jours d'historique sur 30)",
+            "texte": "Flux des ETF (USO) en cours de constitution (29 jours d'historique sur 30)",
             "source": "Yahoo Finance (parts en circulation × valeur liquidative)",
             "date": null,
             "etf": {
               "USO": {
                 "nom": "United States Oil Fund",
-                "encours": 16200220199.999998,
-                "date": "2026-12-08",
+                "encours": 16356122099.999998,
+                "date": "2026-12-09",
                 "periodes": {
                   "1m": {
                     "jours": 30,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   },
                   "3m": {
                     "jours": 91,
                     "complet": false,
                     "debut": "2026-11-10",
-                    "jours_disponibles": 28,
+                    "jours_disponibles": 29,
                     "flux_musd": 0.0,
                     "pct_encours": 0.0,
                     "statut": "en cours de constitution",
-                    "fin": "2026-12-08"
+                    "fin": "2026-12-09"
                   }
                 },
-                "releves": 9
+                "releves": 10
               }
             },
             "statut": "en cours de constitution"
           },
           "niveau": {
-            "note": 48,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 52 de sa plage sur 10 ans (plus bas 21,44, plus haut 122,01 en valeur nominale)",
+            "note": 45,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 59 de sa plage sur 10 ans (plus bas 21,44, plus haut 122,01 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 52.5,
+            "date": "2026-12-10",
+            "percentile": 58.9,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 21.44,
@@ -9580,25 +9586,25 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (90/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +22,2 % par an entre 2027-02 et 2027-08.",
+          "Structure de la courbe (90/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +22,0 % par an entre 2027-02 et 2027-08.",
           "Contexte géopolitique (68/100) : 4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »).",
           "Positionnement des investisseurs (55/100) : Position nette des gérants (managed money) de +3 475 contrats (+1,6 % de l’intérêt ouvert), percentile 23 sur 3 ans : position dans sa plage habituelle."
         ],
         "arguments_contre": [
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Tendance et momentum (47/100) : Cours −12,9 % sur 3 mois, +42,3 % sur 12 mois, en dessous de sa moyenne 200 jours (95,98).",
-          "Niveau historique (48/100) : Cours corrigé de l’inflation américaine au percentile 52 de sa plage sur 10 ans (plus bas 21,44, plus haut 122,01 en valeur nominale)."
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Niveau historique (45/100) : Cours corrigé de l’inflation américaine au percentile 59 de sa plage sur 10 ans (plus bas 21,44, plus haut 122,01 en valeur nominale).",
+          "Tendance et momentum (46/100) : Cours −16,1 % sur 3 mois, +45,1 % sur 12 mois, en dessous de sa moyenne 200 jours (96,08)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une hausse de production de l'OPEP+ ou une détente au Moyen-Orient.",
         "invalidations": [
           "une clôture au-dessus du plus haut de 3 mois (117,64 $/baril) avec au moins deux sous-notes favorables",
-          "une clôture sous le plus bas de 3 mois (88,13 $/baril) avec au moins deux sous-notes défavorables"
+          "une clôture sous le plus bas de 3 mois (89,37 $/baril) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Brent Crude Oil : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 22,2 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 22,0 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -9611,7 +9617,7 @@
             "nom": "Shell plc",
             "pays": "GB",
             "note": 62,
-            "recommandation": "Acheter",
+            "recommandation": "Acheter sur repli",
             "fiche": "data/entreprises/fiches/SHEL.L.json",
             "deja_detenue": false
           },
@@ -9655,7 +9661,7 @@
             "ticker": "PETR4.SA",
             "nom": "Petróleo Brasileiro S.A. - Petrobras",
             "pays": "BR",
-            "note": 72,
+            "note": 71,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/PETR4.SA.json",
             "deja_detenue": false
@@ -9762,12 +9768,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
@@ -9781,13 +9787,13 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -9797,12 +9803,12 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 58.6,
-          "verdict": "Surpondérer"
+          "note": 57.5,
+          "verdict": "Neutre"
         }
       },
       {
@@ -9813,10 +9819,10 @@
         "unite": "$/MMBtu",
         "indirect": false,
         "mention": null,
-        "cours": 3.678,
-        "date_cours": "2026-12-09",
-        "variation_1m": 14.29,
-        "variation_12m": -19.59,
+        "cours": 3.646,
+        "date_cours": "2026-12-10",
+        "variation_1m": 10.62,
+        "variation_12m": -20.65,
         "serie": [
           [
             "2025-12-05",
@@ -10031,11 +10037,11 @@
             3.584
           ],
           [
-            "2026-12-09",
-            3.678
+            "2026-12-10",
+            3.646
           ]
         ],
-        "note": 58.9,
+        "note": 59.2,
         "verdict": "Surpondérer",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -10050,70 +10056,70 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 73,
-            "texte": "Cours +30,3 % sur 3 mois, −19,6 % sur 12 mois, au-dessus de sa moyenne 200 jours (2,99)",
+            "note": 72,
+            "texte": "Cours +28,7 % sur 3 mois, −20,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (2,99)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": 14.29,
-            "variation_3m": 30.33,
-            "variation_12m": -19.59,
-            "mm200": 2.9882
+            "date": "2026-12-10",
+            "variation_1m": 10.62,
+            "variation_3m": 28.65,
+            "variation_12m": -20.65,
+            "mm200": 2.9915
           },
           "courbe": {
             "note": 90,
             "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +38,0 % par an entre 2027-01 et 2027-08",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 37.98,
+            "roulement_pct_an": 38.03,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "NGF27.NYM",
-                "prix": 3.678,
-                "date": "2026-12-09"
+                "prix": 3.646,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-02",
                 "symbole": "NGG27.NYM",
-                "prix": 3.204,
-                "date": "2026-12-09"
+                "prix": 3.155,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-03",
                 "symbole": "NGH27.NYM",
-                "prix": 2.475,
-                "date": "2026-12-09"
+                "prix": 2.438,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-04",
                 "symbole": "NGJ27.NYM",
-                "prix": 2.434,
-                "date": "2026-12-09"
+                "prix": 2.401,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "NGK27.NYM",
-                "prix": 2.489,
-                "date": "2026-12-09"
+                "prix": 2.458,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "NGM27.NYM",
-                "prix": 2.665,
-                "date": "2026-12-09"
+                "prix": 2.638,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "NGN27.NYM",
-                "prix": 2.917,
-                "date": "2026-12-09"
+                "prix": 2.892,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "NGQ27.NYM",
-                "prix": 3.011,
-                "date": "2026-12-09"
+                "prix": 2.984,
+                "date": "2026-12-10"
               }
             ]
           },
@@ -10792,9 +10798,9 @@
             }
           },
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -10803,7 +10809,7 @@
             "note": 56,
             "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -10815,7 +10821,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "IR",
@@ -10829,10 +10835,10 @@
           "flux": null,
           "niveau": {
             "note": 42,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 64 de sa plage sur 10 ans (plus bas 1,50, plus haut 9,34 en valeur nominale)",
+            "texte": "Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 1,50, plus haut 9,34 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 63.9,
+            "date": "2026-12-10",
+            "percentile": 62.7,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1.495,
@@ -10842,14 +10848,14 @@
         "arguments_pour": [
           "Structure de la courbe (90/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +38,0 % par an entre 2027-01 et 2027-08.",
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −250 649 contrats (−15,7 % de l’intérêt ouvert), percentile 1 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
-          "Tendance et momentum (73/100) : Cours +30,3 % sur 3 mois, −19,6 % sur 12 mois, au-dessus de sa moyenne 200 jours (2,99)."
+          "Tendance et momentum (72/100) : Cours +28,7 % sur 3 mois, −20,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (2,99)."
         ],
         "arguments_contre": [
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ».",
-          "Niveau historique (42/100) : Cours corrigé de l’inflation américaine au percentile 64 de sa plage sur 10 ans (plus bas 1,50, plus haut 9,34 en valeur nominale).",
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois.",
+          "Niveau historique (42/100) : Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 1,50, plus haut 9,34 en valeur nominale).",
           "Stocks par rapport à la normale (44/100) : Stocks de gaz naturel américains (48 États) à 3 834,0 Gpi³, +2,3 % par rapport à la moyenne sur 5 ans."
         ],
-        "ce_qui_pourrait_me_donner_tort": "Le principal point faible : moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension ». Le scénario serait contredit par un hiver doux ou une production record qui gonfle les stocks.",
+        "ce_qui_pourrait_me_donner_tort": "Le principal point faible : moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois. Le scénario serait contredit par un hiver doux ou une production record qui gonfle les stocks.",
         "invalidations": [
           "une clôture sous la moyenne 200 jours (2,99 $/MMBtu)",
           "un passage de la courbe en contango au-delà de 2 % par an (aujourd'hui +38,0 %)"
@@ -10870,7 +10876,7 @@
             "ticker": "EQT",
             "nom": "EQT Corporation",
             "pays": "US",
-            "note": 64,
+            "note": 65,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/EQT.json",
             "deja_detenue": false
@@ -10897,7 +10903,7 @@
             "ticker": "RRC",
             "nom": "Range Resources Corporation",
             "pays": "US",
-            "note": 68,
+            "note": 69,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/RRC.json",
             "deja_detenue": false
@@ -10974,12 +10980,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
@@ -10993,22 +10999,22 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 59.1,
+          "note": 58.9,
           "verdict": "Surpondérer"
         }
       },
@@ -11020,10 +11026,10 @@
         "unite": "€/MWh",
         "indirect": false,
         "mention": null,
-        "cours": 76.61,
+        "cours": 75.954,
         "date_cours": "2026-12-09",
-        "variation_1m": -7.14,
-        "variation_12m": 178.69,
+        "variation_1m": -7.93,
+        "variation_12m": 176.31,
         "serie": [
           [
             "2025-12-05",
@@ -11239,10 +11245,10 @@
           ],
           [
             "2026-12-09",
-            76.61
+            75.954
           ]
         ],
-        "note": 54.5,
+        "note": 55.5,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -11258,21 +11264,21 @@
         "sous_notes": {
           "tendance": {
             "note": 95,
-            "texte": "Cours −3,3 % sur 3 mois, +178,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (62,02)",
+            "texte": "Cours −4,2 % sur 3 mois, +176,3 % sur 12 mois, au-dessus de sa moyenne 200 jours (62,01)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
             "date": "2026-12-09",
-            "variation_1m": -7.14,
-            "variation_3m": -3.33,
-            "variation_12m": 178.69,
-            "mm200": 62.0179
+            "variation_1m": -7.93,
+            "variation_3m": -4.15,
+            "variation_12m": 176.31,
+            "mm200": 62.0146
           },
           "courbe": null,
           "stocks": null,
           "positionnement": null,
           "macro": {
-            "note": 31,
-            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "note": 35,
+            "texte": "Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09",
             "variation_taux_reel_3m": 0.45,
             "variation_dollar_3m": 5.52
@@ -11281,7 +11287,7 @@
             "note": 62,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -11291,7 +11297,7 @@
                   "UA"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
@@ -11303,7 +11309,7 @@
                 "date": "2026-12-09"
               },
               {
-                "titre": "Sanctions américaines contre l'Iran et impact économique",
+                "titre": "Sanctions américaines contre l'Iran et réactions de Téhéran",
                 "gravite": 3,
                 "pays": [
                   "US"
@@ -11319,7 +11325,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 83 de sa plage sur 9 ans (plus bas 3,89, plus haut 339,20 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-09",
-            "percentile": 83.1,
+            "percentile": 83.0,
             "corrige_inflation": true,
             "annees": 9,
             "plus_bas": 3.89,
@@ -11327,12 +11333,12 @@
           }
         },
         "arguments_pour": [
-          "Tendance et momentum (95/100) : Cours −3,3 % sur 3 mois, +178,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (62,02).",
+          "Tendance et momentum (95/100) : Cours −4,2 % sur 3 mois, +176,3 % sur 12 mois, au-dessus de sa moyenne 200 jours (62,01).",
           "Contexte géopolitique (62/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)."
         ],
         "arguments_contre": [
           "Niveau historique (30/100) : Cours corrigé de l’inflation américaine au percentile 83 de sa plage sur 9 ans (plus bas 3,89, plus haut 339,20 en valeur nominale).",
-          "Moteurs macro (31/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois ; palier de risque mondial « Tension »."
+          "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,5 % sur 3 mois."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : des stocks européens élevés ou un hiver doux.",
         "invalidations": [
@@ -11354,7 +11360,7 @@
             "ticker": "EQT",
             "nom": "EQT Corporation",
             "pays": "US",
-            "note": 64,
+            "note": 65,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/EQT.json",
             "deja_detenue": false
@@ -11364,7 +11370,7 @@
             "nom": "Shell plc",
             "pays": "GB",
             "note": 62,
-            "recommandation": "Acheter",
+            "recommandation": "Acheter sur repli",
             "fiche": "data/entreprises/fiches/SHEL.L.json",
             "deja_detenue": false
           },
@@ -11441,13 +11447,13 @@
           },
           {
             "sous_note": "Moteurs macro",
-            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS), agent risque",
+            "source": "agent macro (OCDE, phase du cycle), FRED (DTWEXBGS)",
             "date": "2026-09"
           },
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Niveau historique",
@@ -11456,7 +11462,7 @@
           }
         ],
         "precedent": {
-          "note": 55.2,
+          "note": 54.5,
           "verdict": "Neutre"
         }
       },
@@ -11468,10 +11474,10 @@
         "unite": "cents/boisseau",
         "indirect": false,
         "mention": null,
-        "cours": 566.5,
-        "date_cours": "2026-12-09",
-        "variation_1m": -3.66,
-        "variation_12m": 5.64,
+        "cours": 572.75,
+        "date_cours": "2026-12-10",
+        "variation_1m": -3.37,
+        "variation_12m": 7.81,
         "serie": [
           [
             "2025-12-05",
@@ -11686,11 +11692,11 @@
             557.5
           ],
           [
-            "2026-12-09",
-            566.5
+            "2026-12-10",
+            572.75
           ]
         ],
-        "note": 50.4,
+        "note": 49.9,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -11706,86 +11712,86 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 30,
-            "texte": "Cours −20,4 % sur 3 mois, +5,6 % sur 12 mois, en dessous de sa moyenne 200 jours (630,15)",
+            "note": 31,
+            "texte": "Cours −20,8 % sur 3 mois, +7,8 % sur 12 mois, en dessous de sa moyenne 200 jours (630,05)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -3.66,
-            "variation_3m": -20.35,
-            "variation_12m": 5.64,
-            "mm200": 630.1487
+            "date": "2026-12-10",
+            "variation_1m": -3.37,
+            "variation_3m": -20.81,
+            "variation_12m": 7.81,
+            "mm200": 630.0488
           },
           "courbe": {
-            "note": 24,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −10,4 % par an entre 2027-03 et 2028-03",
+            "note": 25,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −10,2 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -10.36,
+            "roulement_pct_an": -10.19,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "ZWH27.CBT",
-                "prix": 566.5,
-                "date": "2026-12-09"
+                "prix": 572.75,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "ZWK27.CBT",
-                "prix": 574.5,
-                "date": "2026-12-09"
+                "prix": 580.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "ZWN27.CBT",
-                "prix": 582.75,
-                "date": "2026-12-09"
+                "prix": 588.25,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "ZWU27.CBT",
-                "prix": 596.5,
-                "date": "2026-12-09"
+                "prix": 602.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "ZWZ27.CBT",
-                "prix": 615.75,
-                "date": "2026-12-09"
+                "prix": 621.75,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "ZWH28.CBT",
-                "prix": 632.0,
-                "date": "2026-12-09"
+                "prix": 637.75,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "ZWK28.CBT",
-                "prix": 640.25,
-                "date": "2026-12-09"
+                "prix": 644.75,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "ZWN28.CBT",
-                "prix": 644.75,
-                "date": "2026-12-08"
+                "prix": 636.0,
+                "date": "2026-12-09"
               }
             ]
           },
           "stocks": {
-            "note": 49,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 33,9 % de la consommation (percentile 52 depuis 1995) ; révision du mois : +1,7 % sur les stocks",
-            "source": "USDA, WASDE (2026-11)",
+            "note": 47,
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 34,0 % de la consommation (percentile 55 depuis 1995)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11",
             "type": "usda",
-            "ratio_pct": 33.85,
-            "percentile": 51.6,
+            "ratio_pct": 34.05,
+            "percentile": 54.8,
             "campagne": "2026/27",
-            "revision_pct": 1.73,
+            "revision_pct": null,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 34,0 % (écart 0,6 %)",
+            "verification": "source_unique",
+            "note_verification": null,
             "historique": [
               [
                 "2012",
@@ -12299,7 +12305,7 @@
             "note": 65,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -12309,7 +12315,7 @@
                   "UA"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Frappes aériennes croisées entre le Pakistan et l'Afghanistan",
@@ -12318,7 +12324,7 @@
                   "IN"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -12328,7 +12334,7 @@
                   "US"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
@@ -12372,11 +12378,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 69,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 18 de sa plage sur 10 ans (plus bas 392,00, plus haut 1 348,00 en valeur nominale)",
+            "note": 68,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 21 de sa plage sur 10 ans (plus bas 392,00, plus haut 1 348,00 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 17.7,
+            "date": "2026-12-10",
+            "percentile": 20.8,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 392.0,
@@ -12384,25 +12390,25 @@
           }
         },
         "arguments_pour": [
-          "Niveau historique (69/100) : Cours corrigé de l’inflation américaine au percentile 18 de sa plage sur 10 ans (plus bas 392,00, plus haut 1 348,00 en valeur nominale).",
+          "Niveau historique (68/100) : Cours corrigé de l’inflation américaine au percentile 21 de sa plage sur 10 ans (plus bas 392,00, plus haut 1 348,00 en valeur nominale).",
           "Contexte géopolitique (65/100) : 3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »).",
           "Positionnement des investisseurs (55/100) : Position nette des gérants (managed money) de −83 919 contrats (−17,4 % de l’intérêt ouvert), percentile 27 sur 3 ans : position dans sa plage habituelle."
         ],
         "arguments_contre": [
-          "Structure de la courbe (24/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −10,4 % par an entre 2027-03 et 2028-03.",
-          "Tendance et momentum (30/100) : Cours −20,4 % sur 3 mois, +5,6 % sur 12 mois, en dessous de sa moyenne 200 jours (630,15).",
+          "Structure de la courbe (25/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −10,2 % par an entre 2027-03 et 2028-03.",
+          "Tendance et momentum (31/100) : Cours −20,8 % sur 3 mois, +7,8 % sur 12 mois, en dessous de sa moyenne 200 jours (630,05).",
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte abondante dans l'hémisphère sud ou des exportations russes plus fortes.",
         "invalidations": [
           "une clôture au-dessus du plus haut de 3 mois (730,75 cents/boisseau) avec au moins deux sous-notes favorables",
-          "une clôture sous le plus bas de 3 mois (552,75 cents/boisseau) avec au moins deux sous-notes défavorables"
+          "une clôture sous le plus bas de 3 mois (539,50 cents/boisseau) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. Teucrium Wheat (WEAT) ou panier agricole (DBA) : coût de roulement",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 10,4 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 10,2 % par an"
           },
           {
             "type": "Actions",
@@ -12490,16 +12496,16 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
-            "source": "USDA, WASDE (2026-11)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11"
           },
           {
@@ -12515,7 +12521,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -12525,7 +12531,7 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
@@ -12541,10 +12547,10 @@
         "unite": "cents/boisseau",
         "indirect": false,
         "mention": null,
-        "cours": 455.5,
-        "date_cours": "2026-12-09",
-        "variation_1m": 3.7,
-        "variation_12m": 3.35,
+        "cours": 453.0,
+        "date_cours": "2026-12-10",
+        "variation_1m": 0.89,
+        "variation_12m": 4.2,
         "serie": [
           [
             "2025-12-05",
@@ -12759,11 +12765,11 @@
             444.5
           ],
           [
-            "2026-12-09",
-            455.5
+            "2026-12-10",
+            453.0
           ]
         ],
-        "note": 51.6,
+        "note": 51.5,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -12779,86 +12785,86 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 38,
-            "texte": "Cours −10,3 % sur 3 mois, +3,3 % sur 12 mois, en dessous de sa moyenne 200 jours (458,77)",
+            "note": 37,
+            "texte": "Cours −11,9 % sur 3 mois, +4,2 % sur 12 mois, en dessous de sa moyenne 200 jours (458,81)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": 3.7,
-            "variation_3m": -10.29,
-            "variation_12m": 3.35,
-            "mm200": 458.7738
+            "date": "2026-12-10",
+            "variation_1m": 0.89,
+            "variation_3m": -11.87,
+            "variation_12m": 4.2,
+            "mm200": 458.805
           },
           "courbe": {
-            "note": 29,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −8,5 % par an entre 2027-03 et 2028-03",
+            "note": 28,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −8,8 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "contango",
-            "roulement_pct_an": -8.49,
+            "roulement_pct_an": -8.76,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "ZCH27.CBT",
-                "prix": 455.5,
-                "date": "2026-12-09"
+                "prix": 453.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "ZCK27.CBT",
-                "prix": 464.75,
-                "date": "2026-12-09"
+                "prix": 462.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "ZCN27.CBT",
-                "prix": 472.0,
-                "date": "2026-12-09"
+                "prix": 470.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "ZCU27.CBT",
-                "prix": 469.5,
-                "date": "2026-12-09"
+                "prix": 468.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "ZCZ27.CBT",
-                "prix": 484.25,
-                "date": "2026-12-09"
+                "prix": 483.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "ZCH28.CBT",
-                "prix": 497.75,
-                "date": "2026-12-09"
+                "prix": 496.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "ZCK28.CBT",
-                "prix": 505.5,
-                "date": "2026-12-09"
+                "prix": 504.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "ZCN28.CBT",
-                "prix": 510.5,
-                "date": "2026-12-09"
+                "prix": 509.25,
+                "date": "2026-12-10"
               }
             ]
           },
           "stocks": {
             "note": 60,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 21,4 % de la consommation (percentile 36 depuis 1995) ; révision du mois : +0,5 % sur les stocks",
-            "source": "USDA, WASDE (2026-11)",
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 21,5 % de la consommation (percentile 36 depuis 1995)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11",
             "type": "usda",
-            "ratio_pct": 21.39,
+            "ratio_pct": 21.52,
             "percentile": 35.5,
             "campagne": "2026/27",
-            "revision_pct": 0.53,
+            "revision_pct": null,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 21,5 % (écart 0,6 %)",
+            "verification": "source_unique",
+            "note_verification": null,
             "historique": [
               [
                 "2012",
@@ -13372,7 +13378,7 @@
             "note": 59,
             "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Évolution du conflit armé entre la Russie et l'Ukraine",
@@ -13381,7 +13387,7 @@
                   "UA"
                 ],
                 "categorie": "Conflit armé",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -13391,7 +13397,7 @@
                   "US"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
@@ -13435,11 +13441,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 61,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 32 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale)",
+            "note": 62,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 30 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 32.1,
+            "date": "2026-12-10",
+            "percentile": 30.4,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 307.75,
@@ -13447,14 +13453,14 @@
           }
         },
         "arguments_pour": [
-          "Niveau historique (61/100) : Cours corrigé de l’inflation américaine au percentile 32 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale).",
-          "Stocks par rapport à la normale (60/100) : Stocks mondiaux de fin de campagne 2026/27 à 21,4 % de la consommation (percentile 36 depuis 1995) ; révision du mois : +0,5 % sur les stocks.",
+          "Niveau historique (62/100) : Cours corrigé de l’inflation américaine au percentile 30 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale).",
+          "Stocks par rapport à la normale (60/100) : Stocks mondiaux de fin de campagne 2026/27 à 21,5 % de la consommation (percentile 36 depuis 1995).",
           "Contexte géopolitique (59/100) : 2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Évolution du conflit armé entre la Russie et l'Ukraine »)."
         ],
         "arguments_contre": [
-          "Structure de la courbe (29/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −8,5 % par an entre 2027-03 et 2028-03.",
+          "Structure de la courbe (28/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −8,8 % par an entre 2027-03 et 2028-03.",
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Tendance et momentum (38/100) : Cours −10,3 % sur 3 mois, +3,3 % sur 12 mois, en dessous de sa moyenne 200 jours (458,77)."
+          "Tendance et momentum (37/100) : Cours −11,9 % sur 3 mois, +4,2 % sur 12 mois, en dessous de sa moyenne 200 jours (458,81)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte américaine record ou une baisse de la demande d'éthanol.",
         "invalidations": [
@@ -13465,7 +13471,7 @@
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. Teucrium Corn (CORN) ou panier agricole (DBA) : coût de roulement",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 8,5 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 8,8 % par an"
           },
           {
             "type": "Actions",
@@ -13529,16 +13535,16 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
-            "source": "USDA, WASDE (2026-11)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11"
           },
           {
@@ -13554,7 +13560,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -13564,11 +13570,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 51.5,
+          "note": 51.6,
           "verdict": "Neutre"
         }
       },
@@ -13580,10 +13586,10 @@
         "unite": "cents/boisseau",
         "indirect": false,
         "mention": null,
-        "cours": 1271.0,
-        "date_cours": "2026-12-09",
-        "variation_1m": 7.51,
-        "variation_12m": 16.9,
+        "cours": 1270.0,
+        "date_cours": "2026-12-10",
+        "variation_1m": 3.72,
+        "variation_12m": 16.38,
         "serie": [
           [
             "2025-12-05",
@@ -13798,11 +13804,11 @@
             1258.0
           ],
           [
-            "2026-12-09",
-            1271.0
+            "2026-12-10",
+            1270.0
           ]
         ],
-        "note": 44.9,
+        "note": 44.7,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -13816,86 +13822,86 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 59,
-            "texte": "Cours −1,9 % sur 3 mois, +16,9 % sur 12 mois, au-dessus de sa moyenne 200 jours (1 206,38)",
+            "note": 57,
+            "texte": "Cours −3,5 % sur 3 mois, +16,4 % sur 12 mois, au-dessus de sa moyenne 200 jours (1 206,98)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": 7.51,
-            "variation_3m": -1.87,
-            "variation_12m": 16.9,
-            "mm200": 1206.3812
+            "date": "2026-12-10",
+            "variation_1m": 3.72,
+            "variation_3m": -3.5,
+            "variation_12m": 16.38,
+            "mm200": 1206.9825
           },
           "courbe": {
             "note": 62,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +5,0 % par an entre 2027-01 et 2028-01",
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +4,8 % par an entre 2027-01 et 2028-01",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 5.0,
+            "roulement_pct_an": 4.84,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "ZSF27.CBT",
-                "prix": 1271.0,
-                "date": "2026-12-09"
+                "prix": 1272.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-03",
                 "symbole": "ZSH27.CBT",
-                "prix": 1267.75,
-                "date": "2026-12-09"
+                "prix": 1270.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "ZSK27.CBT",
-                "prix": 1269.5,
-                "date": "2026-12-09"
+                "prix": 1272.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "ZSN27.CBT",
-                "prix": 1270.75,
-                "date": "2026-12-09"
+                "prix": 1273.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "ZSQ27.CBT",
-                "prix": 1247.75,
-                "date": "2026-12-09"
+                "prix": 1250.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "ZSU27.CBT",
-                "prix": 1207.5,
-                "date": "2026-12-09"
+                "prix": 1209.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-11",
                 "symbole": "ZSX27.CBT",
-                "prix": 1200.75,
-                "date": "2026-12-09"
+                "prix": 1202.5,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-01",
                 "symbole": "ZSF28.CBT",
-                "prix": 1210.5,
-                "date": "2026-12-09"
+                "prix": 1213.75,
+                "date": "2026-12-10"
               }
             ]
           },
           "stocks": {
             "note": 33,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 27,9 % de la consommation (percentile 74 depuis 1995) ; révision du mois : −0,6 % sur les stocks",
-            "source": "USDA, WASDE (2026-11)",
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 27,9 % de la consommation (percentile 74 depuis 1995)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11",
             "type": "usda",
             "ratio_pct": 27.89,
             "percentile": 74.2,
             "campagne": "2026/27",
-            "revision_pct": -0.63,
+            "revision_pct": null,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 27,9 % (écart 0,0 %)",
+            "verification": "source_unique",
+            "note_verification": null,
             "historique": [
               [
                 "2012",
@@ -14409,7 +14415,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -14419,7 +14425,7 @@
                   "US"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
@@ -14466,8 +14472,8 @@
             "note": 44,
             "texte": "Cours corrigé de l’inflation américaine au percentile 60 de sa plage sur 10 ans (plus bas 797,00, plus haut 1 745,50 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 59.9,
+            "date": "2026-12-10",
+            "percentile": 59.8,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 797.0,
@@ -14475,13 +14481,13 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (62/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +5,0 % par an entre 2027-01 et 2028-01.",
-          "Tendance et momentum (59/100) : Cours −1,9 % sur 3 mois, +16,9 % sur 12 mois, au-dessus de sa moyenne 200 jours (1 206,38).",
+          "Structure de la courbe (62/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +4,8 % par an entre 2027-01 et 2028-01.",
+          "Tendance et momentum (57/100) : Cours −3,5 % sur 3 mois, +16,4 % sur 12 mois, au-dessus de sa moyenne 200 jours (1 206,98).",
           "Contexte géopolitique (53/100) : 1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)."
         ],
         "arguments_contre": [
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Stocks par rapport à la normale (33/100) : Stocks mondiaux de fin de campagne 2026/27 à 27,9 % de la consommation (percentile 74 depuis 1995) ; révision du mois : −0,6 % sur les stocks.",
+          "Stocks par rapport à la normale (33/100) : Stocks mondiaux de fin de campagne 2026/27 à 27,9 % de la consommation (percentile 74 depuis 1995).",
           "Niveau historique (44/100) : Cours corrigé de l’inflation américaine au percentile 60 de sa plage sur 10 ans (plus bas 797,00, plus haut 1 745,50 en valeur nominale)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte brésilienne record ou un recul des achats chinois.",
@@ -14493,7 +14499,7 @@
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. Teucrium Soybean (SOYB) ou panier agricole (DBA) : coût de roulement",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 5,0 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 4,8 % par an"
           },
           {
             "type": "Actions",
@@ -14545,16 +14551,16 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Stocks par rapport à la normale",
-            "source": "USDA, WASDE (2026-11)",
+            "source": "USDA, base PSD (2026-11)",
             "date": "2026-11"
           },
           {
@@ -14570,7 +14576,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -14580,11 +14586,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 44.8,
+          "note": 44.9,
           "verdict": "Neutre"
         }
       },
@@ -14596,10 +14602,10 @@
         "unite": "cents/livre",
         "indirect": false,
         "mention": null,
-        "cours": 275.95,
+        "cours": 278.75,
         "date_cours": "2026-12-09",
-        "variation_1m": 0.86,
-        "variation_12m": -30.0,
+        "variation_1m": 1.88,
+        "variation_12m": -29.29,
         "serie": [
           [
             "2025-12-05",
@@ -14815,10 +14821,10 @@
           ],
           [
             "2026-12-09",
-            275.95
+            278.75
           ]
         ],
-        "note": 55.6,
+        "note": 55.3,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -14833,58 +14839,58 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 25,
-            "texte": "Cours −13,5 % sur 3 mois, −30,0 % sur 12 mois, en dessous de sa moyenne 200 jours (299,64)",
+            "note": 26,
+            "texte": "Cours −12,7 % sur 3 mois, −29,3 % sur 12 mois, en dessous de sa moyenne 200 jours (299,66)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
             "date": "2026-12-09",
-            "variation_1m": 0.86,
-            "variation_3m": -13.55,
-            "variation_12m": -30.0,
-            "mm200": 299.6413
+            "variation_1m": 1.88,
+            "variation_3m": -12.67,
+            "variation_12m": -29.29,
+            "mm200": 299.6553
           },
           "courbe": {
-            "note": 77,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +10,8 % par an entre 2027-03 et 2028-03",
+            "note": 76,
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +10,4 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 10.8,
+            "roulement_pct_an": 10.36,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "KCH27.NYB",
                 "prix": 275.95,
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "KCK27.NYB",
-                "prix": 269.15,
-                "date": "2026-12-09"
+                "prix": 269.45,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "KCN27.NYB",
-                "prix": 264.0,
-                "date": "2026-12-09"
+                "prix": 263.9,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "KCU27.NYB",
-                "prix": 259.2,
-                "date": "2026-12-09"
+                "prix": 259.6,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "KCZ27.NYB",
-                "prix": 253.05,
-                "date": "2026-12-09"
+                "prix": 254.65,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "KCH28.NYB",
-                "prix": 249.05,
-                "date": "2026-12-09"
+                "prix": 250.05,
+                "date": "2026-12-10"
               }
             ]
           },
@@ -15339,7 +15345,7 @@
             "note": 50,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": []
           },
           "flux": {
@@ -15382,11 +15388,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 46,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 57 de sa plage sur 10 ans (plus bas 87,35, plus haut 422,70 en valeur nominale)",
+            "note": 45,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 58 de sa plage sur 10 ans (plus bas 87,35, plus haut 422,70 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-09",
-            "percentile": 56.6,
+            "percentile": 57.9,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 87.35,
@@ -15394,14 +15400,14 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (77/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +10,8 % par an entre 2027-03 et 2028-03.",
+          "Structure de la courbe (76/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +10,4 % par an entre 2027-03 et 2028-03.",
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de +4 358 contrats (+3,1 % de l’intérêt ouvert), percentile 1 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
           "Contexte géopolitique (50/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours."
         ],
         "arguments_contre": [
-          "Tendance et momentum (25/100) : Cours −13,5 % sur 3 mois, −30,0 % sur 12 mois, en dessous de sa moyenne 200 jours (299,64).",
+          "Tendance et momentum (26/100) : Cours −12,7 % sur 3 mois, −29,3 % sur 12 mois, en dessous de sa moyenne 200 jours (299,66).",
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Niveau historique (46/100) : Cours corrigé de l’inflation américaine au percentile 57 de sa plage sur 10 ans (plus bas 87,35, plus haut 422,70 en valeur nominale)."
+          "Niveau historique (45/100) : Cours corrigé de l’inflation américaine au percentile 58 de sa plage sur 10 ans (plus bas 87,35, plus haut 422,70 en valeur nominale)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une météo favorable au Brésil et au Vietnam.",
         "invalidations": [
@@ -15412,7 +15418,7 @@
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Coffee : coût de roulement",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 10,8 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 10,4 % par an"
           },
           {
             "type": "Panier agricole",
@@ -15469,7 +15475,7 @@
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -15484,7 +15490,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -15498,7 +15504,7 @@
           }
         ],
         "precedent": {
-          "note": 55.5,
+          "note": 55.6,
           "verdict": "Neutre"
         }
       },
@@ -15510,10 +15516,10 @@
         "unite": "cents/livre",
         "indirect": false,
         "mention": null,
-        "cours": 17.69,
-        "date_cours": "2026-12-09",
-        "variation_1m": -2.86,
-        "variation_12m": 20.59,
+        "cours": 17.55,
+        "date_cours": "2026-12-10",
+        "variation_1m": -2.99,
+        "variation_12m": 17.71,
         "serie": [
           [
             "2025-12-05",
@@ -15728,11 +15734,11 @@
             18.08
           ],
           [
-            "2026-12-09",
-            17.69
+            "2026-12-10",
+            17.55
           ]
         ],
-        "note": 44.1,
+        "note": 43.9,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -15744,70 +15750,70 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 58,
-            "texte": "Cours −3,9 % sur 3 mois, +20,6 % sur 12 mois, au-dessus de sa moyenne 200 jours (16,20)",
+            "note": 55,
+            "texte": "Cours −6,3 % sur 3 mois, +17,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (16,22)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": -2.86,
-            "variation_3m": -3.86,
-            "variation_12m": 20.59,
-            "mm200": 16.2046
+            "date": "2026-12-10",
+            "variation_1m": -2.99,
+            "variation_3m": -6.3,
+            "variation_12m": 17.71,
+            "mm200": 16.2194
           },
           "courbe": {
-            "note": 55,
-            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,8 % par an entre 2027-03 et 2028-03",
+            "note": 54,
+            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,5 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "plate",
-            "roulement_pct_an": 1.84,
+            "roulement_pct_an": 1.5,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "SBH27.NYB",
-                "prix": 17.69,
-                "date": "2026-12-09"
+                "prix": 17.55,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "SBK27.NYB",
-                "prix": 17.12,
-                "date": "2026-12-09"
+                "prix": 16.98,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "SBN27.NYB",
-                "prix": 16.83,
-                "date": "2026-12-09"
+                "prix": 16.7,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-10",
                 "symbole": "SBV27.NYB",
-                "prix": 16.9,
-                "date": "2026-12-09"
+                "prix": 16.78,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "SBH28.NYB",
-                "prix": 17.37,
-                "date": "2026-12-09"
+                "prix": 17.29,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "SBK28.NYB",
-                "prix": 16.53,
-                "date": "2026-12-09"
+                "prix": 16.45,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "SBN28.NYB",
-                "prix": 16.12,
-                "date": "2026-12-09"
+                "prix": 16.07,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-10",
                 "symbole": "SBV28.NYB",
-                "prix": 16.14,
-                "date": "2026-12-09"
+                "prix": 16.1,
+                "date": "2026-12-10"
               }
             ]
           },
@@ -16262,7 +16268,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -16272,7 +16278,7 @@
                   "US"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
@@ -16316,11 +16322,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 50,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 49 de sa plage sur 10 ans (plus bas 9,73, plus haut 27,77 en valeur nominale)",
+            "note": 51,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 48 de sa plage sur 10 ans (plus bas 9,73, plus haut 27,77 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
-            "percentile": 49.3,
+            "date": "2026-12-10",
+            "percentile": 47.6,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 9.73,
@@ -16328,14 +16334,14 @@
           }
         },
         "arguments_pour": [
-          "Tendance et momentum (58/100) : Cours −3,9 % sur 3 mois, +20,6 % sur 12 mois, au-dessus de sa moyenne 200 jours (16,20).",
-          "Structure de la courbe (55/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,8 % par an entre 2027-03 et 2028-03.",
+          "Tendance et momentum (55/100) : Cours −6,3 % sur 3 mois, +17,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (16,22).",
+          "Structure de la courbe (54/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,5 % par an entre 2027-03 et 2028-03.",
           "Contexte géopolitique (53/100) : 1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)."
         ],
         "arguments_contre": [
           "Positionnement des investisseurs (25/100) : Position nette des gérants (managed money) de +162 051 contrats (+14,4 % de l’intérêt ouvert), percentile 92 sur 3 ans : position très encombrée à l'achat : risque de retournement.",
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Niveau historique (50/100) : Cours corrigé de l’inflation américaine au percentile 49 de sa plage sur 10 ans (plus bas 9,73, plus haut 27,77 en valeur nominale)."
+          "Flux des ETF (50/100) : Flux nets sur 1 mois des ETF DBA : +0 M$ (+0,00 % de l'encours)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une mousson favorable en Inde ou un arbitrage brésilien vers le sucre plutôt que l'éthanol.",
         "invalidations": [
@@ -16346,7 +16352,7 @@
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Sugar : coût de roulement",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 1,8 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 1,5 % par an"
           },
           {
             "type": "Panier agricole",
@@ -16398,12 +16404,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -16418,7 +16424,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -16428,11 +16434,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 44.2,
+          "note": 44.1,
           "verdict": "Neutre"
         }
       },
@@ -16444,10 +16450,10 @@
         "unite": "$/tonne",
         "indirect": false,
         "mention": null,
-        "cours": 5403.0,
+        "cours": 5349.0,
         "date_cours": "2026-12-09",
-        "variation_1m": 7.97,
-        "variation_12m": -7.31,
+        "variation_1m": 6.89,
+        "variation_12m": -8.23,
         "serie": [
           [
             "2025-12-05",
@@ -16663,10 +16669,10 @@
           ],
           [
             "2026-12-09",
-            5403.0
+            5349.0
           ]
         ],
-        "note": 52.5,
+        "note": 52.4,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -16680,69 +16686,69 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 46,
-            "texte": "Cours −8,8 % sur 3 mois, −7,3 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 742,55)",
+            "note": 45,
+            "texte": "Cours −9,7 % sur 3 mois, −8,2 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 742,28)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
             "date": "2026-12-09",
-            "variation_1m": 7.97,
-            "variation_3m": -8.79,
-            "variation_12m": -7.31,
-            "mm200": 4742.55
+            "variation_1m": 6.89,
+            "variation_3m": -9.71,
+            "variation_12m": -8.23,
+            "mm200": 4742.28
           },
           "courbe": {
-            "note": 51,
-            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +0,2 % par an entre 2027-03 et 2028-03",
+            "note": 49,
+            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de −0,6 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "plate",
-            "roulement_pct_an": 0.24,
+            "roulement_pct_an": -0.57,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "CCH27.NYB",
-                "prix": 5403.0,
-                "date": "2026-12-09"
+                "prix": 5373.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "CCK27.NYB",
-                "prix": 5457.0,
-                "date": "2026-12-09"
+                "prix": 5426.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "CCN27.NYB",
-                "prix": 5500.0,
-                "date": "2026-12-09"
+                "prix": 5458.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-09",
                 "symbole": "CCU27.NYB",
-                "prix": 5487.0,
-                "date": "2026-12-09"
+                "prix": 5448.0,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "CCZ27.NYB",
-                "prix": 5434.0,
+                "prix": 5428.0,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "CCH28.NYB",
-                "prix": 5390.0,
+                "prix": 5404.0,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "CCK28.NYB",
-                "prix": 5390.0,
+                "prix": 5374.0,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "CCN28.NYB",
-                "prix": 5356.0,
+                "prix": 5341.0,
                 "date": "2026-12-09"
               }
             ]
@@ -17198,7 +17204,7 @@
             "note": 50,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": []
           },
           "flux": {
@@ -17241,11 +17247,11 @@
             "statut": "complet"
           },
           "niveau": {
-            "note": 38,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 70 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale)",
+            "note": 39,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 69 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-09",
-            "percentile": 70.2,
+            "percentile": 69.0,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1809.0,
@@ -17254,13 +17260,13 @@
         },
         "arguments_pour": [
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −16 431 contrats (−10,2 % de l’intérêt ouvert), percentile 5 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
-          "Structure de la courbe (51/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +0,2 % par an entre 2027-03 et 2028-03.",
-          "Contexte géopolitique (50/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours."
+          "Contexte géopolitique (50/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours.",
+          "Flux des ETF (50/100) : Flux nets sur 1 mois des ETF DBA : +0 M$ (+0,00 % de l'encours)."
         ],
         "arguments_contre": [
           "Moteurs macro (33/100) : Dollar +5,5 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Niveau historique (38/100) : Cours corrigé de l’inflation américaine au percentile 70 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale).",
-          "Tendance et momentum (46/100) : Cours −8,8 % sur 3 mois, −7,3 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 742,55)."
+          "Niveau historique (39/100) : Cours corrigé de l’inflation américaine au percentile 69 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale).",
+          "Tendance et momentum (45/100) : Cours −9,7 % sur 3 mois, −8,2 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 742,28)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte ouest-africaine meilleure que prévu ou une destruction de demande.",
         "invalidations": [
@@ -17271,7 +17277,7 @@
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Cocoa : coût de roulement, marché très volatil",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 0,2 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 0,6 % par an"
           },
           {
             "type": "Panier agricole",
@@ -17334,7 +17340,7 @@
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -17349,7 +17355,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -17363,7 +17369,7 @@
           }
         ],
         "precedent": {
-          "note": 52.4,
+          "note": 52.5,
           "verdict": "Neutre"
         }
       },
@@ -17375,10 +17381,10 @@
         "unite": "cents/livre",
         "indirect": false,
         "mention": null,
-        "cours": 91.21,
-        "date_cours": "2026-12-09",
-        "variation_1m": 15.78,
-        "variation_12m": 42.83,
+        "cours": 91.37,
+        "date_cours": "2026-12-10",
+        "variation_1m": 16.11,
+        "variation_12m": 42.5,
         "serie": [
           [
             "2025-12-05",
@@ -17593,11 +17599,11 @@
             87.1
           ],
           [
-            "2026-12-09",
-            91.21
+            "2026-12-10",
+            91.37
           ]
         ],
-        "note": 52.8,
+        "note": 52.7,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -17611,69 +17617,69 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 75,
-            "texte": "Cours +8,9 % sur 3 mois, +42,8 % sur 12 mois, au-dessus de sa moyenne 200 jours (77,62)",
+            "note": 74,
+            "texte": "Cours +8,0 % sur 3 mois, +42,5 % sur 12 mois, au-dessus de sa moyenne 200 jours (77,76)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09",
-            "variation_1m": 15.78,
-            "variation_3m": 8.93,
-            "variation_12m": 42.83,
-            "mm200": 77.624
+            "date": "2026-12-10",
+            "variation_1m": 16.11,
+            "variation_3m": 7.95,
+            "variation_12m": 42.5,
+            "mm200": 77.7599
           },
           "courbe": {
             "note": 84,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,4 % par an entre 2027-03 et 2028-03",
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,8 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "structure": "backwardation",
-            "roulement_pct_an": 13.42,
+            "roulement_pct_an": 13.76,
             "points": [
               {
                 "echeance": "2027-03",
                 "symbole": "CTH27.NYB",
-                "prix": 91.21,
-                "date": "2026-12-09"
+                "prix": 91.36,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "CTK27.NYB",
-                "prix": 92.17,
-                "date": "2026-12-09"
+                "prix": 92.28,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-07",
                 "symbole": "CTN27.NYB",
-                "prix": 91.84,
-                "date": "2026-12-09"
+                "prix": 91.94,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2027-10",
                 "symbole": "CTV27.NYB",
-                "prix": 81.19,
-                "date": "2026-12-08"
+                "prix": 82.1,
+                "date": "2026-12-09"
               },
               {
                 "echeance": "2027-12",
                 "symbole": "CTZ27.NYB",
-                "prix": 80.23,
-                "date": "2026-12-09"
+                "prix": 80.2,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "CTH28.NYB",
-                "prix": 80.42,
-                "date": "2026-12-09"
+                "prix": 80.31,
+                "date": "2026-12-10"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "CTK28.NYB",
-                "prix": 80.95,
+                "prix": 80.61,
                 "date": "2026-12-09"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "CTN28.NYB",
-                "prix": 80.78,
+                "prix": 80.47,
                 "date": "2026-12-09"
               }
             ]
@@ -18129,7 +18135,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "evenements": [
               {
                 "titre": "Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine",
@@ -18139,7 +18145,7 @@
                   "US"
                 ],
                 "categorie": "Commerce et droits de douane",
-                "date": "2026-12-09"
+                "date": "2026-12-10"
               }
             ]
           },
@@ -18186,7 +18192,7 @@
             "note": 42,
             "texte": "Cours corrigé de l’inflation américaine au percentile 63 de sa plage sur 10 ans (plus bas 50,98, plus haut 152,33 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09",
+            "date": "2026-12-10",
             "percentile": 62.7,
             "corrige_inflation": true,
             "annees": 10,
@@ -18195,8 +18201,8 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (84/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,4 % par an entre 2027-03 et 2028-03.",
-          "Tendance et momentum (75/100) : Cours +8,9 % sur 3 mois, +42,8 % sur 12 mois, au-dessus de sa moyenne 200 jours (77,62).",
+          "Structure de la courbe (84/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,8 % par an entre 2027-03 et 2028-03.",
+          "Tendance et momentum (74/100) : Cours +8,0 % sur 3 mois, +42,5 % sur 12 mois, au-dessus de sa moyenne 200 jours (77,76).",
           "Contexte géopolitique (53/100) : 1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles mesures douanières entre les États-Unis, l'Union européenne et la Chine »)."
         ],
         "arguments_contre": [
@@ -18206,14 +18212,14 @@
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une demande textile plus faible ou des tensions commerciales sino-américaines.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (91,21 cents/livre) avec au moins deux sous-notes favorables",
+          "une clôture au-dessus du plus haut de 3 mois (91,37 cents/livre) avec au moins deux sous-notes favorables",
           "une clôture sous le plus bas de 3 mois (74,03 cents/livre) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Cotton : coût de roulement",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 13,4 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 13,8 % par an"
           },
           {
             "type": "Panier agricole",
@@ -18271,12 +18277,12 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Positionnement des investisseurs",
@@ -18291,7 +18297,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "sous_note": "Flux des ETF",
@@ -18301,11 +18307,11 @@
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "precedent": {
-          "note": 52.6,
+          "note": 52.8,
           "verdict": "Neutre"
         }
       }
@@ -18315,7 +18321,7 @@
         "source": "EIA, stocks pétroliers hebdomadaires",
         "rythme": "chaque mercredi (jeudi si jour férié), 10 h 30 à New York",
         "derniere_donnee": "2026-12-04",
-        "nouvelle": true
+        "nouvelle": false
       },
       {
         "source": "EIA, stocks de gaz naturel",
@@ -18395,59 +18401,59 @@
       },
       "SLV": {
         "nom": "iShares Silver Trust",
-        "encours": 14002283378.867199,
-        "date": "2026-12-08",
+        "encours": 14071406513.62816,
+        "date": "2026-12-09",
         "periodes": {
           "1m": {
             "jours": 30,
             "complet": false,
             "debut": "2026-11-10",
-            "jours_disponibles": 28,
+            "jours_disponibles": 29,
             "flux_musd": 0.0,
             "pct_encours": 0.0,
             "statut": "en cours de constitution",
-            "fin": "2026-12-08"
+            "fin": "2026-12-09"
           },
           "3m": {
             "jours": 91,
             "complet": false,
             "debut": "2026-11-10",
-            "jours_disponibles": 28,
+            "jours_disponibles": 29,
             "flux_musd": 0.0,
             "pct_encours": 0.0,
             "statut": "en cours de constitution",
-            "fin": "2026-12-08"
+            "fin": "2026-12-09"
           }
         },
-        "releves": 9
+        "releves": 10
       },
       "USO": {
         "nom": "United States Oil Fund",
-        "encours": 16200220199.999998,
-        "date": "2026-12-08",
+        "encours": 16356122099.999998,
+        "date": "2026-12-09",
         "periodes": {
           "1m": {
             "jours": 30,
             "complet": false,
             "debut": "2026-11-10",
-            "jours_disponibles": 28,
+            "jours_disponibles": 29,
             "flux_musd": 0.0,
             "pct_encours": 0.0,
             "statut": "en cours de constitution",
-            "fin": "2026-12-08"
+            "fin": "2026-12-09"
           },
           "3m": {
             "jours": 91,
             "complet": false,
             "debut": "2026-11-10",
-            "jours_disponibles": 28,
+            "jours_disponibles": 29,
             "flux_musd": 0.0,
             "pct_encours": 0.0,
             "statut": "en cours de constitution",
-            "fin": "2026-12-08"
+            "fin": "2026-12-09"
           }
         },
-        "releves": 9
+        "releves": 10
       },
       "DBA": {
         "nom": "Invesco DB Agriculture Fund",
@@ -18485,7 +18491,7 @@
         "phase": "Expansion sans inflation",
         "date": "2026-09"
       },
-      "palier_risque": "Tension"
+      "palier_risque": "Vigilance"
     },
     "avertissement": "Analyse factuelle à titre informatif, sans conseil d'investissement ; les supports cités sont des exemples de types de produits.",
     "methode": "8 sous-notes /100 (au-dessus de 50 : favorable à une exposition) ; note globale pondérée par famille ; « Surpondérer » à partir de 60 et « Sous-pondérer » jusqu'à 40, avec au moins 2 sous-notes concordantes et une confiance « moyen » ou « élevé » ; seuil atteint sans ces deux conditions : « Neutre (biais positif) » ou « Neutre (biais négatif) » ; sinon « Neutre »."
