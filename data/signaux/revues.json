@@ -1,13 +1,85 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-10T23:02:42Z",
+    "genere_le": "2026-12-11T00:03:28Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|nouvelle_pepite|EQT|2026-12-10",
+      "revu_le": "2026-12-11T00:03:14Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "EQT",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "EQT Corporation entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré la croissance du bénéfice de +784,4 % [F1], le momentum à 12 mois reste négatif de −10,0 % dans un contexte de palier de risque mondial « Tension » (score de stress 76/100) [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "EQT Corporation : croissance du bénéfice +784,4 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|GFNORTEO.MX|2026-12-10",
+      "revu_le": "2026-12-11T00:03:14Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "GFNORTEO.MX",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Grupo Financiero Banorte, S.A.B. de C.V. entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré un ROE de 23,6 % et une croissance du CA de +13,5 %, la devise subit une volatilité à 1 mois de 11,8 % et une baisse de −14,4 % contre le dollar sur 3 mois [F1], sous le palier de risque mondial « Tension » (score de stress 76/100) [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 11,8 %, −14,4 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "inities|achats_groupes|N/A|2026-12-10",
       "revu_le": "2026-12-10T07:46:33Z",
@@ -1109,165 +1181,6 @@
         "date": "2026-12-05",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Poursuite des frappes et des opérations militaires en cours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AR|2026-12-04",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AR",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Argentine : score de risque géopolitique 25/100, +15 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score géopolitique, l'ETF ARGT n'a progressé que de +0,2 % depuis la veille du signal [F1]. Cette réaction de marché limitée traduit une vulnérabilité contenue face aux tensions actuelles.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF ARGT (Argentine) : +0,2 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, ARGT"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "AR": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,2 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|TR|2026-12-04",
-      "revu_le": "2026-12-05T03:50:16Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "TR",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Turquie : les flux de l'ETF TUR passent des entrées aux sorties"
-      },
-      "objection": "Cette sortie de capitaux intervient alors que l'inflation atteint 29,7 % pour une cible de 5,0 % [F1], sur fond d'un ETF TUR en baisse de 32,5 % par rapport à son plus haut sur 12 mois et d'une volatilité à 3 mois de 32,3 % [F2]. Dans un contexte mondial marqué par un score de stress de 76/100 [F3], la vulnérabilité macroéconomique reste élevée.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Turquie : inflation à 29,7 %, cible de 5,0 %",
-          "source": "agent pays / FMI"
-        },
-        {
-          "id": "F2",
-          "texte": "Turquie : ETF TUR à −32,5 % de son plus haut sur 12 mois, volatilité à 3 mois de 32,3 %",
-          "source": "Yahoo Finance via yfinance, ETF TUR"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "TR": {
-          "objection": "Objections spécifiques : inflation à 29,7 % pour une cible de 5,0 % [F1] ; ETF TUR à −32,5 % de son plus haut sur 12 mois [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|positionnement_extreme|or|2026-12-04",
-      "revu_le": "2026-12-04T23:02:09Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "positionnement_extreme",
-        "cle": "or",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Or : positionnement très vendeur (percentile 10 sur 3 ans)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "matieres_premieres|positionnement_extreme|platine|2026-12-04",
-      "revu_le": "2026-12-04T23:02:09Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "positionnement_extreme",
-        "cle": "platine",
-        "date": "2026-12-04",
-        "importance": "moyenne",
-        "titre": "Platine : positionnement très vendeur (percentile 6 sur 3 ans)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|GPRE|2026-12-04",
-      "revu_le": "2026-12-04T07:09:08Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "GPRE",
-        "date": "2026-12-04",
-        "importance": "forte",
-        "titre": "Green Plains Inc. : 6 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|BNGO|2026-12-04",
-      "revu_le": "2026-12-04T07:09:08Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "BNGO",
-        "date": "2026-12-04",
-        "importance": "forte",
-        "titre": "Bionano Genomics, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 95/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
