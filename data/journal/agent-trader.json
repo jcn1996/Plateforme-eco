@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-10T21:16:39Z",
+    "genere_le": "2026-12-11T00:34:56Z",
     "source": "agent-trader",
     "version_agent": "1.0",
     "description": "Ordres exécutés, ordres imposés, décisions et attentes de l'agent trader (démo), à chaque exécution",
@@ -9,7 +9,7 @@
       "libelle": "Agent trader (démo)",
       "ordre": 11,
       "workflow": "agent-trader.yml",
-      "derniere_execution": "2026-12-10T21:16:39Z",
+      "derniere_execution": "2026-12-11T00:34:56Z",
       "prochaine_prevue": "2026-12-11T07:33:00Z",
       "intervalle_min": 628,
       "planning": {
@@ -26,25 +26,25 @@
           "nom": "Chef d'orchestre (data/chef.json)",
           "etat": "ok",
           "detail": "0 h",
-          "derniere_donnee_valide": "2026-12-10T21:02:15Z"
+          "derniere_donnee_valide": "2026-12-11T00:03:00Z"
         },
         {
           "nom": "Agent risque (palier) (data/risque.json)",
           "etat": "ok",
-          "detail": "1 h",
-          "derniere_donnee_valide": "2026-12-10T20:31:40Z"
+          "detail": "0 h",
+          "derniere_donnee_valide": "2026-12-11T00:03:14Z"
         },
         {
           "nom": "Agent marchés (indice de référence, EUR/USD ; facultatif)",
           "etat": "ok",
           "detail": "à jour",
-          "derniere_donnee_valide": "2026-12-10T21:02:10Z"
+          "derniere_donnee_valide": "2026-12-11T00:16:27Z"
         },
         {
           "nom": "Yahoo Finance via yfinance (cours, change, exécution)",
           "etat": "ok",
           "detail": "14 position(s) valorisée(s)",
-          "derniere_donnee_valide": "2026-12-10T21:16:39Z"
+          "derniere_donnee_valide": "2026-12-11T00:34:56Z"
         }
       ],
       "degrade": false,
@@ -53,22 +53,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-17T15:16:34Z",
-      "mode": "horaire",
-      "valeur": 99032.54,
-      "liquidites_pct": 5.2,
-      "palier": "Vigilance",
-      "executees": [],
-      "annulees": [],
-      "ordres_imposes": [],
-      "decision": null,
-      "attente": null,
-      "ordres_en_attente": 0,
-      "cours_manquants": [],
-      "observation": null,
-      "erreur_observation": null
-    },
     {
       "genere_le": "2026-11-17T16:16:23Z",
       "mode": "horaire",
@@ -4963,9 +4947,32 @@
       "cours_manquants": [],
       "observation": null,
       "erreur_observation": null
+    },
+    {
+      "genere_le": "2026-12-11T00:34:56Z",
+      "mode": "decision",
+      "valeur": 95346.6,
+      "liquidites_pct": 1.12,
+      "palier": "Tension",
+      "executees": [],
+      "annulees": [],
+      "ordres_imposes": [
+        "vente EPOL (sortie de tendance)",
+        "vente EWD (sortie de tendance)"
+      ],
+      "decision": "Vérification du 11/12/2026 : pas de rééquilibrage (vérification mensuelle, déjà faite en 2026-12) ; les paris pays sont contrôlés à chaque exécution.",
+      "attente": null,
+      "ordres_en_attente": 2,
+      "cours_manquants": [],
+      "observation": {
+        "nouveaux": 6,
+        "suivis": 1934,
+        "cours": 1175
+      },
+      "erreur_observation": null
     }
   ],
-  "derniere_execution": "2026-12-10T21:16:39Z",
+  "derniere_execution": "2026-12-11T00:34:56Z",
   "prochaine_prevue": "2026-12-11T07:33:00Z",
   "intervalle_min": 628,
   "planning": {
