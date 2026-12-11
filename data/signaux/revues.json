@@ -1,13 +1,235 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-11T19:31:59Z",
+    "genere_le": "2026-12-11T20:32:21Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CA|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CA",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Canada : score de risque géopolitique 33/100, +12 pts sur 7 jours"
+      },
+      "objection": "L'ETF EWC (Canada) affiche une variation limitée à −0,3 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWC (Canada) : −0,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWC"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CA": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Canada (ETF EWC à −0,3 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|ZA|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ZA",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Afrique du Sud : score de risque géopolitique 30/100, +10 pts sur 7 jours"
+      },
+      "objection": "L'ETF EZA (Afrique du Sud) progresse de +1,7 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EZA (Afrique du Sud) : +1,7 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EZA"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "ZA": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Afrique du Sud (ETF EZA à +1,7 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|IN|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "IN",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Inde : score de risque géopolitique 43/100, +15 pts sur 7 jours"
+      },
+      "objection": "L'ETF INDA (Inde) enregistre une hausse de +1,7 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF INDA (Inde) : +1,7 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, INDA"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "IN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à +1,7 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|KR|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "KR",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Corée du Sud : score de risque géopolitique 30/100, +19 pts sur 7 jours"
+      },
+      "objection": "L'ETF EWY (Corée du Sud) ne recule que de −0,6 % depuis la veille du signal, tandis que le pays présente des réserves de 6,5 mois et une dette de 47 % du PIB [F1, F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWY (Corée du Sud) : −0,6 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWY"
+        },
+        {
+          "id": "F2",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Corée du Sud (ETF EWY à −0,6 % depuis la veille du signal) [F1] ; Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|VN|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "VN",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Vietnam : score de risque géopolitique 21/100, +11 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score, l'ETF VNM enregistre une baisse de −0,3 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF VNM (Vietnam) : −0,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, VNM"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "VN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Vietnam (ETF VNM à −0,3 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|CO|2026-12-11",
+      "revu_le": "2026-12-11T20:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CO",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Colombie : score de risque géopolitique 40/100, +23 pts sur 7 jours"
+      },
+      "objection": "Malgré l'augmentation du score, l'ETF COLO progresse de +1,7 % depuis la veille du signal [F1], tandis que la Colombie affiche des réserves de 7,3 mois et une dette de 60 % du PIB [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF COLO (Colombie) : +1,7 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, COLO"
+        },
+        {
+          "id": "F2",
+          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CO": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +1,7 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "entreprises|guidance_abaissee|RH|2026-12-11",
       "revu_le": "2026-12-11T12:31:58Z",
@@ -502,60 +724,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|IN|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "IN",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Inde : score de risque géopolitique 42/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|KR|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "KR",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Corée du Sud : score de risque géopolitique 34/100, +17 pts sur 7 jours"
-      },
-      "objection": "La hausse du score géopolitique doit être nuancée par une dette de 47 % du PIB et des réserves de 6,5 mois [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 47 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "KR": {
-          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 47 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|hausse_score|SE|2026-12-10",
       "revu_le": "2026-12-10T07:46:33Z",
       "signal": {
@@ -573,41 +741,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CO|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 39/100, +19 pts sur 7 jours"
-      },
-      "objection": "Malgré la tension géopolitique, le pays dispose de réserves de 7,3 mois pour une dette de 60 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|hausse_score|TH|2026-12-10",
@@ -869,25 +1002,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|FR|2026-12-09",
-      "revu_le": "2026-12-09T10:31:46Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "FR",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "France : score de risque géopolitique 42/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|mesure_officielle|evt-00fefc4ffb2f|2026-12-09",
       "revu_le": "2026-12-09T09:31:49Z",
       "signal": {
@@ -1139,25 +1253,6 @@
         "date": "2026-12-08",
         "importance": "moyenne",
         "titre": "Aluminium : la courbe passe de contango à backwardation"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|ID|2026-12-08",
-      "revu_le": "2026-12-08T07:06:08Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ID",
-        "date": "2026-12-08",
-        "importance": "moyenne",
-        "titre": "Indonésie : score de risque géopolitique 23/100, +12 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
