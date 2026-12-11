@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-10T22:02:54Z",
+    "genere_le": "2026-12-11T00:03:38Z",
     "source": "agent-chef",
     "fictif": false,
     "version_agent": "1.0",
@@ -10,8 +10,24 @@
   },
   "donnees": [
     {
-      "id": "geopolitique-evenement_grave-evt-118ffb7bb23f-2026-12-10",
+      "id": "panne-geopolitique",
       "rang": 1,
+      "heure": "⛔",
+      "date": "2026-12-11",
+      "agent": "sante",
+      "pays": null,
+      "niveau": "defavorable",
+      "importance": "forte",
+      "panne": true,
+      "titre": "Agent géopolitique en panne",
+      "texte": "Exécution prévue le 2026-12-10 20:03 UTC manquée (marge de 3 h). Dernière exécution réussie le 10/12/2026 à 19:33 UTC : ses données ne sont plus mises à jour. Vérifier l'onglet Actions (workflow agent-geopolitique.yml).",
+      "route": {
+        "type": "sante"
+      }
+    },
+    {
+      "id": "geopolitique-evenement_grave-evt-118ffb7bb23f-2026-12-10",
+      "rang": 2,
       "heure": "10/12",
       "date": "2026-12-10",
       "agent": "geopolitique",
@@ -24,7 +40,7 @@
     },
     {
       "id": "risque-changement_de_palier-monde-2026-12-10",
-      "rang": 2,
+      "rang": 3,
       "heure": "10/12",
       "date": "2026-12-10",
       "agent": "risque",
@@ -39,7 +55,7 @@
     },
     {
       "id": "matieres_premieres-changement_verdict-brent-2026-12-09",
-      "rang": 3,
+      "rang": 4,
       "heure": "09/12",
       "date": "2026-12-09",
       "agent": "matieres_premieres",
@@ -54,17 +70,20 @@
       }
     },
     {
-      "id": "geopolitique-hausse_score-IN-2026-12-10",
-      "rang": 4,
-      "heure": "10/12",
-      "date": "2026-12-10",
-      "agent": "geopolitique",
-      "pays": "IN",
+      "id": "chef-liste_chef-pays-SE-2026-12-11",
+      "rang": 5,
+      "heure": "11/12",
+      "date": "2026-12-11",
+      "agent": "chef",
+      "pays": "SE",
       "niveau": "neutre",
       "importance": "moyenne",
-      "titre": "Inde : score de risque géopolitique 42/100, +12 pts sur 7 jours",
+      "titre": "Sortie · Suède — tendance cassée : 12 mois hors dernier mois +11,9 %, cours sous la moyenne 200 jours",
       "texte": "",
-      "route": null
+      "route": {
+        "type": "investir",
+        "id": "o-pays-SE"
+      }
     }
   ]
 }
