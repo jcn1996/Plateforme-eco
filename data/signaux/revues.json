@@ -1,13 +1,54 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-11T11:48:21Z",
+    "genere_le": "2026-12-11T12:32:19Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|guidance_abaissee|RH|2026-12-11",
+      "revu_le": "2026-12-11T12:31:58Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_abaissee",
+        "cle": "RH",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "RH : guidance abaissée (11/12/2026)"
+      },
+      "objection": "Malgré la guidance, la couverture des intérêts de 1,7× [F2] et un endettement net sur EBITDA de 7,3× [F1] maintiennent une forte vulnérabilité financière face à un momentum à −47,0 % [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "RH : dette nette / EBITDA de 7,3×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "RH : couverture des intérêts de 1,7×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "RH : momentum 12 mois −47,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "inities|achats_groupes|DTI|2026-12-11",
       "revu_le": "2026-12-11T07:31:48Z",
