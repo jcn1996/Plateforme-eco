@@ -1,13 +1,355 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-11T00:03:28Z",
+    "genere_le": "2026-12-11T07:32:07Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|DTI|2026-12-11",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "DTI",
+        "date": "2026-12-11",
+        "importance": "forte",
+        "titre": "Drilling Tools International Corp : 5 dirigeants achètent sur le marché en 30 jours (score 95/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|CHRD|2026-12-11",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "CHRD",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Malgré les rachats, la croissance du bénéfice s'établit à −94,7 % [F3] et la couverture des intérêts est limitée à 2,4× [F1], dans un palier de risque mondial « Tension » (score de stress 76/100) [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chord Energy Corporation : cours −17,6 % sur 3 mois, −5,6 % sur 6 mois, +27,4 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-11",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les réserves officielles présentent un décalage de 1 à 2 mois [F1], tandis que le palier de risque mondial « Tension » (score de stress 76/100) [F2] invite à la prudence sur la durabilité des flux.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|sorties_inhabituelles|MX|2026-12-10",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "pays",
+        "type": "sorties_inhabituelles",
+        "cle": "MX",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Mexique : sorties inhabituelles sur l'ETF EWW"
+      },
+      "objection": "Objections spécifiques : devise à −14,5 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,0 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2]. Contexte : palier de risque mondial « Tension » [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 12,0 %, −14,5 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
+          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "MX": {
+          "objection": "Objections spécifiques : devise à −14,5 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,0 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "pays|inversion_flux|JP|2026-12-10",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "JP",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
+      },
+      "objection": "Ces sorties interviennent sur fond de dette publique s'élevant à 199 % du PIB [F1], alors que le palier de risque mondial atteint le niveau « Tension » (score de stress 76/100) [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Japon : dette publique de 199 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "JP": {
+          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|GB|2026-12-10",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "GB",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Royaume-Uni : les flux de l'ETF EWU passent des sorties aux entrées"
+      },
+      "objection": "Ces entrées sur les ETF restent fragiles face à une dette publique de 102 % du PIB [F1] et un solde courant de −3,3 % du PIB [F2]. De plus, les réserves s'établissent à 1,4 mois d'importations [F3], le tout dans un contexte de palier de risque mondial de tension avec un score de stress de 76/100 [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Royaume-Uni : dette publique de 102 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Royaume-Uni : solde courant de −3,3 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "Royaume-Uni : réserves de 1,4 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "GB": {
+          "objection": "Objections spécifiques : Royaume-Uni : dette publique de 102 % du PIB [F1] ; déficit courant de 3,3 % du PIB [F2] ; réserves de change de 1,4 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|entrees_inhabituelles|GB|2026-12-10",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "pays",
+        "type": "entrees_inhabituelles",
+        "cle": "GB",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Royaume-Uni : entrées inhabituelles sur l'ETF EWU"
+      },
+      "objection": "Cet afflux massif masque de fortes vulnérabilités structurelles, notamment une dette publique de 102 % du PIB [F1] et un solde courant de −3,3 % du PIB [F2]. Avec des réserves limitées à 1,4 mois d'importations [F3], la position extérieure reste fragile sur fond de tension mondiale à 76/100 [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Royaume-Uni : dette publique de 102 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Royaume-Uni : solde courant de −3,3 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "Royaume-Uni : réserves de 1,4 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "GB": {
+          "objection": "Objections spécifiques : Royaume-Uni : dette publique de 102 % du PIB [F1] ; déficit courant de 3,3 % du PIB [F2] ; réserves de change de 1,4 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|CA|2026-12-10",
+      "revu_le": "2026-12-11T07:31:48Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "CA",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Canada : les flux de l'ETF EWC passent des entrées aux sorties"
+      },
+      "objection": "Ce retournement des flux intervient alors que la dette publique atteint 116 % du PIB [F1]. Les réserves se limitent à 1,6 mois d'importations [F2], dans un contexte de tension mondiale évalué à 76/100 [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Canada : dette publique de 116 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Canada : réserves de 1,6 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CA": {
+          "objection": "Objections spécifiques : Canada : dette publique de 116 % du PIB [F1] ; réserves de change de 1,6 mois d'importations seulement [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "entreprises|nouvelle_pepite|EQT|2026-12-10",
       "revu_le": "2026-12-11T00:03:14Z",
@@ -281,70 +623,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "anticipation|signal_fort|CHRD|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "CHRD",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "Malgré les rachats d'actions, la croissance du bénéfice s'établit à −94,7 % pour une couverture des intérêts de 2,4× [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Chord Energy Corporation : couverture des intérêts de 2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Chord Energy Corporation : croissance du bénéfice −94,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les réserves d'or officielles présentent un décalage d'un à deux mois selon la publication mensuelle du FMI [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "pays|inversion_flux|US|2026-12-09",
       "revu_le": "2026-12-10T17:31:53Z",
       "signal": {
@@ -429,41 +707,6 @@
       "faits_cites": [
         "F1",
         "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|JP|2026-12-09",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "JP",
-        "date": "2026-12-09",
-        "importance": "moyenne",
-        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
-      },
-      "objection": "Le Japon supporte une dette publique atteignant 199 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Japon : dette publique de 199 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
