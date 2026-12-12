@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [faible] Nongfu Spring Co., Ltd. : attention du public en forte hausse (+215 %)
+- aucun
 
 ## Sources de secours utilisées
 
