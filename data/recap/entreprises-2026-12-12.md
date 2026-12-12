@@ -37,27 +37,16 @@
 
 ## Signaux du jour
 
-- [faible] Kilroy Realty Corporation : estimations de BPA −11,2 % sur 30 jours
-- [faible] Terreno Realty Corporation : estimations de BPA +13,4 % sur 30 jours
+- [faible] Fubon Financial Holding Co., Ltd. : BPA publié +108,1 % par rapport à l'estimation
 
 ## Sources
 
-- US : iShares IVV + iShares IJH ; petites et moyennes valeurs : iShares IJR (664) (1574)
 - CA : iShares EWC (40)
 - MX : iShares EWW (15)
 - BR : iShares EWZ ; petites et moyennes valeurs : iShares EWZS (7) (10)
 - AR : filtre d'actions Yahoo (plus grosses capitalisations) (6)
 - CL : iShares ECH (8)
 - CO : Global X COLO (5)
-- GB : iShares EWU ; petites et moyennes valeurs : iShares EWUS (100) (150)
-- FR : iShares EWQ ; petites et moyennes valeurs : iShares IEUS (50) (90)
-- DE : iShares EWG ; petites et moyennes valeurs : iShares IEUS (50) (90)
-- CH : iShares EWL ; petites et moyennes valeurs : iShares IEUS (40) (70)
-- IT : iShares EWI ; petites et moyennes valeurs : iShares IEUS (40) (60)
-- ES : iShares EWP ; petites et moyennes valeurs : iShares IEUS (30) (50)
-- NL : iShares EWN ; petites et moyennes valeurs : iShares IEUS (25) (45)
-- SE : iShares EWD ; petites et moyennes valeurs : iShares IEUS (50) (70)
-- PL : iShares EPOL ; petites et moyennes valeurs : iShares IEUS (15) (25)
 - JP : iShares EWJ ; petites et moyennes valeurs : iShares SCJ (150) (230)
 - CN : iShares MCHI ; petites et moyennes valeurs : iShares ECNS (80) (140)
 - IN : iShares INDA ; petites et moyennes valeurs : iShares SMIN (100) (150)
@@ -68,6 +57,16 @@
 - SG : iShares EWS (10)
 - TH : iShares THD (12)
 - VN : liste manuelle (vérifiée le 03/11/2026) (6)
+- US : iShares IVV + iShares IJH ; petites et moyennes valeurs : iShares IJR (664) (1574)
+- GB : iShares EWU ; petites et moyennes valeurs : iShares EWUS (100) (150)
+- FR : iShares EWQ ; petites et moyennes valeurs : iShares IEUS (50) (90)
+- DE : iShares EWG ; petites et moyennes valeurs : iShares IEUS (50) (90)
+- CH : iShares EWL ; petites et moyennes valeurs : iShares IEUS (40) (70)
+- IT : iShares EWI ; petites et moyennes valeurs : iShares IEUS (40) (60)
+- ES : iShares EWP ; petites et moyennes valeurs : iShares IEUS (30) (50)
+- NL : iShares EWN ; petites et moyennes valeurs : iShares IEUS (25) (45)
+- SE : iShares EWD ; petites et moyennes valeurs : iShares IEUS (50) (70)
+- PL : iShares EPOL ; petites et moyennes valeurs : iShares IEUS (15) (25)
 - SA : iShares KSA (20)
 - AE : iShares UAE (8)
 - TR : iShares TUR (10)
