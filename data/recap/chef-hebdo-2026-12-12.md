@@ -6,7 +6,6 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 
 - 10/12/2026 : Thaïlande : « Renforcer » → « Neutre »
 - 10/12/2026 : Finance — Monde : « Renforcer » → « Neutre »
-- 12/12/2026 : Emaar Properties PJSC : « Renforcer fortement » → « Renforcer »
 
 ## Verdicts actuels (positifs)
 
@@ -14,17 +13,17 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 - CF Industries Holdings, Inc. : « Renforcer fortement », conviction moyenne, 71/100
 - NetApp, Inc. : « Renforcer fortement », conviction moyenne, 70/100
 - TBC Bank Group PLC : « Renforcer », conviction moyenne, 70/100
+- Astellas Pharma Inc. : « Renforcer », conviction moyenne, 69/100
 - Emaar Properties PJSC : « Renforcer », conviction moyenne, 69/100
 - Adeia Inc. : « Renforcer », conviction moyenne, 68/100
 - MS&AD Insurance Group Holdings, Inc. : « Renforcer », conviction moyenne, 68/100
 - Roche Holding AG : « Renforcer », conviction moyenne, 68/100
+- Fuchs SE : « Renforcer », conviction moyenne, 68/100
+- Technologies de l'information — Monde : « Renforcer », conviction moyenne, 67/100
 - Énergie — États-Unis : « Renforcer », conviction moyenne, 67/100
-- Technologies de l'information — Monde : « Renforcer », conviction forte, 67/100
-- International Consolidated Airlines Group S.A. : « Renforcer », conviction moyenne, 67/100
-- Fuchs SE : « Renforcer », conviction moyenne, 67/100
+- International Consolidated Airlines Group S.A. : « Renforcer », conviction moyenne, 66/100
 - Nordex SE : « Renforcer », conviction moyenne, 66/100
-- Canadian Natural Resources Limited : « Renforcer », conviction moyenne, 66/100
-- Apple Inc. : « Renforcer », conviction forte, 66/100
+- Technologies de l'information — Émergents : « Renforcer », conviction moyenne, 66/100
 
 ## Performance des verdicts
 
@@ -36,8 +35,8 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 
 ## Allocation modèle (évolutions sur la semaine)
 
-- Prudent : obligations 31,6 % (−4,8 pt), liquidites 19,8 % (+1,3 pt), or 6,1 % (+0,4 pt), actions 40,7 % (+2,9 pt), matieres 1,9 % (+0,2 pt)
-- Équilibré : obligations 25,2 % (−0,2 pt), actions 60,5 % (+3,4 pt), or 4,8 % (+0,3 pt), liquidites 6,4 % (−3,8 pt), matieres 2,8 % (+0,2 pt)
+- Prudent : obligations 31,7 % (−4,7 pt), liquidites 19,8 % (+1,3 pt), or 6,1 % (+0,4 pt), actions 40,6 % (+2,8 pt), matieres 1,9 % (+0,2 pt)
+- Équilibré : obligations 25,3 %, actions 60,4 % (+3,3 pt), or 4,8 % (+0,3 pt), liquidites 6,4 % (−3,8 pt), matieres 2,8 % (+0,2 pt)
 - Dynamique : actions 78,5 % (+4,4 pt), obligations 7,8 % (−0,1 pt), or 3,3 %, liquidites 5,1 % (−4,7 pt), matieres 5,2 %
 
 _Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle._

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-12T01:57:18Z",
+    "genere_le": "2026-12-12T07:31:59Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,9 +9,9 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-12T01:57:18Z",
-      "prochaine_prevue": "2026-12-12T07:15:00Z",
-      "intervalle_min": 565,
+      "derniere_execution": "2026-12-12T07:31:59Z",
+      "prochaine_prevue": "2026-12-12T07:45:00Z",
+      "intervalle_min": 30,
       "planning": {
         "crons": [
           "15 7 * * *",
@@ -20,80 +20,104 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 15,
+      "sources_ok": 15,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "ok",
+          "detail": "33/33 ETF sectoriels",
+          "derniere_donnee_valide": "2026-12-12T07:31:59Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 11, yahoo_parts : 8",
+          "derniere_donnee_valide": "2026-12-12T07:31:59Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (3 h) ; agent dégradé : pèse moins",
-          "derniere_donnee_valide": "2026-12-11T23:21:09Z"
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2026-12-12T06:18:44Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
-          "derniere_donnee_valide": "2026-12-11T23:53:51Z"
+          "detail": "à jour (1 h)",
+          "derniere_donnee_valide": "2026-12-12T06:46:36Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
-          "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-12T01:16:41Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-12T07:16:23Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
+          "detail": "à jour (7 h)",
           "derniere_donnee_valide": "2026-12-12T00:27:27Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
-          "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-12T01:17:05Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-12T07:17:00Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "à jour (3 h)",
+          "detail": "à jour (9 h)",
           "derniere_donnee_valide": "2026-12-11T22:32:33Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (3 h)",
-          "derniere_donnee_valide": "2026-12-11T23:06:46Z"
+          "detail": "à jour (2 h)",
+          "derniere_donnee_valide": "2026-12-12T05:23:34Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (3 h)",
-          "derniere_donnee_valide": "2026-12-11T23:06:47Z"
+          "detail": "à jour (2 h)",
+          "derniere_donnee_valide": "2026-12-12T05:23:34Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
-          "derniere_donnee_valide": "2026-12-11T23:55:03Z"
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2026-12-12T06:49:53Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (924 h)",
+          "detail": "à jour (930 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
+          "detail": "à jour (7 h)",
           "derniere_donnee_valide": "2026-12-12T00:27:39Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
-          "detail": "briefing rédigé par gemini-flash-latest",
-          "derniere_donnee_valide": "2026-12-12T01:57:18Z"
+          "detail": "briefing rédigé par gemini-flash-latest ; 3/16 appels aujourd'hui (budget propre au chef d'orchestre)",
+          "derniere_donnee_valide": "2026-12-12T07:31:59Z"
+        },
+        {
+          "nom": "Google Drive (dépôt du briefing, facultatif)",
+          "etat": "non configurée",
+          "detail": "secrets GOOGLE_SERVICE_ACCOUNT_JSON et DRIVE_FOLDER_ID absents : dépôt ignoré",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance (suivi de performance des verdicts)",
+          "etat": "ok",
+          "detail": "0 mesure(s) ; 0 verdict(s) arrivé(s) à échéance",
+          "derniere_donnee_valide": "2026-12-12T07:31:59Z"
         }
       ],
       "degrade": false,
@@ -103,86 +127,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-28T16:08:39Z",
-      "mode": "complet",
-      "recalcul": true,
-      "declencheurs": [],
-      "palier": "Tension",
-      "opportunites": 166,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "inities · OVH GROUPE : 3 dirigeants achètent sur le marché en 30 jours (score 62/100) : société hors de l'univers analysé ou sans note",
-        "inities · Beyman Ezra déclare 17,9 % de Reliance Global Group, Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · Galaxy Digital Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · Prenetics Global Ltd : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · ORBIMED ADVISORS LLC déclare 27,5 % de Clywedog Therapeutics Holdings, Inc. (13D, intentio : société hors de l'univers analysé ou sans note",
-        "inities · Hosseinion Warren déclare 6,7 % de Vesicor Therapeutics Holdings, Inc. (13D, intention d'i : société hors de l'univers analysé ou sans note",
-        "inities · Luqman Elisa V déclare 5,6 % de Vesicor Therapeutics Holdings, Inc (13D, intention d'influ : société hors de l'univers analysé ou sans note",
-        "inities · Furst Rafael déclare 6,0 % de Crypto Co (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · Greenland Energy Co déclare 9,7 % de Vision Marine Technologies Inc. (13D, intention d'inf : société hors de l'univers analysé ou sans note",
-        "inities · Platin S.a r.l. déclare 22,3 % de Oatly Group AB (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · Feng Luo déclare 6,6 % de Vesicor Therapeutics Holdings, Inc. (13D, intention d'influencer : société hors de l'univers analysé ou sans note",
-        "inities · Rees-Jones David déclare 5,3 % de Suncrete, Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
-        "inities · ABIVAX : 3 dirigeants achètent sur le marché en 30 jours (score 72/100) : société hors de l'univers analysé ou sans note",
-        "inities · CEGEDIM : 3 dirigeants achètent sur le marché en 30 jours (score 72/100) : société hors de l'univers analysé ou sans note"
-      ],
-      "exclues": [
-        "Azimut Holding S.p.A.",
-        "Bajaj Finserv Ltd.",
-        "China International Capital Corporation Limited",
-        "Equitable Holdings, Inc.",
-        "Georgia Capital PLC",
-        "Hilltop Holdings Inc.",
-        "Investor AB (publ)",
-        "ORIX Corporation",
-        "Partners Group Holding AG",
-        "Patria Investments Limited",
-        "SEI Investments Company",
-        "Victory Capital Holdings, Inc.",
-        "Vinci Compass Investments Ltd.",
-        "Virtus Investment Partners, Inc.",
-        "Vontobel Holding AG",
-        "Voya Financial, Inc.",
-        "Vylor Inc.",
-        "Wendel",
-        "Yuanta Financial Holding Co., Ltd."
-      ],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": "gemini",
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 3,
-        "reussites": 1,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": [
-          "gemini-flash-latest : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu (après"
-        ]
-      },
-      "suivi": {
-        "ajoutes": 0,
-        "mesures": 0,
-        "en_attente": 0,
-        "total": 322,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "à jour",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-11-28T16:25:24Z",
       "mode": "redaction",
@@ -11729,11 +11673,82 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-12T07:31:59Z",
+      "mode": "complet",
+      "recalcul": true,
+      "declencheurs": [],
+      "palier": "Vigilance",
+      "opportunites": 158,
+      "changements": [],
+      "alertes": 4,
+      "alertes_ecartees": [
+        "anticipation · Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "inities · Drilling Tools International Corp : 5 dirigeants achètent sur le marché en 30 jours (score : société hors de l'univers analysé ou sans note",
+        "inities · Calamos Aksia Hedged Strategies Fund : 6 dirigeants achètent sur le marché en 30 jours (sc : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · TPG RE Finance Trust, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 72/100 : fonds, véhicule de crédit, holding ou SPAC"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": "gemini",
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 2,
+        "reussites": 1,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": 1,
+        "mesures": 0,
+        "en_attente": 0,
+        "total": 358,
+        "erreur": null
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "à jour",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "à jour",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "dégradé (dégradé)",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-12T01:57:18Z",
-  "prochaine_prevue": "2026-12-12T07:15:00Z",
-  "intervalle_min": 565,
+  "derniere_execution": "2026-12-12T07:31:59Z",
+  "prochaine_prevue": "2026-12-12T07:45:00Z",
+  "intervalle_min": 30,
   "planning": {
     "crons": [
       "15 7 * * *",
