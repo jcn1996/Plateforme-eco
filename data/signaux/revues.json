@@ -1,13 +1,48 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-13T09:49:13Z",
+    "genere_le": "2026-12-13T23:02:42Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-0c8721439f0a|2026-12-13",
+      "revu_le": "2026-12-13T23:01:47Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-0c8721439f0a",
+        "date": "2026-12-13",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Frappes aériennes saoudiennes et bilan des victimes au Yémen"
+      },
+      "objection": "Malgré les réserves de 15,6 mois et une dette de 35 % du PIB, l'intervention militaire au Yémen expose l'Arabie saoudite à des vulnérabilités budgétaires et sécuritaires persistantes [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "SA": {
+          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|IN|2026-12-13",
       "revu_le": "2026-12-13T09:47:32Z",
