@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- aucun
+- [faible] Nongfu Spring Co., Ltd. : attention du public en forte hausse (+145 %)
 
 ## Sources de secours utilisées
 
@@ -43,6 +43,6 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Sources en échec
 
-- attention_trends : erreur : 1 échec(s)
+- aucune
 
 Sources ignorées (clé ou adresse absente) : commandes_export_tw, electricite_ch, electricite_de, electricite_es, electricite_fr, electricite_it, electricite_nl, electricite_pl, electricite_se, exportations_kr_20j.
