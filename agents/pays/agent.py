@@ -555,8 +555,10 @@ def _raison_absence(choix: dict, cle: str, cfg: dict) -> str:
     return "aucune valeur valable (" + " ; ".join(raisons) + ")"
 
 
-def completer_valorisation(par_pays: dict, aujourdhui: date) -> None:
-    """Valorisation relative = PER de l'ETF comparé à la médiane des pays suivis (en %)."""
+def completer_valorisation(par_pays: dict, aujourdhui: date, bornes: list[float] | None = None) -> None:
+    """Valorisation relative = PER de l'ETF comparé à la médiane des pays suivis (en %).
+    Garde-fou : un écart hors de `bornes` (bornes_aberrantes.valorisation) trahit un PER mal coté
+    (ex. EWZ à 0,23 le 14/12/2026 → −98 %) : la valorisation n'est pas publiée pour ce pays."""
     pers = [ind["valorisation"]["_per"] for ind in par_pays.values() if "_per" in ind["valorisation"]]
     for ind in par_pays.values():
         v = ind["valorisation"]
@@ -566,8 +568,15 @@ def completer_valorisation(par_pays: dict, aujourdhui: date) -> None:
             ind["valorisation"] = _absent("valorisation", "trop peu de PER disponibles pour calculer une médiane", v["_sources"])
             continue
         med = median(pers)
+        ecart = round((v["_per"] / med - 1) * 100, 2)
+        if bornes and not bornes[0] <= ecart <= bornes[1]:
+            ind["valorisation"] = _absent(
+                "valorisation", f"écart aberrant ({ecart:g} %, hors de l'intervalle {bornes[0]:g} à {bornes[1]:g}) : "
+                f"PER de {v['_etf']} ({v['_per']:g}) probablement mal coté", v["_sources"])
+            ind["valorisation"]["rejet_aberrant"] = True
+            continue
         ind["valorisation"] = {
-            "libelle": LIBELLES["valorisation"], "valeur": round((v["_per"] / med - 1) * 100, 2), "unite": "%", "date": aujourdhui.isoformat(),
+            "libelle": LIBELLES["valorisation"], "valeur": ecart, "unite": "%", "date": aujourdhui.isoformat(),
             "source": SOURCES["yahoo_per"].format(symbole=v["_etf"]) + " ; médiane des pays suivis", "source_courte": "le marché",
             "niveau_source": "marche", "frequence": "quotidienne", "sources": v["_sources"], "verification": "source_unique", "ecart_max": None,
             "per": round(v["_per"], 1), "mediane": round(med, 1), "symbole": v["_etf"],
@@ -734,6 +743,9 @@ def indicateur_activite(alt: dict | None) -> dict | None:
 
 def preparer(cle: str, nouveau: dict, ancien: dict | None, aujourdhui: date, config: dict) -> dict:
     """Secours, note, contrôle « à vérifier », confiance et tendance d'un indicateur."""
+    bornes = config["bornes_aberrantes"].get(cle)
+    if ancien and ancien.get("valeur") is not None and bornes and not bornes[0] <= ancien["valeur"] <= bornes[1]:
+        ancien = None  # une ancienne valeur aberrante n'est ni reprise en secours ni affichée comme précédente
     ind = secours(cle, nouveau, ancien, aujourdhui)
     ind["note"] = noter(cle, ind) if ind.get("valeur") is not None else None
     verifier(cle, ind, config["seuils_a_verifier"])
@@ -765,7 +777,7 @@ def executer(fournisseur, config: dict, ancien: dict | None, aujourdhui: date, s
     par_pays, tentatives = {}, {}
     for code, cfg in config["pays"].items():
         par_pays[code], tentatives[code] = indicateurs_pays(code, cfg, src, aujourdhui, config)
-    completer_valorisation(par_pays, aujourdhui)
+    completer_valorisation(par_pays, aujourdhui, config["bornes_aberrantes"].get("valorisation"))
     resultats_flux, flux["modifiees"], flux["signaux"], echecs_flux = calculer_flux(src, config, flux["historique"], aujourdhui, etats)
     for code, ind in resultats_flux.items():
         par_pays[code]["flux_etrangers"] = ind
