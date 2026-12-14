@@ -447,6 +447,11 @@ def main(argv=None) -> int:
             r = None
         ecrire_json(dossier_lots / f"{nom}.json", {"lot": nom, "jour": jour, "resultat": r, "sources": list(getattr(f, "sources", {}).values())})
     if a.lot not in ("tout", "rapport"):
+        # Un lot seul non calculé fait échouer son job GitHub (visible dans Actions) ; le rapport le signale de toute façon
+        resultat = lire_json(dossier_lots / f"{a.lot}.json") if a.lot in LOTS else None
+        if a.lot in LOTS and not (resultat or {}).get("resultat"):
+            LOG.error("lot %s non calculé", a.lot)
+            return 1
         return 0
     # Rapport : tous les lots disponibles
     lots, sources = {}, {}

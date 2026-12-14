@@ -7,7 +7,7 @@
 # - chaque mois, le 3 à 4 h 17 UTC (lancé par le planificateur ; ce planning GitHub reste en secours) ;
 # - à la main : onglet Actions → « Backtest » → « Run workflow ».
 # Lots en parallèle (un job GitHub dure 6 h au plus) : comptes SEC en 4 tranches (8 requêtes par seconde au plus),
-# pays, matières premières, secteurs ; puis entreprises (comptes des 4 tranches) ; puis le rapport.
+# pays, matières premières, secteurs, tendance ; puis entreprises (comptes des 4 tranches) ; puis le rapport.
 # Pull request de recalibrage : le dépôt doit autoriser « Allow GitHub Actions to create and approve pull requests »
 # (Settings → Actions → General) ; sinon le rapport est publié et l'échec de la pull request est signalé dans le journal.
 name: Backtest
@@ -73,7 +73,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [pays, matieres, secteurs]
+        lot: [pays, matieres, secteurs, tendance]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +92,7 @@ jobs:
       - name: Calculer le lot
         run: python -m agents.backtest --lot ${{ matrix.lot }}
       - uses: actions/upload-artifact@v4
+        if: always()  # même si le lot a échoué : le rapport garde l'état des sources
         with:
           name: lot-${{ matrix.lot }}
           path: ${{ env.CACHE }}/lots/${{ matrix.lot }}.json
@@ -124,6 +125,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m agents.backtest --lot entreprises
       - uses: actions/upload-artifact@v4
+        if: always()  # même si le lot a échoué : le rapport garde l'état des sources
         with:
           name: lot-entreprises
           path: |

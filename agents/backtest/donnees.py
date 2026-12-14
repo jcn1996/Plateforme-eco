@@ -106,7 +106,9 @@ class FournisseurReel:
     def __init__(self, cache: Path = CACHE, duree_cache_h: float = 24 * 20):
         self.cache = Path(cache)
         self.t = Telechargeur(self.cache / "http", duree_cache_h=duree_cache_h, delai_politesse=0.3, delai_max=90)
-        self.ua = os.environ.get("SEC_USER_AGENT")  # exigé par la SEC (contact) ; sans lui, le lot entreprises est ignoré
+        # Exigé par la SEC (contact) ; sans lui, le lot entreprises est ignoré. Nettoyé : un secret saisi avec un retour à la ligne
+        # final rendait l'en-tête User-Agent invalide (InvalidHeader) et vidait le lot entreprises depuis le 21/11/2026.
+        self.ua = os.environ.get("SEC_USER_AGENT", "").strip() or None
         self._sec_dernier = 0.0
         self.sources: dict[str, dict] = {}  # état de chaque source (santé, rapport)
 
