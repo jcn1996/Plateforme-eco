@@ -201,6 +201,25 @@ class TestLectureSources(unittest.TestCase):
         with self.assertRaises(S.ErreurSource):
             S.lire_douanes_taiwan('"a","b"\n1,2\n')
 
+    def test_ministere_finances_taiwan(self):
+        # Extrait réel (big5 décodé) : millions de NT$ → milliards ; lignes d'en-tête et de total ignorées
+        texte = '"統計期","按新臺幣計算(百萬元)"\n,"<b>總計</b>"\n"103年 1月",742361.290\n"115年 11月",3036056.689\n\n'
+        self.assertEqual(S.lire_mof_taiwan(texte), [("2014-01-01", 742.361), ("2026-11-01", 3036.057)])
+        with self.assertRaises(S.ErreurSource):
+            S.lire_mof_taiwan('"統計期","x"\n')
+
+    def test_secours_exportations_taiwan(self):
+        # Douanes injoignables (ConnectTimeout depuis le 30/11/2026) : secours du ministère des Finances, même unité
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text(encoding="utf-8"))
+        ind = next(i for i in indicateurs_config(cfg) if i["cle"] == "exportations_tw")
+        self.assertEqual(ind["secours"]["source"], "mof_taiwan")
+        f = S.FournisseurReel.__new__(S.FournisseurReel)
+        f._douanes_taiwan = lambda p, j: (_ for _ in ()).throw(S.ErreurSource("ConnectTimeout"))
+        f._mof_taiwan = lambda p, j: ([("2026-11-01", 3036.057)], "ministère des Finances")
+        points, detail = f.serie(ind, JOUR)
+        self.assertEqual(points, [("2026-11-01", 3036.057)])
+        self.assertTrue(detail.startswith("secours : ministère des Finances de Taïwan"))
+
     def test_source_de_secours(self):
         f = S.FournisseurReel.__new__(S.FournisseurReel)
         f._nbs = lambda p, j: (_ for _ in ()).throw(S.ErreurSource("HTTP 403"))

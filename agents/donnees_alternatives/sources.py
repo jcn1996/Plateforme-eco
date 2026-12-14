@@ -13,7 +13,11 @@ configurée (clé ou adresse absente : la source est ignorée, ni comptée ni si
   « hgyd ») ; souvent inaccessible depuis l'étranger : DBnomics en secours (« secours » en config).
 - dbnomics : DBnomics (statistiques officielles : NBS, OMC…).
 - douanes_taiwan : Administration des douanes de Taïwan, fichier CSV ouvert « 海關進出口貿易統計 »
-  (exportations mensuelles, converties en milliards de dollars taïwanais, depuis 2014).
+  (exportations mensuelles, converties en milliards de dollars taïwanais, depuis 2014). Serveur lent ou injoignable
+  depuis certains réseaux (ConnectTimeout depuis le 30/11/2026) : délai de connexion allongé, et secours mof_taiwan.
+- mof_taiwan : ministère des Finances de Taïwan, base de statistiques du commerce extérieur (web02.mof.gov.tw,
+  table « 出口 », exportations totales en millions de NT$, fichier CSV en big5) : même grandeur et même unité que
+  les douanes (écart de compilation d'environ 2 % sur le niveau, sans effet sur la variation sur 12 mois).
 - usgs_ciment : USGS, « Mineral Industry Surveys — Cement » (PDF mensuels : expéditions de ciment).
 - drewry : Drewry World Container Index (page publique hebdomadaire, US$ par conteneur de 40 pieds).
 - yahoo : Yahoo Finance via yfinance (ex. ETF BDRY, approximation de l'indice Baltic Dry).
@@ -56,6 +60,11 @@ FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 DBNOMICS = "https://api.db.nomics.world/v22/series/{fournisseur}/{jeu}/{serie}"
 NBS = "https://data.stats.gov.cn/easyquery.htm"
 DOUANES_TAIWAN = "https://opendata.customs.gov.tw/data/6053/csv.csv"
+# Base du ministère des Finances : table des exportations (funid=i8121), mensuelle (cycle=1), CSV (outmode=2),
+# en millions de NT$ (fld1=1) ; périodes au format du calendrier de la République de Chine (AAAMM, année + 1911).
+MOF_TAIWAN = "https://web02.mof.gov.tw/njswww/webMain.aspx"
+MOF_TAIWAN_PARAMS = {"sys": "220", "kind": "21", "type": "1", "funid": "i8121", "cycle": "1", "outmode": "2",
+                     "compmode": "00", "outkind": "1", "fld1": "1"}
 USGS_PAGE = "https://www.usgs.gov/centers/national-minerals-information-center/cement-statistics-and-information"
 USGS_PDF = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-{mois}-cemen.pdf"
 
@@ -169,6 +178,19 @@ def lire_douanes_taiwan(texte: str) -> Serie:
     return [(d, round(v / 1e6, 3)) for d, v in _propre(points)]  # milliers → milliards de dollars taïwanais
 
 
+def lire_mof_taiwan(texte: str) -> Serie:
+    """CSV du ministère des Finances de Taïwan : « 統計期 » (« 115年 11月 », année de la République de Chine)
+    et exportations totales en millions de NT$ → milliards de NT$ (même unité que les douanes)."""
+    points = []
+    for l in csv.reader(io.StringIO(texte.lstrip("\ufeff"))):
+        m = re.match(r"\s*(\d{2,3})\s*年\s*(\d{1,2})\s*月", l[0]) if len(l) >= 2 else None
+        if m:
+            points.append((f"{int(m.group(1)) + 1911}-{int(m.group(2)):02d}-01", l[1]))
+    if not points:
+        raise ErreurSource("Ministère des Finances de Taïwan : aucune donnée mensuelle dans le fichier")
+    return [(d, round(v / 1e3, 3)) for d, v in _propre(points)]  # millions → milliards de dollars taïwanais
+
+
 def lire_usgs(texte: str) -> dict | None:
     """Texte d'un PDF mensuel « Cement in <Mois> <Année> » : expéditions de ciment portland et composé (Mt)
     et variation sur un an publiée. Renvoie {mois AAAA-MM-01, valeur, variation_12m} ou None."""
@@ -255,6 +277,11 @@ class FournisseurReel:
         # Wikipédia : requêtes espacées, sans reprise (la limite de débit est stricte)
         self.wiki = Telechargeur(dossier_cache, duree_cache_h=20, essais=1, delai_politesse=2.0, delai_max=30)
         self.wiki.session.headers["User-Agent"] = AGENT_HTTP
+        # Douanes de Taïwan : serveur lent à accepter les connexions (ConnectTimeout à 60 s depuis le 30/11/2026) ;
+        # délai de connexion de 120 s, 2 essais espacés de 30 s (au plus ~6 min), puis secours mof_taiwan
+        self.lent = Telechargeur(dossier_cache, duree_cache_h=12, essais=2, attente_initiale=30, delai_politesse=0.8,
+                                 delai_max=(120, 120))
+        self.lent.session.headers["User-Agent"] = AGENT_HTTP
 
     def serie(self, ind: dict, aujourdhui: date) -> tuple[Serie, str] | None:
         """Source principale ; en cas d'échec, source de secours éventuelle (détail préfixé par « secours : »)."""
@@ -277,7 +304,12 @@ class FournisseurReel:
 
     def _douanes_taiwan(self, p, aujourdhui):
         # Le serveur n'annonce pas de jeu de caractères : décodage UTF-8 explicite
-        return lire_douanes_taiwan(self.t.octets(DOUANES_TAIWAN).decode("utf-8-sig")), "fichier CSV ouvert des douanes (exportations totales)"
+        return lire_douanes_taiwan(self.lent.octets(DOUANES_TAIWAN).decode("utf-8-sig")), "fichier CSV ouvert des douanes (exportations totales)"
+
+    def _mof_taiwan(self, p, aujourdhui):
+        params = {**MOF_TAIWAN_PARAMS, "ym": f"{p.get('depuis', 2014) - 1911}01", "ymt": f"{aujourdhui.year - 1911}{aujourdhui.month:02d}"}
+        texte = self.t.octets(MOF_TAIWAN, params=params).decode("big5", errors="replace")
+        return lire_mof_taiwan(texte), "base de statistiques du ministère des Finances (exportations totales)"
 
     def _destatis_maut(self, p, aujourdhui):
         return lire_destatis(self.t.octets(DESTATIS_XLSX)), "rapport statistique hebdomadaire (xlsx)"
