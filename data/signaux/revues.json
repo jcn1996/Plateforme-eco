@@ -1,13 +1,54 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T16:32:15Z",
+    "genere_le": "2026-12-15T17:33:16Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|nouvelle_pepite|2628.HK|2026-12-15",
+      "revu_le": "2026-12-15T17:31:44Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "2628.HK",
+        "date": "2026-12-15",
+        "importance": "moyenne",
+        "titre": "China Life Insurance Company Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Objections spécifiques : cours à −24,9 % sur 6 mois [F1] ; chiffre d'affaires en hausse de 100 % sur un exercice (tendance sur 3 ans : −9,7 % par an) : à vérifier (acquisition, élément non récurrent) [F2] ; piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul [F3]. Contexte : palier de risque mondial « Tension » [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "China Life Insurance Company Limited : cours −23,5 % sur 3 mois, −24,9 % sur 6 mois, −17,3 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "China Life Insurance Company Limited : croissance du CA +99,8 % (tendance sur 3 ans : −9,7 % par an)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "China Life Insurance Company Limited : piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul (revue critique)",
+          "source": "agent entreprises (data/pepites.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|evt-3ed97fa18ddb|2026-12-15",
       "revu_le": "2026-12-15T14:31:54Z",
@@ -549,42 +590,6 @@
         "F1",
         "F3",
         "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|GFNORTEO.MX|2026-12-14",
-      "revu_le": "2026-12-15T03:34:11Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "GFNORTEO.MX",
-        "date": "2026-12-14",
-        "importance": "moyenne",
-        "titre": "Grupo Financiero Banorte, S.A.B. de C.V. entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré la solidité des comptes, le peso mexicain affiche une volatilité à 1 mois de 12,3 % et une baisse de −13,0 % contre le dollar sur 3 mois [F1], dans un contexte de palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 12,3 %, −13,0 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -1334,42 +1339,6 @@
         "F2",
         "F3",
         "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|EQT|2026-12-10",
-      "revu_le": "2026-12-11T00:03:14Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "EQT",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "EQT Corporation entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré la croissance du bénéfice de +784,4 % [F1], le momentum à 12 mois reste négatif de −10,0 % dans un contexte de palier de risque mondial « Tension » (score de stress 76/100) [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "EQT Corporation : croissance du bénéfice +784,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
