@@ -1,13 +1,55 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T13:32:10Z",
+    "genere_le": "2026-12-15T14:32:09Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-3ed97fa18ddb|2026-12-15",
+      "revu_le": "2026-12-15T14:31:54Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-3ed97fa18ddb",
+        "date": "2026-12-15",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Les États-Unis imposent un ultimatum à Cuba selon la presse"
+      },
+      "objection": "L'ETF SPY progresse de +0,5 % depuis la veille du signal [F1], tandis que le VIX baisse de −1,1 pts [F2], contredisant l'impact immédiat de l'ultimatum américain.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF SPY (États-Unis) : +0,5 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, SPY"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : −1,1 pts depuis la veille du signal (14/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,5 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|mesure_officielle|evt-b0d70ad32965|2026-12-15",
       "revu_le": "2026-12-15T10:31:56Z",
@@ -890,6 +932,41 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ZA|2026-12-11",
+      "revu_le": "2026-12-15T14:31:54Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ZA",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Afrique du Sud : score de risque géopolitique 30/100, +10 pts sur 7 jours"
+      },
+      "objection": "L'ETF EZA recule de −1,4 % depuis la veille du signal [F1], confirmant la sensibilité de la zone face à la hausse du score géopolitique sud-africain.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EZA (Afrique du Sud) : −1,4 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EZA"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "ZA": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Afrique du Sud (ETF EZA à −1,4 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|inversion_flux|CA|2026-12-11",
