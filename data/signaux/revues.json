@@ -1,13 +1,48 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T09:32:06Z",
+    "genere_le": "2026-12-15T10:32:14Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|mesure_officielle|evt-b0d70ad32965|2026-12-15",
+      "revu_le": "2026-12-15T10:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "mesure_officielle",
+        "cle": "evt-b0d70ad32965",
+        "date": "2026-12-15",
+        "importance": "moyenne",
+        "titre": "Commerce et droits de douane (source officielle) : Détermination américaine des excédents commerciaux sucriers pour plusieurs pays partenaires"
+      },
+      "objection": "Malgré la détermination américaine sur les excédents sucriers, la Colombie supporte une dette publique de 60 % du PIB [F1]. Ses réserves couvrent 7,3 mois d'importations, limitant sa flexibilité face aux tensions commerciales [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CO": {
+          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "inities|achats_groupes|MTDR|2026-12-15",
       "revu_le": "2026-12-15T07:31:56Z",
