@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-15T16:03:54Z",
+    "genere_le": "2026-12-15T22:33:14Z",
     "source": "agent-matieres-premieres",
     "version_agent": "1.0",
     "description": "État des sources et signaux, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Agent matières premières",
       "ordre": 8,
       "workflow": "agent-matieres-premieres.yml",
-      "derniere_execution": "2026-12-15T16:03:54Z",
-      "prochaine_prevue": "2026-12-15T22:15:00Z",
+      "derniere_execution": "2026-12-15T22:33:14Z",
+      "prochaine_prevue": "2026-12-16T22:15:00Z",
       "intervalle_min": 1440,
       "planning": {
         "crons": [
@@ -19,72 +19,80 @@
         "fuseau": "UTC"
       },
       "sources_total": 10,
-      "sources_ok": 10,
+      "sources_ok": 9,
       "sources": [
         {
           "nom": "Yahoo Finance via yfinance (contrat le plus proche, 10 ans)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "Yahoo Finance via yfinance (contrats des échéances suivantes)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "Yahoo Finance via yfinance (parts en circulation et VL des ETF)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "CFTC, Commitments of Traders (API publique Socrata)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "EIA, stocks hebdomadaires (API v2, clé EIA_API_KEY)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "USDA, base PSD (fichiers CSV publics)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "USDA, rapport WASDE (fichier texte mensuel)",
-          "etat": "ok",
-          "detail": null,
+          "etat": "échec",
+          "detail": "USDA WASDE : rapport introuvable (https://www.usda.gov/oce/commodity/wasde/wasde1026.txt : HTTP 403)",
           "derniere_donnee_valide": "2026-12-15T16:03:54Z"
         },
         {
           "nom": "FRED, taux réel américain à 10 ans (DFII10)",
           "etat": "ok",
           "detail": "API",
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "FRED, indice dollar large (DTWEXBGS)",
           "etat": "ok",
           "detail": "API",
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         },
         {
           "nom": "FRED, prix à la consommation américains (CPIAUCSL)",
           "etat": "ok",
           "detail": "API",
-          "derniere_donnee_valide": "2026-12-15T16:03:54Z"
+          "derniere_donnee_valide": "2026-12-15T22:33:14Z"
         }
       ],
-      "degrade": false,
-      "raisons": [],
-      "raisons_depuis": {},
+      "degrade": true,
+      "raisons": [
+        "Stocks · Blé : 1 source valide au lieu de 2 (perdue : WASDE)",
+        "Stocks · Maïs : 1 source valide au lieu de 2 (perdue : WASDE)",
+        "Stocks · Soja : 1 source valide au lieu de 2 (perdue : WASDE)"
+      ],
+      "raisons_depuis": {
+        "Stocks · Blé": "2026-12-15T22:33:14Z",
+        "Stocks · Maïs": "2026-12-15T22:33:14Z",
+        "Stocks · Soja": "2026-12-15T22:33:14Z"
+      },
       "references": {
         "Cours · Or": [
           "Yahoo"
@@ -1197,10 +1205,28 @@
         "fred_CPIAUCSL": "ok"
       },
       "signaux": []
+    },
+    {
+      "genere_le": "2026-12-15T22:33:14Z",
+      "etat_des_sources": {
+        "yahoo_cours": "ok",
+        "yahoo_courbes": "ok",
+        "yahoo_etf": "ok",
+        "cftc": "ok",
+        "eia": "ok",
+        "usda_psd": "ok",
+        "usda_wasde": "erreur : USDA WASDE : rapport introuvable (https://www.usda.gov/oce/commodity/wasde/wasde1026.txt : HTTP 403)",
+        "fred_DFII10": "ok",
+        "fred_DTWEXBGS": "ok",
+        "fred_CPIAUCSL": "ok"
+      },
+      "signaux": [
+        "Pétrole WTI : passage de « Surpondérer » à « Neutre »"
+      ]
     }
   ],
-  "derniere_execution": "2026-12-15T16:03:54Z",
-  "prochaine_prevue": "2026-12-15T22:15:00Z",
+  "derniere_execution": "2026-12-15T22:33:14Z",
+  "prochaine_prevue": "2026-12-16T22:15:00Z",
   "intervalle_min": 1440,
   "planning": {
     "crons": [
