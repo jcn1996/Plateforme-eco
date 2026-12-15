@@ -1,13 +1,191 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T03:34:27Z",
+    "genere_le": "2026-12-15T07:32:12Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|MTDR|2026-12-15",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "MTDR",
+        "date": "2026-12-15",
+        "importance": "forte",
+        "titre": "Matador Resources Company : 4 dirigeants achètent sur le marché en 30 jours (score 84/100)"
+      },
+      "objection": "Malgré ces achats, le cours affiche une baisse de −29,8 % sur 3 mois et la conversion du bénéfice en cash se limitte à 31,8 % [F1, F2]. Le contexte de tension mondiale pèse également sur l'ensemble de la période [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Matador Resources Company : cours −29,8 % sur 3 mois, −15,8 % sur 6 mois, −0,8 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "Matador Resources Company : conversion du bénéfice en cash de 31,8 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "inities|achats_groupes|CLF|2026-12-15",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "CLF",
+        "date": "2026-12-15",
+        "importance": "forte",
+        "titre": "Cleveland-Cliffs Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
+      },
+      "objection": "L'entreprise présente un EBITDA négatif et un taux de couverture des intérêts de −2,4×, conjugués à une alerte de dilution forte avec un nombre d'actions en hausse de 15,3 % sur un an [F2, F3, F6]. Le momentum à 12 mois reste négatif à −20,2 % [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Cleveland-Cliffs Inc. : VE/EBITDA vs secteur +21029,1 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Cleveland-Cliffs Inc. : dette nette / EBITDA de EBITDA négatif",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Cleveland-Cliffs Inc. : couverture des intérêts de −2,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Cleveland-Cliffs Inc. : momentum 12 mois −20,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "Cleveland-Cliffs Inc. : croissance du bénéfice −94,5 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F6",
+          "texte": "Cleveland-Cliffs Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 15,3 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F7",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "inities|achats_groupes|BG|2026-12-15",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "BG",
+        "date": "2026-12-15",
+        "importance": "forte",
+        "titre": "Bunge Global SA : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
+      },
+      "objection": "La structure financière montre une dette nette sur EBITDA de 5,4× et une conversion négative du bénéfice en cash de −107,7 % [F1, F6]. De plus, les créances augmentent de 80,2 % alors que le CA est en baisse de −68,1 %, le tout dans un climat de tension mondiale [F8, F9].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Bunge Global SA : dette nette / EBITDA de 5,4×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Bunge Global SA : couverture des intérêts de 2,1×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Bunge Global SA : cours −27,5 % sur 3 mois, −28,1 % sur 6 mois, −3,6 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F4",
+          "texte": "Bunge Global SA : croissance du bénéfice −28,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "Bunge Global SA : croissance du CA −68,1 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F6",
+          "texte": "Bunge Global SA : conversion du bénéfice en cash de −107,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F7",
+          "texte": "Bunge Global SA : alerte « Dilution forte » : nombre d'actions en hausse de 44,4 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F8",
+          "texte": "Bunge Global SA : alerte « Hausse anormale des créances » : créances en hausse de 80,2 % pour un CA en hausse de −68,1 %",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F9",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|CA|2026-12-15",
       "revu_le": "2026-12-15T03:34:11Z",
@@ -245,6 +423,59 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pays|inversion_flux|TR|2026-12-14",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "TR",
+        "date": "2026-12-14",
+        "importance": "moyenne",
+        "titre": "Turquie : les flux de l'ETF TUR passent des sorties aux entrées"
+      },
+      "objection": "L'inflation reste élevée à 29,8 % face à une cible de 5,0 %, tandis que l'ETF TUR demeure à −32,9 % de son plus haut sur 12 mois [F1, F3]. La volatilité à 3 mois de l'ETF atteint 31,5 % dans un contexte de tension mondiale [F3, F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Turquie : inflation à 29,8 %, cible de 5,0 %",
+          "source": "agent pays / FMI"
+        },
+        {
+          "id": "F2",
+          "texte": "Turquie : TRY : volatilité à 1 mois de 1,5 %, −5,0 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, TRY=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F3",
+          "texte": "Turquie : ETF TUR à −32,9 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,5 %",
+          "source": "Yahoo Finance via yfinance, ETF TUR"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "TR": {
+          "objection": "Objections spécifiques : inflation à 29,8 % pour une cible de 5,0 % [F1] ; devise à −5,0 % contre le dollar sur 3 mois (volatilité à 1 mois de 1,5 %) [F2] ; ETF TUR à −32,9 % de son plus haut sur 12 mois [F3].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "entreprises|nouvelle_pepite|GFNORTEO.MX|2026-12-14",
       "revu_le": "2026-12-15T03:34:11Z",
       "signal": {
@@ -454,6 +685,41 @@
       "version_regles": 3
     },
     {
+      "id": "geopolitique|hausse_score|AR|2026-12-12",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-12",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 33/100, +18 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score géopolitique à 33/100, l'ETF ARGT ne recule que de −0,3 % depuis la veille [F1]. Cette réaction de marché très limitée suggère que la vulnérabilité souveraine est déjà intégrée par les investisseurs.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF ARGT (Argentine) : −0,3 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, ARGT"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à −0,3 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "entreprises|alerte_comptable|V|2026-12-12",
       "revu_le": "2026-12-12T11:59:28Z",
       "signal": {
@@ -626,52 +892,6 @@
       "version_regles": 3
     },
     {
-      "id": "pays|inversion_flux|TR|2026-12-11",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "TR",
-        "date": "2026-12-11",
-        "importance": "moyenne",
-        "titre": "Turquie : les flux de l'ETF TUR passent des sorties aux entrées"
-      },
-      "objection": "Malgré ce retour des flux, l'inflation atteint 29,8 % pour une cible de 5,0 % [F1] et l'ETF TUR évolue à −33,0 % de son plus haut sur 12 mois avec une volatilité à 3 mois de 31,7 % [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Turquie : inflation à 29,8 %, cible de 5,0 %",
-          "source": "agent pays / FMI"
-        },
-        {
-          "id": "F2",
-          "texte": "Turquie : TRY : volatilité à 1 mois de 1,5 %, −5,0 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, TRY=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F3",
-          "texte": "Turquie : ETF TUR à −33,0 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,7 %",
-          "source": "Yahoo Finance via yfinance, ETF TUR"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "TR": {
-          "objection": "Objections spécifiques : inflation à 29,8 % pour une cible de 5,0 % [F1] ; devise à −5,0 % contre le dollar sur 3 mois (volatilité à 1 mois de 1,5 %) [F2] ; ETF TUR à −33,0 % de son plus haut sur 12 mois [F3].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "pays|inversion_flux|CA|2026-12-11",
       "revu_le": "2026-12-12T11:59:28Z",
       "signal": {
@@ -782,6 +1002,25 @@
         "date": "2026-12-11",
         "importance": "forte",
         "titre": "Drilling Tools International Corp : 5 dirigeants achètent sur le marché en 30 jours (score 95/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|SE|2026-12-10",
+      "revu_le": "2026-12-15T07:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SE",
+        "date": "2026-12-10",
+        "importance": "moyenne",
+        "titre": "Suède : score de risque géopolitique 20/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
