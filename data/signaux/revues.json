@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T20:32:13Z",
+    "genere_le": "2026-12-15T21:33:36Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -539,6 +539,37 @@
         "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|IN|2026-12-14",
+      "revu_le": "2026-12-15T21:31:46Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "IN",
+        "date": "2026-12-14",
+        "importance": "moyenne",
+        "titre": "Inde : score de risque géopolitique 50/100, +25 pts sur 7 jours"
+      },
+      "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à −0,1 % depuis la veille du signal) [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF INDA (Inde) : −0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, INDA"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "IN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à −0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3
     },
     {
       "id": "pays|inversion_flux|TR|2026-12-14",
