@@ -1,13 +1,79 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-15T21:33:36Z",
+    "genere_le": "2026-12-15T23:03:03Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "pays|entrees_inhabituelles|ES|2026-12-15",
+      "revu_le": "2026-12-15T23:02:17Z",
+      "signal": {
+        "agent": "pays",
+        "type": "entrees_inhabituelles",
+        "cle": "ES",
+        "date": "2026-12-15",
+        "importance": "moyenne",
+        "titre": "Espagne : entrées inhabituelles sur l'ETF EWP"
+      },
+      "objection": "Objections spécifiques : Espagne : dette publique de 98 % du PIB [F1] ; réserves de change de 2,0 mois d'importations seulement [F2] ; devise à −6,1 % contre le dollar sur 3 mois (volatilité à 1 mois de 5,8 %) [F3]. Contexte : palier de risque mondial « Tension » [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Espagne : dette publique de 98 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "Espagne : réserves de 2,0 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        },
+        {
+          "id": "F3",
+          "texte": "Espagne : EUR : volatilité à 1 mois de 5,8 %, −6,1 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "ES": {
+          "objection": "Objections spécifiques : Espagne : dette publique de 98 % du PIB [F1] ; réserves de change de 2,0 mois d'importations seulement [F2] ; devise à −6,1 % contre le dollar sur 3 mois (volatilité à 1 mois de 5,8 %) [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "matieres_premieres|changement_verdict|wti|2026-12-15",
+      "revu_le": "2026-12-15T23:02:17Z",
+      "signal": {
+        "agent": "matieres_premieres",
+        "type": "changement_verdict",
+        "cle": "wti",
+        "date": "2026-12-15",
+        "importance": "forte",
+        "titre": "Pétrole WTI : passage de « Surpondérer » à « Neutre »"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "entreprises|nouvelle_pepite|2628.HK|2026-12-15",
       "revu_le": "2026-12-15T17:31:44Z",
