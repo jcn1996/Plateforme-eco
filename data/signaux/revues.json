@@ -1,13 +1,53 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-16T13:32:12Z",
+    "genere_le": "2026-12-16T14:32:25Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|mesure_officielle|evt-84096675c6d9|2026-12-16",
+      "revu_le": "2026-12-16T14:32:07Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "mesure_officielle",
+        "cle": "evt-84096675c6d9",
+        "date": "2026-12-16",
+        "importance": "moyenne",
+        "titre": "Sanctions (source officielle) : Nouvelles sanctions américaines ciblant des entreprises liées à l'Iran et à Cuba"
+      },
+      "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,4 % depuis la veille du signal) [F1] ; le marché ne confirme pas pour Chine (ETF MCHI à +0,1 % depuis la veille du signal) [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF SPY (États-Unis) : +0,4 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, SPY"
+        },
+        {
+          "id": "F2",
+          "texte": "ETF MCHI (Chine) : +0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, MCHI"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,4 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        },
+        "CN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Chine (ETF MCHI à +0,1 % depuis la veille du signal) [F2].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "entreprises|nouvelle_pepite|EQT|2026-12-16",
       "revu_le": "2026-12-16T10:32:02Z",
