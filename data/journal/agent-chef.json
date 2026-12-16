@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-16T17:02:20Z",
+    "genere_le": "2026-12-16T17:56:07Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-16T17:02:20Z",
-      "prochaine_prevue": "2026-12-16T17:50:00Z",
+      "derniere_execution": "2026-12-16T17:56:07Z",
+      "prochaine_prevue": "2026-12-16T18:50:00Z",
       "intervalle_min": 60,
       "planning": {
         "crons": [
@@ -20,80 +20,104 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 14,
+      "sources_ok": 14,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "ok",
+          "detail": "33/33 ETF sectoriels",
+          "derniere_donnee_valide": "2026-12-16T17:56:07Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 0, yahoo_parts : 15",
+          "derniere_donnee_valide": "2026-12-16T17:56:07Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (11 h) ; agent dégradé : pèse moins",
-          "derniere_donnee_valide": "2026-12-16T06:18:25Z"
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2026-12-16T17:06:21Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "à jour (10 h)",
-          "derniere_donnee_valide": "2026-12-16T06:46:50Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-16T17:32:46Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T16:46:32Z"
+          "derniere_donnee_valide": "2026-12-16T17:53:35Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T16:31:53Z"
+          "derniere_donnee_valide": "2026-12-16T17:31:52Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
           "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-16T16:17:03Z"
+          "derniere_donnee_valide": "2026-12-16T17:16:46Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "à jour (7 h)",
+          "detail": "à jour (8 h)",
           "derniere_donnee_valide": "2026-12-16T09:51:25Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (7 h)",
+          "detail": "à jour (8 h)",
           "derniere_donnee_valide": "2026-12-16T10:16:04Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (7 h)",
+          "detail": "à jour (8 h)",
           "derniere_donnee_valide": "2026-12-16T10:16:04Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (10 h)",
-          "derniere_donnee_valide": "2026-12-16T06:50:30Z"
+          "detail": "à jour (0 h)",
+          "derniere_donnee_valide": "2026-12-16T17:32:19Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (1 035 h)",
+          "detail": "à jour (1 036 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T16:32:05Z"
+          "derniere_donnee_valide": "2026-12-16T17:32:17Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
+          "etat": "information",
+          "detail": "rédaction par règles : Gemini indisponible sur toute la chaîne de modèles : gemini-flash-latest : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. ; nouvelle tentative de rédaction vers 18:26 UTC",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Google Drive (dépôt du briefing, facultatif)",
+          "etat": "non configurée",
+          "detail": "secrets GOOGLE_SERVICE_ACCOUNT_JSON et DRIVE_FOLDER_ID absents : dépôt ignoré",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance (suivi de performance des verdicts)",
           "etat": "ok",
-          "detail": "briefing rédigé par gemini-3.5-flash-lite",
-          "derniere_donnee_valide": "2026-12-16T17:02:20Z"
+          "detail": "0 mesure(s) ; 0 verdict(s) arrivé(s) à échéance",
+          "derniere_donnee_valide": "2026-12-16T17:56:07Z"
         }
       ],
       "degrade": false,
@@ -103,70 +127,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-12-02T19:02:14Z",
-      "mode": "leger",
-      "recalcul": false,
-      "declencheurs": [],
-      "palier": "Tension",
-      "opportunites": 163,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "anticipation · Or : Banques centrales (monde), achats nets 6 mois de suite : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : Banques centrales (monde), accélération des achats sur 6 mois : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : Chine (PBoC), achats nets 8 mois de suite : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : Chine (PBoC), accélération des achats sur 6 mois : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Alcoa Corporation : BPA attendu relevé de +4,7 % en 90 jours, cours sous sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Airbnb, Inc. : rachats d'actions de 5,2 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Albertsons Companies, Inc. : rachats d'actions de 23,0 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Adobe Inc. : rachats d'actions de 10,6 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Adeia Inc. : rachats d'actions de 3,8 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Argan, Inc. : BPA attendu relevé de +8,8 % en 90 jours, cours sous sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Booking Holdings Inc. : rachats d'actions de 10,8 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Box, Inc. : rachats d'actions de 6,4 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Cal-Maine Foods, Inc. : rachats d'actions de 4,3 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Avis Budget Group, Inc. : BPA attendu relevé de +222,9 % en 90 jours, cours sous sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · CarGurus, Inc. : BPA attendu relevé de +3,2 % en 90 jours, cours sous sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · CarGurus, Inc. : rachats d'actions de 11,5 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Chord Energy Corporation : rachats d'actions de 5,9 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Chewy, Inc. : rachats d'actions de 11,3 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Chipotle Mexican Grill, Inc. : rachats d'actions de 4,7 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · CNX Resources Corporation : rachats d'actions de 10,0 % de la capitalisation par an : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)"
-      ],
-      "exclues": [],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": null,
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 0,
-        "reussites": 0,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": []
-      },
-      "suivi": {
-        "ajoutes": null,
-        "mesures": null,
-        "en_attente": null,
-        "total": 330,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "à jour",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-12-02T20:02:09Z",
       "mode": "leger",
@@ -11872,10 +11832,100 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-16T17:56:07Z",
+      "mode": "complet",
+      "recalcul": true,
+      "declencheurs": [],
+      "palier": "Tension",
+      "opportunites": 158,
+      "changements": [
+        "Enagás, S.A. : « Neutre » → « Renforcer »"
+      ],
+      "alertes": 4,
+      "alertes_ecartees": [
+        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : 4 constat(s) favorable(s) sur les achats officiels et les flux : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : commerciaux à un extrême (percentile 96 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Argent : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Platine : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Aluminium : commerciaux à un extrême (percentile 92 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole Brent : commerciaux à un extrême (percentile 93 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Gaz naturel américain : commerciaux à un extrême (percentile 98 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Café : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Airbnb, Inc. : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,1 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Adobe Inc. : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −6,9  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · CarGurus, Inc. : rachats de 11,5 % de la capitalisation, payés par le cash-flow, actions − : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chord Energy Corporation : rachats de 6,9 % de la capitalisation, payés par le cash-flow,  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chewy, Inc. : rachats de 8,6 % de la capitalisation, payés par le cash-flow, actions −3,1  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": "Gemini indisponible sur toute la chaîne de modèles : gemini-flash-latest : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. ; nouvelle tentative de rédaction vers 18:26 UTC",
+      "briefing": "règles",
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 3,
+        "reussites": 0,
+        "quota_atteint": false,
+        "rejets": [
+          "réponse JSON illisible"
+        ],
+        "erreurs": [
+          "gemini-flash-latest : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu (après"
+        ]
+      },
+      "suivi": {
+        "ajoutes": 2,
+        "mesures": 0,
+        "en_attente": 0,
+        "total": 381,
+        "erreur": null
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "à jour",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "à jour",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "à jour",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-16T17:02:20Z",
-  "prochaine_prevue": "2026-12-16T17:50:00Z",
+  "derniere_execution": "2026-12-16T17:56:07Z",
+  "prochaine_prevue": "2026-12-16T18:50:00Z",
   "intervalle_min": 60,
   "planning": {
     "crons": [
