@@ -1,13 +1,50 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-16T16:32:05Z",
+    "genere_le": "2026-12-16T17:32:17Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-79cae022ca0a|2026-12-16",
+      "revu_le": "2026-12-16T17:31:52Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-79cae022ca0a",
+        "date": "2026-12-16",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Frappes aériennes réciproques entre le Pakistan et l'Afghanistan après des attaques"
+      },
+      "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à −1,0 % depuis la veille du signal) [F1]. Contexte : le VIX a varié de −1,0 pts depuis le signal [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF INDA (Inde) : −1,0 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, INDA"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : −1,0 pts depuis la veille du signal (15/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "règles",
+      "par_entite": {
+        "IN": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à −1,0 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|mesure_officielle|evt-84096675c6d9|2026-12-16",
       "revu_le": "2026-12-16T14:32:07Z",
@@ -1417,6 +1454,25 @@
         "date": "2026-12-12",
         "importance": "moyenne",
         "titre": "Insperity, Inc. : m-score de beneish suspect"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ZA|2026-12-11",
+      "revu_le": "2026-12-16T17:31:52Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ZA",
+        "date": "2026-12-11",
+        "importance": "moyenne",
+        "titre": "Afrique du Sud : score de risque géopolitique 30/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
