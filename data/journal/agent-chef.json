@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-16T20:02:34Z",
+    "genere_le": "2026-12-16T21:02:09Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-16T20:02:34Z",
-      "prochaine_prevue": "2026-12-16T20:50:00Z",
+      "derniere_execution": "2026-12-16T21:02:09Z",
+      "prochaine_prevue": "2026-12-16T21:50:00Z",
       "intervalle_min": 60,
       "planning": {
         "crons": [
@@ -20,92 +20,80 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 14,
-      "sources_ok": 14,
+      "sources_total": 12,
+      "sources_ok": 12,
       "sources": [
-        {
-          "nom": "Yahoo Finance (cours des ETF sectoriels)",
-          "etat": "ok",
-          "detail": "33/33 ETF sectoriels",
-          "derniere_donnee_valide": "2026-12-16T20:02:34Z"
-        },
-        {
-          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
-          "etat": "ok",
-          "detail": "ssga : 11, ishares : 0, yahoo_parts : 15",
-          "derniere_donnee_valide": "2026-12-16T20:02:34Z"
-        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (3 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (4 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-16T17:06:21Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
+          "detail": "à jour (4 h)",
           "derniere_donnee_valide": "2026-12-16T17:32:46Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T19:46:40Z"
+          "derniere_donnee_valide": "2026-12-16T20:46:43Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T19:31:44Z"
+          "derniere_donnee_valide": "2026-12-16T20:31:57Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
           "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-16T19:17:03Z"
+          "derniere_donnee_valide": "2026-12-16T20:17:38Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "à jour (10 h)",
+          "detail": "à jour (11 h)",
           "derniere_donnee_valide": "2026-12-16T09:51:25Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (10 h)",
+          "detail": "à jour (11 h)",
           "derniere_donnee_valide": "2026-12-16T10:16:04Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (10 h)",
+          "detail": "à jour (11 h)",
           "derniere_donnee_valide": "2026-12-16T10:16:04Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
+          "detail": "à jour (4 h)",
           "derniere_donnee_valide": "2026-12-16T17:32:19Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (1 038 h)",
+          "detail": "à jour (1 039 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-16T19:31:57Z"
+          "derniere_donnee_valide": "2026-12-16T20:32:11Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
           "detail": "briefing rédigé par gemini-3.5-flash-lite (nouvelle tentative réussie à 19:02 UTC)",
-          "derniere_donnee_valide": "2026-12-16T20:02:34Z"
+          "derniere_donnee_valide": "2026-12-16T21:02:09Z"
         }
       ],
       "degrade": false,
@@ -115,11 +103,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-12-03T08:02:09Z",
-      "mode": "redaction",
-      "reprise_redaction": "aucune rédaction en attente"
-    },
     {
       "genere_le": "2026-12-03T08:59:16Z",
       "mode": "complet",
@@ -11848,10 +11831,74 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-16T21:02:09Z",
+      "mode": "leger",
+      "recalcul": false,
+      "declencheurs": [],
+      "palier": "Vigilance",
+      "opportunites": 158,
+      "changements": [],
+      "alertes": 4,
+      "alertes_ecartees": [
+        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : 4 constat(s) favorable(s) sur les achats officiels et les flux : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : commerciaux à un extrême (percentile 96 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Argent : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Platine : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Aluminium : commerciaux à un extrême (percentile 92 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Pétrole Brent : commerciaux à un extrême (percentile 93 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Gaz naturel américain : commerciaux à un extrême (percentile 98 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Café : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Airbnb, Inc. : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,1 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Adobe Inc. : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −6,9  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · CarGurus, Inc. : rachats de 11,5 % de la capitalisation, payés par le cash-flow, actions − : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chord Energy Corporation : rachats de 6,9 % de la capitalisation, payés par le cash-flow,  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Chewy, Inc. : rachats de 8,6 % de la capitalisation, payés par le cash-flow, actions −3,1  : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)"
+      ],
+      "exclues": [],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": null,
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 0,
+        "reussites": 0,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": null,
+        "mesures": null,
+        "en_attente": null,
+        "total": 381,
+        "erreur": null
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "à jour",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "à jour",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "à jour",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-16T20:02:34Z",
-  "prochaine_prevue": "2026-12-16T20:50:00Z",
+  "derniere_execution": "2026-12-16T21:02:09Z",
+  "prochaine_prevue": "2026-12-16T21:50:00Z",
   "intervalle_min": 60,
   "planning": {
     "crons": [
