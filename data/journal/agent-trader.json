@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-17T00:52:50Z",
+    "genere_le": "2026-12-17T07:46:38Z",
     "source": "agent-trader",
     "version_agent": "1.0",
     "description": "Ordres exécutés, ordres imposés, décisions et attentes de l'agent trader (démo), à chaque exécution",
@@ -9,9 +9,9 @@
       "libelle": "Agent trader (démo)",
       "ordre": 11,
       "workflow": "agent-trader.yml",
-      "derniere_execution": "2026-12-17T00:52:50Z",
-      "prochaine_prevue": "2026-12-17T07:33:00Z",
-      "intervalle_min": 628,
+      "derniere_execution": "2026-12-17T07:46:38Z",
+      "prochaine_prevue": "2026-12-17T08:05:00Z",
+      "intervalle_min": 32,
       "planning": {
         "crons": [
           "33 7 * * 1-5",
@@ -25,26 +25,26 @@
         {
           "nom": "Chef d'orchestre (data/chef.json)",
           "etat": "ok",
-          "detail": "3 h",
-          "derniere_donnee_valide": "2026-12-16T22:02:02Z"
+          "detail": "0 h",
+          "derniere_donnee_valide": "2026-12-17T07:31:47Z"
         },
         {
           "nom": "Agent risque (palier) (data/risque.json)",
           "etat": "ok",
-          "detail": "1 h",
-          "derniere_donnee_valide": "2026-12-17T00:00:15Z"
+          "detail": "0 h",
+          "derniere_donnee_valide": "2026-12-17T07:31:55Z"
         },
         {
           "nom": "Agent marchés (indice de référence, EUR/USD ; facultatif)",
           "etat": "ok",
           "detail": "à jour",
-          "derniere_donnee_valide": "2026-12-17T00:16:42Z"
+          "derniere_donnee_valide": "2026-12-17T07:31:47Z"
         },
         {
           "nom": "Yahoo Finance via yfinance (cours, change, exécution)",
           "etat": "ok",
           "detail": "11 position(s) valorisée(s)",
-          "derniere_donnee_valide": "2026-12-17T00:52:50Z"
+          "derniere_donnee_valide": "2026-12-17T07:46:38Z"
         }
       ],
       "degrade": false,
@@ -53,24 +53,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-23T15:16:31Z",
-      "mode": "horaire",
-      "valeur": 93958.47,
-      "liquidites_pct": 22.18,
-      "palier": "Vigilance",
-      "executees": [
-        "vente 784 UNG (sortie de la liste)"
-      ],
-      "annulees": [],
-      "ordres_imposes": [],
-      "decision": null,
-      "attente": null,
-      "ordres_en_attente": 0,
-      "cours_manquants": [],
-      "observation": null,
-      "erreur_observation": null
-    },
     {
       "genere_le": "2026-11-23T16:16:48Z",
       "mode": "horaire",
@@ -4968,11 +4950,27 @@
         "cours": 1312
       },
       "erreur_observation": null
+    },
+    {
+      "genere_le": "2026-12-17T07:46:38Z",
+      "mode": "decision",
+      "valeur": 94202.17,
+      "liquidites_pct": 21.13,
+      "palier": "Tension",
+      "executees": [],
+      "annulees": [],
+      "ordres_imposes": [],
+      "decision": "Vérification du 17/12/2026 : pas de rééquilibrage (vérification mensuelle, déjà faite en 2026-12) ; les paris pays sont contrôlés à chaque exécution.",
+      "attente": null,
+      "ordres_en_attente": 0,
+      "cours_manquants": [],
+      "observation": null,
+      "erreur_observation": null
     }
   ],
-  "derniere_execution": "2026-12-17T00:52:50Z",
-  "prochaine_prevue": "2026-12-17T07:33:00Z",
-  "intervalle_min": 628,
+  "derniere_execution": "2026-12-17T07:46:38Z",
+  "prochaine_prevue": "2026-12-17T08:05:00Z",
+  "intervalle_min": 32,
   "planning": {
     "crons": [
       "33 7 * * 1-5",
