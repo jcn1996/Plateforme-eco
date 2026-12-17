@@ -1,13 +1,285 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-17T02:52:36Z",
+    "genere_le": "2026-12-17T07:32:19Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|GAM|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "GAM",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "GENERAL AMERICAN INVESTORS CO INC : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|FISI|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "FISI",
+        "date": "2026-12-17",
+        "importance": "forte",
+        "titre": "FINANCIAL INSTITUTIONS INC : 4 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|TMC|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "TMC",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "TMC the metals Co Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 70/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|USCB|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "USCB",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "USCB FINANCIAL HOLDINGS, INC. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|NBBK|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "NBBK",
+        "date": "2026-12-17",
+        "importance": "forte",
+        "titre": "NB Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|GFNORTEO.MX|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "GFNORTEO.MX",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Grupo Financiero Banorte, S.A.B. de C.V. entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré des fondamentaux solides, l'entreprise subit l'exposition au peso mexicain, dont la volatilité à 1 mois atteint 11,8 % et qui recule de −13,7 % contre le dollar sur 3 mois [F1]. Cette situation s'inscrit dans un palier de risque mondial de « Tension » affichant un score de stress de 76/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Mexique : MXN : volatilité à 1 mois de 11,8 %, −13,7 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|FTI|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "FTI",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices)"
+      },
+      "objection": "Le titre affiche un PER supérieur de 39,5 % à la médiane du secteur [F1] et un cours en baisse de −19,7 % sur 3 mois [F2]. Dans un contexte mondial de « Tension » avec un score de stress de 76/100 [F3], cette valorisation exige une vigilance accrue.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "TechnipFMC plc : PER vs secteur +39,5 % (PER 17,7 ; médiane du secteur 12,7)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "TechnipFMC plc : cours −19,7 % sur 3 mois, −12,7 % sur 6 mois, +33,7 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|SEI|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "SEI",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfices)"
+      },
+      "objection": "La valorisation présente un PER supérieur de 386,3 % à la médiane du secteur [F1], combiné à un ratio de dette nette sur EBITDA de 3,2× [F2]. De plus, la conversion du bénéfice en cash s'établit à −1450,7 % [F5] et l'entreprise fait face à une dilution forte avec une hausse du nombre d'actions de 39,6 % sur un an [F6].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Solaris Energy Infrastructure, Inc. : PER vs secteur +386,3 % (PER 61,7 ; médiane du secteur 12,7)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Solaris Energy Infrastructure, Inc. : dette nette / EBITDA de 3,2×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Solaris Energy Infrastructure, Inc. : cours −0,1 % sur 3 mois, −20,4 % sur 6 mois, +48,9 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F4",
+          "texte": "Solaris Energy Infrastructure, Inc. : croissance du bénéfice +104,3 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "Solaris Energy Infrastructure, Inc. : conversion du bénéfice en cash de −1450,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F6",
+          "texte": "Solaris Energy Infrastructure, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 39,6 % sur un an",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F7",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F5",
+        "F6"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-17",
+      "revu_le": "2026-12-17T07:31:55Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "L'analyse des réserves d'or officielles souffre d'un décalage d'un à deux mois en raison des publications mensuelles du FMI [F1]. Ce positionnement intervient par ailleurs dans un palier de risque mondial de « Tension » marqué par un score de stress de 76/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|CA|2026-12-17",
       "revu_le": "2026-12-17T02:50:48Z",
@@ -294,47 +566,6 @@
           "ajustement": "abaisser"
         }
       },
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|2628.HK|2026-12-16",
-      "revu_le": "2026-12-16T10:32:02Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "2628.HK",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "China Life Insurance Company Limited entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Objections spécifiques : cours à −24,1 % sur 6 mois [F1] ; chiffre d'affaires en hausse de 100 % sur un exercice (tendance sur 3 ans : −9,7 % par an) : à vérifier (acquisition, élément non récurrent) [F2] ; piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul [F3]. Contexte : palier de risque mondial « Tension » [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "China Life Insurance Company Limited : cours −22,2 % sur 3 mois, −24,1 % sur 6 mois, −16,8 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "China Life Insurance Company Limited : croissance du CA +99,8 % (tendance sur 3 ans : −9,7 % par an)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "China Life Insurance Company Limited : piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul (revue critique)",
-          "source": "agent entreprises (data/pepites.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
     },
@@ -660,147 +891,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|FTI|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "FTI",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "TechnipFMC affiche un PER supérieur de 36,3 % à la médiane du secteur [F1] et un cours en baisse de 23,6 % sur 3 mois [F2]. Cela s'inscrit dans un palier de risque mondial de tension à 76/100 [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "TechnipFMC plc : PER vs secteur +36,3 % (PER 17,3 ; médiane du secteur 12,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "TechnipFMC plc : cours −23,6 % sur 3 mois, −14,4 % sur 6 mois, +24,3 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|SEI|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "SEI",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfices)"
-      },
-      "objection": "Solaris Energy Infrastructure supporte un PER supérieur de 351,2 % à la médiane du secteur [F1], une dette nette sur EBITDA de 3,2× [F2] et une conversion du bénéfice en cash de −1450,7 % [F5], combinée à une dilution de 39,6 % [F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Solaris Energy Infrastructure, Inc. : PER vs secteur +351,2 % (PER 57,4 ; médiane du secteur 12,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Solaris Energy Infrastructure, Inc. : dette nette / EBITDA de 3,2×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Solaris Energy Infrastructure, Inc. : cours −2,5 % sur 3 mois, −20,9 % sur 6 mois, +38,8 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Solaris Energy Infrastructure, Inc. : croissance du bénéfice +104,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Solaris Energy Infrastructure, Inc. : conversion du bénéfice en cash de −1450,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Solaris Energy Infrastructure, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 39,6 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F7",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F5",
-        "F6"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les données sur les réserves d'or officielles comportent un décalage de 1 à 2 mois [F1], le tout dans un contexte de tension mondiale évalué à 76/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|entrees_inhabituelles|ES|2026-12-15",
