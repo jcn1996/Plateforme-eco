@@ -1,13 +1,89 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-17T00:00:35Z",
+    "genere_le": "2026-12-17T02:52:36Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CA|2026-12-17",
+      "revu_le": "2026-12-17T02:50:48Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CA",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Canada : score de risque géopolitique 46/100, +17 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ES|2026-12-17",
+      "revu_le": "2026-12-17T02:50:48Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ES",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Espagne : score de risque géopolitique 31/100, +21 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TR|2026-12-17",
+      "revu_le": "2026-12-17T02:50:48Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TR",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Turquie : score de risque géopolitique 39/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-17",
+      "revu_le": "2026-12-17T02:50:48Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 21/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "entreprises|guidance_relevee|JBL|2026-12-16",
       "revu_le": "2026-12-17T00:00:15Z",
@@ -586,79 +662,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|CA|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CA",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Canada : score de risque géopolitique 41/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|ES|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ES",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Espagne : score de risque géopolitique 29/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CO|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 40/100, +17 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, la Colombie présente une dette de 60 % du PIB et des réserves de 7,3 mois [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "anticipation|signal_fort|FTI|2026-12-16",
       "revu_le": "2026-12-16T02:55:44Z",
       "signal": {
@@ -1233,25 +1236,6 @@
         "date": "2026-12-14",
         "importance": "forte",
         "titre": "Cuivre : passage de « Neutre » à « Sous-pondérer »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TR|2026-12-14",
-      "revu_le": "2026-12-14T07:31:34Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TR",
-        "date": "2026-12-14",
-        "importance": "moyenne",
-        "titre": "Turquie : score de risque géopolitique 40/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
