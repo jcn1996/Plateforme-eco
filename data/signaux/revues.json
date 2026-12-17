@@ -1,13 +1,61 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-17T23:02:51Z",
+    "genere_le": "2026-12-17T23:37:03Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|alerte_comptable|DE|2026-12-17",
+      "revu_le": "2026-12-17T23:36:53Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "alerte_comptable",
+        "cle": "DE",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Deere & Company : hausse anormale des stocks"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|guidance_relevee|CTAS|2026-12-17",
+      "revu_le": "2026-12-17T23:36:53Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "CTAS",
+        "date": "2026-12-17",
+        "importance": "moyenne",
+        "titre": "Cintas Corporation : guidance relevée (17/12/2026)"
+      },
+      "objection": "Le PER de 43,6 pour Cintas Corporation dépasse de 76,2 % la médiane du secteur établie à 24,7 [F1], ce qui intègre déjà des attentes élevées et fragilise la valorisation en cas de ralentissement.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Cintas Corporation : PER vs secteur +76,2 % (PER 43,6 ; médiane du secteur 24,7)",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "matieres_premieres|changement_verdict|wti|2026-12-17",
       "revu_le": "2026-12-17T23:02:04Z",
