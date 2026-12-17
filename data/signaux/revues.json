@@ -1,13 +1,149 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-16T23:04:02Z",
+    "genere_le": "2026-12-17T00:00:35Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "entreprises|guidance_relevee|JBL|2026-12-16",
+      "revu_le": "2026-12-17T00:00:15Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "JBL",
+        "date": "2026-12-16",
+        "importance": "moyenne",
+        "titre": "Jabil Inc. : guidance relevée (16/12/2026)"
+      },
+      "objection": "Malgré la guidance relevée, les créances sont en hausse de 61,3 % et les stocks de 58,4 % pour un chiffre d'affaires en hausse de 20,6 % [F2, F3]. Le cours affiche en outre une baisse de 3,3 % sur 3 mois et de 23,3 % sur 6 mois [F1], dans un contexte mondial de tension (score de stress 76/100) [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Jabil Inc. : cours −3,3 % sur 3 mois, −23,3 % sur 6 mois, +35,4 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "Jabil Inc. : alerte « Hausse anormale des créances » : créances en hausse de 61,3 % pour un CA en hausse de 20,6 %",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "Jabil Inc. : alerte « Hausse anormale des stocks » : stocks en hausse de 58,4 % pour un CA en hausse de 20,6 %",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F4",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_abaissee|MLKN|2026-12-16",
+      "revu_le": "2026-12-17T00:00:15Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_abaissee",
+        "cle": "MLKN",
+        "date": "2026-12-16",
+        "importance": "moyenne",
+        "titre": "MillerKnoll, Inc. : guidance abaissée (16/12/2026)"
+      },
+      "objection": "La révision à la baisse intervient avec un ratio dette nette sur EBITDA de 4,6x [F1] et un cours en repli de 20,4 % sur 3 mois [F3]. Cette fragilité s'inscrit dans un palier de risque mondial de tension avec un score de stress de 76/100 [F5].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "MillerKnoll, Inc. : dette nette / EBITDA de 4,6×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "MillerKnoll, Inc. : couverture des intérêts de 3,0×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "MillerKnoll, Inc. : cours −20,4 % sur 3 mois, +6,9 % sur 6 mois, +3,0 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F4",
+          "texte": "MillerKnoll, Inc. : croissance du bénéfice +348,0 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F5",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|NHC|2026-12-16",
+      "revu_le": "2026-12-17T00:00:15Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "NHC",
+        "date": "2026-12-16",
+        "importance": "moyenne",
+        "titre": "National HealthCare Corporation entre dans la liste « Pépites »"
+      },
+      "objection": "L'entrée dans la liste des pépites coïncide avec une baisse du cours de 19,6 % sur 3 mois et de 4,9 % sur 6 mois [F1]. Cette contraction boursière intervient dans un palier de risque mondial de tension avec un score de stress de 76/100 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "National HealthCare Corporation : cours −19,6 % sur 3 mois, −4,9 % sur 6 mois, +31,9 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
+          "source": "agent risque (data/risque.json)",
+          "contexte": true
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|evt-79cae022ca0a|2026-12-16",
       "revu_le": "2026-12-16T17:31:52Z",
@@ -83,37 +219,6 @@
         }
       },
       "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|EQT|2026-12-16",
-      "revu_le": "2026-12-16T10:32:02Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "EQT",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "EQT Corporation entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Objections spécifiques : bénéfice en hausse de 784 % sur un exercice, difficilement reproductible [F1]. Contexte : palier de risque mondial « Tension » [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "EQT Corporation : croissance du bénéfice +784,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
       "version_regles": 3
     },
     {
@@ -1119,52 +1224,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "entreprises|nouvelle_pepite|LPG|2026-12-14",
-      "revu_le": "2026-12-15T03:34:11Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "LPG",
-        "date": "2026-12-14",
-        "importance": "moyenne",
-        "titre": "Dorian LPG Ltd. entre dans la liste « Pépites »"
-      },
-      "objection": "En dépit d'une forte croissance, le cours de l'action subit un recul de −16,6 % sur 3 mois [F1], tandis que la conversion du bénéfice en cash se limite à 60,1 % [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Dorian LPG Ltd. : cours −16,6 % sur 3 mois, +9,8 % sur 6 mois, +101,9 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Dorian LPG Ltd. : croissance du bénéfice +114,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Dorian LPG Ltd. : conversion du bénéfice en cash de 60,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "matieres_premieres|changement_verdict|cuivre|2026-12-14",
       "revu_le": "2026-12-14T23:01:43Z",
       "signal": {
@@ -1574,274 +1633,6 @@
         "date": "2026-12-11",
         "importance": "forte",
         "titre": "Drilling Tools International Corp : 5 dirigeants achètent sur le marché en 30 jours (score 95/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "macro|mouvement_banque_centrale|fed|2026-12-10",
-      "revu_le": "2026-12-12T00:27:27Z",
-      "signal": {
-        "agent": "macro",
-        "type": "mouvement_banque_centrale",
-        "cle": "fed",
-        "date": "2026-12-10",
-        "importance": "forte",
-        "titre": "Fed : hausse de 0,25 pt, à 4,12 %"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "macro|mouvement_banque_centrale|boc|2026-12-10",
-      "revu_le": "2026-12-12T00:27:27Z",
-      "signal": {
-        "agent": "macro",
-        "type": "mouvement_banque_centrale",
-        "cle": "boc",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Banque du Canada : hausse de 0,25 pt, à 2,75 %"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|sorties_inhabituelles|MX|2026-12-10",
-      "revu_le": "2026-12-11T07:31:48Z",
-      "signal": {
-        "agent": "pays",
-        "type": "sorties_inhabituelles",
-        "cle": "MX",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Mexique : sorties inhabituelles sur l'ETF EWW"
-      },
-      "objection": "Objections spécifiques : devise à −14,5 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,0 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2]. Contexte : palier de risque mondial « Tension » [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 12,0 %, −14,5 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Mexique : taux à 10 ans de 9,25 % (10/2026), écart de +4,12 pt avec États-Unis",
-          "source": "OCDE via FRED (IRLTLT01…M156N), mensuel"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "MX": {
-          "objection": "Objections spécifiques : devise à −14,5 % contre le dollar sur 3 mois (volatilité à 1 mois de 12,0 %) [F1] ; taux à 10 ans de 9,25 %, écart de +4,12 pt avec la référence [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|JP|2026-12-10",
-      "revu_le": "2026-12-11T07:31:48Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "JP",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Japon : les flux de l'ETF EWJ passent des entrées aux sorties"
-      },
-      "objection": "Ces sorties interviennent sur fond de dette publique s'élevant à 199 % du PIB [F1], alors que le palier de risque mondial atteint le niveau « Tension » (score de stress 76/100) [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Japon : dette publique de 199 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : Japon : dette publique de 199 % du PIB [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|inversion_flux|GB|2026-12-10",
-      "revu_le": "2026-12-11T07:31:48Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "GB",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Royaume-Uni : les flux de l'ETF EWU passent des sorties aux entrées"
-      },
-      "objection": "Ces entrées sur les ETF restent fragiles face à une dette publique de 102 % du PIB [F1] et un solde courant de −3,3 % du PIB [F2]. De plus, les réserves s'établissent à 1,4 mois d'importations [F3], le tout dans un contexte de palier de risque mondial de tension avec un score de stress de 76/100 [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Royaume-Uni : dette publique de 102 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Royaume-Uni : solde courant de −3,3 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "Royaume-Uni : réserves de 1,4 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "GB": {
-          "objection": "Objections spécifiques : Royaume-Uni : dette publique de 102 % du PIB [F1] ; déficit courant de 3,3 % du PIB [F2] ; réserves de change de 1,4 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pays|entrees_inhabituelles|GB|2026-12-10",
-      "revu_le": "2026-12-11T07:31:48Z",
-      "signal": {
-        "agent": "pays",
-        "type": "entrees_inhabituelles",
-        "cle": "GB",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "Royaume-Uni : entrées inhabituelles sur l'ETF EWU"
-      },
-      "objection": "Cet afflux massif masque de fortes vulnérabilités structurelles, notamment une dette publique de 102 % du PIB [F1] et un solde courant de −3,3 % du PIB [F2]. Avec des réserves limitées à 1,4 mois d'importations [F3], la position extérieure reste fragile sur fond de tension mondiale à 76/100 [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Royaume-Uni : dette publique de 102 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Royaume-Uni : solde courant de −3,3 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "Royaume-Uni : réserves de 1,4 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "GB": {
-          "objection": "Objections spécifiques : Royaume-Uni : dette publique de 102 % du PIB [F1] ; déficit courant de 3,3 % du PIB [F2] ; réserves de change de 1,4 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|N/A|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "N/A",
-        "date": "2026-12-10",
-        "importance": "forte",
-        "titre": "Calamos Aksia Hedged Strategies Fund : 6 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|TRTX|2026-12-10",
-      "revu_le": "2026-12-10T07:46:33Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "TRTX",
-        "date": "2026-12-10",
-        "importance": "moyenne",
-        "titre": "TPG RE Finance Trust, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 72/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
