@@ -25,7 +25,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 - Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (382 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (382 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Fret conteneurs (Drewry WCI) : +10,4 % sur 1 mois. (donnée du 17/12/2026)
-- Fret vrac sec (Baltic Dry, approximation) : +48,4 % sur 12 mois, +4,7 % sur 1 mois, écart à la tendance +6,1 %, percentile 64 de l'historique. (donnée du 16/12/2026)
+- Fret vrac sec (Baltic Dry, approximation) : +49,8 % sur 12 mois, +5,5 % sur 1 mois, écart à la tendance +6,2 %, percentile 64 de l'historique. (donnée du 17/12/2026)
 - Tonnage du transport routier : 0,0 % sur 12 mois, +0,5 % sur 1 mois, écart à la tendance −0,7 %, percentile 33 de l'historique. (donnée du 01/09/2026)
 - Passagers contrôlés dans les aéroports : −3,1 % sur 12 mois, +0,9 % sur 1 mois, écart à la tendance −2,6 %, percentile 6 de l'historique. (donnée du 16/12/2026)
 - Mises en chantier de logements : −9,7 % sur 12 mois, −7,1 % sur 1 mois, écart à la tendance −8,2 %, percentile 13 de l'historique. (donnée du 01/11/2026)
@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [faible] Enova International, Inc. : attention du public en forte hausse (+178 %)
+- aucun
 
 ## Sources de secours utilisées
 
