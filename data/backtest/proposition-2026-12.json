@@ -1,5 +1,5 @@
 {
-  "jour": "2026-12-11",
+  "jour": "2026-12-18",
   "propositions": [
     {
       "agent": "pays",
@@ -17,36 +17,36 @@
         "activite_reelle": 0.1
       },
       "propose": {
-        "croissance_pib": 0.173,
-        "indicateur_avance": 0.13,
-        "inflation": 0.302,
-        "taux_reel": 0.13,
-        "valorisation": 0.13,
-        "momentum": 0.135,
+        "croissance_pib": 0.164,
+        "indicateur_avance": 0.123,
+        "inflation": 0.344,
+        "taux_reel": 0.123,
+        "valorisation": 0.123,
+        "momentum": 0.123,
         "activite_reelle": 0.1
       },
-      "retenue": false,
-      "raison": "pas d'amélioration hors échantillon (IC -0,056 → -0,059, écart après frais -0,1 → -1,3 %/an) : pondérations actuelles conservées",
+      "retenue": true,
+      "raison": "hors échantillon, IC -0,061 → -0,060 et écart après frais +0,1 → +0,3 %/an",
       "detail": {
-        "croissance_pib": "IC d'apprentissage -0,082 → facteur 0,50",
+        "croissance_pib": "IC d'apprentissage -0,075 → facteur 0,50",
         "indicateur_avance": "IC d'apprentissage -0,161 → facteur 0,50",
-        "inflation": "IC d'apprentissage +0,038 → facteur 0,88",
-        "taux_reel": "IC d'apprentissage -0,069 → facteur 0,50",
-        "valorisation": "IC d'apprentissage -0,006 → facteur 0,50",
-        "momentum": "IC d'apprentissage +0,002 → facteur 0,52"
+        "inflation": "IC d'apprentissage +0,056 → facteur 1,06",
+        "taux_reel": "IC d'apprentissage -0,058 → facteur 0,50",
+        "valorisation": "IC d'apprentissage -0,003 → facteur 0,50",
+        "momentum": "IC d'apprentissage -0,000 → facteur 0,50"
       },
       "note_actuelle": {
-        "ic_verification": -0.0563,
-        "t_verification": -1.24,
-        "ecart_net_verification_pct": -0.09,
-        "ic_apprentissage": -0.0792,
+        "ic_verification": -0.0611,
+        "t_verification": -1.39,
+        "ecart_net_verification_pct": 0.07,
+        "ic_apprentissage": -0.0703,
         "verdict": "Supprimer"
       },
       "note_recalibree": {
-        "ic_verification": -0.059,
-        "t_verification": -1.27,
-        "ecart_net_verification_pct": -1.31,
-        "ic_apprentissage": -0.0616,
+        "ic_verification": -0.0596,
+        "t_verification": -1.32,
+        "ecart_net_verification_pct": 0.35,
+        "ic_apprentissage": -0.0412,
         "verdict": "Supprimer"
       }
     },
@@ -78,26 +78,133 @@
         "resultats": 10
       },
       "retenue": false,
-      "raison": "pas d'amélioration hors échantillon (IC -0,031 → -0,026, écart après frais +0,2 → -0,5 %/an) : pondérations actuelles conservées",
+      "raison": "hors échantillon, IC -0,030 → -0,026 et écart après frais -0,8 → +0,5 %/an",
       "detail": {
-        "fondamentaux": "IC d'apprentissage -0,127 → facteur 0,50",
-        "valorisation": "IC d'apprentissage -0,006 → facteur 0,50",
-        "tendance": "IC d'apprentissage +0,002 → facteur 0,52",
+        "fondamentaux": "IC d'apprentissage -0,117 → facteur 0,50",
+        "valorisation": "IC d'apprentissage -0,003 → facteur 0,50",
+        "tendance": "IC d'apprentissage -0,000 → facteur 0,50",
         "cycle": "IC d'apprentissage -0,049 → facteur 0,50"
       },
       "note_actuelle": {
-        "ic_verification": -0.031,
-        "t_verification": -0.71,
-        "ecart_net_verification_pct": 0.21,
-        "ic_apprentissage": -0.0813,
+        "ic_verification": -0.0297,
+        "t_verification": -0.72,
+        "ecart_net_verification_pct": -0.84,
+        "ic_apprentissage": -0.0786,
         "verdict": "Supprimer"
       },
       "note_recalibree": {
-        "ic_verification": -0.0264,
-        "t_verification": -0.6,
-        "ecart_net_verification_pct": -0.54,
-        "ic_apprentissage": -0.0847,
+        "ic_verification": -0.0257,
+        "t_verification": -0.63,
+        "ecart_net_verification_pct": 0.46,
+        "ic_apprentissage": -0.0825,
         "verdict": "Supprimer"
+      }
+    },
+    {
+      "agent": "entreprises",
+      "fichier": "agents/entreprises/config.json",
+      "chemin": [
+        "ponderations"
+      ],
+      "actuel": {
+        "croissance_ca": 0.07,
+        "croissance_benefice": 0.06,
+        "marge_op": 0.06,
+        "conversion_cash": 0.05,
+        "dette_ebitda": 0.05,
+        "couverture_interets": 0.03,
+        "roic": 0.06,
+        "per_secteur": 0.06,
+        "ev_ebitda_secteur": 0.04,
+        "momentum_12m": 0.06,
+        "fscore": 0.06,
+        "fcf_yield": 0.05,
+        "benefices_normalises": 0.03,
+        "roic_wacc": 0.05,
+        "regularite": 0.04,
+        "rendement_actionnaire": 0.03,
+        "altman_z": 0.04,
+        "mscore": 0.02,
+        "goodwill_actif": 0.02,
+        "current_ratio": 0.02,
+        "marge_brute": 0.03,
+        "cycle_cash": 0.02,
+        "capex_amortissements": 0.01,
+        "intensite_rd": 0.01,
+        "detention_dirigeants": 0.02,
+        "evolution_actions": 0.01
+      },
+      "propose": {
+        "croissance_ca": 0.049,
+        "croissance_benefice": 0.042,
+        "marge_op": 0.06,
+        "conversion_cash": 0.077,
+        "dette_ebitda": 0.038,
+        "couverture_interets": 0.021,
+        "roic": 0.065,
+        "per_secteur": 0.042,
+        "ev_ebitda_secteur": 0.028,
+        "momentum_12m": 0.07,
+        "fscore": 0.042,
+        "fcf_yield": 0.035,
+        "benefices_normalises": 0.021,
+        "roic_wacc": 0.058,
+        "regularite": 0.066,
+        "rendement_actionnaire": 0.053,
+        "altman_z": 0.049,
+        "mscore": 0.032,
+        "goodwill_actif": 0.017,
+        "current_ratio": 0.014,
+        "marge_brute": 0.05,
+        "cycle_cash": 0.02,
+        "capex_amortissements": 0.007,
+        "intensite_rd": 0.007,
+        "detention_dirigeants": 0.02,
+        "evolution_actions": 0.017
+      },
+      "retenue": true,
+      "raison": "hors échantillon, IC +0,011 → +0,016 et écart après frais -1,4 → -0,5 %/an",
+      "detail": {
+        "croissance_ca": "IC d'apprentissage -0,037 → facteur 0,50",
+        "croissance_benefice": "IC d'apprentissage -0,027 → facteur 0,50",
+        "marge_op": "IC d'apprentissage +0,021 → facteur 0,71",
+        "conversion_cash": "IC d'apprentissage +0,057 → facteur 1,07",
+        "dette_ebitda": "IC d'apprentissage +0,004 → facteur 0,54",
+        "couverture_interets": "IC d'apprentissage -0,004 → facteur 0,50",
+        "roic": "IC d'apprentissage +0,027 → facteur 0,77",
+        "per_secteur": "IC d'apprentissage -0,025 → facteur 0,50",
+        "ev_ebitda_secteur": "IC d'apprentissage -0,007 → facteur 0,50",
+        "momentum_12m": "IC d'apprentissage +0,034 → facteur 0,83",
+        "fscore": "IC d'apprentissage -0,008 → facteur 0,50",
+        "fcf_yield": "IC d'apprentissage -0,006 → facteur 0,50",
+        "benefices_normalises": "IC d'apprentissage -0,016 → facteur 0,50",
+        "roic_wacc": "IC d'apprentissage +0,032 → facteur 0,82",
+        "regularite": "IC d'apprentissage +0,068 → facteur 1,18",
+        "rendement_actionnaire": "IC d'apprentissage +0,075 → facteur 1,25",
+        "altman_z": "IC d'apprentissage +0,038 → facteur 0,88",
+        "mscore": "IC d'apprentissage +0,066 → facteur 1,16",
+        "goodwill_actif": "IC d'apprentissage +0,009 → facteur 0,59",
+        "current_ratio": "IC d'apprentissage +0,002 → facteur 0,52",
+        "marge_brute": "IC d'apprentissage +0,068 → facteur 1,18",
+        "cycle_cash": "IC d'apprentissage +0,022 → facteur 0,72",
+        "capex_amortissements": "IC d'apprentissage +0,003 → facteur 0,53",
+        "intensite_rd": "IC d'apprentissage -0,060 → facteur 0,50",
+        "detention_dirigeants": "non testé ou données insuffisantes : poids inchangé",
+        "evolution_actions": "IC d'apprentissage +0,074 → facteur 1,24"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0109,
+        "t_verification": 0.37,
+        "ecart_net_verification_pct": -1.39,
+        "ic_apprentissage": 0.037,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.0164,
+        "t_verification": 0.46,
+        "ecart_net_verification_pct": -0.5,
+        "ic_apprentissage": 0.0556,
+        "verdict": "Alléger"
       }
     },
     {
@@ -129,7 +236,7 @@
         "niveau": 21
       },
       "retenue": false,
-      "raison": "hors échantillon, IC +0,000 → +0,041 et écart après frais +10,1 → +12,4 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "raison": "hors échantillon, IC +0,002 → +0,042 et écart après frais +10,6 → +12,7 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
       "detail": {
         "tendance": "IC d'apprentissage -0,065 → facteur 0,50",
         "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
@@ -138,16 +245,16 @@
         "niveau": "IC d'apprentissage +0,119 → facteur 1,50"
       },
       "note_actuelle": {
-        "ic_verification": 0.0004,
-        "t_verification": 0.01,
-        "ecart_net_verification_pct": 10.06,
+        "ic_verification": 0.0015,
+        "t_verification": 0.03,
+        "ecart_net_verification_pct": 10.6,
         "ic_apprentissage": 0.0175,
         "verdict": "Alléger"
       },
       "note_recalibree": {
-        "ic_verification": 0.0406,
-        "t_verification": 0.89,
-        "ecart_net_verification_pct": 12.44,
+        "ic_verification": 0.0421,
+        "t_verification": 0.92,
+        "ecart_net_verification_pct": 12.68,
         "ic_apprentissage": 0.025,
         "verdict": "Alléger"
       },
@@ -182,7 +289,7 @@
         "niveau": 24
       },
       "retenue": false,
-      "raison": "hors échantillon, IC +0,000 → +0,041 et écart après frais +10,1 → +12,4 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "raison": "hors échantillon, IC +0,002 → +0,042 et écart après frais +10,6 → +12,7 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
       "detail": {
         "tendance": "IC d'apprentissage -0,065 → facteur 0,50",
         "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
@@ -191,16 +298,16 @@
         "niveau": "IC d'apprentissage +0,119 → facteur 1,50"
       },
       "note_actuelle": {
-        "ic_verification": 0.0004,
-        "t_verification": 0.01,
-        "ecart_net_verification_pct": 10.06,
+        "ic_verification": 0.0015,
+        "t_verification": 0.03,
+        "ecart_net_verification_pct": 10.6,
         "ic_apprentissage": 0.0175,
         "verdict": "Alléger"
       },
       "note_recalibree": {
-        "ic_verification": 0.0406,
-        "t_verification": 0.89,
-        "ecart_net_verification_pct": 12.44,
+        "ic_verification": 0.0421,
+        "t_verification": 0.92,
+        "ecart_net_verification_pct": 12.68,
         "ic_apprentissage": 0.025,
         "verdict": "Alléger"
       },
@@ -235,7 +342,7 @@
         "niveau": 16
       },
       "retenue": false,
-      "raison": "hors échantillon, IC +0,000 → +0,041 et écart après frais +10,1 → +12,4 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "raison": "hors échantillon, IC +0,002 → +0,042 et écart après frais +10,6 → +12,7 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
       "detail": {
         "tendance": "IC d'apprentissage -0,065 → facteur 0,50",
         "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
@@ -244,16 +351,16 @@
         "niveau": "IC d'apprentissage +0,119 → facteur 1,50"
       },
       "note_actuelle": {
-        "ic_verification": 0.0004,
-        "t_verification": 0.01,
-        "ecart_net_verification_pct": 10.06,
+        "ic_verification": 0.0015,
+        "t_verification": 0.03,
+        "ecart_net_verification_pct": 10.6,
         "ic_apprentissage": 0.0175,
         "verdict": "Alléger"
       },
       "note_recalibree": {
-        "ic_verification": 0.0406,
-        "t_verification": 0.89,
-        "ecart_net_verification_pct": 12.44,
+        "ic_verification": 0.0421,
+        "t_verification": 0.92,
+        "ecart_net_verification_pct": 12.68,
         "ic_apprentissage": 0.025,
         "verdict": "Alléger"
       },
@@ -288,7 +395,7 @@
         "niveau": 23
       },
       "retenue": false,
-      "raison": "hors échantillon, IC +0,000 → +0,041 et écart après frais +10,1 → +12,4 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "raison": "hors échantillon, IC +0,002 → +0,042 et écart après frais +10,6 → +12,7 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
       "detail": {
         "tendance": "IC d'apprentissage -0,065 → facteur 0,50",
         "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
@@ -297,32 +404,50 @@
         "niveau": "IC d'apprentissage +0,119 → facteur 1,50"
       },
       "note_actuelle": {
-        "ic_verification": 0.0004,
-        "t_verification": 0.01,
-        "ecart_net_verification_pct": 10.06,
+        "ic_verification": 0.0015,
+        "t_verification": 0.03,
+        "ecart_net_verification_pct": 10.6,
         "ic_apprentissage": 0.0175,
         "verdict": "Alléger"
       },
       "note_recalibree": {
-        "ic_verification": 0.0406,
-        "t_verification": 0.89,
-        "ecart_net_verification_pct": 12.44,
+        "ic_verification": 0.0421,
+        "t_verification": 0.92,
+        "ecart_net_verification_pct": 12.68,
         "ic_apprentissage": 0.025,
         "verdict": "Alléger"
       },
       "deja_recalibree_le": "2026-11"
     }
   ],
-  "a_valider": false,
+  "a_valider": true,
   "mention": "Proposition seulement : rien n'est appliqué sans validation dans une pull request séparée.",
   "recalibrage": {
-    "texte": "Recalibrage du mois : rien à modifier",
-    "changements": [],
+    "texte": "Recalibrage du mois à valider : nouvelles pondérations (agent pays, agent entreprises)",
+    "changements": [
+      {
+        "classe": "pays",
+        "action": "pondérations",
+        "libelle": "agents/pays/config.json → ponderations",
+        "raison": "hors échantillon, IC -0,061 → -0,060 et écart après frais +0,1 → +0,3 %/an"
+      },
+      {
+        "classe": "entreprises",
+        "action": "pondérations",
+        "libelle": "agents/entreprises/config.json → ponderations",
+        "raison": "hors échantillon, IC +0,011 → +0,016 et écart après frais -1,4 → -0,5 %/an"
+      }
+    ],
     "refus": [
-      "entreprises : combinaisons non évaluées ce mois-ci (lot non calculé)"
+      "M-score de Beneish + Goodwill / actif « Non confirmée » ce mois-ci, pas le mois précédent : conservée (retrait seulement après deux mois de suite)"
     ],
     "effets": {},
     "verdicts": {
+      "entreprises": {
+        "mscore+goodwill_actif": "Non confirmée",
+        "goodwill_actif+fcf_yield": "Prometteuse (non significative)",
+        "conversion_cash+goodwill_actif+fcf_yield": "Prometteuse (non significative)"
+      },
       "matieres": {
         "niveau+positionnement": "Prometteuse (non significative)"
       }
