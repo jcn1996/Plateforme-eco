@@ -52,11 +52,6 @@
       "bce_change": "ok",
       "yahoo_cours": "ok",
       "yahoo_per": "ok",
-      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
-      "flux_ishares": "erreur : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'",
-      "flux_ssga": "ok",
-      "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (11/30)",
       "bm_croissance": "ok",
       "bm_inflation": "ok",
       "bm_solde_courant": "ok",
@@ -71,7 +66,12 @@
       "national_dbnomics_INSEE_IPC-2025_M.IPC.SO.00.00.GLISSEMENT_ANNUEL.ENSEMBLE.FE.POURCENT.BRUT.2025.FALSE": "ok",
       "national_dbnomics_DESTATIS_61111BM001_DG.PREIS1": "ok",
       "national_dbnomics_STATJP_CPIm_001": "ok",
-      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)"
+      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)",
+      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
+      "flux_ishares": "erreur : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'",
+      "flux_ssga": "ok",
+      "flux_vaneck": "ok",
+      "flux_yahoo_parts": "partiel (21/30)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -83,7 +83,7 @@
       "activite_reelle": 0.1
     },
     "alertes_qualite": [],
-    "flux_etf_mis_a_jour_le": "2026-12-17T12:54:56Z"
+    "flux_etf_mis_a_jour_le": "2026-12-18T02:17:47Z"
   },
   "donnees": [
     {
@@ -509,7 +509,7 @@
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de SPY",
               "valeur": 917.782,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -1226,13 +1226,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWC (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWC",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWC"
+              "valeur": 94.8,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -1752,13 +1754,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWW (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWW",
               "valeur": 18.9,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -2296,13 +2298,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWZ (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWZ",
               "valeur": 200.55,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -3190,13 +3192,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWU (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWU",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWU"
+              "valeur": 67.8,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -3757,13 +3761,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWQ (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWQ",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWQ"
+              "valeur": 28.8,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -4343,13 +4349,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWG (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWG",
               "valeur": 79.5,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -4872,13 +4878,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWL (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWL",
               "valeur": 28.625,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -5368,7 +5374,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds KSA (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -5891,13 +5897,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EZA (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EZA",
               "valeur": 7.9,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -6431,7 +6437,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds INDA (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -6967,7 +6973,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds MCHI (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -7506,13 +7512,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWY (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWY",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWY"
+              "valeur": 75.6,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -8041,13 +8049,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWJ (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWJ",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWJ"
+              "valeur": 227.85,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -8577,13 +8587,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWA (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWA",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWA"
+              "valeur": 63.6,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -9128,13 +9140,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWI (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWI",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWI"
+              "valeur": 8.55,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -9681,13 +9695,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWP (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWP",
               "valeur": 37.35,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -10218,13 +10232,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWN (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWN",
               "valeur": 5.55,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -10744,13 +10758,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWD (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWD",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWD"
+              "valeur": 7.65,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -11271,7 +11287,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EPOL (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -11715,13 +11731,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWT (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWT",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWT"
+              "valeur": 85.0,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -12253,7 +12271,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EIDO (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -12464,7 +12482,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 8,4 % en 2026 selon le FMI ; inflation à 4,7 % pour une cible de 4,5 %.",
         "politique_monetaire_et_risques": "Devise à −0,3 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
-        "marches": "Marché à −9,2 % sur 12 mois (ETF en dollars) ; PER inférieur de 9 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 3,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à −9,2 % sur 12 mois (ETF en dollars) ; PER inférieur de 9 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 3,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12723,7 +12741,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "VNM",
           "emetteur": "VanEck",
-          "date": "2026-12-16",
+          "date": "2026-12-17",
           "source": "VanEck, fichier des VL quotidiennes du fonds VNM (VL et actif net ; parts = actif net / VL) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "VanEck",
           "niveau_source": "marche",
@@ -12733,7 +12751,7 @@
               "source": "vaneck",
               "nom": "VanEck, fichier des VL quotidiennes du fonds VNM (VL et actif net ; parts = actif net / VL)",
               "valeur": 25.45,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "retenue"
             },
             {
@@ -12750,48 +12768,44 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-12-09",
-              "jours_disponibles": 140,
+              "debut": "2026-12-10",
+              "jours_disponibles": 141,
               "flux_musd": -4.02,
-              "pct_encours": -0.958,
+              "pct_encours": -0.972,
               "statut": "complet"
             },
             "1m": {
               "libelle": "1 mois",
               "jours": 30,
               "complet": true,
-              "debut": "2026-11-16",
-              "jours_disponibles": 140,
-              "flux_musd": -16.4,
-              "pct_encours": -3.659,
+              "debut": "2026-11-17",
+              "jours_disponibles": 141,
+              "flux_musd": -14.7,
+              "pct_encours": -3.288,
               "statut": "complet"
             },
             "3m": {
               "libelle": "3 mois",
               "jours": 91,
               "complet": true,
-              "debut": "2026-09-16",
-              "jours_disponibles": 140,
+              "debut": "2026-09-17",
+              "jours_disponibles": 141,
               "flux_musd": -58.26,
-              "pct_encours": -11.526,
+              "pct_encours": -11.362,
               "statut": "complet"
             }
           },
-          "releves": 99,
+          "releves": 100,
           "premier_releve": "2026-07-29",
-          "encours_musd": 408.4,
+          "encours_musd": 407.2,
           "parts": 25450000,
-          "vl": 16.0453,
+          "vl": 15.9992,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 12,
             "depuis": "2026-09-29"
           },
           "cumul": [
-            [
-              "2026-09-16",
-              0.0
-            ],
             [
               "2026-09-17",
               0.0
@@ -13047,19 +13061,23 @@
             [
               "2026-12-16",
               -58.26
+            ],
+            [
+              "2026-12-17",
+              -58.26
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": -3.659,
+          "valeur": -3.288,
           "periode_valeur": "1m",
-          "flux_musd": -16.4,
+          "flux_musd": -14.7,
           "tendance_flux": "sorties nettes",
-          "note": 28,
+          "note": 30,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.643,
+            "valeur": -3.659,
             "note": 28,
-            "date": "2026-12-15"
+            "date": "2026-12-16"
           }
         }
       },
@@ -13387,13 +13405,15 @@
               "source": "ishares",
               "nom": "iShares, page du fonds EWS (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWS",
-              "statut": "échec",
-              "raison": "aucune donnée pour EWS"
+              "valeur": 24.7,
+              "date": "2026-12-17",
+              "statut": "rejetée",
+              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
           ],
           "verification": "source_unique",
@@ -13887,13 +13907,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds THD (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de THD",
               "valeur": 5.1,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -14389,13 +14409,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds ECH (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de ECH",
               "valeur": 8.85,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
@@ -15226,7 +15246,7 @@
               "source": "ishares",
               "nom": "iShares, page du fonds UAE (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
@@ -15772,13 +15792,13 @@
               "source": "ishares",
               "nom": "iShares, page du fonds TUR (parts en circulation et VL du jour)",
               "statut": "échec",
-              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '727 M' ; EIDO : could not convert string to float: '459 M' ; EPOL : could not convert string to float: '1308 M'"
+              "raison": "source indisponible lors de cette exécution : ECH : could not convert string to float: '729 M' ; EIDO : could not convert string to float: '457 M' ; EPOL : could not convert string to float: '1345 M'"
             },
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de TUR",
               "valeur": 15.65,
-              "date": "2026-12-16",
+              "date": "2026-12-17",
               "statut": "rejetée",
               "raison": "incohérent : parts × VL éloigné de l'actif net publié"
             }
