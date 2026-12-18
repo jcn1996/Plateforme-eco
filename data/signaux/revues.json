@@ -1,13 +1,51 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-17T23:37:03Z",
+    "genere_le": "2026-12-18T01:48:13Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-18",
+      "revu_le": "2026-12-18T01:47:40Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-18",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 24/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CA|2026-12-18",
+      "revu_le": "2026-12-18T01:47:40Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CA",
+        "date": "2026-12-18",
+        "importance": "moyenne",
+        "titre": "Canada : score de risque géopolitique 44/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "entreprises|alerte_comptable|DE|2026-12-17",
       "revu_le": "2026-12-17T23:36:53Z",
@@ -367,25 +405,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|CA|2026-12-17",
-      "revu_le": "2026-12-17T02:50:48Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CA",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Canada : score de risque géopolitique 46/100, +17 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|ES|2026-12-17",
       "revu_le": "2026-12-17T02:50:48Z",
       "signal": {
@@ -422,66 +441,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CL|2026-12-17",
-      "revu_le": "2026-12-17T02:50:48Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 21/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CO|2026-12-16",
-      "revu_le": "2026-12-17T13:31:50Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 40/100, +17 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, les réserves de 7,3 mois et la dette à 60 % du PIB tempèrent l'impact immédiat [F2]. L'ETF COLO affiche une variation minime de +0,3 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF COLO (Colombie) : +0,3 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, COLO"
-        },
-        {
-          "id": "F2",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +0,3 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|guidance_relevee|JBL|2026-12-16",
@@ -1500,6 +1459,41 @@
       "version_regles": 3
     },
     {
+      "id": "geopolitique|hausse_score|AR|2026-12-12",
+      "revu_le": "2026-12-18T01:47:40Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-12",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 33/100, +18 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score, l'ETF ARGT n'affiche qu'une progression marginale de +0,8 % depuis la veille du signal [F1]. Cette réaction limitée traduit une vulnérabilité persistante des actifs locaux face au risque souverain.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF ARGT (Argentine) : +0,8 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, ARGT"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "AR": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,8 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "entreprises|alerte_comptable|V|2026-12-12",
       "revu_le": "2026-12-12T11:59:28Z",
       "signal": {
@@ -1662,126 +1656,6 @@
         "date": "2026-12-12",
         "importance": "moyenne",
         "titre": "Insperity, Inc. : m-score de beneish suspect"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|CA|2026-12-11",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "CA",
-        "date": "2026-12-11",
-        "importance": "moyenne",
-        "titre": "Canada : les flux de l'ETF EWC passent des entrées aux sorties"
-      },
-      "objection": "Cette inversion des flux intervient dans un contexte de vulnérabilité où la dette publique s'établit à 116 % du PIB [F1]. De plus, les réserves du pays se limitent à 1,6 mois d'importations [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Canada : dette publique de 116 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Canada : réserves de 1,6 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CA": {
-          "objection": "Objections spécifiques : Canada : dette publique de 116 % du PIB [F1] ; réserves de change de 1,6 mois d'importations seulement [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|positionnement_extreme|coton|2026-12-11",
-      "revu_le": "2026-12-11T23:01:55Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "positionnement_extreme",
-        "cle": "coton",
-        "date": "2026-12-11",
-        "importance": "moyenne",
-        "titre": "Coton : positionnement très encombré à l’achat (percentile 91 sur 3 ans)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_abaissee|RH|2026-12-11",
-      "revu_le": "2026-12-11T12:31:58Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_abaissee",
-        "cle": "RH",
-        "date": "2026-12-11",
-        "importance": "moyenne",
-        "titre": "RH : guidance abaissée (11/12/2026)"
-      },
-      "objection": "Malgré la guidance, la couverture des intérêts de 1,7× [F2] et un endettement net sur EBITDA de 7,3× [F1] maintiennent une forte vulnérabilité financière face à un momentum à −47,0 % [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "RH : dette nette / EBITDA de 7,3×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "RH : couverture des intérêts de 1,7×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "RH : momentum 12 mois −47,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|DTI|2026-12-11",
-      "revu_le": "2026-12-11T07:31:48Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "DTI",
-        "date": "2026-12-11",
-        "importance": "forte",
-        "titre": "Drilling Tools International Corp : 5 dirigeants achètent sur le marché en 30 jours (score 95/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
