@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-18T12:34:00Z",
+    "genere_le": "2026-12-19T06:18:48Z",
     "source": "agent-pays",
     "fictif": false,
-    "mise_a_jour_precedente": "2026-12-18T06:18:48Z",
+    "mise_a_jour_precedente": "2026-12-18T12:34:00Z",
     "version_agent": "1.2",
     "sources": {
       "source nationale officielle": [
@@ -52,6 +52,11 @@
       "bce_change": "ok",
       "yahoo_cours": "ok",
       "yahoo_per": "ok",
+      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
+      "flux_ishares": "erreur : ECH : could not convert string to float: '720 M' ; EIDO : could not convert string to float: '473 M' ; EPOL : could not convert string to float: '1350 M'",
+      "flux_ssga": "ok",
+      "flux_vaneck": "ok",
+      "flux_yahoo_parts": "partiel (11/30)",
       "bm_croissance": "ok",
       "bm_inflation": "ok",
       "bm_solde_courant": "ok",
@@ -66,12 +71,7 @@
       "national_dbnomics_INSEE_IPC-2025_M.IPC.SO.00.00.GLISSEMENT_ANNUEL.ENSEMBLE.FE.POURCENT.BRUT.2025.FALSE": "ok",
       "national_dbnomics_DESTATIS_61111BM001_DG.PREIS1": "ok",
       "national_dbnomics_STATJP_CPIm_001": "ok",
-      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)",
-      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
-      "flux_ishares": "erreur : ECH : could not convert string to float: '720 M' ; EIDO : could not convert string to float: '473 M' ; EPOL : could not convert string to float: '1350 M'",
-      "flux_ssga": "ok",
-      "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (21/30)"
+      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -83,7 +83,7 @@
       "activite_reelle": 0.1
     },
     "alertes_qualite": [],
-    "flux_etf_mis_a_jour_le": "2026-12-19T02:17:38Z"
+    "flux_etf_mis_a_jour_le": "2026-12-19T06:18:48Z"
   },
   "donnees": [
     {
@@ -101,9 +101,9 @@
       },
       "note": 51,
       "niveau": "neutre",
-      "note_brute": 51.0,
+      "note_brute": 51.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "États-Unis : signaux partagés, avec d'un côté taux réel de +0,5 pt (banque centrale qui relève ses taux), de l'autre PER supérieur de 69 % à la médiane des pays suivis.",
+      "verdict": "États-Unis : signaux partagés, avec d'un côté taux réel de +0,5 pt (banque centrale qui relève ses taux), de l'autre PER supérieur de 71 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.65,
@@ -122,14 +122,14 @@
         "details": []
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (69,3) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (70,9) est inhabituelle et reste à vérifier.",
         "Les sources divergent sur « taux réel » (BIS : 3,9) : la valeur retenue (0,5) pourrait être révisée.",
         "Un retournement de la politique de la banque centrale."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,0 et en hausse) ; activité réelle « ralentissement » selon 6 indicateurs alternatifs (score 33/100) ; inflation à 3,7 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,5 pt (banque centrale qui relève ses taux) ; devise à +5,9 % contre le dollar sur 3 mois ; solde courant de −3,8 % du PIB.",
-        "marches": "S&P 500 à +7,1 % sur 12 mois en monnaie locale (+17,9 % en euros) ; PER supérieur de 69 % à la médiane des pays suivis ; sorties nettes sur l'ETF SPY de 3,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,5 pt (banque centrale qui relève ses taux) ; devise à +6,1 % contre le dollar sur 3 mois ; solde courant de −3,8 % du PIB.",
+        "marches": "S&P 500 à +7,8 % sur 12 mois en monnaie locale (+17,9 % en euros) ; PER supérieur de 71 % à la médiane des pays suivis ; sorties nettes sur l'ETF SPY de 3,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -322,9 +322,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 69.26,
+          "valeur": 70.94,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF SPY ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -334,14 +334,14 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF SPY",
               "niveau": "marche",
-              "valeur": 21.82,
-              "date": "2026-12-18",
+              "valeur": 22.07,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 21.8,
+          "per": 22.1,
           "mediane": 12.9,
           "symbole": "SPY",
           "mention_source": "calculée via l'ETF SPY (le PER des indices n'est pas disponible gratuitement)",
@@ -350,16 +350,16 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 66.9,
+            "valeur": 69.26,
             "note": 0,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 7.07,
+          "valeur": 7.77,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice S&P 500 (^GSPC), en monnaie locale (USD)",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -369,8 +369,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice S&P 500 (^GSPC), en monnaie locale (USD)",
               "niveau": "marche",
-              "valeur": 7.07,
-              "date": "2026-12-17",
+              "valeur": 7.77,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -380,22 +380,22 @@
           "base": "indice",
           "indice": "S&P 500",
           "monnaie": "USD",
-          "performance_eur": 17.88,
-          "effet_change": 10.81,
+          "performance_eur": 17.93,
+          "effet_change": 10.16,
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 58,
+          "note": 59,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 2.56,
-            "note": 53,
-            "date": "2026-12-16"
+            "valeur": 7.07,
+            "note": 58,
+            "date": "2026-12-17"
           }
         },
         "activite_reelle": {
           "libelle": "Activité réelle",
           "valeur": 33,
           "unite": "/100",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "agent données alternatives (demande d'électricité, expéditions de ciment, mises en chantier de logements, offres d'emploi en ligne, passagers contrôlés dans les aéroports, tonnage du transport routier)",
           "source_courte": "les données alternatives",
           "niveau_source": "alternative",
@@ -411,16 +411,16 @@
           "note": 33,
           "confiance": "élevé",
           "precedent": {
-            "valeur": 38,
-            "note": 38,
-            "date": "2026-12-17"
+            "valeur": 33,
+            "note": 33,
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": 5.9,
+          "valeur": 6.06,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours DX-Y.NYB",
@@ -432,7 +432,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours DX-Y.NYB",
               "niveau": "marche",
-              "valeur": 5.9,
+              "valeur": 6.06,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -443,8 +443,8 @@
           "note": 79,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 5.64,
-            "note": 78,
+            "valeur": 5.9,
+            "note": 79,
             "date": "2026-12-18"
           }
         },
@@ -854,9 +854,9 @@
       },
       "note": 60,
       "niveau": "neutre",
-      "note_brute": 59.6,
+      "note_brute": 59.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Canada : signaux partagés, avec d'un côté inflation à 2,4 % pour une cible de 2,0 %, de l'autre PER supérieur de 40 % à la médiane des pays suivis.",
+      "verdict": "Canada : signaux partagés, avec d'un côté inflation à 2,4 % pour une cible de 2,0 %, de l'autre PER supérieur de 41 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.7,
@@ -879,8 +879,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,1 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,8 et en hausse) ; inflation à 2,4 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,3 pt (banque centrale qui relève ses taux) ; devise à −3,1 % contre le dollar sur 3 mois ; solde courant de −0,9 % du PIB.",
-        "marches": "S&P/TSX à +10,5 % sur 12 mois en monnaie locale (+15,6 % en euros) ; PER supérieur de 40 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWC de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,3 pt (banque centrale qui relève ses taux) ; devise à −3,0 % contre le dollar sur 3 mois ; solde courant de −0,9 % du PIB.",
+        "marches": "S&P/TSX à +10,6 % sur 12 mois en monnaie locale (+15,6 % en euros) ; PER supérieur de 41 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWC de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -1064,9 +1064,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 40.11,
+          "valeur": 41.1,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWC ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1076,30 +1076,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWC",
               "niveau": "marche",
-              "valeur": 18.06,
-              "date": "2026-12-18",
+              "valeur": 18.21,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 18.1,
+          "per": 18.2,
           "mediane": 12.9,
           "symbole": "EWC",
           "mention_source": "calculée via l'ETF EWC (le PER des indices n'est pas disponible gratuitement)",
-          "note": 20,
+          "note": 19,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 41.15,
-            "note": 19,
-            "date": "2026-12-17"
+            "valeur": 40.11,
+            "note": 20,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 10.5,
+          "valeur": 10.62,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice S&P/TSX (^GSPTSE), en monnaie locale (CAD)",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1109,8 +1109,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice S&P/TSX (^GSPTSE), en monnaie locale (CAD)",
               "niveau": "marche",
-              "valeur": 10.5,
-              "date": "2026-12-17",
+              "valeur": 10.62,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -1120,24 +1120,24 @@
           "base": "indice",
           "indice": "S&P/TSX",
           "monnaie": "CAD",
-          "performance_eur": 15.58,
-          "effet_change": 5.09,
+          "performance_eur": 15.55,
+          "effet_change": 4.93,
           "source_change": "Yahoo Finance via yfinance, cours EURCAD=X (conversion en euros)",
           "note": 63,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 9.52,
-            "note": 61,
-            "date": "2026-12-16"
+            "valeur": 10.5,
+            "note": 63,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -3.07,
+          "valeur": -2.95,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -1147,29 +1147,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -3.07,
-              "date": "2026-12-17",
+              "valeur": -2.95,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CAD=X",
               "niveau": "marche",
-              "valeur": -3.16,
-              "date": "2026-12-18",
+              "valeur": -3.0,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.09
+              "ecart": 0.05
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.09,
+          "ecart_max": 0.05,
           "devise": "CAD",
           "note": 43,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -3.49,
-            "note": 41,
-            "date": "2026-12-16"
+            "valeur": -3.07,
+            "note": 43,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -1231,10 +1231,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWC",
-              "valeur": 94.8,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWC"
             }
           ],
           "verification": "source_unique",
@@ -1409,7 +1407,7 @@
       },
       "note": 67,
       "niveau": "attractif",
-      "note_brute": 66.8,
+      "note_brute": 66.7,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Mexique : taux réel de +2,5 pt (banque centrale qui baisse ses taux) et inflation à 3,8 % pour une cible de 3,0 % soutiennent la note ; point de vigilance : croissance du PIB de 1,5 % en 2026 selon le FMI.",
       "confiance": {
@@ -1433,8 +1431,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,5 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,1 et en baisse) ; inflation à 3,8 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +2,5 pt (banque centrale qui baisse ses taux) ; devise à −13,4 % contre le dollar sur 3 mois ; solde courant de −0,5 % du PIB.",
-        "marches": "IPC (S&P/BMV) à +9,1 % sur 12 mois en monnaie locale (+8,0 % en euros) ; PER inférieur de 8 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWW de 6,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +2,5 pt (banque centrale qui baisse ses taux) ; devise à −14,1 % contre le dollar sur 3 mois ; solde courant de −0,5 % du PIB.",
+        "marches": "IPC (S&P/BMV) à +9,4 % sur 12 mois en monnaie locale (+8,3 % en euros) ; PER inférieur de 7 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWW de 6,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -1591,9 +1589,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -8.18,
+          "valeur": -7.38,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWW ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1603,30 +1601,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWW",
               "niveau": "marche",
-              "valeur": 11.83,
-              "date": "2026-12-18",
+              "valeur": 11.96,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 11.8,
+          "per": 12.0,
           "mediane": 12.9,
           "symbole": "EWW",
           "mention_source": "calculée via l'ETF EWW (le PER des indices n'est pas disponible gratuitement)",
-          "note": 68,
+          "note": 67,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -8.02,
+            "valeur": -8.18,
             "note": 68,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 9.07,
+          "valeur": 9.45,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice IPC (S&P/BMV) (^MXX), en monnaie locale (MXN)",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1636,8 +1634,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice IPC (S&P/BMV) (^MXX), en monnaie locale (MXN)",
               "niveau": "marche",
-              "valeur": 9.07,
-              "date": "2026-12-17",
+              "valeur": 9.45,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -1647,24 +1645,24 @@
           "base": "indice",
           "indice": "IPC (S&P/BMV)",
           "monnaie": "MXN",
-          "performance_eur": 7.97,
-          "effet_change": -1.09,
+          "performance_eur": 8.29,
+          "effet_change": -1.16,
           "source_change": "Yahoo Finance via yfinance, cours EURMXN=X (conversion en euros)",
           "note": 61,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 6.64,
-            "note": 58,
-            "date": "2026-12-16"
+            "valeur": 9.07,
+            "note": 61,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -13.44,
+          "valeur": -14.06,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -1674,30 +1672,30 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -13.44,
-              "date": "2026-12-17",
+              "valeur": -14.06,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours MXN=X",
               "niveau": "marche",
-              "valeur": -13.94,
-              "date": "2026-12-18",
+              "valeur": -14.64,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.5
+              "ecart": 0.58
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.5,
+          "ecart_max": 0.58,
           "devise": "MXN",
-          "note": 1,
+          "note": 0,
           "confirmee": "valeur inhabituelle mais confirmée par une seconde source (Yahoo Finance via yfinance)",
           "confiance": "élevé",
           "precedent": {
-            "valeur": -13.72,
-            "note": 0,
-            "date": "2026-12-16"
+            "valeur": -13.44,
+            "note": 1,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -1937,7 +1935,7 @@
       },
       "note": 57,
       "niveau": "neutre",
-      "note_brute": 57.1,
+      "note_brute": 56.9,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Brésil : signaux partagés, avec d'un côté indicateur avancé de l'OCDE au-dessus de 100 (102,4 et stable), de l'autre taux réel de +8,9 pt (banque centrale qui baisse ses taux).",
       "confiance": {
@@ -1954,7 +1952,7 @@
         "part_en_echec": 0.09,
         "alerte": false,
         "details": [
-          "Yahoo Finance via yfinance : valeur aberrante (0.227234, hors de l'intervalle 3 à 100)"
+          "Yahoo Finance via yfinance : valeur aberrante (0.227848, hors de l'intervalle 3 à 100)"
         ]
       },
       "contre_scenario": [
@@ -1964,8 +1962,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,2 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,4 et stable) ; inflation à 4,8 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +8,9 pt (banque centrale qui baisse ses taux) ; devise à −10,3 % contre le dollar sur 3 mois ; solde courant de −2,9 % du PIB.",
-        "marches": "Ibovespa à +4,9 % sur 12 mois en monnaie locale (+10,4 % en euros) ; sorties nettes sur l'ETF EWZ de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +8,9 pt (banque centrale qui baisse ses taux) ; devise à −9,5 % contre le dollar sur 3 mois ; solde courant de −2,9 % du PIB.",
+        "marches": "Ibovespa à +4,5 % sur 12 mois en monnaie locale (+11,4 % en euros) ; sorties nettes sur l'ETF EWZ de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -2153,25 +2151,25 @@
           "unite": "",
           "note": null,
           "disponible": false,
-          "raison": "aucune valeur valable (Yahoo Finance via yfinance : valeur aberrante (0.227234, hors de l'intervalle 3 à 100))",
+          "raison": "aucune valeur valable (Yahoo Finance via yfinance : valeur aberrante (0.227848, hors de l'intervalle 3 à 100))",
           "sources": [
             {
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWZ",
               "niveau": "marche",
               "valeur": 0.23,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "rejetée",
-              "raison": "valeur aberrante (0.227234, hors de l'intervalle 3 à 100)"
+              "raison": "valeur aberrante (0.227848, hors de l'intervalle 3 à 100)"
             }
           ],
           "verification": "aucune_source"
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 4.89,
+          "valeur": 4.52,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice Ibovespa (^BVSP), en monnaie locale (BRL)",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -2181,8 +2179,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice Ibovespa (^BVSP), en monnaie locale (BRL)",
               "niveau": "marche",
-              "valeur": 4.89,
-              "date": "2026-12-17",
+              "valeur": 4.52,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -2192,24 +2190,24 @@
           "base": "indice",
           "indice": "Ibovespa",
           "monnaie": "BRL",
-          "performance_eur": 10.39,
-          "effet_change": 5.49,
+          "performance_eur": 11.42,
+          "effet_change": 6.9,
           "source_change": "Yahoo Finance via yfinance, cours EURBRL=X (conversion en euros)",
-          "note": 56,
+          "note": 55,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 3.17,
-            "note": 54,
-            "date": "2026-12-16"
+            "valeur": 4.89,
+            "note": 56,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -10.31,
+          "valeur": -9.51,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -2219,29 +2217,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -10.31,
-              "date": "2026-12-17",
+              "valeur": -9.51,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours BRL=X",
               "niveau": "marche",
-              "valeur": -9.75,
-              "date": "2026-12-18",
+              "valeur": -9.76,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.56
+              "ecart": 0.25
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.56,
+          "ecart_max": 0.25,
           "devise": "BRL",
-          "note": 14,
+          "note": 17,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -10.56,
-            "note": 13,
-            "date": "2026-12-16"
+            "valeur": -10.31,
+            "note": 14,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -2480,11 +2478,11 @@
         "historique": false,
         "raison": "cours arrêtés au 2026-10-16 chez Yahoo Finance"
       },
-      "note": 38,
+      "note": 37,
       "niveau": "defavorable",
-      "note_brute": 38.0,
+      "note_brute": 37.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Argentine : inflation à 33,1 % et marché à −17,7 % sur 12 mois (ETF en dollars) pèsent sur la note ; appui : PER inférieur de 19 % à la médiane des pays suivis.",
+      "verdict": "Argentine : inflation à 33,1 % et marché à −20,0 % sur 12 mois (ETF en dollars) pèsent sur la note ; appui : PER inférieur de 18 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "faible",
         "score": 0.45,
@@ -2511,8 +2509,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,1 % en 2026 selon le FMI ; inflation à 33,1 %.",
-        "politique_monetaire_et_risques": "Devise à −6,7 % contre le dollar sur 3 mois ; solde courant de −1,1 % du PIB.",
-        "marches": "Marché à −17,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 19 % à la médiane des pays suivis."
+        "politique_monetaire_et_risques": "Devise à −7,0 % contre le dollar sur 3 mois ; solde courant de −1,1 % du PIB.",
+        "marches": "Marché à −20,0 % sur 12 mois (ETF en dollars) ; PER inférieur de 18 % à la médiane des pays suivis."
       },
       "textes": "règles",
       "indicateurs": {
@@ -2644,9 +2642,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -18.84,
+          "valeur": -18.38,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ARGT ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -2656,8 +2654,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ARGT",
               "niveau": "marche",
-              "valeur": 10.46,
-              "date": "2026-12-18",
+              "valeur": 10.54,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -2667,19 +2665,19 @@
           "mediane": 12.9,
           "symbole": "ARGT",
           "mention_source": "calculée via l'ETF ARGT (le PER des indices n'est pas disponible gratuitement)",
-          "note": 79,
+          "note": 78,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -19.66,
-            "note": 80,
-            "date": "2026-12-17"
+            "valeur": -18.84,
+            "note": 79,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -17.72,
+          "valeur": -20.04,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF ARGT",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -2689,8 +2687,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF ARGT",
               "niveau": "marche",
-              "valeur": -17.72,
-              "date": "2026-12-17",
+              "valeur": -20.04,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -2700,26 +2698,26 @@
           "base": "etf",
           "indice": "S&P Merval",
           "monnaie": "USD",
-          "performance_eur": -9.41,
-          "effet_change": 8.31,
+          "performance_eur": -12.5,
+          "effet_change": 7.54,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "cours arrêtés au 2026-10-16 chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 29,
+          "note": 26,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -20.77,
-            "note": 25,
-            "date": "2026-12-16"
+            "valeur": -17.72,
+            "note": 29,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.74,
+          "valeur": -7.02,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours ARS=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -2729,20 +2727,20 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours ARS=X",
               "niveau": "marche",
-              "valeur": -6.74,
-              "date": "2026-12-18",
+              "valeur": -7.02,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "devise": "ARS",
-          "note": 28,
+          "note": 27,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -6.54,
-            "note": 29,
-            "date": "2026-12-17"
+            "valeur": -6.74,
+            "note": 28,
+            "date": "2026-12-18"
           }
         },
         "solde_courant": {
@@ -2810,8 +2808,8 @@
         }
       },
       "precedent": {
-        "note": 37,
-        "date": "2026-12-17"
+        "note": 38,
+        "date": "2026-12-18"
       }
     },
     {
@@ -2854,8 +2852,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,4 et en hausse) ; inflation à 3,6 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à −4,5 % contre le dollar sur 3 mois ; solde courant de −3,0 % du PIB.",
-        "marches": "FTSE 100 à +8,2 % sur 12 mois en monnaie locale (+13,5 % en euros) ; PER inférieur de 3 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWU de 6,0 % de l'encours sur un mois (ETF cotés aux États-Unis) ; position possiblement encombrée."
+        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à −4,1 % contre le dollar sur 3 mois ; solde courant de −3,0 % du PIB.",
+        "marches": "FTSE 100 à +8,6 % sur 12 mois en monnaie locale (+13,7 % en euros) ; PER inférieur de 3 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWU de 6,0 % de l'encours sur un mois (ETF cotés aux États-Unis) ; position possiblement encombrée."
       },
       "textes": "règles",
       "indicateurs": {
@@ -3030,9 +3028,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -3.09,
+          "valeur": -2.98,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWU ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -3042,8 +3040,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWU",
               "niveau": "marche",
-              "valeur": 12.49,
-              "date": "2026-12-18",
+              "valeur": 12.52,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -3056,14 +3054,14 @@
           "note": 63,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -2.47,
-            "note": 62,
-            "date": "2026-12-17"
+            "valeur": -3.09,
+            "note": 63,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 8.19,
+          "valeur": 8.61,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice FTSE 100 (^FTSE), en monnaie locale (GBP)",
@@ -3075,7 +3073,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice FTSE 100 (^FTSE), en monnaie locale (GBP)",
               "niveau": "marche",
-              "valeur": 8.19,
+              "valeur": 8.61,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -3086,24 +3084,24 @@
           "base": "indice",
           "indice": "FTSE 100",
           "monnaie": "GBP",
-          "performance_eur": 13.51,
-          "effet_change": 5.32,
+          "performance_eur": 13.67,
+          "effet_change": 5.06,
           "source_change": "Yahoo Finance via yfinance, cours EURGBP=X (conversion en euros)",
           "note": 60,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 8.41,
+            "valeur": 8.19,
             "note": 60,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -4.5,
+          "valeur": -4.1,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -3113,16 +3111,16 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -4.5,
-              "date": "2026-12-17",
+              "valeur": -4.1,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours GBPUSD=X",
               "niveau": "marche",
-              "valeur": -4.22,
-              "date": "2026-12-18",
+              "valeur": -4.39,
+              "date": "2026-12-19",
               "statut": "concorde",
               "ecart": 0.28
             }
@@ -3130,12 +3128,12 @@
           "verification": "concordant",
           "ecart_max": 0.28,
           "devise": "GBP",
-          "note": 37,
+          "note": 39,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -5.17,
-            "note": 34,
-            "date": "2026-12-16"
+            "valeur": -4.5,
+            "note": 37,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -3197,10 +3195,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWU",
-              "valeur": 67.8,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWU"
             }
           ],
           "verification": "source_unique",
@@ -3381,9 +3377,9 @@
       },
       "note": 56,
       "niveau": "neutre",
-      "note_brute": 56.4,
+      "note_brute": 56.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "France : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 23 % à la médiane des pays suivis.",
+      "verdict": "France : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 24 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.7,
@@ -3406,8 +3402,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,4 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,7 et en hausse) ; inflation à 2,6 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de −0,4 % du PIB.",
-        "marches": "CAC 40 à −0,3 % sur 12 mois en monnaie locale ; PER supérieur de 23 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWQ de 2,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de −0,4 % du PIB.",
+        "marches": "CAC 40 à +0,1 % sur 12 mois en monnaie locale ; PER supérieur de 24 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWQ de 2,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -3600,9 +3596,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 23.47,
+          "valeur": 23.62,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWQ ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -3612,28 +3608,28 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWQ",
               "niveau": "marche",
-              "valeur": 15.91,
-              "date": "2026-12-18",
+              "valeur": 15.96,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 15.9,
+          "per": 16.0,
           "mediane": 12.9,
           "symbole": "EWQ",
           "mention_source": "calculée via l'ETF EWQ (le PER des indices n'est pas disponible gratuitement)",
-          "note": 37,
+          "note": 36,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 24.73,
-            "note": 35,
-            "date": "2026-12-17"
+            "valeur": 23.47,
+            "note": 37,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -0.32,
+          "valeur": 0.05,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice CAC 40 (^FCHI), en monnaie locale (EUR)",
@@ -3645,7 +3641,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice CAC 40 (^FCHI), en monnaie locale (EUR)",
               "niveau": "marche",
-              "valeur": -0.32,
+              "valeur": 0.05,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -3656,23 +3652,23 @@
           "base": "indice",
           "indice": "CAC 40",
           "monnaie": "EUR",
-          "performance_eur": -0.32,
+          "performance_eur": 0.05,
           "effet_change": 0.0,
           "note": 50,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.14,
+            "valeur": -0.32,
             "note": 50,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.71,
+          "valeur": -6.6,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -3682,29 +3678,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -6.71,
-              "date": "2026-12-17",
+              "valeur": -6.6,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.66,
-              "date": "2026-12-18",
+              "valeur": -7.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.44
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.44,
           "devise": "EUR",
-          "note": 28,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.22,
-            "note": 26,
-            "date": "2026-12-16"
+            "valeur": -6.71,
+            "note": 28,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -3766,10 +3762,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWQ",
-              "valeur": 28.8,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWQ"
             }
           ],
           "verification": "source_unique",
@@ -3969,8 +3963,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,2 et en hausse) ; activité réelle « stable » selon 2 indicateurs alternatifs (score 43/100) ; inflation à 2,6 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de +4,5 % du PIB.",
-        "marches": "DAX 40 à +4,8 % sur 12 mois en monnaie locale ; PER supérieur de 36 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWG de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de +4,5 % du PIB.",
+        "marches": "DAX 40 à +5,2 % sur 12 mois en monnaie locale ; PER supérieur de 36 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWG de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -4163,9 +4157,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 36.19,
+          "valeur": 36.41,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWG ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -4175,8 +4169,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWG",
               "niveau": "marche",
-              "valeur": 17.55,
-              "date": "2026-12-18",
+              "valeur": 17.61,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -4189,14 +4183,14 @@
           "note": 24,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 36.83,
-            "note": 23,
-            "date": "2026-12-17"
+            "valeur": 36.19,
+            "note": 24,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 4.81,
+          "valeur": 5.23,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice DAX 40 (^GDAXI), en monnaie locale (EUR)",
@@ -4208,7 +4202,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice DAX 40 (^GDAXI), en monnaie locale (EUR)",
               "niveau": "marche",
-              "valeur": 4.81,
+              "valeur": 5.23,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -4219,21 +4213,21 @@
           "base": "indice",
           "indice": "DAX 40",
           "monnaie": "EUR",
-          "performance_eur": 4.81,
+          "performance_eur": 5.23,
           "effet_change": 0.0,
           "note": 56,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 5.07,
+            "valeur": 4.81,
             "note": 56,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "activite_reelle": {
           "libelle": "Activité réelle",
           "valeur": 43,
           "unite": "/100",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "agent données alternatives (kilomètres parcourus par les poids lourds sur autoroute, offres d'emploi en ligne)",
           "source_courte": "les données alternatives",
           "niveau_source": "alternative",
@@ -4251,16 +4245,16 @@
           "precedent": {
             "valeur": 43,
             "note": 43,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.71,
+          "valeur": -6.6,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -4270,29 +4264,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -6.71,
-              "date": "2026-12-17",
+              "valeur": -6.6,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.66,
-              "date": "2026-12-18",
+              "valeur": -7.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.44
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.44,
           "devise": "EUR",
-          "note": 28,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.22,
-            "note": 26,
-            "date": "2026-12-16"
+            "valeur": -6.71,
+            "note": 28,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -4553,14 +4547,14 @@
         "details": []
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (99,9) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (100,2) est inhabituelle et reste à vérifier.",
         "Un nouvel écart de l'inflation par rapport à la cible.",
         "Un repli du marché qui effacerait la performance des 12 derniers mois."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,9 % en 2026 selon le FMI ; inflation à 1,5 % pour une cible de 1,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −1,5 pt (banque centrale aux taux stables) ; devise à −5,1 % contre le dollar sur 3 mois ; solde courant de +5,6 % du PIB.",
-        "marches": "SMI à +12,4 % sur 12 mois en monnaie locale (+12,9 % en euros) ; PER supérieur de 100 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWL de 2,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −1,5 pt (banque centrale aux taux stables) ; devise à −4,9 % contre le dollar sur 3 mois ; solde courant de +5,6 % du PIB.",
+        "marches": "SMI à +12,8 % sur 12 mois en monnaie locale (+13,2 % en euros) ; PER supérieur de 100 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWL de 2,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -4714,9 +4708,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 99.86,
+          "valeur": 100.15,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWL ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -4726,8 +4720,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWL",
               "niveau": "marche",
-              "valeur": 25.76,
-              "date": "2026-12-18",
+              "valeur": 25.84,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -4742,14 +4736,14 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 102.09,
+            "valeur": 99.86,
             "note": 0,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 12.37,
+          "valeur": 12.75,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice SMI (^SSMI), en monnaie locale (CHF)",
@@ -4761,7 +4755,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice SMI (^SSMI), en monnaie locale (CHF)",
               "niveau": "marche",
-              "valeur": 12.37,
+              "valeur": 12.75,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -4772,24 +4766,24 @@
           "base": "indice",
           "indice": "SMI",
           "monnaie": "CHF",
-          "performance_eur": 12.87,
-          "effet_change": 0.5,
+          "performance_eur": 13.18,
+          "effet_change": 0.43,
           "source_change": "Yahoo Finance via yfinance, cours EURCHF=X (conversion en euros)",
           "note": 65,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 12.58,
+            "valeur": 12.37,
             "note": 65,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -5.06,
+          "valeur": -4.9,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -4799,29 +4793,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -5.06,
-              "date": "2026-12-17",
+              "valeur": -4.9,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CHF=X",
               "niveau": "marche",
-              "valeur": -4.98,
+              "valeur": -4.83,
               "date": "2026-12-18",
               "statut": "concorde",
-              "ecart": 0.09
+              "ecart": 0.06
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.09,
+          "ecart_max": 0.06,
           "devise": "CHF",
           "note": 35,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -6.0,
-            "note": 31,
-            "date": "2026-12-16"
+            "valeur": -5.06,
+            "note": 35,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -5060,9 +5054,9 @@
         "historique": false,
         "raison": "moins de 12 mois d'historique chez Yahoo Finance"
       },
-      "note": 55,
+      "note": 53,
       "niveau": "neutre",
-      "note_brute": 54.6,
+      "note_brute": 53.2,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Arabie saoudite : signaux partagés, avec d'un côté inflation à 1,9 % pour une cible de 2,0 %, de l'autre contraction du PIB de 3,3 % en 2026 selon le FMI.",
       "confiance": {
@@ -5090,7 +5084,7 @@
       "lecture": {
         "activite_et_prix": "Contraction du PIB de 3,3 % en 2026 selon le FMI ; inflation à 1,9 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,6 pt (banque centrale qui relève ses taux) ; devise à −0,6 % contre le dollar sur 3 mois ; solde courant de −2,6 % du PIB.",
-        "marches": "Marché à −2,3 % sur 12 mois (ETF en dollars) ; PER supérieur de 2 % à la médiane des pays suivis ; sorties nettes sur l'ETF KSA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à −3,0 % sur 12 mois (ETF en dollars) ; PER supérieur de 9 % à la médiane des pays suivis ; sorties nettes sur l'ETF KSA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -5219,9 +5213,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 2.11,
+          "valeur": 9.22,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF KSA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5231,30 +5225,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF KSA",
               "niveau": "marche",
-              "valeur": 13.16,
-              "date": "2026-12-18",
+              "valeur": 14.1,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 13.2,
+          "per": 14.1,
           "mediane": 12.9,
           "symbole": "KSA",
           "mention_source": "calculée via l'ETF KSA (le PER des indices n'est pas disponible gratuitement)",
-          "note": 58,
+          "note": 51,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 9.31,
-            "note": 51,
-            "date": "2026-12-17"
+            "valeur": 2.11,
+            "note": 58,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -2.34,
+          "valeur": -3.01,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF KSA",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5264,8 +5258,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF KSA",
               "niveau": "marche",
-              "valeur": -2.34,
-              "date": "2026-12-17",
+              "valeur": -3.01,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -5275,26 +5269,26 @@
           "base": "etf",
           "indice": "TASI",
           "monnaie": "USD",
-          "performance_eur": 7.52,
-          "effet_change": 9.86,
+          "performance_eur": 6.13,
+          "effet_change": 9.14,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "moins de 12 mois d'historique chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 47,
+          "note": 46,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -4.3,
-            "note": 45,
-            "date": "2026-12-16"
+            "valeur": -2.34,
+            "note": 47,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -0.59,
+          "valeur": -0.57,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours SAR=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5304,8 +5298,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours SAR=X",
               "niveau": "marche",
-              "valeur": -0.59,
-              "date": "2026-12-18",
+              "valeur": -0.57,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -5315,7 +5309,7 @@
           "note": 53,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.57,
+            "valeur": -0.59,
             "note": 53,
             "date": "2026-12-18"
           }
@@ -5532,7 +5526,7 @@
         }
       },
       "precedent": {
-        "note": 54,
+        "note": 55,
         "date": "2026-12-18"
       }
     },
@@ -5553,7 +5547,7 @@
       "niveau": "neutre",
       "note_brute": 63.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Afrique du Sud : signaux partagés, avec d'un côté inflation à 4,4 % pour une cible de 4,5 %, de l'autre JSE Top 40 à −6,6 % sur 12 mois en monnaie locale (−3,0 % en euros).",
+      "verdict": "Afrique du Sud : signaux partagés, avec d'un côté inflation à 4,4 % pour une cible de 4,5 %, de l'autre JSE Top 40 à −6,4 % sur 12 mois en monnaie locale (−2,7 % en euros).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.9,
@@ -5577,8 +5571,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,0 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,1 et en baisse) ; inflation à 4,4 % pour une cible de 4,5 %.",
-        "politique_monetaire_et_risques": "Taux réel de +2,9 pt (banque centrale qui relève ses taux) ; devise à −8,1 % contre le dollar sur 3 mois ; solde courant de −0,5 % du PIB.",
-        "marches": "JSE Top 40 à −6,6 % sur 12 mois en monnaie locale (−3,0 % en euros) ; PER inférieur de 22 % à la médiane des pays suivis ; sorties nettes sur l'ETF EZA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +2,9 pt (banque centrale qui relève ses taux) ; devise à −8,2 % contre le dollar sur 3 mois ; solde courant de −0,5 % du PIB.",
+        "marches": "JSE Top 40 à −6,4 % sur 12 mois en monnaie locale (−2,7 % en euros) ; PER inférieur de 22 % à la médiane des pays suivis ; sorties nettes sur l'ETF EZA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -5735,9 +5729,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -22.41,
+          "valeur": -22.32,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EZA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5747,8 +5741,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EZA",
               "niveau": "marche",
-              "valeur": 10.0,
-              "date": "2026-12-18",
+              "valeur": 10.03,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -5761,14 +5755,14 @@
           "note": 82,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -22.14,
+            "valeur": -22.41,
             "note": 82,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -6.62,
+          "valeur": -6.36,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice JSE Top 40 (^J200.JO), en monnaie locale (ZAR)",
@@ -5780,7 +5774,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice JSE Top 40 (^J200.JO), en monnaie locale (ZAR)",
               "niveau": "marche",
-              "valeur": -6.62,
+              "valeur": -6.36,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -5791,24 +5785,24 @@
           "base": "indice",
           "indice": "JSE Top 40",
           "monnaie": "ZAR",
-          "performance_eur": -2.98,
-          "effet_change": 3.65,
+          "performance_eur": -2.67,
+          "effet_change": 3.68,
           "source_change": "Yahoo Finance via yfinance, cours EURZAR=X (conversion en euros)",
           "note": 42,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -6.78,
+            "valeur": -6.62,
             "note": 42,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -8.07,
+          "valeur": -8.17,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -5818,29 +5812,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -8.07,
-              "date": "2026-12-17",
+              "valeur": -8.17,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours ZAR=X",
               "niveau": "marche",
-              "valeur": -8.12,
-              "date": "2026-12-18",
+              "valeur": -8.29,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.05
+              "ecart": 0.12
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.05,
+          "ecart_max": 0.12,
           "devise": "ZAR",
-          "note": 23,
+          "note": 22,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.95,
+            "valeur": -8.07,
             "note": 23,
-            "date": "2026-12-16"
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -6082,7 +6076,7 @@
       "niveau": "neutre",
       "note_brute": 57.3,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Inde : signaux partagés, avec d'un côté croissance du PIB de 7,0 % en 2026 selon le FMI, de l'autre PER supérieur de 75 % à la médiane des pays suivis.",
+      "verdict": "Inde : signaux partagés, avec d'un côté croissance du PIB de 7,0 % en 2026 selon le FMI, de l'autre PER supérieur de 84 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -6100,14 +6094,14 @@
         "details": []
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (75,1) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (83,7) est inhabituelle et reste à vérifier.",
         "Une révision en baisse de la croissance par le FMI.",
         "Un passage de l'indicateur avancé de l'OCDE sous 100."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,0 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,5 et en hausse) ; inflation à 6,1 % pour une cible de 4,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,8 pt (banque centrale aux taux stables) ; devise à +3,9 % contre le dollar sur 3 mois ; solde courant de −0,7 % du PIB.",
-        "marches": "Nifty 50 à −0,3 % sur 12 mois en monnaie locale (+6,8 % en euros) ; PER supérieur de 75 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Nifty 50 à −0,3 % sur 12 mois en monnaie locale (+6,8 % en euros) ; PER supérieur de 84 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6273,9 +6267,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 75.07,
+          "valeur": 83.68,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF INDA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -6285,14 +6279,14 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF INDA",
               "niveau": "marche",
-              "valeur": 22.56,
-              "date": "2026-12-18",
+              "valeur": 23.71,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 22.6,
+          "per": 23.7,
           "mediane": 12.9,
           "symbole": "INDA",
           "mention_source": "calculée via l'ETF INDA (le PER des indices n'est pas disponible gratuitement)",
@@ -6301,9 +6295,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 86.96,
+            "valeur": 75.07,
             "note": 0,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -6331,8 +6325,8 @@
           "base": "indice",
           "indice": "Nifty 50",
           "monnaie": "INR",
-          "performance_eur": 6.81,
-          "effet_change": 7.15,
+          "performance_eur": 6.84,
+          "effet_change": 7.18,
           "source_change": "Yahoo Finance via yfinance, cours EURINR=X (conversion en euros)",
           "note": 50,
           "confiance": "moyen",
@@ -6346,9 +6340,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": 3.94,
+          "valeur": 3.86,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -6358,8 +6352,8 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": 3.94,
-              "date": "2026-12-17",
+              "valeur": 3.86,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
@@ -6367,20 +6361,20 @@
               "nom": "Yahoo Finance via yfinance, cours INR=X",
               "niveau": "marche",
               "valeur": 3.78,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.16
+              "ecart": 0.08
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.16,
+          "ecart_max": 0.08,
           "devise": "INR",
-          "note": 71,
+          "note": 70,
           "confiance": "élevé",
           "precedent": {
-            "valeur": 4.2,
-            "note": 72,
-            "date": "2026-12-16"
+            "valeur": 3.94,
+            "note": 71,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -6644,8 +6638,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 4,5 % en 2026 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (97,1 et en baisse) ; inflation à 0,7 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +2,3 pt (banque centrale aux taux stables) ; devise à +0,0 % contre le dollar sur 3 mois ; solde courant de +3,7 % du PIB.",
-        "marches": "Shanghai Composite à −6,6 % sur 12 mois en monnaie locale (+7,5 % en euros) ; PER inférieur de 17 % à la médiane des pays suivis ; entrées nettes sur l'ETF MCHI de 0,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +2,3 pt (banque centrale aux taux stables) ; devise à −0,1 % contre le dollar sur 3 mois ; solde courant de +3,7 % du PIB.",
+        "marches": "Shanghai Composite à −6,6 % sur 12 mois en monnaie locale (+7,3 % en euros) ; PER inférieur de 17 % à la médiane des pays suivis ; entrées nettes sur l'ETF MCHI de 0,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6811,9 +6805,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -16.81,
+          "valeur": -16.66,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF MCHI ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -6823,23 +6817,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF MCHI",
               "niveau": "marche",
-              "valeur": 10.72,
-              "date": "2026-12-18",
+              "valeur": 10.76,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 10.7,
+          "per": 10.8,
           "mediane": 12.9,
           "symbole": "MCHI",
           "mention_source": "calculée via l'ETF MCHI (le PER des indices n'est pas disponible gratuitement)",
           "note": 77,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -15.95,
-            "note": 76,
-            "date": "2026-12-17"
+            "valeur": -16.81,
+            "note": 77,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -6867,8 +6861,8 @@
           "base": "indice",
           "indice": "Shanghai Composite",
           "monnaie": "CNY",
-          "performance_eur": 7.55,
-          "effet_change": 14.17,
+          "performance_eur": 7.34,
+          "effet_change": 13.96,
           "source_change": "Yahoo Finance via yfinance, cours EURCNY=X (conversion en euros)",
           "note": 42,
           "confiance": "moyen",
@@ -6882,9 +6876,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": 0.04,
+          "valeur": -0.09,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -6894,29 +6888,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": 0.04,
-              "date": "2026-12-17",
+              "valeur": -0.09,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CNY=X",
               "niveau": "marche",
-              "valeur": 0.21,
-              "date": "2026-12-18",
+              "valeur": 0.06,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.18
+              "ecart": 0.15
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.18,
+          "ecart_max": 0.15,
           "devise": "CNY",
           "note": 55,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -0.07,
+            "valeur": 0.04,
             "note": 55,
-            "date": "2026-12-16"
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -7156,7 +7150,7 @@
       "niveau": "attractif",
       "note_brute": 76.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Corée du Sud : PER inférieur de 53 % à la médiane des pays suivis et KOSPI à +28,9 % sur 12 mois en monnaie locale (+54,8 % en euros) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
+      "verdict": "Corée du Sud : PER inférieur de 55 % à la médiane des pays suivis et KOSPI à +28,9 % sur 12 mois en monnaie locale (+55,3 % en euros) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.8,
@@ -7175,14 +7169,14 @@
         "details": []
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (−53,4) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (−54,7) est inhabituelle et reste à vérifier.",
         "Les sources divergent sur « croissance du PIB » (OCDE : 2,1) : la valeur retenue (3,3) pourrait être révisée.",
         "Une décote qui refléterait en fait une baisse des bénéfices attendus."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,3 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,0 et en baisse) ; inflation à 2,8 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à +2,8 % contre le dollar sur 3 mois ; solde courant de +6,5 % du PIB.",
-        "marches": "KOSPI à +28,9 % sur 12 mois en monnaie locale (+54,8 % en euros) ; PER inférieur de 53 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWY de 0,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à +3,2 % contre le dollar sur 3 mois ; solde courant de +6,5 % du PIB.",
+        "marches": "KOSPI à +28,9 % sur 12 mois en monnaie locale (+55,3 % en euros) ; PER inférieur de 55 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWY de 0,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -7348,9 +7342,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -53.44,
+          "valeur": -54.74,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWY ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -7360,14 +7354,14 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWY",
               "niveau": "marche",
-              "valeur": 6.0,
-              "date": "2026-12-18",
+              "valeur": 5.84,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 6.0,
+          "per": 5.8,
           "mediane": 12.9,
           "symbole": "EWY",
           "mention_source": "calculée via l'ETF EWY (le PER des indices n'est pas disponible gratuitement)",
@@ -7376,9 +7370,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": -54.5,
+            "valeur": -53.44,
             "note": 100,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -7406,8 +7400,8 @@
           "base": "indice",
           "indice": "KOSPI",
           "monnaie": "KRW",
-          "performance_eur": 54.79,
-          "effet_change": 25.85,
+          "performance_eur": 55.31,
+          "effet_change": 26.37,
           "source_change": "Yahoo Finance via yfinance, cours EURKRW=X (conversion en euros)",
           "note": 85,
           "confiance": "moyen",
@@ -7421,9 +7415,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": 2.82,
+          "valeur": 3.2,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -7433,29 +7427,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": 2.82,
-              "date": "2026-12-17",
+              "valeur": 3.2,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours KRW=X",
               "niveau": "marche",
-              "valeur": 2.46,
-              "date": "2026-12-18",
+              "valeur": 2.41,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.36
+              "ecart": 0.79
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.36,
+          "ecart_max": 0.79,
           "devise": "KRW",
-          "note": 66,
+          "note": 68,
           "confiance": "élevé",
           "precedent": {
-            "valeur": 1.21,
-            "note": 60,
-            "date": "2026-12-16"
+            "valeur": 2.82,
+            "note": 66,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -7517,10 +7511,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWY",
-              "valeur": 75.6,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWY"
             }
           ],
           "verification": "source_unique",
@@ -7720,8 +7712,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,7 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,2 et stable) ; inflation à 2,5 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −1,2 pt (banque centrale qui relève ses taux) ; devise à −3,4 % contre le dollar sur 3 mois ; solde courant de +4,9 % du PIB.",
-        "marches": "Nikkei 225 à +23,4 % sur 12 mois en monnaie locale (+30,3 % en euros) ; PER supérieur de 29 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWJ de 1,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −1,2 pt (banque centrale qui relève ses taux) ; devise à −2,2 % contre le dollar sur 3 mois ; solde courant de +4,9 % du PIB.",
+        "marches": "Nikkei 225 à +23,4 % sur 12 mois en monnaie locale (+30,0 % en euros) ; PER supérieur de 29 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWJ de 1,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -7887,9 +7879,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 28.51,
+          "valeur": 28.7,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWJ ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -7899,8 +7891,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWJ",
               "niveau": "marche",
-              "valeur": 16.56,
-              "date": "2026-12-18",
+              "valeur": 16.61,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -7913,9 +7905,9 @@
           "note": 31,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 26.54,
-            "note": 33,
-            "date": "2026-12-17"
+            "valeur": 28.51,
+            "note": 31,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -7943,8 +7935,8 @@
           "base": "indice",
           "indice": "Nikkei 225",
           "monnaie": "JPY",
-          "performance_eur": 30.3,
-          "effet_change": 6.87,
+          "performance_eur": 30.04,
+          "effet_change": 6.62,
           "source_change": "Yahoo Finance via yfinance, cours EURJPY=X (conversion en euros)",
           "note": 78,
           "confiance": "moyen",
@@ -7958,9 +7950,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -3.41,
+          "valeur": -2.24,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -7970,29 +7962,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -3.41,
-              "date": "2026-12-17",
+              "valeur": -2.24,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours JPY=X",
               "niveau": "marche",
-              "valeur": -3.33,
+              "valeur": -3.32,
               "date": "2026-12-18",
-              "statut": "concorde",
-              "ecart": 0.08
+              "statut": "diverge",
+              "ecart": 1.09
             }
           ],
-          "verification": "concordant",
-          "ecart_max": 0.08,
+          "verification": "divergent",
+          "ecart_max": 1.09,
           "devise": "JPY",
-          "note": 41,
-          "confiance": "élevé",
+          "note": 46,
+          "confiance": "faible",
           "precedent": {
-            "valeur": -4.3,
-            "note": 38,
-            "date": "2026-12-16"
+            "valeur": -3.41,
+            "note": 41,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -8054,10 +8046,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWJ",
-              "valeur": 227.85,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWJ"
             }
           ],
           "verification": "source_unique",
@@ -8258,8 +8248,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,9 % en 2026 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (100,0 et en baisse) ; inflation à 4,9 % pour une cible de 2,5 %.",
-        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −9,5 % contre le dollar sur 3 mois ; solde courant de −2,6 % du PIB.",
-        "marches": "S&P/ASX 200 à +2,3 % sur 12 mois en monnaie locale (+9,9 % en euros) ; PER supérieur de 46 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWA de 1,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −9,2 % contre le dollar sur 3 mois ; solde courant de −2,6 % du PIB.",
+        "marches": "S&P/ASX 200 à +2,3 % sur 12 mois en monnaie locale (+9,3 % en euros) ; PER supérieur de 46 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWA de 1,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -8425,9 +8415,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 45.51,
+          "valeur": 46.07,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -8437,23 +8427,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWA",
               "niveau": "marche",
-              "valeur": 18.75,
-              "date": "2026-12-18",
+              "valeur": 18.86,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 18.8,
+          "per": 18.9,
           "mediane": 12.9,
           "symbole": "EWA",
           "mention_source": "calculée via l'ETF EWA (le PER des indices n'est pas disponible gratuitement)",
           "note": 14,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 45.77,
+            "valeur": 45.51,
             "note": 14,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -8481,8 +8471,8 @@
           "base": "indice",
           "indice": "S&P/ASX 200",
           "monnaie": "AUD",
-          "performance_eur": 9.87,
-          "effet_change": 7.54,
+          "performance_eur": 9.33,
+          "effet_change": 7.0,
           "source_change": "Yahoo Finance via yfinance, cours EURAUD=X (conversion en euros)",
           "note": 53,
           "confiance": "moyen",
@@ -8496,9 +8486,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -9.47,
+          "valeur": -9.15,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -8508,29 +8498,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -9.47,
-              "date": "2026-12-17",
+              "valeur": -9.15,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours AUDUSD=X",
               "niveau": "marche",
-              "valeur": -9.14,
-              "date": "2026-12-18",
+              "valeur": -9.18,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.33
+              "ecart": 0.02
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.33,
+          "ecart_max": 0.02,
           "devise": "AUD",
-          "note": 17,
+          "note": 18,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -10.26,
-            "note": 14,
-            "date": "2026-12-16"
+            "valeur": -9.47,
+            "note": 17,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -8592,10 +8582,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWA",
-              "valeur": 63.6,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWA"
             }
           ],
           "verification": "source_unique",
@@ -8794,8 +8782,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,8 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,0 et stable) ; inflation à 5,6 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −3,1 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de +1,1 % du PIB.",
-        "marches": "FTSE MIB à +11,3 % sur 12 mois en monnaie locale ; PER inférieur de 0 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWI de 4,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −3,1 pt (banque centrale qui relève ses taux) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de +1,1 % du PIB.",
+        "marches": "FTSE MIB à +11,9 % sur 12 mois en monnaie locale ; PER inférieur de 0 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWI de 4,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -8981,7 +8969,7 @@
           "libelle": "Valorisation relative",
           "valeur": 0.0,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWI ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -8991,8 +8979,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWI",
               "niveau": "marche",
-              "valeur": 12.89,
-              "date": "2026-12-18",
+              "valeur": 12.91,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -9007,12 +8995,12 @@
           "precedent": {
             "valeur": 0.0,
             "note": 60,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 11.33,
+          "valeur": 11.94,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice FTSE MIB (FTSEMIB.MI), en monnaie locale (EUR)",
@@ -9024,7 +9012,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice FTSE MIB (FTSEMIB.MI), en monnaie locale (EUR)",
               "niveau": "marche",
-              "valeur": 11.33,
+              "valeur": 11.94,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -9035,23 +9023,23 @@
           "base": "indice",
           "indice": "FTSE MIB",
           "monnaie": "EUR",
-          "performance_eur": 11.33,
+          "performance_eur": 11.94,
           "effet_change": 0.0,
           "note": 64,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 11.67,
+            "valeur": 11.33,
             "note": 64,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.71,
+          "valeur": -6.6,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -9061,29 +9049,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -6.71,
-              "date": "2026-12-17",
+              "valeur": -6.6,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.66,
-              "date": "2026-12-18",
+              "valeur": -7.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.44
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.44,
           "devise": "EUR",
-          "note": 28,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.22,
-            "note": 26,
-            "date": "2026-12-16"
+            "valeur": -6.71,
+            "note": 28,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -9145,10 +9133,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWI",
-              "valeur": 8.55,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWI"
             }
           ],
           "verification": "source_unique",
@@ -9349,8 +9335,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,5 % en 2026 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (99,3 et en baisse) ; inflation à 4,1 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −1,6 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de +3,2 % du PIB.",
-        "marches": "IBEX 35 à +10,6 % sur 12 mois en monnaie locale ; PER supérieur de 4 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWP de 5,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −1,6 pt (banque centrale qui relève ses taux) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de +3,2 % du PIB.",
+        "marches": "IBEX 35 à +10,9 % sur 12 mois en monnaie locale ; PER supérieur de 4 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWP de 5,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -9534,9 +9520,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 4.07,
+          "valeur": 3.8,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWP ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -9546,8 +9532,8 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWP",
               "niveau": "marche",
-              "valeur": 13.41,
-              "date": "2026-12-18",
+              "valeur": 13.4,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -9560,14 +9546,14 @@
           "note": 56,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 4.86,
-            "note": 55,
-            "date": "2026-12-17"
+            "valeur": 4.07,
+            "note": 56,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 10.58,
+          "valeur": 10.92,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice IBEX 35 (^IBEX), en monnaie locale (EUR)",
@@ -9579,7 +9565,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice IBEX 35 (^IBEX), en monnaie locale (EUR)",
               "niveau": "marche",
-              "valeur": 10.58,
+              "valeur": 10.92,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -9590,23 +9576,23 @@
           "base": "indice",
           "indice": "IBEX 35",
           "monnaie": "EUR",
-          "performance_eur": 10.58,
+          "performance_eur": 10.92,
           "effet_change": 0.0,
           "note": 63,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 11.22,
+            "valeur": 10.58,
             "note": 63,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.71,
+          "valeur": -6.6,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -9616,29 +9602,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -6.71,
-              "date": "2026-12-17",
+              "valeur": -6.6,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.66,
-              "date": "2026-12-18",
+              "valeur": -7.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.44
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.44,
           "devise": "EUR",
-          "note": 28,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.22,
-            "note": 26,
-            "date": "2026-12-16"
+            "valeur": -6.71,
+            "note": 28,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -9882,7 +9868,7 @@
       },
       "note": 57,
       "niveau": "neutre",
-      "note_brute": 57.0,
+      "note_brute": 57.2,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Pays-Bas : signaux partagés, avec d'un côté inflation à 2,9 % pour une cible de 2,0 %, de l'autre PER supérieur de 38 % à la médiane des pays suivis.",
       "confiance": {
@@ -9908,8 +9894,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,5 % en 2026 selon le FMI ; inflation à 2,9 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −0,4 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de +7,6 % du PIB.",
-        "marches": "AEX à +18,2 % sur 12 mois en monnaie locale ; PER supérieur de 38 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWN de 4,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −0,4 pt (banque centrale qui relève ses taux) ; devise à −6,6 % contre le dollar sur 3 mois ; solde courant de +7,6 % du PIB.",
+        "marches": "AEX à +18,8 % sur 12 mois en monnaie locale ; PER supérieur de 38 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWN de 4,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10072,9 +10058,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 37.55,
+          "valeur": 38.27,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWN ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -10084,28 +10070,28 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWN",
               "niveau": "marche",
-              "valeur": 17.73,
-              "date": "2026-12-18",
+              "valeur": 17.85,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 17.7,
+          "per": 17.8,
           "mediane": 12.9,
           "symbole": "EWN",
           "mention_source": "calculée via l'ETF EWN (le PER des indices n'est pas disponible gratuitement)",
           "note": 22,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 36.84,
-            "note": 23,
-            "date": "2026-12-17"
+            "valeur": 37.55,
+            "note": 22,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 18.16,
+          "valeur": 18.79,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice AEX (^AEX), en monnaie locale (EUR)",
@@ -10117,7 +10103,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice AEX (^AEX), en monnaie locale (EUR)",
               "niveau": "marche",
-              "valeur": 18.16,
+              "valeur": 18.79,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -10128,23 +10114,23 @@
           "base": "indice",
           "indice": "AEX",
           "monnaie": "EUR",
-          "performance_eur": 18.16,
+          "performance_eur": 18.79,
           "effet_change": 0.0,
-          "note": 72,
+          "note": 73,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 18.55,
+            "valeur": 18.16,
             "note": 72,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -6.71,
+          "valeur": -6.6,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -10154,29 +10140,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -6.71,
-              "date": "2026-12-17",
+              "valeur": -6.6,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.66,
-              "date": "2026-12-18",
+              "valeur": -7.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.44
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.44,
           "devise": "EUR",
-          "note": 28,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.22,
-            "note": 26,
-            "date": "2026-12-16"
+            "valeur": -6.71,
+            "note": 28,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -10414,11 +10400,11 @@
         "monnaie": "SEK",
         "historique": true
       },
-      "note": 66,
+      "note": 65,
       "niveau": "attractif",
-      "note_brute": 65.5,
+      "note_brute": 65.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Suède : inflation à 1,6 % pour une cible de 2,0 % et taux réel de +0,4 pt (banque centrale qui relève ses taux) soutiennent la note ; point de vigilance : PER supérieur de 18 % à la médiane des pays suivis.",
+      "verdict": "Suède : inflation à 1,6 % pour une cible de 2,0 % et taux réel de +0,4 pt (banque centrale qui relève ses taux) soutiennent la note ; point de vigilance : PER supérieur de 20 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.65,
@@ -10442,8 +10428,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,5 % en 2026 selon le FMI ; inflation à 1,6 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à −7,2 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
-        "marches": "OMX Stockholm 30 à +15,8 % sur 12 mois en monnaie locale (+12,0 % en euros) ; PER supérieur de 18 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWD de 6,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à −6,5 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
+        "marches": "OMX Stockholm 30 à +16,1 % sur 12 mois en monnaie locale (+12,0 % en euros) ; PER supérieur de 20 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWD de 6,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10597,9 +10583,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 18.34,
+          "valeur": 19.73,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWD ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -10609,28 +10595,28 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWD",
               "niveau": "marche",
-              "valeur": 15.25,
-              "date": "2026-12-18",
+              "valeur": 15.45,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 15.3,
+          "per": 15.5,
           "mediane": 12.9,
           "symbole": "EWD",
           "mention_source": "calculée via l'ETF EWD (le PER des indices n'est pas disponible gratuitement)",
-          "note": 42,
+          "note": 40,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 19.86,
-            "note": 40,
-            "date": "2026-12-17"
+            "valeur": 18.34,
+            "note": 42,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 15.75,
+          "valeur": 16.07,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice OMX Stockholm 30 (^OMX), en monnaie locale (SEK)",
@@ -10642,7 +10628,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice OMX Stockholm 30 (^OMX), en monnaie locale (SEK)",
               "niveau": "marche",
-              "valeur": 15.75,
+              "valeur": 16.07,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -10653,24 +10639,24 @@
           "base": "indice",
           "indice": "OMX Stockholm 30",
           "monnaie": "SEK",
-          "performance_eur": 11.97,
-          "effet_change": -3.78,
+          "performance_eur": 12.03,
+          "effet_change": -4.04,
           "source_change": "Yahoo Finance via yfinance, cours EURSEK=X (conversion en euros)",
           "note": 69,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 16.12,
+            "valeur": 15.75,
             "note": 69,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -7.23,
+          "valeur": -6.53,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -10680,29 +10666,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -7.23,
-              "date": "2026-12-17",
+              "valeur": -6.53,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours SEK=X",
               "niveau": "marche",
-              "valeur": -6.82,
-              "date": "2026-12-18",
+              "valeur": -6.81,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.41
+              "ecart": 0.29
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.41,
+          "ecart_max": 0.29,
           "devise": "SEK",
-          "note": 26,
+          "note": 29,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -7.88,
-            "note": 23,
-            "date": "2026-12-16"
+            "valeur": -7.23,
+            "note": 26,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -10764,10 +10750,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWD",
-              "valeur": 7.65,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWD"
             }
           ],
           "verification": "source_unique",
@@ -10923,8 +10907,8 @@
         }
       },
       "precedent": {
-        "note": 65,
-        "date": "2026-12-17"
+        "note": 66,
+        "date": "2026-12-18"
       }
     },
     {
@@ -10943,9 +10927,9 @@
       },
       "note": 71,
       "niveau": "attractif",
-      "note_brute": 70.5,
+      "note_brute": 70.7,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Pologne : PER inférieur de 16 % à la médiane des pays suivis et taux réel de +0,1 pt (banque centrale aux taux stables) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
+      "verdict": "Pologne : PER inférieur de 17 % à la médiane des pays suivis et taux réel de +0,1 pt (banque centrale aux taux stables) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.85,
@@ -10969,8 +10953,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,4 % en 2026 selon le FMI ; inflation à 3,7 % pour une cible de 2,5 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale aux taux stables) ; devise à −8,8 % contre le dollar sur 3 mois ; solde courant de −1,0 % du PIB.",
-        "marches": "Marché à +16,9 % sur 12 mois (ETF en dollars) ; PER inférieur de 16 % à la médiane des pays suivis ; entrées nettes sur l'ETF EPOL de 12,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale aux taux stables) ; devise à −8,2 % contre le dollar sur 3 mois ; solde courant de −1,0 % du PIB.",
+        "marches": "Marché à +16,4 % sur 12 mois (ETF en dollars) ; PER inférieur de 17 % à la médiane des pays suivis ; entrées nettes sur l'ETF EPOL de 12,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11124,9 +11108,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -16.44,
+          "valeur": -16.59,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EPOL ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11137,7 +11121,7 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EPOL",
               "niveau": "marche",
               "valeur": 10.77,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -11147,19 +11131,19 @@
           "mediane": 12.9,
           "symbole": "EPOL",
           "mention_source": "calculée via l'ETF EPOL (le PER des indices n'est pas disponible gratuitement)",
-          "note": 76,
+          "note": 77,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -17.43,
-            "note": 77,
-            "date": "2026-12-17"
+            "valeur": -16.44,
+            "note": 76,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 16.91,
+          "valeur": 16.4,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF EPOL",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11169,8 +11153,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF EPOL",
               "niveau": "marche",
-              "valeur": 16.91,
-              "date": "2026-12-17",
+              "valeur": 16.4,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -11180,26 +11164,26 @@
           "base": "etf",
           "indice": "WIG20",
           "monnaie": "USD",
-          "performance_eur": 28.72,
-          "effet_change": 11.81,
+          "performance_eur": 27.38,
+          "effet_change": 10.97,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "moins de 12 mois d'historique chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
           "note": 70,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 12.95,
-            "note": 66,
-            "date": "2026-12-16"
+            "valeur": 16.91,
+            "note": 70,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -8.77,
+          "valeur": -8.17,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -11209,29 +11193,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -8.77,
-              "date": "2026-12-17",
+              "valeur": -8.17,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours PLN=X",
               "niveau": "marche",
-              "valeur": -8.42,
-              "date": "2026-12-18",
+              "valeur": -8.51,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.35
+              "ecart": 0.34
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.35,
+          "ecart_max": 0.34,
           "devise": "PLN",
-          "note": 20,
+          "note": 22,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -9.73,
-            "note": 16,
-            "date": "2026-12-16"
+            "valeur": -8.77,
+            "note": 20,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -11467,11 +11451,11 @@
         "monnaie": "TWD",
         "historique": true
       },
-      "note": 78,
+      "note": 79,
       "niveau": "attractif",
-      "note_brute": 78.1,
+      "note_brute": 78.9,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Taïwan : croissance du PIB de 10,7 % en 2026 selon le FMI et TAIEX à +39,9 % sur 12 mois en monnaie locale (+46,4 % en euros) soutiennent la note ; point de vigilance : PER supérieur de 47 % à la médiane des pays suivis.",
+      "verdict": "Taïwan : croissance du PIB de 10,7 % en 2026 selon le FMI et TAIEX à +39,9 % sur 12 mois en monnaie locale (+46,3 % en euros) soutiennent la note ; point de vigilance : PER supérieur de 43 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "faible",
         "score": 0.45,
@@ -11498,8 +11482,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 10,7 % en 2026 selon le FMI ; inflation à 2,0 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Devise à −3,8 % contre le dollar sur 3 mois ; solde courant de +20,0 % du PIB.",
-        "marches": "TAIEX à +39,9 % sur 12 mois en monnaie locale (+46,4 % en euros) ; PER supérieur de 47 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Devise à −3,7 % contre le dollar sur 3 mois ; solde courant de +20,0 % du PIB.",
+        "marches": "TAIEX à +39,9 % sur 12 mois en monnaie locale (+46,3 % en euros) ; PER supérieur de 43 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11586,9 +11570,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 46.61,
+          "valeur": 43.26,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWT ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11598,23 +11582,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWT",
               "niveau": "marche",
-              "valeur": 18.9,
-              "date": "2026-12-18",
+              "valeur": 18.49,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 18.9,
+          "per": 18.5,
           "mediane": 12.9,
           "symbole": "EWT",
           "mention_source": "calculée via l'ETF EWT (le PER des indices n'est pas disponible gratuitement)",
-          "note": 13,
+          "note": 17,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 40.14,
-            "note": 20,
-            "date": "2026-12-17"
+            "valeur": 46.61,
+            "note": 13,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -11642,8 +11626,8 @@
           "base": "indice",
           "indice": "TAIEX",
           "monnaie": "TWD",
-          "performance_eur": 46.42,
-          "effet_change": 6.49,
+          "performance_eur": 46.33,
+          "effet_change": 6.4,
           "source_change": "Yahoo Finance via yfinance, cours EURTWD=X (conversion en euros)",
           "note": 98,
           "confiance": "moyen",
@@ -11657,9 +11641,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -3.8,
+          "valeur": -3.69,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours TWD=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11669,8 +11653,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours TWD=X",
               "niveau": "marche",
-              "valeur": -3.8,
-              "date": "2026-12-18",
+              "valeur": -3.69,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -11680,7 +11664,7 @@
           "note": 40,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.85,
+            "valeur": -3.8,
             "note": 40,
             "date": "2026-12-18"
           }
@@ -11737,10 +11721,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWT",
-              "valeur": 85.0,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWT"
             }
           ],
           "verification": "source_unique",
@@ -11896,8 +11878,8 @@
         }
       },
       "precedent": {
-        "note": 79,
-        "date": "2026-12-17"
+        "note": 78,
+        "date": "2026-12-18"
       }
     },
     {
@@ -11917,7 +11899,7 @@
       "niveau": "neutre",
       "note_brute": 61.3,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Indonésie : signaux partagés, avec d'un côté PER inférieur de 43 % à la médiane des pays suivis, de l'autre IDX Composite à −39,8 % sur 12 mois en monnaie locale (−40,2 % en euros).",
+      "verdict": "Indonésie : signaux partagés, avec d'un côté PER inférieur de 41 % à la médiane des pays suivis, de l'autre IDX Composite à −39,8 % sur 12 mois en monnaie locale (−38,4 % en euros).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.85,
@@ -11941,8 +11923,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 5,1 % en 2026 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (98,5 et en baisse) ; inflation à 3,2 % pour une cible de 2,5 %.",
-        "politique_monetaire_et_risques": "Taux réel de +2,8 pt (banque centrale qui relève ses taux) ; devise à −3,9 % contre le dollar sur 3 mois ; solde courant de −0,1 % du PIB.",
-        "marches": "IDX Composite à −39,8 % sur 12 mois en monnaie locale (−40,2 % en euros) ; PER inférieur de 43 % à la médiane des pays suivis ; entrées nettes sur l'ETF EIDO de 8,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +2,8 pt (banque centrale qui relève ses taux) ; devise à −3,2 % contre le dollar sur 3 mois ; solde courant de −0,1 % du PIB.",
+        "marches": "IDX Composite à −39,8 % sur 12 mois en monnaie locale (−38,4 % en euros) ; PER inférieur de 41 % à la médiane des pays suivis ; entrées nettes sur l'ETF EIDO de 8,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12108,9 +12090,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -42.59,
+          "valeur": -41.04,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EIDO ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12120,23 +12102,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EIDO",
               "niveau": "marche",
-              "valeur": 7.4,
-              "date": "2026-12-18",
+              "valeur": 7.61,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 7.4,
+          "per": 7.6,
           "mediane": 12.9,
           "symbole": "EIDO",
           "mention_source": "calculée via l'ETF EIDO (le PER des indices n'est pas disponible gratuitement)",
           "note": 100,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -41.7,
+            "valeur": -42.59,
             "note": 100,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -12164,8 +12146,8 @@
           "base": "indice",
           "indice": "IDX Composite",
           "monnaie": "IDR",
-          "performance_eur": -40.17,
-          "effet_change": -0.41,
+          "performance_eur": -38.4,
+          "effet_change": 1.36,
           "source_change": "Yahoo Finance via yfinance, cours EURIDR=X (conversion en euros)",
           "note": 2,
           "confiance": "moyen",
@@ -12179,9 +12161,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -3.91,
+          "valeur": -3.25,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -12191,8 +12173,8 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -3.91,
-              "date": "2026-12-17",
+              "valeur": -3.25,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
@@ -12200,20 +12182,20 @@
               "nom": "Yahoo Finance via yfinance, cours IDR=X",
               "niveau": "marche",
               "valeur": -3.52,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.38
+              "ecart": 0.28
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.38,
+          "ecart_max": 0.28,
           "devise": "IDR",
-          "note": 39,
+          "note": 42,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -4.03,
+            "valeur": -3.91,
             "note": 39,
-            "date": "2026-12-16"
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -12452,9 +12434,9 @@
       },
       "note": 77,
       "niveau": "attractif",
-      "note_brute": 77.2,
+      "note_brute": 76.8,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Vietnam : croissance du PIB de 8,4 % en 2026 selon le FMI et inflation à 4,7 % pour une cible de 4,5 % soutiennent la note ; point de vigilance : marché à −8,2 % sur 12 mois (ETF en dollars).",
+      "verdict": "Vietnam : croissance du PIB de 8,4 % en 2026 selon le FMI et inflation à 4,7 % pour une cible de 4,5 % soutiennent la note ; point de vigilance : marché à −10,8 % sur 12 mois (ETF en dollars).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.55,
@@ -12480,8 +12462,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 8,4 % en 2026 selon le FMI ; inflation à 4,7 % pour une cible de 4,5 %.",
-        "politique_monetaire_et_risques": "Devise à −0,2 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
-        "marches": "Marché à −8,2 % sur 12 mois (ETF en dollars) ; PER inférieur de 11 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 3,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Devise à −0,1 % contre le dollar sur 3 mois ; solde courant de +6,7 % du PIB.",
+        "marches": "Marché à −10,8 % sur 12 mois (ETF en dollars) ; PER inférieur de 12 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 3,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12595,9 +12577,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -11.17,
+          "valeur": -12.08,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF VNM ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12607,30 +12589,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF VNM",
               "niveau": "marche",
-              "valeur": 11.45,
-              "date": "2026-12-18",
+              "valeur": 11.35,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 11.4,
+          "per": 11.3,
           "mediane": 12.9,
           "symbole": "VNM",
           "mention_source": "calculée via l'ETF VNM (le PER des indices n'est pas disponible gratuitement)",
-          "note": 71,
+          "note": 72,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -8.84,
-            "note": 69,
-            "date": "2026-12-17"
+            "valeur": -11.17,
+            "note": 71,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -8.25,
+          "valeur": -10.78,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF VNM",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12640,8 +12622,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF VNM",
               "niveau": "marche",
-              "valeur": -8.25,
-              "date": "2026-12-17",
+              "valeur": -10.78,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -12651,26 +12633,26 @@
           "base": "etf",
           "indice": "VN-Index",
           "monnaie": "USD",
-          "performance_eur": 1.02,
-          "effet_change": 9.27,
+          "performance_eur": -2.37,
+          "effet_change": 8.41,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "moins de 12 mois d'historique chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 40,
+          "note": 37,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -9.17,
-            "note": 39,
-            "date": "2026-12-16"
+            "valeur": -8.25,
+            "note": 40,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -0.2,
+          "valeur": -0.14,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours VND=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12680,8 +12662,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours VND=X",
               "niveau": "marche",
-              "valeur": -0.2,
-              "date": "2026-12-18",
+              "valeur": -0.14,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -12691,9 +12673,9 @@
           "note": 54,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.28,
+            "valeur": -0.2,
             "note": 54,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "solde_courant": {
@@ -12740,7 +12722,7 @@
           "avertissement": "Flux des ETF pays cotés aux États-Unis uniquement : ils ne couvrent ni les ETF cotés ailleurs, ni les fonds non cotés, ni les achats directs d'actions par les étrangers.",
           "symbole": "VNM",
           "emetteur": "VanEck",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "VanEck, fichier des VL quotidiennes du fonds VNM (VL et actif net ; parts = actif net / VL) ; relevés jour par jour accumulés par l'agent",
           "source_courte": "VanEck",
           "niveau_source": "marche",
@@ -12750,7 +12732,7 @@
               "source": "vaneck",
               "nom": "VanEck, fichier des VL quotidiennes du fonds VNM (VL et actif net ; parts = actif net / VL)",
               "valeur": 25.45,
-              "date": "2026-12-17",
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
@@ -12767,48 +12749,44 @@
               "libelle": "1 semaine",
               "jours": 7,
               "complet": true,
-              "debut": "2026-12-10",
-              "jours_disponibles": 141,
-              "flux_musd": -4.02,
-              "pct_encours": -0.972,
+              "debut": "2026-12-11",
+              "jours_disponibles": 142,
+              "flux_musd": 0.0,
+              "pct_encours": 0.0,
               "statut": "complet"
             },
             "1m": {
               "libelle": "1 mois",
               "jours": 30,
               "complet": true,
-              "debut": "2026-11-17",
-              "jours_disponibles": 141,
+              "debut": "2026-11-18",
+              "jours_disponibles": 142,
               "flux_musd": -14.7,
-              "pct_encours": -3.288,
+              "pct_encours": -3.335,
               "statut": "complet"
             },
             "3m": {
               "libelle": "3 mois",
               "jours": 91,
               "complet": true,
-              "debut": "2026-09-17",
-              "jours_disponibles": 141,
+              "debut": "2026-09-18",
+              "jours_disponibles": 142,
               "flux_musd": -58.26,
-              "pct_encours": -11.362,
+              "pct_encours": -11.344,
               "statut": "complet"
             }
           },
-          "releves": 100,
+          "releves": 101,
           "premier_releve": "2026-07-29",
-          "encours_musd": 407.2,
+          "encours_musd": 403.3,
           "parts": 25450000,
-          "vl": 15.9992,
+          "vl": 15.8453,
           "serie_consecutive": {
             "sens": "sorties",
             "jours": 12,
             "depuis": "2026-09-29"
           },
           "cumul": [
-            [
-              "2026-09-17",
-              0.0
-            ],
             [
               "2026-09-18",
               0.0
@@ -13064,19 +13042,23 @@
             [
               "2026-12-17",
               -58.26
+            ],
+            [
+              "2026-12-18",
+              -58.26
             ]
           ],
           "flux_dernier_jour_musd": 0.0,
-          "valeur": -3.288,
+          "valeur": -3.335,
           "periode_valeur": "1m",
           "flux_musd": -14.7,
           "tendance_flux": "sorties nettes",
           "note": 30,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.659,
-            "note": 28,
-            "date": "2026-12-16"
+            "valeur": -3.288,
+            "note": 30,
+            "date": "2026-12-17"
           }
         }
       },
@@ -13127,8 +13109,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 5,0 % en 2026 selon le FMI ; inflation à 2,3 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Devise à −2,0 % contre le dollar sur 3 mois ; solde courant de +16,7 % du PIB.",
-        "marches": "STI à +3,0 % sur 12 mois en monnaie locale (+12,0 % en euros) ; PER supérieur de 15 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWS de 8,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Devise à −1,8 % contre le dollar sur 3 mois ; solde courant de +16,7 % du PIB.",
+        "marches": "STI à +3,0 % sur 12 mois en monnaie locale (+11,8 % en euros) ; PER supérieur de 15 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWS de 8,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -13241,9 +13223,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 15.27,
+          "valeur": 14.88,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWS ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -13253,23 +13235,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWS",
               "niveau": "marche",
-              "valeur": 14.86,
-              "date": "2026-12-18",
+              "valeur": 14.83,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 14.9,
+          "per": 14.8,
           "mediane": 12.9,
           "symbole": "EWS",
           "mention_source": "calculée via l'ETF EWS (le PER des indices n'est pas disponible gratuitement)",
           "note": 45,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 16.98,
-            "note": 43,
-            "date": "2026-12-17"
+            "valeur": 15.27,
+            "note": 45,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
@@ -13297,8 +13279,8 @@
           "base": "indice",
           "indice": "STI",
           "monnaie": "SGD",
-          "performance_eur": 11.97,
-          "effet_change": 9.02,
+          "performance_eur": 11.78,
+          "effet_change": 8.83,
           "source_change": "Yahoo Finance via yfinance, cours EURSGD=X (conversion en euros)",
           "note": 54,
           "confiance": "moyen",
@@ -13312,9 +13294,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -2.02,
+          "valeur": -1.78,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -13324,29 +13306,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -2.02,
-              "date": "2026-12-17",
+              "valeur": -1.78,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours SGD=X",
               "niveau": "marche",
-              "valeur": -1.98,
-              "date": "2026-12-18",
+              "valeur": -2.03,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.04
+              "ecart": 0.25
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.04,
+          "ecart_max": 0.25,
           "devise": "SGD",
-          "note": 47,
+          "note": 48,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -2.26,
-            "note": 46,
-            "date": "2026-12-16"
+            "valeur": -2.02,
+            "note": 47,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -13409,10 +13391,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWS",
-              "valeur": 24.7,
-              "date": "2026-12-18",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWS"
             }
           ],
           "verification": "source_unique",
@@ -13590,7 +13570,7 @@
       "niveau": "attractif",
       "note_brute": 66.8,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Thaïlande : inflation à 2,1 % pour une cible de 2,0 % et marché à +13,4 % sur 12 mois (ETF en dollars) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
+      "verdict": "Thaïlande : inflation à 2,1 % pour une cible de 2,0 % et PER inférieur de 6 % à la médiane des pays suivis soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.85,
@@ -13609,13 +13589,13 @@
       },
       "contre_scenario": [
         "Un nouvel écart de l'inflation par rapport à la cible.",
-        "Un repli du marché qui effacerait la performance des 12 derniers mois.",
+        "Une décote qui refléterait en fait une baisse des bénéfices attendus.",
         "Des données manquantes (indicateur avancé (OCDE)) qui pourraient modifier l'analyse."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,1 % en 2026 selon le FMI ; inflation à 2,1 % pour une cible de 2,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de −1,1 pt (banque centrale aux taux stables) ; devise à −2,1 % contre le dollar sur 3 mois ; solde courant de +3,0 % du PIB.",
-        "marches": "Marché à +13,4 % sur 12 mois (ETF en dollars) ; PER inférieur de 5 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de −1,1 pt (banque centrale aux taux stables) ; devise à −2,5 % contre le dollar sur 3 mois ; solde courant de +3,0 % du PIB.",
+        "marches": "Marché à +12,3 % sur 12 mois (ETF en dollars) ; PER inférieur de 6 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -13742,9 +13722,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -5.11,
+          "valeur": -6.13,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF THD ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -13754,30 +13734,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF THD",
               "niveau": "marche",
-              "valeur": 12.23,
-              "date": "2026-12-18",
+              "valeur": 12.12,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 12.2,
+          "per": 12.1,
           "mediane": 12.9,
           "symbole": "THD",
           "mention_source": "calculée via l'ETF THD (le PER des indices n'est pas disponible gratuitement)",
-          "note": 65,
+          "note": 66,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -4.74,
+            "valeur": -5.11,
             "note": 65,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 13.41,
+          "valeur": 12.3,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF THD",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -13787,8 +13767,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF THD",
               "niveau": "marche",
-              "valeur": 13.41,
-              "date": "2026-12-17",
+              "valeur": 12.3,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -13798,26 +13778,26 @@
           "base": "etf",
           "indice": "SET",
           "monnaie": "USD",
-          "performance_eur": 24.86,
-          "effet_change": 11.45,
+          "performance_eur": 22.89,
+          "effet_change": 10.59,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "moins de 12 mois d'historique chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 66,
+          "note": 65,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 10.92,
-            "note": 63,
-            "date": "2026-12-16"
+            "valeur": 13.41,
+            "note": 66,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -2.15,
+          "valeur": -2.47,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -13827,29 +13807,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -2.15,
-              "date": "2026-12-17",
+              "valeur": -2.47,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours THB=X",
               "niveau": "marche",
-              "valeur": -2.66,
-              "date": "2026-12-18",
+              "valeur": -2.69,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.52
+              "ecart": 0.22
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.52,
+          "ecart_max": 0.22,
           "devise": "THB",
-          "note": 46,
+          "note": 45,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -2.18,
+            "valeur": -2.15,
             "note": 46,
-            "date": "2026-12-16"
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -14090,7 +14070,7 @@
       },
       "note": 62,
       "niveau": "neutre",
-      "note_brute": 61.9,
+      "note_brute": 61.8,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Chili : signaux partagés, avec d'un côté inflation à 3,7 % pour une cible de 3,0 %, de l'autre croissance du PIB de 0,6 % en 2026 selon le FMI.",
       "confiance": {
@@ -14116,8 +14096,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,6 % en 2026 selon le FMI ; inflation à 3,7 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −5,3 % contre le dollar sur 3 mois ; solde courant de −1,2 % du PIB.",
-        "marches": "Marché à −6,4 % sur 12 mois (ETF en dollars) ; PER inférieur de 9 % à la médiane des pays suivis ; sorties nettes sur l'ETF ECH de 7,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −5,2 % contre le dollar sur 3 mois ; solde courant de −1,2 % du PIB.",
+        "marches": "Marché à −8,3 % sur 12 mois (ETF en dollars) ; PER inférieur de 10 % à la médiane des pays suivis ; sorties nettes sur l'ETF ECH de 7,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -14253,9 +14233,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -8.86,
+          "valeur": -9.93,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ECH ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14265,30 +14245,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ECH",
               "niveau": "marche",
-              "valeur": 11.75,
-              "date": "2026-12-18",
+              "valeur": 11.63,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 11.7,
+          "per": 11.6,
           "mediane": 12.9,
           "symbole": "ECH",
           "mention_source": "calculée via l'ETF ECH (le PER des indices n'est pas disponible gratuitement)",
-          "note": 69,
+          "note": 70,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -7.61,
-            "note": 68,
-            "date": "2026-12-17"
+            "valeur": -8.86,
+            "note": 69,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -6.37,
+          "valeur": -8.32,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF ECH",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14298,8 +14278,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF ECH",
               "niveau": "marche",
-              "valeur": -6.37,
-              "date": "2026-12-17",
+              "valeur": -8.32,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -14309,24 +14289,24 @@
           "base": "etf",
           "indice": "S&P IPSA",
           "monnaie": "USD",
-          "performance_eur": 3.09,
-          "effet_change": 9.46,
+          "performance_eur": 0.33,
+          "effet_change": 8.64,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "indice non publié par Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 42,
+          "note": 40,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -8.17,
-            "note": 40,
-            "date": "2026-12-16"
+            "valeur": -6.37,
+            "note": 42,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -5.27,
+          "valeur": -5.18,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours CLP=X",
@@ -14338,7 +14318,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CLP=X",
               "niveau": "marche",
-              "valeur": -5.27,
+              "valeur": -5.18,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -14349,9 +14329,9 @@
           "note": 34,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -5.98,
-            "note": 31,
-            "date": "2026-12-17"
+            "valeur": -5.27,
+            "note": 34,
+            "date": "2026-12-18"
           }
         },
         "solde_courant": {
@@ -14590,9 +14570,9 @@
         "historique": false,
         "raison": "indice non publié par Yahoo Finance"
       },
-      "note": 62,
+      "note": 61,
       "niveau": "neutre",
-      "note_brute": 61.6,
+      "note_brute": 61.4,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Colombie : signaux partagés, avec d'un côté PER inférieur de 36 % à la médiane des pays suivis, de l'autre inflation à 6,3 % pour une cible de 3,0 %.",
       "confiance": {
@@ -14618,8 +14598,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,2 % en 2026 selon le FMI ; inflation à 6,3 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +6,0 pt (banque centrale qui relève ses taux) ; devise à −8,0 % contre le dollar sur 3 mois ; solde courant de −2,4 % du PIB.",
-        "marches": "Marché à +22,4 % sur 12 mois (ETF en dollars) ; PER inférieur de 36 % à la médiane des pays suivis."
+        "politique_monetaire_et_risques": "Taux réel de +6,0 pt (banque centrale qui relève ses taux) ; devise à −7,6 % contre le dollar sur 3 mois ; solde courant de −2,4 % du PIB.",
+        "marches": "Marché à +21,9 % sur 12 mois (ETF en dollars) ; PER inférieur de 36 % à la médiane des pays suivis."
       },
       "textes": "règles",
       "indicateurs": {
@@ -14764,9 +14744,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -36.26,
+          "valeur": -36.35,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF COLO ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14777,7 +14757,7 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF COLO",
               "niveau": "marche",
               "valeur": 8.22,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -14790,16 +14770,16 @@
           "note": 96,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -35.61,
+            "valeur": -36.26,
             "note": 96,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 22.45,
+          "valeur": 21.85,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF COLO",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14809,8 +14789,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF COLO",
               "niveau": "marche",
-              "valeur": 22.45,
-              "date": "2026-12-17",
+              "valeur": 21.85,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -14820,26 +14800,26 @@
           "base": "etf",
           "indice": "MSCI COLCAP",
           "monnaie": "USD",
-          "performance_eur": 34.82,
-          "effet_change": 12.37,
+          "performance_eur": 33.34,
+          "effet_change": 11.49,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "indice non publié par Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 77,
+          "note": 76,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 19.79,
-            "note": 74,
-            "date": "2026-12-16"
+            "valeur": 22.45,
+            "note": 77,
+            "date": "2026-12-17"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -8.03,
+          "valeur": -7.61,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours COP=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14849,20 +14829,20 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours COP=X",
               "niveau": "marche",
-              "valeur": -8.03,
-              "date": "2026-12-18",
+              "valeur": -7.61,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "devise": "COP",
-          "note": 23,
+          "note": 25,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -9.54,
-            "note": 17,
-            "date": "2026-12-17"
+            "valeur": -8.03,
+            "note": 23,
+            "date": "2026-12-18"
           }
         },
         "solde_courant": {
@@ -14930,8 +14910,8 @@
         }
       },
       "precedent": {
-        "note": 61,
-        "date": "2026-12-17"
+        "note": 62,
+        "date": "2026-12-18"
       }
     },
     {
@@ -14950,7 +14930,7 @@
       },
       "note": 50,
       "niveau": "neutre",
-      "note_brute": 49.9,
+      "note_brute": 49.0,
       "note_ramenee_en_zone_neutre": true,
       "verdict": "Émirats arabes unis : un seul signal défavorable net, contraction du PIB de 3,9 % en 2026 selon le FMI, sans confirmation par un second indicateur ; note maintenue en zone neutre.",
       "confiance": {
@@ -14980,7 +14960,7 @@
       "lecture": {
         "activite_et_prix": "Contraction du PIB de 3,9 % en 2026 selon le FMI ; inflation à 4,5 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à −0,0 % contre le dollar sur 3 mois ; solde courant de +13,3 % du PIB.",
-        "marches": "Marché à +26,9 % sur 12 mois (ETF en dollars) ; PER inférieur de 16 % à la médiane des pays suivis ; entrées nettes sur l'ETF UAE de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à +25,2 % sur 12 mois (ETF en dollars) ; PER inférieur de 14 % à la médiane des pays suivis ; entrées nettes sur l'ETF UAE de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -15090,9 +15070,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -15.8,
+          "valeur": -13.84,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF UAE ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15102,30 +15082,30 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF UAE",
               "niveau": "marche",
-              "valeur": 10.85,
-              "date": "2026-12-18",
+              "valeur": 11.12,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 10.9,
+          "per": 11.1,
           "mediane": 12.9,
           "symbole": "UAE",
           "mention_source": "calculée via l'ETF UAE (le PER des indices n'est pas disponible gratuitement)",
-          "note": 76,
+          "note": 74,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -11.91,
-            "note": 72,
-            "date": "2026-12-17"
+            "valeur": -15.8,
+            "note": 76,
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": 26.92,
+          "valeur": 25.19,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, cours de clôture de l'ETF UAE",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15135,8 +15115,8 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours de clôture de l'ETF UAE",
               "niveau": "marche",
-              "valeur": 26.92,
-              "date": "2026-12-17",
+              "valeur": 25.19,
+              "date": "2026-12-18",
               "statut": "retenue"
             }
           ],
@@ -15146,17 +15126,17 @@
           "base": "etf",
           "indice": "FTSE ADX General",
           "monnaie": "USD",
-          "performance_eur": 39.74,
-          "effet_change": 12.82,
+          "performance_eur": 37.0,
+          "effet_change": 11.8,
           "mention": "indice indisponible, ETF affiché",
           "raison_indice": "moins de 12 mois d'historique chez Yahoo Finance",
           "source_change": "Yahoo Finance via yfinance, cours EURUSD=X (conversion en euros)",
-          "note": 82,
+          "note": 80,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 25.92,
-            "note": 81,
-            "date": "2026-12-16"
+            "valeur": 26.92,
+            "note": 82,
+            "date": "2026-12-17"
           }
         }
       },
@@ -15165,7 +15145,7 @@
           "libelle": "Devise sur 3 mois",
           "valeur": -0.03,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours AED=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15176,7 +15156,7 @@
               "nom": "Yahoo Finance via yfinance, cours AED=X",
               "niveau": "marche",
               "valeur": -0.03,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -15186,7 +15166,7 @@
           "note": 55,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -0.04,
+            "valeur": -0.03,
             "note": 55,
             "date": "2026-12-18"
           }
@@ -15428,7 +15408,7 @@
       "niveau": "neutre",
       "note_brute": 51.3,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Turquie : signaux partagés, avec d'un côté PER inférieur de 31 % à la médiane des pays suivis, de l'autre inflation à 30,1 % pour une cible de 5,0 %.",
+      "verdict": "Turquie : signaux partagés, avec d'un côté PER inférieur de 30 % à la médiane des pays suivis, de l'autre inflation à 30,1 % pour une cible de 5,0 %.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -15453,7 +15433,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,7 % en 2026 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,9 et en hausse) ; inflation à 30,1 % pour une cible de 5,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +5,9 pt (banque centrale qui baisse ses taux) ; devise à −5,1 % contre le dollar sur 3 mois ; solde courant de −1,9 % du PIB.",
-        "marches": "BIST 100 à −3,1 % sur 12 mois en monnaie locale (−11,6 % en euros) ; PER inférieur de 31 % à la médiane des pays suivis ; entrées nettes sur l'ETF TUR de 2,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "BIST 100 à −2,9 % sur 12 mois en monnaie locale (−11,5 % en euros) ; PER inférieur de 30 % à la médiane des pays suivis ; entrées nettes sur l'ETF TUR de 2,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -15629,9 +15609,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -30.66,
+          "valeur": -30.19,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF TUR ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15641,28 +15621,28 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF TUR",
               "niveau": "marche",
-              "valeur": 8.94,
-              "date": "2026-12-18",
+              "valeur": 9.01,
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 8.9,
+          "per": 9.0,
           "mediane": 12.9,
           "symbole": "TUR",
           "mention_source": "calculée via l'ETF TUR (le PER des indices n'est pas disponible gratuitement)",
-          "note": 91,
+          "note": 90,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -30.88,
+            "valeur": -30.66,
             "note": 91,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -3.11,
+          "valeur": -2.87,
           "unite": "%",
           "date": "2026-12-18",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice BIST 100 (XU100.IS), en monnaie locale (TRY)",
@@ -15674,7 +15654,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice BIST 100 (XU100.IS), en monnaie locale (TRY)",
               "niveau": "marche",
-              "valeur": -3.11,
+              "valeur": -2.87,
               "date": "2026-12-18",
               "statut": "retenue"
             }
@@ -15685,24 +15665,24 @@
           "base": "indice",
           "indice": "BIST 100",
           "monnaie": "TRY",
-          "performance_eur": -11.55,
-          "effet_change": -8.44,
+          "performance_eur": -11.48,
+          "effet_change": -8.62,
           "source_change": "Yahoo Finance via yfinance, cours EURTRY=X (conversion en euros)",
-          "note": 46,
+          "note": 47,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.5,
+            "valeur": -3.11,
             "note": 46,
-            "date": "2026-12-17"
+            "date": "2026-12-18"
           }
         }
       },
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -5.13,
+          "valeur": -5.12,
           "unite": "%",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "source": "BCE, cours de référence de l'euro (EXR, Data Portal)",
           "source_courte": "la BCE",
           "niveau_source": "internationale",
@@ -15712,29 +15692,29 @@
               "source": "bce_change",
               "nom": "BCE, cours de référence de l'euro (EXR, Data Portal)",
               "niveau": "internationale",
-              "valeur": -5.13,
-              "date": "2026-12-17",
+              "valeur": -5.12,
+              "date": "2026-12-18",
               "statut": "retenue"
             },
             {
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours TRY=X",
               "niveau": "marche",
-              "valeur": -5.13,
-              "date": "2026-12-18",
+              "valeur": -5.04,
+              "date": "2026-12-19",
               "statut": "concorde",
-              "ecart": 0.0
+              "ecart": 0.08
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.0,
+          "ecart_max": 0.08,
           "devise": "TRY",
-          "note": 34,
+          "note": 35,
           "confiance": "élevé",
           "precedent": {
-            "valeur": -5.12,
-            "note": 35,
-            "date": "2026-12-16"
+            "valeur": -5.13,
+            "note": 34,
+            "date": "2026-12-17"
           }
         },
         "solde_courant": {
@@ -16140,7 +16120,7 @@
           "libelle": "Devise sur 3 mois",
           "valeur": -3.67,
           "unite": "%",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "source": "Yahoo Finance via yfinance, cours EGP=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -16151,7 +16131,7 @@
               "nom": "Yahoo Finance via yfinance, cours EGP=X",
               "niveau": "marche",
               "valeur": -3.67,
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "statut": "retenue"
             }
           ],
@@ -16161,7 +16141,7 @@
           "note": 40,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.69,
+            "valeur": -3.67,
             "note": 40,
             "date": "2026-12-18"
           }
