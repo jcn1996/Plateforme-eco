@@ -1,13 +1,114 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-18T22:46:03Z",
+    "genere_le": "2026-12-19T01:44:06Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CA|2026-12-19",
+      "revu_le": "2026-12-19T01:42:33Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CA",
+        "date": "2026-12-19",
+        "importance": "moyenne",
+        "titre": "Canada : score de risque géopolitique 41/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|MTN.JO|2026-12-18",
+      "revu_le": "2026-12-19T01:42:33Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "MTN.JO",
+        "date": "2026-12-18",
+        "importance": "moyenne",
+        "titre": "MTN Group Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré une croissance du bénéfice de +316,3 % [F2] et une couverture des intérêts de 3,2× [F1], l'entreprise reste exposée à un score de risque pays de 49/100 [F4] et à une volatilité du ZAR de 9,9 % [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "MTN Group Limited : couverture des intérêts de 3,2×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "MTN Group Limited : croissance du bénéfice +316,3 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 9,9 %, −9,0 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F4",
+          "texte": "Afrique du Sud : score de risque 49/100",
+          "source": "agent risque (data/risque.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|guidance_abaissee|WGO|2026-12-18",
+      "revu_le": "2026-12-19T01:42:33Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_abaissee",
+        "cle": "WGO",
+        "date": "2026-12-18",
+        "importance": "moyenne",
+        "titre": "Winnebago Industries, Inc. : guidance abaissée (18/12/2026)"
+      },
+      "objection": "La baisse des prévisions s'inscrit dans un momentum à 12 mois négatif de −44,1 % [F2], tandis que la couverture des intérêts se maintient à 3,2× [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Winnebago Industries, Inc. : couverture des intérêts de 3,2×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Winnebago Industries, Inc. : momentum 12 mois −44,1 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-fbd5cc3a9ec9|2026-12-18",
       "revu_le": "2026-12-18T15:32:02Z",
@@ -263,25 +364,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|CA|2026-12-18",
-      "revu_le": "2026-12-18T01:47:40Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CA",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "Canada : score de risque géopolitique 44/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "entreprises|alerte_comptable|DE|2026-12-17",
       "revu_le": "2026-12-17T23:36:53Z",
       "signal": {
@@ -497,25 +579,6 @@
         "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|TR|2026-12-17",
-      "revu_le": "2026-12-17T02:50:48Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TR",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Turquie : score de risque géopolitique 39/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     },
     {
       "id": "geopolitique|hausse_score|CO|2026-12-16",
@@ -1565,213 +1628,6 @@
         "date": "2026-12-13",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Poursuite des opérations militaires israéliennes à Gaza et au Liban"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AR|2026-12-12",
-      "revu_le": "2026-12-18T01:47:40Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AR",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Argentine : score de risque géopolitique 33/100, +18 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, l'ETF ARGT n'affiche qu'une progression marginale de +0,8 % depuis la veille du signal [F1]. Cette réaction limitée traduit une vulnérabilité persistante des actifs locaux face au risque souverain.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF ARGT (Argentine) : +0,8 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, ARGT"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "AR": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Argentine (ETF ARGT à +0,8 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|alerte_comptable|V|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "V",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Visa Inc. : hausse anormale des créances"
-      },
-      "objection": "L'entreprise Visa Inc. présente une hausse anormale de ses créances couplée à un chiffre d'affaires en recul [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Visa Inc. : entreprise financière (autre)",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|alerte_comptable|PM|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "PM",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Philip Morris International Inc. : hausse anormale des créances"
-      },
-      "objection": "Malgré une alerte sur les créances, Philip Morris International Inc. affiche un F-score de 8/9 et une conversion du bénéfice en cash de 94,0 % [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Philip Morris International Inc. : conversion du bénéfice en cash de 94,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Philip Morris International Inc. : F-score de 8/9",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|alerte_comptable|VTRS|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "VTRS",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Viatris Inc. : hausse anormale des créances"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|alerte_comptable|STZ|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "STZ",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Constellation Brands, Inc. : hausse anormale des stocks"
-      },
-      "objection": "Malgré la variation des stocks, Constellation Brands, Inc. maintient un F-score de 7/9 et une conversion du bénéfice en cash de 106,4 % [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Constellation Brands, Inc. : conversion du bénéfice en cash de 106,4 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Constellation Brands, Inc. : F-score de 7/9",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|alerte_comptable|EXEL|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "EXEL",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Exelixis, Inc. : hausse anormale des créances"
-      },
-      "objection": "En dépit de la hausse des créances, Exelixis, Inc. présente un F-score de 8/9 ainsi qu'une conversion du bénéfice en cash de 107,9 % [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Exelixis, Inc. : conversion du bénéfice en cash de 107,9 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Exelixis, Inc. : F-score de 8/9",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|alerte_comptable|NSP|2026-12-12",
-      "revu_le": "2026-12-12T11:59:28Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "NSP",
-        "date": "2026-12-12",
-        "importance": "moyenne",
-        "titre": "Insperity, Inc. : m-score de beneish suspect"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
