@@ -1,18 +1,18 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-18T22:32:36Z",
+    "genere_le": "2026-12-19T01:20:55Z",
     "source": "agent-matieres-premieres",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-18T01:30:43Z",
+    "mise_a_jour_precedente": "2026-12-18T22:32:36Z",
     "etat_des_sources": {
       "Yahoo Finance via yfinance (contrat le plus proche, 10 ans)": "ok",
       "Yahoo Finance via yfinance (contrats des échéances suivantes)": "ok",
       "Yahoo Finance via yfinance (parts en circulation et VL des ETF)": "ok",
       "CFTC, Commitments of Traders (API publique Socrata)": "ok",
       "EIA, stocks hebdomadaires (API v2, clé EIA_API_KEY)": "ok",
-      "USDA, base PSD (fichiers CSV publics)": "ok",
+      "USDA, base PSD (fichiers CSV publics)": "erreur : https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip : ConnectTimeout: HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries e",
       "USDA, rapport WASDE (fichier texte mensuel)": "ok",
       "FRED, taux réel américain à 10 ans (DFII10)": "ok",
       "FRED, indice dollar large (DTWEXBGS)": "ok",
@@ -20,13 +20,13 @@
     }
   },
   "donnees": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "horizon": "3 à 12 mois",
     "familles": [
       {
         "cle": "metaux_precieux",
         "nom": "Métaux précieux",
-        "note": 46.8,
+        "note": 46.9,
         "verdict": "Neutre",
         "texte": "Métaux précieux : note moyenne 47/100 sur 4 matières premières ; la plus favorable : Palladium (53), la moins favorable : Or (42).",
         "matieres": [
@@ -46,9 +46,9 @@
       {
         "cle": "metaux_industriels",
         "nom": "Métaux industriels",
-        "note": 42.3,
+        "note": 42.2,
         "verdict": "Neutre",
-        "texte": "Métaux industriels : note moyenne 42/100 sur 3 matières premières ; la plus favorable : Aluminium (50), la moins favorable : Uranium (36).",
+        "texte": "Métaux industriels : note moyenne 42/100 sur 3 matières premières ; la plus favorable : Aluminium (49), la moins favorable : Uranium (36).",
         "matieres": [
           "cuivre",
           "aluminium",
@@ -85,9 +85,9 @@
       {
         "cle": "agricoles",
         "nom": "Agricoles",
-        "note": 51.3,
+        "note": 52.0,
         "verdict": "Neutre",
-        "texte": "Agricoles : note moyenne 51/100 sur 7 matières premières ; la plus favorable : Café (57), la moins favorable : Soja (45).",
+        "texte": "Agricoles : note moyenne 52/100 sur 7 matières premières ; la plus favorable : Cacao (59), la moins favorable : Blé (48).",
         "matieres": [
           "ble",
           "mais",
@@ -396,8 +396,8 @@
               {
                 "echeance": "2027-10",
                 "symbole": "GCV27.CMX",
-                "prix": 3864.8999,
-                "date": "2026-12-17"
+                "prix": 3804.7,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-12",
@@ -414,8 +414,8 @@
               {
                 "echeance": "2028-04",
                 "symbole": "GCJ28.CMX",
-                "prix": 3962.8,
-                "date": "2026-12-17"
+                "prix": 3901.0,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -870,7 +870,7 @@
             "note": 68,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques ») ; palier de risque mondial « Vigilance » (rôle de valeur refuge)",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -897,7 +897,7 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -973,7 +973,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 61 de sa plage sur 10 ans (plus bas 1 131,90, plus haut 5 318,40 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 61.0,
+            "percentile": 61.1,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1131.9,
@@ -1118,7 +1118,7 @@
             "ticker": "HAR.JO",
             "nom": "Harmony Gold Mining Company Limited",
             "pays": "ZA",
-            "note": 71,
+            "note": 70,
             "recommandation": "Éviter",
             "fiche": "data/entreprises/fiches/HAR.JO.json",
             "deja_detenue": false
@@ -1212,7 +1212,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -1226,7 +1226,7 @@
           }
         ],
         "precedent": {
-          "note": 41.1,
+          "note": 41.9,
           "verdict": "Neutre"
         }
       },
@@ -1460,7 +1460,7 @@
             43.105
           ]
         ],
-        "note": 44.4,
+        "note": 44.5,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -1485,12 +1485,12 @@
             "mm200": 63.7913
           },
           "courbe": {
-            "note": 34,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −6,3 % par an entre 2027-03 et 2028-03",
+            "note": 37,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,0 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
             "structure": "contango",
-            "roulement_pct_an": -6.34,
+            "roulement_pct_an": -5.03,
             "points": [
               {
                 "echeance": "2027-03",
@@ -1519,26 +1519,26 @@
               {
                 "echeance": "2027-12",
                 "symbole": "SIZ27.CMX",
-                "prix": 45.449,
-                "date": "2026-12-17"
+                "prix": 44.821,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-03",
                 "symbole": "SIH28.CMX",
-                "prix": 46.023,
-                "date": "2026-12-17"
+                "prix": 45.387,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "SIK28.CMX",
-                "prix": 46.412,
-                "date": "2026-12-17"
+                "prix": 45.772,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "SIN28.CMX",
-                "prix": 46.803,
-                "date": "2026-12-17"
+                "prix": 46.159,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -1993,7 +1993,7 @@
             "note": 53,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours ; palier de risque mondial « Vigilance » (rôle de valeur refuge)",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": []
           },
           "flux": {
@@ -2028,7 +2028,7 @@
                     "fin": "2026-12-18"
                   }
                 },
-                "releves": 14
+                "releves": 13
               }
             },
             "flux_1m_musd": 0.0,
@@ -2040,7 +2040,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 61 de sa plage sur 10 ans (plus bas 12,35, plus haut 115,08 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 61.1,
+            "percentile": 61.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 12.349,
@@ -2055,7 +2055,7 @@
         "arguments_contre": [
           "Tendance et momentum (7/100) : Cours −35,2 % sur 3 mois, −33,3 % sur 12 mois, en dessous de sa moyenne 200 jours (63,79).",
           "Moteurs macro (32/100) : Taux réel américain à 10 ans à 2,86 % (+0,25 pt sur 3 mois) ; dollar +5,9 % sur 3 mois ; indicateur avancé de l'OCDE (G20) à 100,0.",
-          "Structure de la courbe (34/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −6,3 % par an entre 2027-03 et 2028-03."
+          "Structure de la courbe (37/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,0 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : un ralentissement industriel (la moitié de la demande est industrielle) ou une remontée des taux réels.",
         "invalidations": [
@@ -2216,7 +2216,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json), agent risque",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -2230,7 +2230,7 @@
           }
         ],
         "precedent": {
-          "note": 45.5,
+          "note": 44.4,
           "verdict": "Neutre"
         }
       },
@@ -2489,12 +2489,12 @@
             "mm200": 1739.083
           },
           "courbe": {
-            "note": 44,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −2,4 % par an entre 2027-01 et 2028-01",
+            "note": 46,
+            "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de −1,7 % par an entre 2027-01 et 2028-01",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
-            "structure": "contango",
-            "roulement_pct_an": -2.44,
+            "structure": "plate",
+            "roulement_pct_an": -1.73,
             "points": [
               {
                 "echeance": "2027-01",
@@ -2523,14 +2523,14 @@
               {
                 "echeance": "2028-01",
                 "symbole": "PLF28.NYM",
-                "prix": 1354.1,
-                "date": "2026-12-17"
+                "prix": 1344.3,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-04",
                 "symbole": "PLJ28.NYM",
-                "prix": 1361.7,
-                "date": "2026-12-17"
+                "prix": 1350.5,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-07",
@@ -2541,8 +2541,8 @@
               {
                 "echeance": "2028-10",
                 "symbole": "PLV28.NYM",
-                "prix": 1377.9,
-                "date": "2026-12-17"
+                "prix": 1364.5,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -2997,7 +2997,7 @@
             "note": 65,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -3024,7 +3024,7 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -3049,7 +3049,7 @@
         "arguments_contre": [
           "Tendance et momentum (14/100) : Cours −26,7 % sur 3 mois, −32,4 % sur 12 mois, en dessous de sa moyenne 200 jours (1 739,08).",
           "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,9 % sur 3 mois.",
-          "Structure de la courbe (44/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −2,4 % par an entre 2027-01 et 2028-01."
+          "Structure de la courbe (46/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de −1,7 % par an entre 2027-01 et 2028-01."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une demande automobile plus faible (pots catalytiques) ou un retour d'offre sud-africaine.",
         "invalidations": [
@@ -3071,7 +3071,7 @@
             "ticker": "VAL.JO",
             "nom": "Valterra Platinum Limited",
             "pays": "ZA",
-            "note": 63,
+            "note": 62,
             "recommandation": "Éviter",
             "fiche": "data/entreprises/fiches/VAL.JO.json",
             "deja_detenue": false
@@ -3144,7 +3144,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -3153,7 +3153,7 @@
           }
         ],
         "precedent": {
-          "note": 46.2,
+          "note": 48.0,
           "verdict": "Neutre"
         }
       },
@@ -3387,7 +3387,7 @@
             924.5
           ]
         ],
-        "note": 52.9,
+        "note": 53.0,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -3399,7 +3399,6 @@
         ],
         "signaux_defavorables": [
           "Tendance et momentum",
-          "Structure de la courbe",
           "Moteurs macro"
         ],
         "sous_notes": {
@@ -3414,12 +3413,12 @@
             "mm200": 1269.4235
           },
           "courbe": {
-            "note": 40,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,0 % par an entre 2027-03 et 2028-03",
+            "note": 41,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,4 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
             "structure": "contango",
-            "roulement_pct_an": -4.03,
+            "roulement_pct_an": -3.43,
             "points": [
               {
                 "echeance": "2027-03",
@@ -3436,8 +3435,8 @@
               {
                 "echeance": "2027-09",
                 "symbole": "PAU27.NYM",
-                "prix": 939.8,
-                "date": "2026-12-17"
+                "prix": 933.9,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-12",
@@ -3448,20 +3447,20 @@
               {
                 "echeance": "2028-03",
                 "symbole": "PAH28.NYM",
-                "prix": 963.3,
-                "date": "2026-12-17"
+                "prix": 957.3,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-06",
                 "symbole": "PAM28.NYM",
-                "prix": 977.3,
-                "date": "2026-12-17"
+                "prix": 971.4,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-12",
                 "symbole": "PAZ28.NYM",
-                "prix": 1054.1,
-                "date": "2026-12-17"
+                "prix": 1048.3,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -3916,7 +3915,7 @@
             "note": 65,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -3943,7 +3942,7 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -3968,7 +3967,7 @@
         "arguments_contre": [
           "Tendance et momentum (8/100) : Cours −29,2 % sur 3 mois, −46,8 % sur 12 mois, en dessous de sa moyenne 200 jours (1 269,42).",
           "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,9 % sur 3 mois.",
-          "Structure de la courbe (40/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −4,0 % par an entre 2027-03 et 2028-03."
+          "Structure de la courbe (41/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −3,4 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : la baisse de la demande liée aux véhicules électriques ou une levée de sanctions sur l'offre russe.",
         "invalidations": [
@@ -3999,7 +3998,7 @@
             "ticker": "VAL.JO",
             "nom": "Valterra Platinum Limited",
             "pays": "ZA",
-            "note": 63,
+            "note": 62,
             "recommandation": "Éviter",
             "fiche": "data/entreprises/fiches/VAL.JO.json",
             "deja_detenue": false
@@ -4063,7 +4062,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -4072,7 +4071,7 @@
           }
         ],
         "precedent": {
-          "note": 51.1,
+          "note": 52.9,
           "verdict": "Neutre"
         }
       },
@@ -4306,7 +4305,7 @@
             5.4665
           ]
         ],
-        "note": 41.3,
+        "note": 41.4,
         "verdict": "Sous-pondérer",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -4329,12 +4328,12 @@
             "mm200": 6.1862
           },
           "courbe": {
-            "note": 35,
-            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −6,1 % par an entre 2027-03 et 2028-03",
+            "note": 36,
+            "texte": "Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,6 % par an entre 2027-03 et 2028-03",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
             "structure": "contango",
-            "roulement_pct_an": -6.06,
+            "roulement_pct_an": -5.61,
             "points": [
               {
                 "echeance": "2027-03",
@@ -4369,20 +4368,20 @@
               {
                 "echeance": "2028-03",
                 "symbole": "HGH28.CMX",
-                "prix": 5.819,
-                "date": "2026-12-17"
+                "prix": 5.7915,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-05",
                 "symbole": "HGK28.CMX",
-                "prix": 5.881,
-                "date": "2026-12-17"
+                "prix": 5.8535,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2028-07",
                 "symbole": "HGN28.CMX",
-                "prix": 5.9435,
-                "date": "2026-12-17"
+                "prix": 5.916,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -4837,7 +4836,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
@@ -4856,7 +4855,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 64 de sa plage sur 10 ans (plus bas 2,19, plus haut 6,80 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 64.3,
+            "percentile": 64.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 2.1905,
@@ -4871,23 +4870,23 @@
         "arguments_contre": [
           "Tendance et momentum (32/100) : Cours −17,4 % sur 3 mois, +1,9 % sur 12 mois, en dessous de sa moyenne 200 jours (6,19).",
           "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,9 % sur 3 mois.",
-          "Structure de la courbe (35/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −6,1 % par an entre 2027-03 et 2028-03."
+          "Structure de la courbe (36/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −5,6 % par an entre 2027-03 et 2028-03."
         ],
         "ce_qui_pourrait_me_donner_tort": "Le principal point fort : positionnement des investisseurs (54/100) : Position nette des gérants (managed money) de +21 889 contrats (+7,4 % de l’intérêt ouvert), percentile 32 sur 3 ans : position dans sa plage habituelle. Un choc d'offre ou une reprise de la demande contredirait cette lecture prudente.",
         "invalidations": [
           "une clôture au-dessus de la moyenne 200 jours (6,19 $/livre)",
-          "un passage de la courbe en backwardation au-delà de 2 % par an (aujourd'hui −6,1 %)"
+          "un passage de la courbe en backwardation au-delà de 2 % par an (aujourd'hui −5,6 %)"
         ],
         "supports": [
           {
             "type": "ETF de contrats à terme",
             "detail": "ex. United States Copper Index Fund (CPER) : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 6,1 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 5,6 % par an"
           },
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Copper : même coût de roulement",
-            "cout_roulement": "courbe en contango : coût de roulement estimé à 6,1 % par an"
+            "cout_roulement": "courbe en contango : coût de roulement estimé à 5,6 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -5092,7 +5091,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -5101,7 +5100,7 @@
           }
         ],
         "precedent": {
-          "note": 41.1,
+          "note": 41.3,
           "verdict": "Sous-pondérer"
         }
       },
@@ -5335,7 +5334,7 @@
             2817.25
           ]
         ],
-        "note": 49.8,
+        "note": 49.3,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -5359,18 +5358,18 @@
             "mm200": 3393.2438
           },
           "courbe": {
-            "note": 84,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,7 % par an entre 2027-01 et 2027-06",
+            "note": 80,
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +11,8 % par an entre 2027-01 et 2027-06",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
             "structure": "backwardation",
-            "roulement_pct_an": 13.69,
+            "roulement_pct_an": 11.83,
             "points": [
               {
                 "echeance": "2027-01",
                 "symbole": "ALIF27.CMX",
-                "prix": 2885.75,
-                "date": "2026-12-17"
+                "prix": 2900.0,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-02",
@@ -5387,20 +5386,20 @@
               {
                 "echeance": "2027-04",
                 "symbole": "ALIJ27.CMX",
-                "prix": 2750.0,
-                "date": "2026-12-17"
+                "prix": 2779.5,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-05",
                 "symbole": "ALIK27.CMX",
-                "prix": 2738.25,
-                "date": "2026-12-17"
+                "prix": 2772.0,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-06",
                 "symbole": "ALIM27.CMX",
-                "prix": 2730.0,
-                "date": "2026-12-17"
+                "prix": 2763.75,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -5853,19 +5852,10 @@
           },
           "geopolitique": {
             "note": 56,
-            "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »)",
+            "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles sanctions de l'Union européenne contre la Russie »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
-              {
-                "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
-                "gravite": 3,
-                "pays": [
-                  "CN"
-                ],
-                "categorie": "Commerce et droits de douane",
-                "date": "2026-12-18"
-              },
               {
                 "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
                 "gravite": 3,
@@ -5873,6 +5863,15 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
+                "date": "2026-12-19"
+              },
+              {
+                "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
+                "gravite": 3,
+                "pays": [
+                  "CN"
+                ],
+                "categorie": "Commerce et droits de douane",
                 "date": "2026-12-18"
               }
             ]
@@ -5883,7 +5882,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 39 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 39.3,
+            "percentile": 39.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1460.25,
@@ -5891,8 +5890,8 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (84/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +13,7 % par an entre 2027-01 et 2027-06.",
-          "Contexte géopolitique (56/100) : 2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »).",
+          "Structure de la courbe (80/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +11,8 % par an entre 2027-01 et 2027-06.",
+          "Contexte géopolitique (56/100) : 2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles sanctions de l'Union européenne contre la Russie »).",
           "Niveau historique (56/100) : Cours corrigé de l’inflation américaine au percentile 39 de sa plage sur 10 ans (plus bas 1 460,25, plus haut 4 195,00 en valeur nominale)."
         ],
         "arguments_contre": [
@@ -5909,7 +5908,7 @@
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Aluminium : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 13,7 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 11,8 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -6051,7 +6050,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -6060,7 +6059,7 @@
           }
         ],
         "precedent": {
-          "note": 49.9,
+          "note": 49.8,
           "verdict": "Neutre"
         }
       },
@@ -6072,10 +6071,10 @@
         "unite": "$ (ETF URA)",
         "indirect": true,
         "mention": "indicateur indirect : ETF Global X Uranium (URA, producteurs et activités du cycle du combustible), faute de contrat à terme coté sur Yahoo",
-        "cours": 30.29,
-        "date_cours": "2026-12-18",
-        "variation_1m": 2.96,
-        "variation_12m": -31.1,
+        "cours": 30.09,
+        "date_cours": "2026-12-17",
+        "variation_1m": 0.17,
+        "variation_12m": -29.55,
         "serie": [
           [
             "2025-12-12",
@@ -6290,11 +6289,11 @@
             28.67
           ],
           [
-            "2026-12-18",
-            30.29
+            "2026-12-17",
+            30.09
           ]
         ],
-        "note": 35.8,
+        "note": 35.9,
         "verdict": "Neutre (biais négatif)",
         "verdict_non_retenu": "« Sous-pondérer » non retenu : confiance « faible » (« moyen » ou « élevé » requis)",
         "horizon": "3 à 12 mois",
@@ -6306,14 +6305,14 @@
         ],
         "sous_notes": {
           "tendance": {
-            "note": 14,
-            "texte": "Cours −27,3 % sur 3 mois, −31,1 % sur 12 mois, en dessous de sa moyenne 200 jours (43,03)",
+            "note": 13,
+            "texte": "Cours −29,5 % sur 3 mois, −29,5 % sur 12 mois, en dessous de sa moyenne 200 jours (43,13)",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-18",
-            "variation_1m": 2.96,
-            "variation_3m": -27.27,
-            "variation_12m": -31.1,
-            "mm200": 43.0333
+            "date": "2026-12-17",
+            "variation_1m": 0.17,
+            "variation_3m": -29.5,
+            "variation_12m": -29.55,
+            "mm200": 43.1322
           },
           "courbe": null,
           "stocks": null,
@@ -6330,16 +6329,16 @@
             "note": 50,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": []
           },
           "flux": null,
           "niveau": {
-            "note": 48,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 7,40, plus haut 61,81 en valeur nominale)",
+            "note": 49,
+            "texte": "Cours corrigé de l’inflation américaine au percentile 52 de sa plage sur 10 ans (plus bas 7,40, plus haut 61,81 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-18",
-            "percentile": 52.6,
+            "date": "2026-12-17",
+            "percentile": 52.2,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 7.4,
@@ -6350,9 +6349,9 @@
           "Contexte géopolitique (50/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours."
         ],
         "arguments_contre": [
-          "Tendance et momentum (14/100) : Cours −27,3 % sur 3 mois, −31,1 % sur 12 mois, en dessous de sa moyenne 200 jours (43,03).",
+          "Tendance et momentum (13/100) : Cours −29,5 % sur 3 mois, −29,5 % sur 12 mois, en dessous de sa moyenne 200 jours (43,13).",
           "Moteurs macro (35/100) : Indicateur avancé de l'OCDE (G20) à 100,0 (−0,25 pt sur 3 mois), phase « Expansion sans inflation » ; dollar +5,9 % sur 3 mois.",
-          "Niveau historique (48/100) : Cours corrigé de l’inflation américaine au percentile 53 de sa plage sur 10 ans (plus bas 7,40, plus haut 61,81 en valeur nominale)."
+          "Niveau historique (49/100) : Cours corrigé de l’inflation américaine au percentile 52 de sa plage sur 10 ans (plus bas 7,40, plus haut 61,81 en valeur nominale)."
         ],
         "ce_qui_pourrait_me_donner_tort": "La note est défavorable, mais la recommandation n'est pas retenue (confiance ou signaux concordants insuffisants) : la lecture reste fragile. Risque propre : un report de mises en service de réacteurs ou une offre kazakhe plus forte que prévu.",
         "invalidations": [
@@ -6436,7 +6435,7 @@
           {
             "sous_note": "Tendance et momentum",
             "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-18"
+            "date": "2026-12-17"
           },
           {
             "sous_note": "Moteurs macro",
@@ -6446,16 +6445,16 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-18"
+            "date": "2026-12-17"
           }
         ],
         "precedent": {
-          "note": 36.2,
+          "note": 35.8,
           "verdict": "Neutre (biais négatif)"
         }
       },
@@ -7684,22 +7683,13 @@
             "note": 71,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
                 "gravite": 4,
                 "pays": [
                   "RU"
-                ],
-                "categorie": "Conflit armé",
-                "date": "2026-12-18"
-              },
-              {
-                "titre": "Tensions militaires et ultimatum des États-Unis envers Cuba",
-                "gravite": 4,
-                "pays": [
-                  "US"
                 ],
                 "categorie": "Conflit armé",
                 "date": "2026-12-18"
@@ -7716,13 +7706,22 @@
                 "date": "2026-12-18"
               },
               {
+                "titre": "Tensions militaires et ultimatum des États-Unis envers Cuba",
+                "gravite": 4,
+                "pays": [
+                  "US"
+                ],
+                "categorie": "Conflit armé",
+                "date": "2026-12-18"
+              },
+              {
                 "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
                 "gravite": 3,
                 "pays": [
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -7758,7 +7757,7 @@
                     "fin": "2026-12-18"
                   }
                 },
-                "releves": 14
+                "releves": 13
               }
             },
             "flux_1m_musd": 0.0,
@@ -7867,7 +7866,7 @@
             "ticker": "FANG",
             "nom": "Diamondback Energy, Inc.",
             "pays": "US",
-            "note": 53,
+            "note": 54,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/FANG.json",
             "deja_detenue": false
@@ -7886,7 +7885,7 @@
             "nom": "Ovintiv Inc.",
             "pays": "US",
             "note": 66,
-            "recommandation": "Attendre",
+            "recommandation": "Acheter",
             "fiche": "data/entreprises/fiches/OVV.json",
             "deja_detenue": false
           },
@@ -7921,7 +7920,7 @@
             "ticker": "CVE.TO",
             "nom": "Cenovus Energy Inc.",
             "pays": "CA",
-            "note": 63,
+            "note": 64,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/CVE.TO.json",
             "deja_detenue": false
@@ -8035,7 +8034,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -8049,7 +8048,7 @@
           }
         ],
         "precedent": {
-          "note": 60.4,
+          "note": 62.3,
           "verdict": "Surpondérer"
         }
       },
@@ -8308,11 +8307,11 @@
           },
           "courbe": {
             "note": 90,
-            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +24,9 % par an entre 2027-02 et 2027-08",
+            "texte": "Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +26,4 % par an entre 2027-02 et 2027-08",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18",
             "structure": "backwardation",
-            "roulement_pct_an": 24.88,
+            "roulement_pct_an": 26.37,
             "points": [
               {
                 "echeance": "2027-02",
@@ -8347,14 +8346,14 @@
               {
                 "echeance": "2027-07",
                 "symbole": "BZN27.NYM",
-                "prix": 81.7,
-                "date": "2026-12-17"
+                "prix": 81.24,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-08",
                 "symbole": "BZQ27.NYM",
-                "prix": 80.47,
-                "date": "2026-12-17"
+                "prix": 79.94,
+                "date": "2026-12-18"
               }
             ]
           },
@@ -9496,22 +9495,13 @@
             "note": 71,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
                 "gravite": 4,
                 "pays": [
                   "RU"
-                ],
-                "categorie": "Conflit armé",
-                "date": "2026-12-18"
-              },
-              {
-                "titre": "Tensions militaires et ultimatum des États-Unis envers Cuba",
-                "gravite": 4,
-                "pays": [
-                  "US"
                 ],
                 "categorie": "Conflit armé",
                 "date": "2026-12-18"
@@ -9528,13 +9518,22 @@
                 "date": "2026-12-18"
               },
               {
+                "titre": "Tensions militaires et ultimatum des États-Unis envers Cuba",
+                "gravite": 4,
+                "pays": [
+                  "US"
+                ],
+                "categorie": "Conflit armé",
+                "date": "2026-12-18"
+              },
+              {
                 "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
                 "gravite": 3,
                 "pays": [
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -9570,7 +9569,7 @@
                     "fin": "2026-12-18"
                   }
                 },
-                "releves": 14
+                "releves": 13
               }
             },
             "flux_1m_musd": 0.0,
@@ -9590,7 +9589,7 @@
           }
         },
         "arguments_pour": [
-          "Structure de la courbe (90/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +24,9 % par an entre 2027-02 et 2027-08.",
+          "Structure de la courbe (90/100) : Courbe en backwardation (prix futurs plus bas : marché tendu) : rendement de roulement de +26,4 % par an entre 2027-02 et 2027-08.",
           "Contexte géopolitique (71/100) : 4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »).",
           "Positionnement des investisseurs (57/100) : Position nette des gérants (managed money) de +1 139 contrats (+0,5 % de l’intérêt ouvert), percentile 15 sur 3 ans : position dans sa plage habituelle."
         ],
@@ -9608,7 +9607,7 @@
           {
             "type": "ETC de contrats à terme",
             "detail": "ex. WisdomTree Brent Crude Oil : supporte le coût du contango lors des roulements",
-            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 24,9 % par an"
+            "cout_roulement": "courbe en backwardation : gain de roulement estimé à 26,4 % par an"
           },
           {
             "type": "Actions de producteurs",
@@ -9674,7 +9673,7 @@
             "ticker": "WDS.AX",
             "nom": "Woodside Energy Group Ltd",
             "pays": "AU",
-            "note": 51,
+            "note": 52,
             "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/WDS.AX.json",
             "deja_detenue": false
@@ -9797,7 +9796,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -9811,7 +9810,7 @@
           }
         ],
         "precedent": {
-          "note": 56.5,
+          "note": 58.1,
           "verdict": "Neutre"
         }
       },
@@ -10814,7 +10813,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Nouvelles sanctions de l'Union européenne contre la Russie »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
@@ -10823,7 +10822,7 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -10833,7 +10832,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 60 de sa plage sur 10 ans (plus bas 1,50, plus haut 9,34 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 59.7,
+            "percentile": 59.6,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 1.495,
@@ -10871,8 +10870,8 @@
             "ticker": "EQT",
             "nom": "EQT Corporation",
             "pays": "US",
-            "note": 64,
-            "recommandation": "Éviter",
+            "note": 65,
+            "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/EQT.json",
             "deja_detenue": false
           },
@@ -10890,7 +10889,7 @@
             "nom": "Antero Resources Corporation",
             "pays": "US",
             "note": 62,
-            "recommandation": "Éviter",
+            "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/AR.json",
             "deja_detenue": false
           },
@@ -11000,7 +10999,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -11009,7 +11008,7 @@
           }
         ],
         "precedent": {
-          "note": 56.1,
+          "note": 56.4,
           "verdict": "Neutre"
         }
       },
@@ -11282,7 +11281,7 @@
             "note": 65,
             "texte": "3 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -11310,7 +11309,7 @@
                   "RU"
                 ],
                 "categorie": "Sanctions",
-                "date": "2026-12-18"
+                "date": "2026-12-19"
               }
             ]
           },
@@ -11320,7 +11319,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 80 de sa plage sur 9 ans (plus bas 3,89, plus haut 339,20 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 79.9,
+            "percentile": 79.8,
             "corrige_inflation": true,
             "annees": 9,
             "plus_bas": 3.89,
@@ -11355,8 +11354,8 @@
             "ticker": "EQT",
             "nom": "EQT Corporation",
             "pays": "US",
-            "note": 64,
-            "recommandation": "Éviter",
+            "note": 65,
+            "recommandation": "Attendre",
             "fiche": "data/entreprises/fiches/EQT.json",
             "deja_detenue": false
           },
@@ -11448,7 +11447,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Niveau historique",
@@ -11457,7 +11456,7 @@
           }
         ],
         "precedent": {
-          "note": 52.8,
+          "note": 56.0,
           "verdict": "Neutre"
         }
       },
@@ -11691,7 +11690,7 @@
             551.75
           ]
         ],
-        "note": 50.6,
+        "note": 47.9,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -11703,6 +11702,7 @@
         "signaux_defavorables": [
           "Tendance et momentum",
           "Structure de la courbe",
+          "Stocks par rapport à la normale",
           "Moteurs macro"
         ],
         "sous_notes": {
@@ -11775,80 +11775,19 @@
             ]
           },
           "stocks": {
-            "note": 47,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 34,1 % de la consommation (percentile 55 depuis 1995) ; révision du mois : +0,8 % sur les stocks",
+            "note": 36,
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 34,1 % de la consommation ; révision du mois : +0,8 % sur les stocks",
             "source": "USDA, WASDE (2026-12)",
             "date": "2026-12",
             "type": "usda",
             "ratio_pct": 34.13,
-            "percentile": 54.8,
+            "percentile": null,
             "campagne": "2026/27",
             "revision_pct": 0.75,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 34,3 % (écart 0,5 %)",
-            "historique": [
-              [
-                "2012",
-                26.28
-              ],
-              [
-                "2013",
-                29.05
-              ],
-              [
-                "2014",
-                32.11
-              ],
-              [
-                "2015",
-                34.71
-              ],
-              [
-                "2016",
-                36.47
-              ],
-              [
-                "2017",
-                38.85
-              ],
-              [
-                "2018",
-                38.85
-              ],
-              [
-                "2019",
-                40.4
-              ],
-              [
-                "2020",
-                36.74
-              ],
-              [
-                "2021",
-                34.9
-              ],
-              [
-                "2022",
-                35.06
-              ],
-              [
-                "2023",
-                33.86
-              ],
-              [
-                "2024",
-                32.66
-              ],
-              [
-                "2025",
-                34.59
-              ],
-              [
-                "2026",
-                34.3
-              ]
-            ]
+            "verification": "source_unique",
+            "note_verification": null,
+            "historique": []
           },
           "positionnement": {
             "note": 54,
@@ -12300,7 +12239,7 @@
             "note": 68,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -12386,7 +12325,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 11 de sa plage sur 10 ans (plus bas 392,00, plus haut 1 348,00 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 10.7,
+            "percentile": 10.6,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 392.0,
@@ -12525,7 +12464,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -12539,7 +12478,7 @@
           }
         ],
         "precedent": {
-          "note": 48.8,
+          "note": 50.6,
           "verdict": "Neutre"
         }
       },
@@ -12773,13 +12712,12 @@
             442.0
           ]
         ],
-        "note": 54.2,
+        "note": 52.9,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
         "confiance": "moyen",
         "signaux_favorables": [
-          "Stocks par rapport à la normale",
           "Contexte géopolitique",
           "Niveau historique"
         ],
@@ -12858,80 +12796,19 @@
             ]
           },
           "stocks": {
-            "note": 60,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 21,5 % de la consommation (percentile 36 depuis 1995) ; révision du mois : −0,2 % sur les stocks",
+            "note": 55,
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 21,5 % de la consommation ; révision du mois : −0,2 % sur les stocks",
             "source": "USDA, WASDE (2026-12)",
             "date": "2026-12",
             "type": "usda",
             "ratio_pct": 21.48,
-            "percentile": 35.5,
+            "percentile": null,
             "campagne": "2026/27",
             "revision_pct": -0.21,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 21,6 % (écart 0,5 %)",
-            "historique": [
-              [
-                "2012",
-                16.45
-              ],
-              [
-                "2013",
-                22.58
-              ],
-              [
-                "2014",
-                28.58
-              ],
-              [
-                "2015",
-                31.05
-              ],
-              [
-                "2016",
-                32.44
-              ],
-              [
-                "2017",
-                31.08
-              ],
-              [
-                "2018",
-                29.05
-              ],
-              [
-                "2019",
-                27.73
-              ],
-              [
-                "2020",
-                25.73
-              ],
-              [
-                "2021",
-                26.51
-              ],
-              [
-                "2022",
-                26.0
-              ],
-              [
-                "2023",
-                25.58
-              ],
-              [
-                "2024",
-                23.66
-              ],
-              [
-                "2025",
-                23.68
-              ],
-              [
-                "2026",
-                21.58
-              ]
-            ]
+            "verification": "source_unique",
+            "note_verification": null,
+            "historique": []
           },
           "positionnement": {
             "note": 56,
@@ -13383,7 +13260,7 @@
             "note": 68,
             "texte": "4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Guerre en Ukraine et frappes militaires réciproques",
@@ -13465,10 +13342,10 @@
           },
           "niveau": {
             "note": 70,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 17 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale)",
+            "texte": "Cours corrigé de l’inflation américaine au percentile 16 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 16.6,
+            "percentile": 16.5,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 307.75,
@@ -13476,9 +13353,9 @@
           }
         },
         "arguments_pour": [
-          "Niveau historique (70/100) : Cours corrigé de l’inflation américaine au percentile 17 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale).",
+          "Niveau historique (70/100) : Cours corrigé de l’inflation américaine au percentile 16 de sa plage sur 10 ans (plus bas 307,75, plus haut 818,25 en valeur nominale).",
           "Contexte géopolitique (68/100) : 4 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Guerre en Ukraine et frappes militaires réciproques »).",
-          "Stocks par rapport à la normale (60/100) : Stocks mondiaux de fin de campagne 2026/27 à 21,5 % de la consommation (percentile 36 depuis 1995) ; révision du mois : −0,2 % sur les stocks."
+          "Positionnement des investisseurs (56/100) : Position nette des gérants (managed money) de −186 190 contrats (−10,1 % de l’intérêt ouvert), percentile 22 sur 3 ans : position dans sa plage habituelle."
         ],
         "arguments_contre": [
           "Structure de la courbe (26/100) : Courbe en contango (prix futurs plus élevés : marché détendu) : rendement de roulement de −9,8 % par an entre 2027-03 et 2028-03.",
@@ -13583,7 +13460,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -13597,7 +13474,7 @@
           }
         ],
         "precedent": {
-          "note": 52.5,
+          "note": 54.2,
           "verdict": "Neutre"
         }
       },
@@ -13831,14 +13708,13 @@
             1269.75
           ]
         ],
-        "note": 45.0,
+        "note": 48.0,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
         "confiance": "moyen",
         "signaux_favorables": [],
         "signaux_defavorables": [
-          "Stocks par rapport à la normale",
           "Moteurs macro"
         ],
         "sous_notes": {
@@ -13911,80 +13787,19 @@
             ]
           },
           "stocks": {
-            "note": 33,
-            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 28,0 % de la consommation (percentile 74 depuis 1995) ; révision du mois : +0,5 % sur les stocks",
+            "note": 45,
+            "texte": "Stocks mondiaux de fin de campagne 2026/27 à 28,0 % de la consommation ; révision du mois : +0,5 % sur les stocks",
             "source": "USDA, WASDE (2026-12)",
             "date": "2026-12",
             "type": "usda",
             "ratio_pct": 28.02,
-            "percentile": 74.2,
+            "percentile": null,
             "campagne": "2026/27",
             "revision_pct": 0.45,
             "choc": false,
-            "verification": "concordant",
-            "note_verification": "base PSD : 28,0 % (écart 0,0 %)",
-            "historique": [
-              [
-                "2012",
-                21.97
-              ],
-              [
-                "2013",
-                22.94
-              ],
-              [
-                "2014",
-                26.1
-              ],
-              [
-                "2015",
-                25.15
-              ],
-              [
-                "2016",
-                28.79
-              ],
-              [
-                "2017",
-                29.31
-              ],
-              [
-                "2018",
-                33.05
-              ],
-              [
-                "2019",
-                26.43
-              ],
-              [
-                "2020",
-                26.9
-              ],
-              [
-                "2021",
-                25.59
-              ],
-              [
-                "2022",
-                27.73
-              ],
-              [
-                "2023",
-                29.96
-              ],
-              [
-                "2024",
-                30.59
-              ],
-              [
-                "2025",
-                28.85
-              ],
-              [
-                "2026",
-                28.02
-              ]
-            ]
+            "verification": "source_unique",
+            "note_verification": null,
+            "historique": []
           },
           "positionnement": {
             "note": 45,
@@ -14436,7 +14251,7 @@
             "note": 56,
             "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
@@ -14517,8 +14332,8 @@
         ],
         "arguments_contre": [
           "Moteurs macro (32/100) : Dollar +5,9 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Stocks par rapport à la normale (33/100) : Stocks mondiaux de fin de campagne 2026/27 à 28,0 % de la consommation (percentile 74 depuis 1995) ; révision du mois : +0,5 % sur les stocks.",
-          "Niveau historique (44/100) : Cours corrigé de l’inflation américaine au percentile 60 de sa plage sur 10 ans (plus bas 797,00, plus haut 1 745,50 en valeur nominale)."
+          "Niveau historique (44/100) : Cours corrigé de l’inflation américaine au percentile 60 de sa plage sur 10 ans (plus bas 797,00, plus haut 1 745,50 en valeur nominale).",
+          "Positionnement des investisseurs (45/100) : Position nette des gérants (managed money) de +124 382 contrats (+12,4 % de l’intérêt ouvert), percentile 73 sur 3 ans : position dans sa plage habituelle."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte brésilienne record ou un recul des achats chinois.",
         "invalidations": [
@@ -14606,7 +14421,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -14620,7 +14435,7 @@
           }
         ],
         "precedent": {
-          "note": 44.8,
+          "note": 45.0,
           "verdict": "Neutre"
         }
       },
@@ -15375,7 +15190,7 @@
             "note": 53,
             "texte": "1 événement de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Négociations et accords douaniers entre les États-Unis et la Colombie »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Négociations et accords douaniers entre les États-Unis et la Colombie",
@@ -15433,7 +15248,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 62 de sa plage sur 10 ans (plus bas 87,35, plus haut 422,70 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 62.2,
+            "percentile": 62.3,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 87.35,
@@ -15531,7 +15346,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -15545,7 +15360,7 @@
           }
         ],
         "precedent": {
-          "note": 56.7,
+          "note": 57.0,
           "verdict": "Neutre"
         }
       },
@@ -16310,7 +16125,7 @@
             "note": 56,
             "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
@@ -16377,7 +16192,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 50 de sa plage sur 10 ans (plus bas 9,73, plus haut 27,77 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 50.2,
+            "percentile": 50.1,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 9.73,
@@ -16475,7 +16290,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -16489,7 +16304,7 @@
           }
         ],
         "precedent": {
-          "note": 49.0,
+          "note": 49.4,
           "verdict": "Neutre"
         }
       },
@@ -16503,227 +16318,15 @@
         "mention": null,
         "cours": 5595.0,
         "date_cours": "2026-12-18",
-        "variation_1m": 15.43,
-        "variation_12m": -5.71,
+        "variation_1m": null,
+        "variation_12m": null,
         "serie": [
-          [
-            "2025-12-12",
-            6226.0
-          ],
-          [
-            "2025-12-19",
-            5845.0
-          ],
-          [
-            "2025-12-26",
-            5953.0
-          ],
-          [
-            "2026-01-02",
-            5871.0
-          ],
-          [
-            "2026-01-09",
-            5345.0
-          ],
-          [
-            "2026-01-16",
-            5076.0
-          ],
-          [
-            "2026-01-23",
-            4201.0
-          ],
-          [
-            "2026-01-30",
-            4165.0
-          ],
-          [
-            "2026-02-06",
-            4197.0
-          ],
-          [
-            "2026-02-13",
-            3581.0
-          ],
-          [
-            "2026-02-20",
-            3080.0
-          ],
-          [
-            "2026-02-27",
-            2798.0
-          ],
-          [
-            "2026-03-06",
-            3138.0
-          ],
-          [
-            "2026-03-13",
-            3205.0
-          ],
-          [
-            "2026-03-20",
-            3255.0
-          ],
-          [
-            "2026-03-27",
-            3165.0
-          ],
-          [
-            "2026-04-02",
-            3245.0
-          ],
-          [
-            "2026-04-10",
-            3246.0
-          ],
-          [
-            "2026-04-17",
-            3186.0
-          ],
-          [
-            "2026-04-24",
-            3349.0
-          ],
-          [
-            "2026-05-01",
-            3521.0
-          ],
-          [
-            "2026-05-08",
-            4113.0
-          ],
-          [
-            "2026-05-15",
-            4002.0
-          ],
-          [
-            "2026-05-22",
-            3796.0
-          ],
-          [
-            "2026-05-29",
-            3923.0
-          ],
-          [
-            "2026-06-05",
-            3762.0
-          ],
-          [
-            "2026-06-12",
-            3779.0
-          ],
-          [
-            "2026-06-18",
-            4143.0
-          ],
-          [
-            "2026-06-26",
-            5014.0
-          ],
-          [
-            "2026-07-02",
-            4949.0
-          ],
-          [
-            "2026-07-10",
-            5919.0
-          ],
-          [
-            "2026-07-17",
-            5533.0
-          ],
-          [
-            "2026-07-24",
-            5376.0
-          ],
-          [
-            "2026-07-31",
-            5397.0
-          ],
-          [
-            "2026-08-07",
-            5782.0
-          ],
-          [
-            "2026-08-14",
-            5734.0
-          ],
-          [
-            "2026-08-21",
-            5990.0
-          ],
-          [
-            "2026-08-28",
-            6527.0
-          ],
-          [
-            "2026-09-04",
-            6082.0
-          ],
-          [
-            "2026-09-11",
-            5933.0
-          ],
-          [
-            "2026-09-18",
-            5327.0
-          ],
-          [
-            "2026-09-25",
-            5619.0
-          ],
-          [
-            "2026-10-02",
-            5670.0
-          ],
-          [
-            "2026-10-09",
-            5665.0
-          ],
-          [
-            "2026-10-16",
-            5645.0
-          ],
-          [
-            "2026-10-23",
-            5592.0
-          ],
-          [
-            "2026-10-30",
-            5453.0
-          ],
-          [
-            "2026-11-06",
-            5155.0
-          ],
-          [
-            "2026-11-13",
-            5119.0
-          ],
-          [
-            "2026-11-20",
-            5125.0
-          ],
-          [
-            "2026-11-27",
-            5385.0
-          ],
-          [
-            "2026-12-04",
-            5318.0
-          ],
-          [
-            "2026-12-11",
-            5109.0
-          ],
           [
             "2026-12-18",
             5595.0
           ]
         ],
-        "note": 53.4,
+        "note": 58.8,
         "verdict": "Neutre",
         "verdict_non_retenu": null,
         "horizon": "3 à 12 mois",
@@ -16732,20 +16335,10 @@
           "Positionnement des investisseurs"
         ],
         "signaux_defavorables": [
-          "Moteurs macro",
-          "Niveau historique"
+          "Moteurs macro"
         ],
         "sous_notes": {
-          "tendance": {
-            "note": 57,
-            "texte": "Cours +5,0 % sur 3 mois, −5,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 823,66)",
-            "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-18",
-            "variation_1m": 15.43,
-            "variation_3m": 5.03,
-            "variation_12m": -5.71,
-            "mm200": 4823.66
-          },
+          "tendance": null,
           "courbe": {
             "note": 53,
             "texte": "Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,2 % par an entre 2027-03 et 2028-03",
@@ -17255,7 +16848,7 @@
             "note": 50,
             "texte": "Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": []
           },
           "flux": {
@@ -17297,32 +16890,21 @@
             "part_encours_pct": 0.0,
             "statut": "complet"
           },
-          "niveau": {
-            "note": 36,
-            "texte": "Cours corrigé de l’inflation américaine au percentile 74 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale)",
-            "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-18",
-            "percentile": 73.9,
-            "corrige_inflation": true,
-            "annees": 10,
-            "plus_bas": 1809.0,
-            "plus_haut": 11954.0
-          }
+          "niveau": null
         },
         "arguments_pour": [
           "Positionnement des investisseurs (75/100) : Position nette des gérants (managed money) de −18 531 contrats (−10,9 % de l’intérêt ouvert), percentile 3 sur 3 ans : position très vendeuse : lecture à contre-courant favorable.",
-          "Tendance et momentum (57/100) : Cours +5,0 % sur 3 mois, −5,7 % sur 12 mois, au-dessus de sa moyenne 200 jours (4 823,66).",
-          "Structure de la courbe (53/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,2 % par an entre 2027-03 et 2028-03."
+          "Structure de la courbe (53/100) : Courbe en plate (prix futurs proches du comptant) : rendement de roulement de +1,2 % par an entre 2027-03 et 2028-03.",
+          "Contexte géopolitique (50/100) : Aucun événement de gravité 3 ou plus touchant les principaux producteurs en 14 jours."
         ],
         "arguments_contre": [
           "Moteurs macro (32/100) : Dollar +5,9 % sur 3 mois (un dollar plus faible soutient les prix en dollars).",
-          "Niveau historique (36/100) : Cours corrigé de l’inflation américaine au percentile 74 de sa plage sur 10 ans (plus bas 1 809,00, plus haut 11 954,00 en valeur nominale).",
           "Flux des ETF (50/100) : Flux nets sur 1 mois des ETF DBA : +0 M$ (+0,00 % de l'encours)."
         ],
         "ce_qui_pourrait_me_donner_tort": "Les signaux se compensent ; une rupture nette dans un sens (cours, stocks ou positionnement) suffirait à trancher. Risque propre : une récolte ouest-africaine meilleure que prévu ou une destruction de demande.",
         "invalidations": [
-          "une clôture au-dessus du plus haut de 3 mois (5 867,00 $/tonne) avec au moins deux sous-notes favorables",
-          "une clôture sous le plus bas de 3 mois (4 742,00 $/tonne) avec au moins deux sous-notes défavorables"
+          "une clôture au-dessus du plus haut de 3 mois (5 595,00 $/tonne) avec au moins deux sous-notes favorables",
+          "une clôture sous le plus bas de 3 mois (5 595,00 $/tonne) avec au moins deux sous-notes défavorables"
         ],
         "supports": [
           {
@@ -17384,11 +16966,6 @@
         "note_producteurs": "la Côte d'Ivoire et le Ghana (environ 55 % de l'offre) ne sont pas suivis par l'agent pays",
         "sources": [
           {
-            "sous_note": "Tendance et momentum",
-            "source": "Yahoo Finance (yfinance), contrat le plus proche",
-            "date": "2026-12-18"
-          },
-          {
             "sous_note": "Structure de la courbe",
             "source": "Yahoo Finance (yfinance), contrats des échéances suivantes",
             "date": "2026-12-18"
@@ -17406,21 +16983,16 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
             "source": "Yahoo Finance (parts en circulation × valeur liquidative)",
             "date": "2026-12-18"
-          },
-          {
-            "sous_note": "Niveau historique",
-            "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
-            "date": "2026-12-18"
           }
         ],
         "precedent": {
-          "note": 52.6,
+          "note": 53.4,
           "verdict": "Neutre"
         }
       },
@@ -17707,8 +17279,8 @@
               {
                 "echeance": "2027-10",
                 "symbole": "CTV27.NYB",
-                "prix": 80.86,
-                "date": "2026-12-17"
+                "prix": 81.37,
+                "date": "2026-12-18"
               },
               {
                 "echeance": "2027-12",
@@ -18187,7 +17759,7 @@
             "note": 56,
             "texte": "2 événements de gravité 3 ou plus en 14 jours touchant les principaux producteurs ou l'approvisionnement (ex. « Tensions douanières et opposition commerciale entre les États-Unis et la Chine »)",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18",
+            "date": "2026-12-19",
             "evenements": [
               {
                 "titre": "Tensions douanières et opposition commerciale entre les États-Unis et la Chine",
@@ -18254,7 +17826,7 @@
             "texte": "Cours corrigé de l’inflation américaine au percentile 64 de sa plage sur 10 ans (plus bas 50,98, plus haut 152,33 en valeur nominale)",
             "source": "Yahoo Finance (yfinance), FRED (CPIAUCSL)",
             "date": "2026-12-18",
-            "percentile": 63.8,
+            "percentile": 63.7,
             "corrige_inflation": true,
             "annees": 10,
             "plus_bas": 50.98,
@@ -18358,7 +17930,7 @@
           {
             "sous_note": "Contexte géopolitique",
             "source": "agent géopolitique (data/geopolitique.json)",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "sous_note": "Flux des ETF",
@@ -18372,7 +17944,7 @@
           }
         ],
         "precedent": {
-          "note": 48.7,
+          "note": 49.7,
           "verdict": "Neutre"
         }
       }
@@ -18394,7 +17966,7 @@
         "source": "CFTC, Commitments of Traders",
         "rythme": "chaque vendredi, 15 h 30 à New York (positions du mardi)",
         "derniere_donnee": "2026-12-16",
-        "nouvelle": true
+        "nouvelle": false
       },
       {
         "source": "USDA, WASDE et base PSD",
@@ -18486,7 +18058,7 @@
             "fin": "2026-12-18"
           }
         },
-        "releves": 14
+        "releves": 13
       },
       "USO": {
         "nom": "United States Oil Fund",
@@ -18514,7 +18086,7 @@
             "fin": "2026-12-18"
           }
         },
-        "releves": 14
+        "releves": 13
       },
       "DBA": {
         "nom": "Invesco DB Agriculture Fund",
