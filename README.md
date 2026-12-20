@@ -66,7 +66,7 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
   - la lecture de l'agent ;
   - les sources et les dates exactes de chaque valeur.
 - **Tendances** : une flèche ↑ ↓ → indique l'évolution depuis la mise à jour précédente, sur chaque indicateur et chaque note (pays, secteur, entreprise). Le vert signale une note qui s'améliore, le rouge une note qui se dégrade.
-- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Briefing), *Analyses* (Globe des pays, Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives, Anticipation), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
+- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Signaux d'achat forts, Briefing), *Analyses* (Globe des pays, Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives, Anticipation), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
 - **Recherche** (loupe dans l'en-tête) : pays, secteurs et entreprises, par nom ou ticker, sans tenir compte des accents. Toucher un résultat ouvre la fiche et centre le globe.
 - **Fraîcheur des données** : sous chaque fiche, « Mis à jour le … · Source : … », lu dans le bloc `meta` des JSON.
 - **Filtres du globe** (puces en bas de l'écran) : la note globale, les 6 indicateurs des pays, les flux d'investissement et les risques.
@@ -465,6 +465,19 @@ python -m agents.chef --test --data /tmp/essai          # sans réseau ni Gemini
 python -m agents.chef.tests.capturer_donnees_test       # met à jour les données de test
 ```
 
+### Écran « Signaux d'achat forts » (aide à la décision)
+
+Accessible depuis l'accueil (**pastille sous la bulle centrale** : « ⚡ N signaux d'achat forts » ou « Aucun signal fort aujourd'hui ») et par le Menu (*Synthèse* → Signaux d'achat forts), route `#/signaux-forts`. **Aucune règle du chef d'orchestre ni du trader ne change** : l'écran n'alimente ni la liste d'investissement, ni le portefeuille démo. Méthode : [`agents/chef/methode.md`](agents/chef/methode.md) § 4 quater ; calcul : `agents/chef/signaux_forts.py` (à chaque analyse complète), données : `data/signaux_forts.json`.
+
+- Trois familles : **moteur** (momentum 12-1, révisions des analystes, surprise sur les résultats), **confirmation** (achats groupés de dirigeants, rachats financés par le cash, proximité du plus haut sur 52 semaines), **sécurité** (qualité ≥ 60, pas de zone de détresse d'Altman, vente à découvert < 10 % du flottant).
+- Un actif n'apparaît que s'il passe **tous** les filtres de sécurité, coche **au moins 2 moteurs et 1 confirmation**. 5 au plus, classés par nombre de signaux ; or et matières premières quand l'agent anticipation leur donne un signal fort. Pour chacun : phrase-verdict, signaux cochés et manquants, tendance 3/6/12 mois, palier de risque et taille de ligne (petite en « Tension », normale en « Calme »).
+- **Suivi** : chaque entrée est datée, sa performance à 1, 3 et 6 mois comparée au MSCI World (`data/chef/suivi_signaux_forts.json`).
+
+```
+python -m agents.chef.signaux_forts               # recalcule l'écran sur data/ (suivi compris)
+python -m agents.chef.signaux_forts --sans-suivi  # sans cours Yahoo
+```
+
 ## Agent trader (démo : portefeuille virtuel, aucun ordre réel)
 
 **Portefeuille fictif à but de démonstration, aucun ordre réel.** L'agent trader gère 100 000 € virtuels aux cours réels (Yahoo Finance), pour mesurer en conditions réelles ce que vaut la plateforme. Depuis novembre 2026, il suit la **méthode par combinaisons du backtest** (rapport de référence : le dernier recalibrage validé, lu dans les sélections du chef d'orchestre). Règles complètes : [`agents/trader/regles.md`](agents/trader/regles.md) ; paramètres : [`agents/trader/config.json`](agents/trader/config.json) (bloc `methode`).
@@ -564,6 +577,11 @@ Chaque société reçoit une note sur 100 (pondérations dans `config.json`), un
 - note du bloc sur 100, qui pèse 8 % dans la note globale et compte comme cinquième signal de la recommandation ; une guidance abaissée ou retirée depuis moins de 90 jours interdit « Acheter » (sauf baisse déjà intégrée dans la valorisation, justifiée) ;
 - budget Gemini propre à l'agent entreprises, à l'intérieur des quotas gratuits partagés avec les agents géopolitique et risque.
 
+**Signaux d'achat** (règles : [`agents/entreprises/signaux_achat.md`](agents/entreprises/signaux_achat.md) ; bloc `signaux_achat` de chaque fiche, **poids 0 dans la note** tant que le backtest ne les a pas validés) :
+- **surprise sur les résultats** (4 derniers trimestres, Yahoo Finance) : positive si la dernière surprise dépasse +5 % et date de moins de 60 jours ;
+- **proximité du plus haut sur 52 semaines** : positive au-delà de 90 % ;
+- **vente à découvert** (part du flottant et jours pour couvrir ; Yahoo Finance, à défaut FINRA pour les sociétés américaines) : au-delà de 10 %, signal négatif qui exclut la société de l'écran « Signaux d'achat forts » ; aucune source gratuite hors États-Unis.
+
 **Pépites candidates** (`data/pepites.json`) : sociétés qui remplissent tous les critères de `config.json`, réparties en deux listes :
 - « Pépites » : capitalisation de 300 M$ à 20 Md$, peu suivies (au plus 8 analystes quand Yahoo le fournit) ; au plus 3 par secteur et 5 par pays dans chaque liste ; objectif d'au moins 15 pépites par révision, avec les mêmes critères stricts et la revue critique (un avertissement est publié quand l'objectif n'est pas atteint) ;
 - « Qualité à prix raisonnable » : grandes sociétés.
@@ -618,7 +636,8 @@ Le module `agents/backtest/` rejoue sur 10 à 15 ans les règles de notation des
 - **Signaux en variation** (testés à part) : variation sur 3 et 6 mois des notes des pays et des stocks et du positionnement des matières premières ; variation des marges, de la R&D et accélération du CA entre les deux derniers exercices des entreprises.
 - **Combinaisons** : paires et triplets de signaux « Garder » ou « Alléger » (actif retenu s'il est dans les meilleurs 30 % sur chacun), choisis sur l'apprentissage, jugés hors échantillon, avec correction du nombre d'essais (Bonferroni, Holm).
 - **Référence « momentum seul »** (meilleurs 20 % sur 12 mois hors dernier mois, frais compris) : chaque note et chaque combinaison est comparée à l'indice et à cette règle sans analyse ; part des actifs retenus qui battent l'indice à 3 et 6 mois et rapport gain / perte. Le rapport se termine par un résumé de dix lignes.
-- **Non testables** (indiqué dans le rapport) : géopolitique, flux des ETF, guidance, textes Gemini, activité réelle ; achats d'initiés en option.
+- **Nouveaux signaux d'achat** (poids 0 tant qu'ils ne sont pas validés) : proximité du plus haut sur 52 semaines et surprise sur les résultats, seuls et combinés au momentum 12-1.
+- **Non testables** (indiqué dans le rapport) : géopolitique, flux des ETF, guidance, textes Gemini, activité réelle, vente à découvert (filtre d'exclusion seulement) ; achats d'initiés en option.
 
 **Résultats** : `data/backtest/rapport-AAAA-MM.md`, `data/backtest/resultats.json` (écran **Backtest**, Menu → Suivi : verdict « Garder », « Alléger » ou « Supprimer » de chaque signal avec ses chiffres, note actuelle contre note recalibrée) et `data/backtest/proposition-AAAA-MM.json`. **Rien n'est modifié automatiquement** : une proposition de nouvelles pondérations, retenue seulement si elle fait mieux hors échantillon, passe par une pull request à valider à la main.
 
@@ -709,7 +728,7 @@ Règle : un test ne lit ni ne modifie jamais les vrais `config/` et `data/` (ils
 ```
 python -m unittest discover -s agents -t .   # tous les tests
 python -m unittest discover -s outils/synchro-portefeuilles -t outils/synchro-portefeuilles   # synchronisation (relevés fictifs)
-node --test js/tests/*.test.mjs              # logique de l'appli (planning, Mes portefeuilles avec un exemple fictif, écran Backtest, accueil « réseau d'agents »)
+node --test js/tests/*.test.mjs              # logique de l'appli (planning, Mes portefeuilles avec un exemple fictif, écran Backtest, accueil « réseau d'agents », signaux d'achat forts)
 ```
 
 ## Maintien

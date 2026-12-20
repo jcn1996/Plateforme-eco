@@ -154,6 +154,7 @@
     {"signal": "Activité réelle (données alternatives)", "agent": "données alternatives", "raison": "séries (Google Trends, satellites, trafic) sans historique homogène gratuit sur 10 ans"},
     {"signal": "Achats d'initiés (formulaires 4)", "agent": "initiés", "raison": "testable en principe (EDGAR depuis 2003), mais des centaines de milliers de formulaires à lire : non retenu pour tenir dans le temps de calcul d'un job GitHub ; option à ajouter en lot séparé"},
     {"signal": "Risque pays, contradicteur", "agent": "risque", "raison": "objections et paliers construits à partir de sources sans historique (actualité, écarts de crédit souverains payants) ; seul le régime calme / tension est reconstitué (VIX)"},
-    {"signal": "Hystérésis des verdicts", "agent": "chef d'orchestre", "raison": "règle quotidienne (3 jours de confirmation) : sans objet en rééquilibrage mensuel"}
+    {"signal": "Hystérésis des verdicts", "agent": "chef d'orchestre", "raison": "règle quotidienne (3 jours de confirmation) : sans objet en rééquilibrage mensuel"},
+    {"signal": "Vente à découvert (part du flottant)", "agent": "entreprises (signaux d'achat, poids 0)", "raison": "historique gratuit insuffisant : Yahoo Finance ne publie que le dernier relevé ; FINRA publie l'historique des positions vendeuses, mais pas celui du flottant, au dénominateur de la mesure. Sert uniquement de filtre d'exclusion dans l'écran « Signaux d'achat forts »"}
   ]
 }

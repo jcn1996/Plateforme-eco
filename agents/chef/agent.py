@@ -35,6 +35,7 @@ from . import allocation as A
 from . import drive
 from . import entrees as E
 from . import moteur as M
+from . import signaux_forts as SF
 from . import suivi as S
 from . import synthese as Y
 from . import secteurs as SE
@@ -269,7 +270,7 @@ def executer(f, config: dict, data: Path, maintenant: datetime, mode: str = "com
     lignes, alloc, conc, chg = [], prec_donnees.get("allocation"), prec_donnees.get("concentrations") or [], []
     sources_secteurs: dict = {}
     rapport_gemini = {"cle": bool(cle_gemini), "appels": 0, "reussites": 0, "rejets": [], "erreurs": [], "quota_atteint": False}
-    briefing, suivi_r = None, None
+    briefing, suivi_r, signaux_forts_r = None, None, None
     if recalcul:
         objections = M.objections_par_cible(revues, signaux, ctx.zones_pays, jour, config, {c: p["nom"] for c, p in ctx.pays_cfg.items()})
         pays = U.opportunites_pays(ctx)
@@ -415,6 +416,14 @@ def executer(f, config: dict, data: Path, maintenant: datetime, mode: str = "com
         briefing["drive"] = drive.deposer([d_chef / f"briefing-{jour}.md", d_chef / f"briefing-{jour}.json"]) if deposer else {"etat": "non configurée", "detail": "désactivé"}
         # Suivi de performance
         suivi_r = S.executer(data, lignes, jour, config["suivi"], series_fn=f.series)
+        # Écran « Signaux d'achat forts » : aide à la décision, sans effet sur la liste ni sur le trader (signaux_forts.py)
+        if mode == "complet":
+            try:
+                sf = SF.executer(data, config, jour, series_fn=f.series)
+                signaux_forts_r = {"actifs": len(sf["ecran"]["lignes"]), "suivi": {k: sf["suivi"].get(k) for k in ("ajoutes", "mesures", "erreur")}}
+            except Exception as e:  # noqa: BLE001 — l'écran ne doit jamais bloquer le chef d'orchestre
+                LOG.exception("Signaux d'achat forts en échec : %s", e)
+                signaux_forts_r = {"erreur": str(e)[:200]}
     else:
         reprise = reprendre_redaction(etat, data, config, maintenant, cle_gemini, poster, horloge, dormir)
         if reprise:
@@ -481,6 +490,7 @@ def executer(f, config: dict, data: Path, maintenant: datetime, mode: str = "com
               "reprise_redaction": (locals().get("reprise") or {}).get("texte"),
               "gemini": {k: rapport_gemini.get(k) for k in ("appels", "reussites", "quota_atteint")} | {"rejets": rapport_gemini["rejets"][:10], "erreurs": [e[:200] for e in rapport_gemini["erreurs"]][:5]},
               "suivi": {k: suivi_r.get(k) for k in ("ajoutes", "mesures", "en_attente", "total", "erreur")},
+              "signaux_forts": signaux_forts_r,
               "entrees": {x.cle: x.etat + (" (dégradé)" if x.degrade else "") for x in entrees.values()}}
     jrn = lire_json(chemin_journal) or {"meta": {}, "donnees": []}
     jrn["donnees"] = (jrn.get("donnees", []) + [entree])[-200:]

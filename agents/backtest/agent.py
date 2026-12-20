@@ -40,6 +40,7 @@ from . import recalibrage as RC
 from . import reference as RF
 from . import regles as R
 from . import secteurs as SC
+from . import signaux_achat as SA
 from . import stats as S
 from . import tendance as T
 
@@ -271,13 +272,34 @@ def lot_entreprises(f, c: dict, racine: Path, test: bool, regimes) -> dict | Non
                               "entreprises", regimes, sep, 3, note_actuelle=lot["note_globale"])
     if recal:
         res["note_recalibree"] = recal | {"libelle": LIBELLES["note_recalibree"]}
+    nouveaux = nouveaux_signaux(f, c, lot, regimes, sep)
     st = R.tester_stops(lot["note_globale"], lot["quotidien"], cfg["regles"]["ancienne_methode_trader"], cfg["regles"]["stops_lignes"], cfg["regles"]["stops_detention_mois"],
                         cfg["frais"]["entreprises"], sep)
     return {"entreprises": {"titre": TITRES["entreprises"], "periode": _periode(lot), "separation": _iso(sep), "signaux": res,
                             "horizon_reference": cfg["horizon_reference"]["entreprises"], "indice": cfg["entreprises"]["indice_reference"],
                             "regles": {"stops": st}, "biais_survivant": lot.get("biais_survivant"),
-                            "reference_momentum": ref, "combinaisons": combis, "entretien": entretien},
+                            "reference_momentum": ref, "combinaisons": combis, "entretien": entretien,
+                            "nouveaux_signaux": nouveaux},
             "_propositions": [prop]}
+
+
+def nouveaux_signaux(f, c: dict, lot: dict, regimes, sep) -> dict | None:
+    """Surprise sur les résultats et proximité du plus haut sur 52 semaines (poids 0), seuls et combinés au momentum :
+    mesurés à part, jamais candidats aux combinaisons ni au recalibrage (signaux_achat.py). Un échec est signalé sans
+    empêcher le lot."""
+    cfg = c["bt"]
+    try:
+        publications = None
+        if hasattr(f, "publications_resultats"):
+            try:
+                publications = f.publications_resultats(list(lot["prix"].columns))
+            except Exception as e:  # noqa: BLE001 — calendrier des résultats indisponible : surprise non testée ce mois-ci
+                LOG.warning("calendrier des résultats indisponible : %s", e)
+        return SA.tester(lot, publications, cfg, c["entreprises"]["signaux_achat"],
+                         lambda sig: analyser(sig, lot, "entreprises", cfg, regimes, sep), sep)
+    except Exception as e:  # noqa: BLE001
+        LOG.exception("nouveaux signaux d'achat en échec : %s", e)
+        return None
 
 
 def lot_matieres(f, c: dict, racine: Path, test: bool, regimes) -> dict:

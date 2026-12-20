@@ -154,9 +154,11 @@ class Yahoo:
 
     def analystes(self, ticker: str) -> dict | None:
         """Estimations des analystes, révisions, surprises et objectifs de cours : une seule requête quoteSummary
-        (modules earningsTrend, earningsHistory, financialData) ; à défaut, propriétés publiques de yfinance."""
+        (modules earningsTrend, earningsHistory, financialData) ; à défaut, propriétés publiques de yfinance.
+        La même requête lit aussi la date de publication de chaque trimestre (module earnings), la vente à
+        découvert et le flottant (defaultKeyStatistics) : signaux d'achat de signaux_achat.py."""
         t = self.yf.Ticker(ticker)
-        modules = ["earningsTrend", "earningsHistory", "financialData"]
+        modules = ["earningsTrend", "earningsHistory", "financialData", "earnings", "defaultKeyStatistics"]
         try:
             d = t._analysis._fetch(modules)
             r = ((d or {}).get("quoteSummary") or {}).get("result") or []

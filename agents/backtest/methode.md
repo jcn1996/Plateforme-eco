@@ -77,6 +77,15 @@ Les variations ne changent pas les notes des agents ni les propositions de pond�
 - **Verdict** : « Confirmée » si la p-value corrigée est sous 5 % et que l'écart hors échantillon est positif face à l'indice **et** au momentum seul ; « Prometteuse (non significative) » si l'écart à l'indice est positif sans être significatif ; « Non confirmée » sinon.
 - **Limite assumée** : la liste des candidats s'appuie sur le verdict de chaque signal, qui regarde aussi la seconde moitié ; l'exigence d'un IC d'apprentissage positif et les deux corrections (Bonferroni pour classer, Holm pour juger) sont là pour compenser. Une combinaison « Prometteuse » n'est pas une preuve.
 
+### 3 quinquies. Nouveaux signaux d'achat (consigne n° 13, `signaux_achat.py`, lot entreprises)
+
+Deux signaux de l'agent entreprises sont ajoutés au backtest mensuel, **avec un poids de 0** : ils n'entrent ni dans la note recalibrée, ni dans les combinaisons, ni dans l'entretien de la méthode tant que ce rapport ne les a pas validés.
+
+- **Proximité du plus haut sur 52 semaines** : cours / plus haut des 52 dernières semaines (cours de clôture ajustés du jour de rééquilibrage, donc connus à cette date).
+- **Surprise sur les résultats** : écart du BPA publié à l'estimation moyenne (calendrier des résultats Yahoo Finance, environ 25 ans d'historique), **lu le lendemain de la publication**, valable 60 jours (bornée à ±50 %).
+- **Mesures** : chaque signal seul (mêmes mesures que les autres : IC, Newey-West, meilleurs 20 % contre l'indice, verdict hors échantillon), puis **règles** (actif retenu s'il est dans les meilleurs 30 % sur chaque condition) : plus haut seul, surprise seule, chacun **combiné au momentum 12 mois hors dernier mois**, et les trois ensemble ; correction de Holm sur ces 5 essais. Le rapport donne la couverture (sociétés et trimestres disposant d'une surprise).
+- **Vente à découvert : « non testable »** (filtre d'exclusion seulement) : Yahoo ne publie que la dernière valeur ; FINRA publie l'historique des positions courtes, mais pas celui du flottant, sans lequel la part du flottant ne peut être reconstituée sans donnée inventée.
+
 ## 4. Séparation stricte apprentissage / vérification
 
 L'historique de chaque lot est coupé en deux à mi-parcours (ou à `periode.separation`) :
@@ -140,7 +149,7 @@ Limites : la seconde moitié de l'historique, qui juge les changements, a déjà
 - **Biais du survivant** : univers actuel (pays suivis, sociétés de la liste actuelle). Les sociétés disparues manquent : les signaux de solidité (Z-score, F-score, dette) et la performance absolue des paniers sont embellis. Les écarts entre signaux restent comparables entre eux.
 - **Sur-ajustement** : réglage sur la première moitié seulement, retrait vers l'existant, adoption seulement si meilleur hors échantillon, validation humaine.
 - **Petits échantillons** : verdict « Données insuffisantes » sans conclusion (seuils au § 4).
-- **Non testables** faute d'historique, listés dans le rapport : géopolitique, flux des ETF, guidance et révisions, textes Gemini, activité réelle, risque pays et contradicteur ; achats d'initiés (formulaires 4) possibles en option dans un lot séparé si le temps de calcul le permet.
+- **Non testables** faute d'historique, listés dans le rapport : géopolitique, flux des ETF, guidance et révisions, textes Gemini, activité réelle, risque pays et contradicteur, vente à découvert (part du flottant : pas d'historique gratuit du flottant) ; achats d'initiés (formulaires 4) possibles en option dans un lot séparé si le temps de calcul le permet.
 
 ## 7 bis. Résumé du rapport
 
