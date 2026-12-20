@@ -1,24 +1,24 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-20T05:54:32Z",
+    "genere_le": "2026-12-20T11:13:02Z",
     "source": "agent-donnees-alternatives",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-19T11:05:22Z",
+    "mise_a_jour_precedente": "2026-12-20T05:54:32Z",
     "etat_des_sources": {
       "camions_de": "ok",
       "camions_us": "ok",
       "fret_vrac": "ok",
       "fret_conteneurs": "ok",
-      "ciment_cn": "secours",
+      "ciment_cn": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : HTTP 500",
       "ciment_us": "ok",
       "mises_en_chantier_us": "ok",
       "exportations_kr": "ok",
       "exportations_tw": "secours",
       "exportations_kr_20j": "non configurée",
       "commandes_export_tw": "non configurée",
-      "electricite_cn": "secours",
+      "electricite_cn": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : HTTP 500",
       "electricite_us": "ok",
       "electricite_de": "non configurée",
       "electricite_fr": "non configurée",
@@ -39,7 +39,7 @@
       "offres_emploi_es": "ok",
       "offres_emploi_nl": "ok",
       "attention_wikipedia": "ok",
-      "attention_trends": "erreur : 1 échec(s)"
+      "attention_trends": "ok"
     }
   },
   "donnees": {
@@ -87,24 +87,6 @@
         "officiel": {
           "note": 54,
           "texte": "croissance du pib 1,1 % (44/100) ; indicateur avancé (ocde) 101,5 (64/100)"
-        }
-      },
-      {
-        "code": "CN",
-        "nom": "Chine",
-        "suivi": true,
-        "score": null,
-        "lecture": null,
-        "indicateurs_utilises": 0,
-        "raison": "0 indicateur à jour : au moins 2 sont nécessaires pour conclure",
-        "texte": "Chine : 0 indicateur à jour : au moins 2 sont nécessaires pour conclure.",
-        "indicateurs": [
-          "ciment_cn",
-          "electricite_cn"
-        ],
-        "officiel": {
-          "note": 35.5,
-          "texte": "croissance du pib 4,5 % (71/100) ; indicateur avancé (ocde) 96,5 (0/100)"
         }
       },
       {
@@ -1768,64 +1750,12 @@
         "mention": "janvier et février sont publiés ensemble (pas de valeur mensuelle séparée)",
         "categorie_nom": "Construction",
         "mention_proxy": false,
-        "valeur": 14416.359,
-        "date": "2025-12-01",
-        "variation_1m": -6.59,
-        "variation_12m": null,
-        "ecart_tendance": null,
-        "ecart_saisonnier": null,
-        "percentile_12m": null,
-        "percentile_tendance": null,
-        "note": 10.0,
-        "methode_note": "échelle fixe (historique court)",
-        "historique_mois": 10,
-        "age_jours": 384,
-        "perimee": true,
-        "lecture": "Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (384 jours) ; trop ancienne, exclue du score.",
-        "serie": [
-          [
-            "2025-03-01",
-            15787.452
-          ],
-          [
-            "2025-04-01",
-            16529.6
-          ],
-          [
-            "2025-05-01",
-            16499.7
-          ],
-          [
-            "2025-06-01",
-            15547.335
-          ],
-          [
-            "2025-07-01",
-            14557.31
-          ],
-          [
-            "2025-08-01",
-            14801.634
-          ],
-          [
-            "2025-09-01",
-            15444.212
-          ],
-          [
-            "2025-10-01",
-            14774.8
-          ],
-          [
-            "2025-11-01",
-            15434.2
-          ],
-          [
-            "2025-12-01",
-            14416.359
-          ]
-        ],
-        "etat_source": "secours",
-        "detail_source": "secours : DBnomics (copie de la base du Bureau national des statistiques) (source principale indisponible : https://data.stats.gov.cn/easyquery.htm : HTTP 403)"
+        "note": null,
+        "valeur": null,
+        "date": null,
+        "serie": [],
+        "lecture": "Production de ciment : source indisponible (erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : HTTP 500).",
+        "etat_source": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A02090Y/A02090Y01 : HTTP 500"
       },
       {
         "cle": "ciment_us",
@@ -3347,64 +3277,12 @@
         "mention": "janvier et février sont publiés ensemble (pas de valeur mensuelle séparée)",
         "categorie_nom": "Énergie",
         "mention_proxy": false,
-        "valeur": 8586.2,
-        "date": "2025-12-01",
-        "variation_1m": 10.19,
-        "variation_12m": null,
-        "ecart_tendance": null,
-        "ecart_saisonnier": null,
-        "percentile_12m": null,
-        "percentile_tendance": null,
-        "note": 96.8,
-        "methode_note": "échelle fixe (historique court)",
-        "historique_mois": 10,
-        "age_jours": 384,
-        "perimee": true,
-        "lecture": "Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (384 jours) ; trop ancienne, exclue du score.",
-        "serie": [
-          [
-            "2025-03-01",
-            7780.2
-          ],
-          [
-            "2025-04-01",
-            7111.1
-          ],
-          [
-            "2025-05-01",
-            7377.6
-          ],
-          [
-            "2025-06-01",
-            7962.9
-          ],
-          [
-            "2025-07-01",
-            9267.2
-          ],
-          [
-            "2025-08-01",
-            9362.7
-          ],
-          [
-            "2025-09-01",
-            8261.8
-          ],
-          [
-            "2025-10-01",
-            8002.1
-          ],
-          [
-            "2025-11-01",
-            7792.2
-          ],
-          [
-            "2025-12-01",
-            8586.2
-          ]
-        ],
-        "etat_source": "secours",
-        "detail_source": "secours : DBnomics (copie de la base du Bureau national des statistiques) (source principale indisponible : https://data.stats.gov.cn/easyquery.htm : HTTP 403)"
+        "note": null,
+        "valeur": null,
+        "date": null,
+        "serie": [],
+        "lecture": "Production d'électricité : source indisponible (erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : HTTP 500).",
+        "etat_source": "erreur : https://api.db.nomics.world/v22/series/NBS/M_A03010G/A03010G01 : HTTP 500"
       },
       {
         "cle": "electricite_us",
@@ -3418,12 +3296,12 @@
         "mention": "très sensible aux températures",
         "categorie_nom": "Énergie",
         "mention_proxy": false,
-        "valeur": 11847052.0,
+        "valeur": 11865622.0,
         "date": "2026-12-19",
-        "variation_1m": 6.32,
+        "variation_1m": 6.33,
         "variation_12m": -3.38,
-        "ecart_tendance": -7.36,
-        "ecart_saisonnier": -2.91,
+        "ecart_tendance": -7.35,
+        "ecart_saisonnier": -2.9,
         "percentile_12m": 2.7,
         "percentile_tendance": 10.8,
         "note": 5.9,
@@ -3431,7 +3309,7 @@
         "historique_mois": 49,
         "age_jours": 1,
         "perimee": false,
-        "lecture": "Demande d'électricité : −3,4 % sur 12 mois, +6,3 % sur 1 mois, écart à la tendance −7,4 %, percentile 3 de l'historique.",
+        "lecture": "Demande d'électricité : −3,4 % sur 12 mois, +6,3 % sur 1 mois, écart à la tendance −7,3 %, percentile 3 de l'historique.",
         "serie": [
           [
             "2024-12-22",
@@ -3827,7 +3705,7 @@
           ],
           [
             "2026-11-08",
-            10666577.0
+            10666666.571
           ],
           [
             "2026-11-15",
@@ -3847,11 +3725,11 @@
           ],
           [
             "2026-12-13",
-            11514916.714
+            11515001.143
           ],
           [
             "2026-12-19",
-            12176240.667
+            12179335.667
           ]
         ],
         "etat_source": "ok",
@@ -8300,8 +8178,6 @@
       "camions_de",
       "exportations_kr",
       "exportations_tw",
-      "ciment_cn",
-      "electricite_cn",
       "fret_conteneurs",
       "fret_vrac",
       "camions_us",
@@ -8310,19 +8186,6 @@
       "ciment_us"
     ],
     "attention": [
-      {
-        "ticker": "ENVA",
-        "nom": "Enova International, Inc.",
-        "pays": "US",
-        "liste": "pepites",
-        "trends": {
-          "variation_pct": 110.0,
-          "niveau_recent": 3.8
-        },
-        "tendance": "en hausse",
-        "variation_moyenne_pct": 110.0,
-        "signal": true
-      },
       {
         "ticker": "VOD.JO",
         "nom": "Vodacom Group Limited",
@@ -8348,11 +8211,11 @@
           "variation_pct": 18.2
         },
         "trends": {
-          "variation_pct": 76.3,
-          "niveau_recent": 3.7
+          "variation_pct": 55.0,
+          "niveau_recent": 3.3
         },
         "tendance": "en hausse",
-        "variation_moyenne_pct": 47.2,
+        "variation_moyenne_pct": 36.6,
         "signal": false
       },
       {
@@ -8375,19 +8238,6 @@
         "signal": false
       },
       {
-        "ticker": "ADEA",
-        "nom": "Adeia Inc.",
-        "pays": "US",
-        "liste": "pepites",
-        "trends": {
-          "variation_pct": 24.4,
-          "niveau_recent": 55.8
-        },
-        "tendance": "stable",
-        "variation_moyenne_pct": 24.4,
-        "signal": false
-      },
-      {
         "ticker": "NHC",
         "nom": "National HealthCare Corporation",
         "pays": "US",
@@ -8398,11 +8248,37 @@
           "variation_pct": 81.7
         },
         "trends": {
-          "variation_pct": -37.0,
-          "niveau_recent": 3.9
+          "variation_pct": -36.9,
+          "niveau_recent": 4
         },
         "tendance": "stable",
         "variation_moyenne_pct": 22.4,
+        "signal": false
+      },
+      {
+        "ticker": "ADEA",
+        "nom": "Adeia Inc.",
+        "pays": "US",
+        "liste": "pepites",
+        "trends": {
+          "variation_pct": 15.9,
+          "niveau_recent": 38.2
+        },
+        "tendance": "stable",
+        "variation_moyenne_pct": 15.9,
+        "signal": false
+      },
+      {
+        "ticker": "1951.T",
+        "nom": "EXEO Group, Inc.",
+        "pays": "JP",
+        "liste": "pepites",
+        "trends": {
+          "variation_pct": -2.5,
+          "niveau_recent": 50.1
+        },
+        "tendance": "stable",
+        "variation_moyenne_pct": -2.5,
         "signal": false
       },
       {
@@ -8434,8 +8310,12 @@
           "vues_30j": 524,
           "variation_pct": -6.8
         },
+        "trends": {
+          "variation_pct": -5.3,
+          "niveau_recent": 34.1
+        },
         "tendance": "stable",
-        "variation_moyenne_pct": -6.8,
+        "variation_moyenne_pct": -6.0,
         "signal": false
       },
       {
@@ -8601,11 +8481,11 @@
           "variation_pct": -26.6
         },
         "trends": {
-          "variation_pct": -23.7,
-          "niveau_recent": 11
+          "variation_pct": -27.6,
+          "niveau_recent": 9.2
         },
         "tendance": "stable",
-        "variation_moyenne_pct": -25.1,
+        "variation_moyenne_pct": -27.1,
         "signal": false
       },
       {
