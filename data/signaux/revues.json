@@ -1,13 +1,51 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-19T23:04:01Z",
+    "genere_le": "2026-12-20T01:29:04Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|PL|2026-12-20",
+      "revu_le": "2026-12-20T01:27:21Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "PL",
+        "date": "2026-12-20",
+        "importance": "moyenne",
+        "titre": "Pologne : score de risque géopolitique 25/100, +14 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-20",
+      "revu_le": "2026-12-20T01:27:21Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-20",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 24/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "inities|achats_groupes|CLNE|2026-12-19",
       "revu_le": "2026-12-19T23:02:10Z",
@@ -177,25 +215,6 @@
         "F3"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|CA|2026-12-19",
-      "revu_le": "2026-12-19T01:42:33Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CA",
-        "date": "2026-12-19",
-        "importance": "moyenne",
-        "titre": "Canada : score de risque géopolitique 41/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     },
     {
       "id": "entreprises|guidance_abaissee|WGO|2026-12-18",
@@ -468,25 +487,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|CL|2026-12-18",
-      "revu_le": "2026-12-18T01:47:40Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 24/100, +12 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "entreprises|alerte_comptable|DE|2026-12-17",
       "revu_le": "2026-12-17T23:36:53Z",
       "signal": {
@@ -696,47 +696,6 @@
       "specifique": true,
       "methode": "gemini",
       "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|CO|2026-12-16",
-      "revu_le": "2026-12-18T19:31:58Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CO",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Colombie : score de risque géopolitique 40/100, +17 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score géopolitique, la Colombie maintient des réserves de 7,3 mois et une dette de 60 % du PIB [F2]. L'ETF COLO progresse même de 1,2 % depuis la veille du signal [F1], traduisant l'absence de réaction négative des marchés.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF COLO (Colombie) : +1,2 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, COLO"
-        },
-        {
-          "id": "F2",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Colombie (ETF COLO à +1,2 % depuis la veille du signal) [F1] ; Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
       "version_regles": 3,
       "faits_cites": [
         "F1",
@@ -1565,41 +1524,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|IN|2026-12-14",
-      "revu_le": "2026-12-17T09:31:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "IN",
-        "date": "2026-12-14",
-        "importance": "moyenne",
-        "titre": "Inde : score de risque géopolitique 50/100, +25 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score de risque, l'ETF INDA n'affiche qu'un recul limité de −1,0 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF INDA (Inde) : −1,0 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, INDA"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "IN": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Inde (ETF INDA à −1,0 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "pays|inversion_flux|TR|2026-12-14",
       "revu_le": "2026-12-15T07:31:56Z",
       "signal": {
@@ -1705,60 +1629,6 @@
         "F1"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-0c8721439f0a|2026-12-13",
-      "revu_le": "2026-12-13T23:01:47Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-0c8721439f0a",
-        "date": "2026-12-13",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Frappes aériennes saoudiennes et bilan des victimes au Yémen"
-      },
-      "objection": "Malgré les réserves de 15,6 mois et une dette de 35 % du PIB, l'intervention militaire au Yémen expose l'Arabie saoudite à des vulnérabilités budgétaires et sécuritaires persistantes [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-2cc4667c0bed|2026-12-13",
-      "revu_le": "2026-12-13T09:47:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-2cc4667c0bed",
-        "date": "2026-12-13",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Poursuite des opérations militaires israéliennes à Gaza et au Liban"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     }
   ]
 }
