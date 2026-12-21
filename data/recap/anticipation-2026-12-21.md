@@ -6,49 +6,50 @@ Signaux affichés avec un poids de 0 chez le chef d'orchestre tant que le suivi 
 
 ## Nouveaux signaux
 
-- [moyenne] Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)
+- aucun signal fort
 
 ## Signaux forts (1 au plus 10)
 
 - 1. Or : 2 familles concordantes : or (banques centrales et etf), positionnement des commerciaux ; point d'entrée : sans statut
 
-## À surveiller (39 actifs)
+## À surveiller (38 actifs)
 
-- signal isolé (une seule famille) : 39
+- signal isolé (une seule famille) : 38
 
-## Écartés par les filtres (85)
+## Écartés par les filtres (86)
 
+- revisions_sous_mm200 — révision inférieure à 5 % : 6
+- revisions_sous_mm200 — cours plus de 25 % sous la MM200 (chute, pas retard) : 4
+- revisions_sous_mm200 — moins de 5 analystes : 10
+- revisions_sous_mm200 — note de l'agent entreprises inférieure à 55 : 9
+- revisions_sous_mm200 — cours moins de 5 % sous la MM200 (pas de retard) : 6
 - rachats_importants — rachats inférieurs à 5 % de la capitalisation : 23
 - rachats_importants — rachats supérieurs au cash-flow disponible (financés par la dette ou la trésorerie) : 23
 - rachats_importants — nombre d'actions en baisse de moins de 3 % sur un an (émissions) : 4
-- revisions_sous_mm200 — cours plus de 25 % sous la MM200 (chute, pas retard) : 3
-- revisions_sous_mm200 — moins de 5 analystes : 10
-- revisions_sous_mm200 — note de l'agent entreprises inférieure à 55 : 12
-- revisions_sous_mm200 — révision inférieure à 5 % : 6
-- revisions_sous_mm200 — cours moins de 5 % sous la MM200 (pas de retard) : 3
 - achats_groupes — moins de 3 dirigeants ou 2 super-investisseurs distincts (doublons retirés) : 1
 
 ## Cas retenus (valorisation basse, fondamentaux en progrès, début de retournement)
 
-- Federated Hermes, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 3 séance(s) (+1,9 %) ; valorisation au percentile 39 de ses 5 ans ; BPA attendu +1,4 % sur 90 jours
-- Micron Technology, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 3 séance(s) (+0,5 %) ; valorisation au percentile 6 de ses 5 ans ; BPA attendu +14,9 % sur 90 jours
-- UDR, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 18 séance(s) (+3,1 %) ; valorisation au percentile 32 de ses 5 ans ; BPA attendu +42,1 % sur 90 jours
+- Federated Hermes, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 4 séance(s) (+1,6 %) ; valorisation au percentile 38 de ses 5 ans ; BPA attendu +1,4 % sur 90 jours
+- Helmerich & Payne, Inc. (entreprises) : RSI remonté à 52 après un passage à 34 ; valorisation au percentile 23 de ses 5 ans ; BPA attendu +68,7 % sur 90 jours
+- UDR, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 19 séance(s) (+3,6 %) ; valorisation au percentile 32 de ses 5 ans ; BPA attendu +42,1 % sur 90 jours
 
 ## Actifs étirés
 
-- Apple Inc. : cours +20,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)
-- Best Buy Co., Inc. : cours +20,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (71/100)
-- Box, Inc. : cours +40,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
-- CorVel Corporation : cours +26,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (71/100)
-- Emaar Properties PJSC : cours +22,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)
-- Manhattan Associates, Inc. : cours +31,7 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- Progyny, Inc. : cours +39,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- Qualys, Inc. : cours +59,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100)
+- Apple Inc. : cours +22,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)
+- Box, Inc. : cours +41,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
+- CorVel Corporation : cours +25,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (71/100)
+- Emaar Properties PJSC : cours +22,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)
+- Manhattan Associates, Inc. : cours +29,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- Progyny, Inc. : cours +42,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- Qualys, Inc. : cours +55,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100)
 - RingCentral, Inc. : cours +23,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (68/100)
-- Vodacom Group Limited : cours +23,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (75/100)
-- Vusion S.A. : cours +29,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- BeOne Medicines AG : cours +31,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
-- PVR INOX Limited : cours +41,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
+- TBC Bank Group PLC : cours +24,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)
+- Tutor Perini Corporation : cours +22,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
+- Vodacom Group Limited : cours +24,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (75/100)
+- Vusion S.A. : cours +27,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- BeOne Medicines AG : cours +34,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
+- PVR INOX Limited : cours +40,0 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
 
 ## Validation des types de signaux
 
