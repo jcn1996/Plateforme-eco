@@ -292,6 +292,34 @@ def nouveaux_signaux_markdown(ns: dict | None) -> list[str]:
                      f"| {n(v.get('vs_momentum_annuel_pct'), 1, True, ' %')} | {n(r.get('p_holm'), 3)} |")
         L.append("")
     L += ["Vente à découvert : non testable (historique gratuit du flottant indisponible), filtre d'exclusion seulement.", ""]
+    L += valorisation_markdown(ns.get("valorisation_historique"))
+    return L
+
+
+def _table_regles(regles: list[dict]) -> list[str]:
+    L = ["| Règle | Verdict | Actifs retenus (moyenne) | Écart à l'indice hors échantillon (/an) | Écart au momentum seul (/an) | p corrigée (Holm) |",
+         "|---|---|---|---|---|---|"]
+    for r in regles:
+        v = (r.get("comparaison") or {}).get("verification") or {}
+        L.append(f"| {r['libelle']} | **{r['verdict']}** | {n(r.get('taille_moyenne'), 1)} | {n(v.get('vs_indice_annuel_pct'), 1, True, ' %')} "
+                 f"| {n(v.get('vs_momentum_annuel_pct'), 1, True, ' %')} | {n(r.get('p_holm'), 3)} |")
+    return L + [""]
+
+
+def valorisation_markdown(vh: dict | None) -> list[str]:
+    """Valorisation historique (filtre de l'écran « Signaux d'achat forts », poids 0), seule et combinée au momentum."""
+    L = ["#### Valorisation historique (filtre de valorisation de l'écran, poids 0)", ""]
+    if not vh:
+        return L + ["Non calculée ce mois-ci (voir le journal du workflow).", ""]
+    L += [f"Méthode : {vh['regle']}. Sociétés disposant d'un écart historique au moins un mois : {n(vh.get('couverture_pct'), 0)} %.", ""]
+    if vh.get("signaux"):
+        h = next(iter(vh["signaux"].values()))["horizon_reference"]
+        L += [f"| Signal | Verdict | IC apprentissage | IC hors échantillon | Meilleurs − pires ({h} m) | Meilleurs − indice ({h} m) "
+              "| Écart après frais, hors échantillon (/an) | Réussite des meilleurs | IC calme / tension | Années positives | Mois |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"] + [_ligne_signal(r) for r in vh["signaux"].values()] + [""]
+        L += [f"- {r['libelle']} — {r['verdict']} : {r['raison']}." for r in vh["signaux"].values()] + [""]
+    if vh.get("regles"):
+        L += _table_regles(vh["regles"]) + [vh["comparaison_filtre"], ""]
     return L
 
 

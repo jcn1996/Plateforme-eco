@@ -384,6 +384,11 @@
     "achats_groupes_min": 3,
     "rachats": {"pct_capi_min": 3.0},
     "vente_decouvert_inconnue_admise_hors_us": true,
+    "valorisation": {
+      "_commentaire": "Filtre de valorisation (methode.md § 4 quater) : écart au secteur = moyenne des écarts du PER et du VE/EBITDA à la médiane du secteur (per_secteur, ev_ebitda_secteur de l'agent entreprises) ; écart historique = moyenne des écarts du PER et du VE/EBITDA actuels à leur moyenne sur 5 exercices (3 au minimum, valorisation_historique de l'agent entreprises). Exclue si les deux écarts dépassent seuil_tendue_pct ; « valorisation tendue » si un seul le dépasse ; « valorisation attractive » si les deux sont négatifs. Une donnée absente ne déclenche jamais l'exclusion. VE/EBITDA ignoré pour les banques et assurances. actif = false : écran sans le filtre (comparaison avant / après).",
+      "actif": true,
+      "seuil_tendue_pct": 30.0
+    },
     "moteurs_min": 2,
     "confirmations_min": 1,
     "max_actifs": 5,

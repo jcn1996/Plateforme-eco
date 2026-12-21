@@ -250,6 +250,18 @@ Le chef d'orchestre ne publie plus qu'**une seule liste d'investissement**, filt
 - **Or et matières premières** : présents quand l'agent anticipation leur donne un **signal fort** (familles concordantes) ; les filtres de sécurité des sociétés sont sans objet ; 2 au plus.
 - **5 actifs au plus**, classés par nombre de signaux cochés (moteurs + confirmations ; familles concordantes pour une matière), puis nombre de moteurs, puis note de l'agent entreprises. Les 5 premières sociétés qui passent la sécurité avec 2 moteurs mais sans confirmation sont listées à part (« presque »).
 - **Chaque actif** : phrase-verdict construite par règles, signaux cochés et manquants par famille, tendance à 3, 6 et 12 mois, palier de risque de l'agent risque et **taille de ligne suggérée** : normale en « Calme », réduite (¾) en « Vigilance », **petite (½) en « Tension »**, très petite (¼) en « Crise ».
+- **Filtre de valorisation** (`signaux_forts.valorisation`) : deux écarts, chacun moyenne des écarts disponibles du PER et du VE/EBITDA (VE/EBITDA ignoré pour les banques et assurances) :
+  - **au secteur** : `per_secteur` et `ev_ebitda_secteur` de l'agent entreprises (médiane régionale du secteur, à défaut mondiale) ;
+  - **à l'historique** : PER et VE/EBITDA actuels comparés à leur **moyenne sur les 5 derniers exercices (3 au minimum)**, calculée par l'agent entreprises (`agents/entreprises/valorisation_historique.md`).
+
+  | Situation | Effet |
+  |---|---|
+  | plus de 30 % au-dessus de son secteur **et** plus de 30 % au-dessus de sa moyenne historique | **exclue** de l'écran (listée à part : « écartées par le filtre de valorisation ») |
+  | une seule des deux conditions | affichée avec l'avertissement **« valorisation tendue »** |
+  | sous son secteur **et** sous sa moyenne historique | mention **« valorisation attractive »** |
+  | autre cas | « valorisation dans les normes » |
+
+  Une donnée absente ne déclenche jamais l'exclusion (l'écart manquant est affiché « n. d. »). Chaque fiche montre en une ligne : PER actuel, PER moyen historique (période et nombre d'exercices), écart au secteur. Le fichier publie aussi la liste **avant** le filtre (`filtre_valorisation.avant`), pour comparaison.
 - Aucun actif : « **Aucun signal fort aujourd'hui** ».
 - **Suivi** (`data/chef/suivi_signaux_forts.json`) : chaque actif qui **entre** dans l'écran (absent de l'écran précédent) est daté ; sa performance à **1, 3 et 6 mois** est comparée au **MSCI World** (ETF URTH, cours ajustés Yahoo), avec les mêmes règles d'échéance que le suivi des verdicts (§ 6). Bilan par horizon : part des entrées qui battent l'indice, écart moyen. C'est ce suivi, avec le backtest, qui dira si l'écran mérite un jour d'entrer dans la méthode (pas avant mars 2027).
 

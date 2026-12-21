@@ -36,6 +36,7 @@ from . import dynamique as D
 from . import financier as F
 from . import recommandation as R
 from . import signaux_achat as SA
+from . import valorisation_historique as VH
 from . import univers as U
 
 LOG = journal("agent-entreprises")
@@ -642,6 +643,8 @@ def analyser_societe(s: dict, med: dict, config: dict, pays_json: dict, zones: d
         # Surprise sur les résultats, proximité du plus haut sur 52 semaines, vente à découvert : poids 0 dans la note
         # et la recommandation (écran « Signaux d'achat forts » et backtest seulement)
         "signaux_achat": SA.bloc(dyn, s, config["signaux_achat"], aujourdhui),
+        # PER et VE/EBITDA moyens sur 5 exercices : poids 0 (filtre de valorisation de l'écran « Signaux d'achat forts »)
+        "valorisation_historique": VH.calculer(s, m.get("per"), m.get("ev_ebitda"), s["financier"], config["valorisation_historique"], aujourdhui),
     }
     if revue:
         e["revue_critique"] = revue_c
@@ -881,6 +884,11 @@ def main(argv=None) -> int:
         LOG.info("Mise à jour quotidienne : %s", mise_a_jour_quotidienne(f, base, config, aujourdhui))
         etats_compo = ((lire_json(data / "entreprises" / "univers.json") or {}).get("meta") or {}).get("etats", {})
 
+    # Valorisation historique (cours aux clôtures des exercices) : une panne n'empêche pas la publication
+    try:
+        LOG.info("Valorisation historique : %s", VH.collecter(f, base, config["valorisation_historique"], aujourdhui))
+    except Exception as e:  # noqa: BLE001
+        LOG.error("Valorisation historique indisponible (derniers relevés conservés) : %s", str(e)[:200])
     devises = {r.get("devise_cours") for r in base.values()} | {r.get("devise_comptes") for r in base.values()}
     change = f.yahoo.taux_change({d for d in devises if d})
     ecrire_json(fichier_base, compact=True, objet={"meta": {"genere_le": maintenant(), "source": "agent-entreprises", "version_agent": VERSION_AGENT,

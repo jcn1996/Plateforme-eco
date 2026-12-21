@@ -470,12 +470,14 @@ python -m agents.chef.tests.capturer_donnees_test       # met à jour les donné
 Accessible depuis l'accueil (**pastille sous la bulle centrale** : « ⚡ N signaux d'achat forts » ou « Aucun signal fort aujourd'hui ») et par le Menu (*Synthèse* → Signaux d'achat forts), route `#/signaux-forts`. **Aucune règle du chef d'orchestre ni du trader ne change** : l'écran n'alimente ni la liste d'investissement, ni le portefeuille démo. Méthode : [`agents/chef/methode.md`](agents/chef/methode.md) § 4 quater ; calcul : `agents/chef/signaux_forts.py` (à chaque analyse complète), données : `data/signaux_forts.json`.
 
 - Trois familles : **moteur** (momentum 12-1, révisions des analystes, surprise sur les résultats), **confirmation** (achats groupés de dirigeants, rachats financés par le cash, proximité du plus haut sur 52 semaines), **sécurité** (qualité ≥ 60, pas de zone de détresse d'Altman, vente à découvert < 10 % du flottant).
+- **Filtre de valorisation** : écart au secteur (PER et VE/EBITDA, agent entreprises) et à la moyenne historique (PER et VE/EBITDA moyens sur 5 exercices, 3 au minimum). **Exclue** si plus de 30 % au-dessus des deux ; **« valorisation tendue »** si une seule des deux conditions ; **« valorisation attractive »** si sous les deux. Une ligne par fiche : PER actuel, moyenne historique, écart au secteur. Les sociétés écartées par ce filtre sont listées à part.
 - Un actif n'apparaît que s'il passe **tous** les filtres de sécurité, coche **au moins 2 moteurs et 1 confirmation**. 5 au plus, classés par nombre de signaux ; or et matières premières quand l'agent anticipation leur donne un signal fort. Pour chacun : phrase-verdict, signaux cochés et manquants, tendance 3/6/12 mois, palier de risque et taille de ligne (petite en « Tension », normale en « Calme »).
 - **Suivi** : chaque entrée est datée, sa performance à 1, 3 et 6 mois comparée au MSCI World (`data/chef/suivi_signaux_forts.json`).
 
 ```
 python -m agents.chef.signaux_forts               # recalcule l'écran sur data/ (suivi compris)
 python -m agents.chef.signaux_forts --sans-suivi  # sans cours Yahoo
+python -m agents.chef.signaux_forts --sans-suivi --sans-filtre-valorisation  # comparaison : sans le filtre de valorisation
 ```
 
 ## Agent trader (démo : portefeuille virtuel, aucun ordre réel)
@@ -582,6 +584,8 @@ Chaque société reçoit une note sur 100 (pondérations dans `config.json`), un
 - **proximité du plus haut sur 52 semaines** : positive au-delà de 90 % ;
 - **vente à découvert** (part du flottant et jours pour couvrir ; Yahoo Finance, à défaut FINRA pour les sociétés américaines) : au-delà de 10 %, signal négatif qui exclut la société de l'écran « Signaux d'achat forts » ; aucune source gratuite hors États-Unis.
 
+**Valorisation historique** (règles : [`agents/entreprises/valorisation_historique.md`](agents/entreprises/valorisation_historique.md) ; bloc `valorisation_historique` de chaque fiche, poids 0) : PER et VE/EBITDA moyens sur les 5 derniers exercices (3 au minimum), à partir des comptes annuels de Yahoo Finance et des clôtures mensuelles (ajustées des seules divisions), converties au change du mois quand la devise de cotation diffère de celle des comptes ; écart de la valorisation actuelle à ces moyennes. Cours des clôtures d'exercice relevés une fois par mois (et à chaque nouvel exercice). Une donnée manquante écarte l'exercice, jamais estimée.
+
 **Pépites candidates** (`data/pepites.json`) : sociétés qui remplissent tous les critères de `config.json`, réparties en deux listes :
 - « Pépites » : capitalisation de 300 M$ à 20 Md$, peu suivies (au plus 8 analystes quand Yahoo le fournit) ; au plus 3 par secteur et 5 par pays dans chaque liste ; objectif d'au moins 15 pépites par révision, avec les mêmes critères stricts et la revue critique (un avertissement est publié quand l'objectif n'est pas atteint) ;
 - « Qualité à prix raisonnable » : grandes sociétés.
@@ -636,7 +640,7 @@ Le module `agents/backtest/` rejoue sur 10 à 15 ans les règles de notation des
 - **Signaux en variation** (testés à part) : variation sur 3 et 6 mois des notes des pays et des stocks et du positionnement des matières premières ; variation des marges, de la R&D et accélération du CA entre les deux derniers exercices des entreprises.
 - **Combinaisons** : paires et triplets de signaux « Garder » ou « Alléger » (actif retenu s'il est dans les meilleurs 30 % sur chacun), choisis sur l'apprentissage, jugés hors échantillon, avec correction du nombre d'essais (Bonferroni, Holm).
 - **Référence « momentum seul »** (meilleurs 20 % sur 12 mois hors dernier mois, frais compris) : chaque note et chaque combinaison est comparée à l'indice et à cette règle sans analyse ; part des actifs retenus qui battent l'indice à 3 et 6 mois et rapport gain / perte. Le rapport se termine par un résumé de dix lignes.
-- **Nouveaux signaux d'achat** (poids 0 tant qu'ils ne sont pas validés) : proximité du plus haut sur 52 semaines et surprise sur les résultats, seuls et combinés au momentum 12-1.
+- **Nouveaux signaux d'achat** (poids 0 tant qu'ils ne sont pas validés) : proximité du plus haut sur 52 semaines, surprise sur les résultats et valorisation historique (décote sur la moyenne de 5 ans du PER et du VE/EBITDA, et le filtre de valorisation de l'écran), seuls et combinés au momentum 12-1.
 - **Non testables** (indiqué dans le rapport) : géopolitique, flux des ETF, guidance, textes Gemini, activité réelle, vente à découvert (filtre d'exclusion seulement) ; achats d'initiés en option.
 
 **Résultats** : `data/backtest/rapport-AAAA-MM.md`, `data/backtest/resultats.json` (écran **Backtest**, Menu → Suivi : verdict « Garder », « Alléger » ou « Supprimer » de chaque signal avec ses chiffres, note actuelle contre note recalibrée) et `data/backtest/proposition-AAAA-MM.json`. **Rien n'est modifié automatiquement** : une proposition de nouvelles pondérations, retenue seulement si elle fait mieux hors échantillon, passe par une pull request à valider à la main.

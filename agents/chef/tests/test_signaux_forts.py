@@ -25,8 +25,12 @@ def sa(surprise=1, haut=1, vd=(3.0, 0), pays="US"):
     return {"poids_note": 0, "signaux": s}
 
 
-def fiche(qualite=70, z=3.5, r90=5.0, fiab="normale", **k):
-    return {"signaux_achat": sa(**k), "dynamique": {"fiabilite": fiab, "revisions": {"90j_pct": r90, "30j_pct": 1.0}},
+def fiche(qualite=70, z=3.5, r90=5.0, fiab="normale", secteur=None, hist=None, **k):
+    """secteur : écart du PER et du VE/EBITDA à la médiane du secteur (%) ; hist : écart à la moyenne de 5 exercices (%)."""
+    return {"valorisation": {"per": 20.0, "ev_ebitda": 12.0, "per_secteur": secteur, "ev_ebitda_secteur": secteur},
+            "valorisation_historique": {"per_moyen": 18.0, "n_per": 4, "periode": "2022–2025", "ecart_pct": hist,
+                                        "ecart_per_pct": hist, "ecart_ev_ebitda_pct": hist, "texte": "test"},
+            "signaux_achat": sa(**k), "dynamique": {"fiabilite": fiab, "revisions": {"90j_pct": r90, "30j_pct": 1.0}},
             "analyse_financiere": {"sous_notes": {"qualite": {"note": qualite}}, "indicateurs": {"altman_z": {"valeur": z}}},
             "momentum": {"m3": 4.0, "m6": 9.0, "m12": 20.0}}
 
@@ -101,6 +105,66 @@ class TestEcran(unittest.TestCase):
         e = self.calcul({f"T{i}": ("US", fiche()) for i in range(8)})
         self.assertEqual(len(e["lignes"]), CONFIG["signaux_forts"]["max_actifs"])
         self.assertEqual(e["compteurs"]["retenues"], 8)
+
+
+class TestValorisation(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.data = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def calcul(self, societes, actif=True):
+        monter(self.data, societes)
+        config = json.loads(json.dumps(CONFIG))
+        config["signaux_forts"]["valorisation"]["actif"] = actif
+        return SF.calculer(SF.Donnees(self.data, config), date.fromisoformat(JOUR))
+
+    def test_regle_de_valorisation(self):
+        societes = {
+            "CHER": ("US", fiche(secteur=40.0, hist=35.0)),     # > 30 % au-dessus du secteur ET de l'historique : exclue
+            "SECT": ("US", fiche(secteur=40.0, hist=10.0)),     # une seule condition : tendue
+            "HIST": ("US", fiche(secteur=-5.0, hist=31.0)),     # une seule condition : tendue
+            "BON": ("US", fiche(secteur=-10.0, hist=-20.0)),    # sous les deux : attractive
+            "MOY": ("US", fiche(secteur=-10.0, hist=5.0)),      # dans les normes
+            "INC": ("US", fiche(secteur=50.0, hist=None)),      # historique absent : jamais exclue sur une donnée manquante
+        }
+        e = self.calcul(societes)
+        statuts = {l["ticker"]: l["valorisation"]["statut"] for l in e["lignes"]}
+        self.assertNotIn("CHER", statuts)
+        self.assertEqual(statuts["SECT"], "tendue")
+        self.assertEqual(statuts["HIST"], "tendue")
+        self.assertEqual(statuts["BON"], "attractive")
+        self.assertEqual(statuts["MOY"], "neutre")
+        self.assertEqual(statuts["INC"], "tendue")
+        self.assertEqual(e["compteurs"]["exclues_valorisation"], 1)
+        bon = next(l for l in e["lignes"] if l["ticker"] == "BON")
+        self.assertEqual(bon["valorisation"]["ligne"], "PER 20,0 · moyenne 2022–2025 18,0 (4 exercices) · écart au secteur −10 %")
+        self.assertIn("valorisation attractive", bon["verdict"])
+        self.assertIn("valorisation tendue", next(l for l in e["lignes"] if l["ticker"] == "SECT")["verdict"])
+        # Sans le filtre (comparaison avant / après) : la même société reste, signalée exclue
+        e = self.calcul(societes, actif=False)
+        self.assertIn("CHER", [l["ticker"] for l in e["lignes"]])
+        self.assertEqual(e["compteurs"]["valorisation"]["exclue"], 1)
+
+    def test_ecartee_du_top(self):
+        e = self.calcul({"CHER": ("US", fiche(secteur=40.0, hist=35.0)), "BON": ("US", fiche())})
+        self.assertEqual([x["ticker"] for x in e["filtre_valorisation"]["avant"]], ["BON", "CHER"])
+        self.assertEqual([x["ticker"] for x in e["filtre_valorisation"]["ecartes"]], ["CHER"])
+        self.assertEqual([l["ticker"] for l in e["lignes"]], ["BON"])
+
+    def test_historique_recalcule_sur_le_stock(self):
+        f = fiche(secteur=40.0)
+        del f["valorisation_historique"]  # fiche publiée avant la valorisation historique
+        f["valorisation"]["per"] = 30.0
+        monter(self.data, {"AAA": ("US", f)})
+        an = [{"fin": f"{a}-12-31", "resultat_net": 100.0, "actions": 10.0} for a in (2025, 2024, 2023)]
+        ecrire_json(self.data / "entreprises" / "comptes.json", {"meta": {}, "societes": {"AAA": {
+            "annuel": an, "actions": 10.0, "valorisation_historique": {"prix": {x["fin"]: 150.0 for x in an}}}}})
+        e = SF.calculer(SF.Donnees(self.data, CONFIG), date.fromisoformat(JOUR))
+        self.assertEqual(e["lignes"], [])  # PER 30 contre 15 de moyenne (+100 %) et +40 % sur le secteur : exclue
+        self.assertEqual(e["filtre_valorisation"]["ecartes"][0]["ticker"], "AAA")
 
 
 class TestSuivi(unittest.TestCase):

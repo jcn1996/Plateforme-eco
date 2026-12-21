@@ -225,6 +225,44 @@ class Yahoo:
             time.sleep(1)
         return res
 
+    def cours_mensuels(self, tickers: list[str], periode: str = "6y") -> dict[str, dict[str, float]]:
+        """Clôtures mensuelles NON ajustées des dividendes (ajustées des seules divisions, comme les nombres d'actions
+        publiés par Yahoo) : {ticker: {"AAAA-MM": clôture du mois}}. Valorisation historique (PER, VE/EBITDA)."""
+        res = {}
+        for k in range(0, len(tickers), 100):
+            lot = tickers[k:k + 100]
+            brut = self.yf.download(lot, period=periode, interval="1mo", progress=False, auto_adjust=False, threads=True, group_by="column")
+            if brut.empty:
+                continue
+            close = brut["Close"]
+            for s in lot:
+                try:
+                    c = close[s] if hasattr(close, "columns") else close
+                except KeyError:
+                    continue
+                points = {i.strftime("%Y-%m"): float(x) for i, x in c.items() if x == x}
+                if points:
+                    res[s] = points
+            time.sleep(1)
+        return res
+
+    def change_mensuel(self, devises: set[str], periode: str = "6y") -> dict[str, dict[str, float]]:
+        """Taux mensuels (fin de mois) pour convertir 1 unité de devise en dollars : {devise: {"AAAA-MM": taux}}."""
+        res = {}
+        paires = {d: f"{d}USD=X" for d in devises if d and d != "USD"}
+        if not paires:
+            return res
+        brut = self.yf.download(list(paires.values()), period=periode, interval="1mo", progress=False, auto_adjust=True)["Close"]
+        for d, p in paires.items():
+            try:
+                serie = (brut[p] if hasattr(brut, "columns") and p in brut else brut).dropna()
+            except (KeyError, AttributeError):
+                continue
+            pts = {i.strftime("%Y-%m"): float(x) for i, x in serie.items()}
+            if pts:
+                res[d] = pts
+        return res
+
     def taux_change(self, devises: set[str]) -> dict[str, float]:
         """Taux pour convertir 1 unité de devise en dollars."""
         res = {"USD": 1.0}

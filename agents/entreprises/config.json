@@ -1030,6 +1030,16 @@
       "delai_reponse_secondes": 90
     }
   },
+  "valorisation_historique": {
+    "_commentaire": "PER et VE/EBITDA moyens sur les 5 derniers exercices (3 au minimum), comparés à la valorisation actuelle (valorisation_historique.md). Poids 0 dans la note : filtre de valorisation de l'écran « Signaux d'achat forts » et backtest.",
+    "annees_max": 5,
+    "annees_min": 3,
+    "per_max": 200,
+    "ev_ebitda_max": 100,
+    "periode": "6y",
+    "frequence_jours": 30,
+    "max_par_execution": 4000
+  },
   "signaux_achat": {
     "_commentaire": "Trois signaux d'achat supplémentaires (agents/entreprises/signaux_achat.py, règles dans signaux_achat.md). POIDS DE 0 : ni note, ni recommandation, ni sélections du chef d'orchestre ou du trader tant que le backtest ne les a pas validés (méthode gelée jusqu'à fin février 2027). Surprise : dernière surprise de BPA > seuil_pct, publiée depuis moins de age_max_jours. Plus haut sur 52 semaines : dernier cours / plus haute clôture des 52 semaines > seuil_pct. Vente à découvert : part du flottant > seuil_pct = signal négatif (exclusion de l'écran « Signaux d'achat forts ») ; relevé de plus de age_max_jours non retenu ; secours FINRA (sociétés américaines) pour au plus finra_max_par_execution sociétés par exécution, chacune revue tous les finra_frequence_jours.",
     "mention": "Signal affiché pour information, poids de 0 dans la note et la recommandation tant que le backtest ne l'a pas validé.",
