@@ -1,13 +1,57 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-21T01:35:09Z",
+    "genere_le": "2026-12-21T07:32:35Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|MX|2026-12-21",
+      "revu_le": "2026-12-21T07:32:21Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "MX",
+        "date": "2026-12-21",
+        "importance": "moyenne",
+        "titre": "Mexique : score de risque géopolitique 27/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-21",
+      "revu_le": "2026-12-21T07:32:21Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-21",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Objections spécifiques : donnée ancienne : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois) [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "règles",
+      "confiance": "faible",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|hausse_score|CL|2026-12-21",
       "revu_le": "2026-12-21T01:34:13Z",
@@ -383,127 +427,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|FTI|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "FTI",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices)"
-      },
-      "objection": "Le PER de l'entreprise est supérieur de +39,5 % par rapport à la médiane du secteur [F1], tandis que le cours affiche une baisse de −19,7 % sur 3 mois [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "TechnipFMC plc : PER vs secteur +39,5 % (PER 17,7 ; médiane du secteur 12,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "TechnipFMC plc : cours −19,7 % sur 3 mois, −12,7 % sur 6 mois, +33,7 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|SEI|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "SEI",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfices)"
-      },
-      "objection": "La conversion du bénéfice en cash s'établit à −1450,7 % et le PER dépasse la médiane du secteur de +386,3 % [F1, F5]. De plus, l'entreprise présente une dette nette sur EBITDA de 3,2× ainsi qu'une dilution forte avec un nombre d'actions en hausse de 39,6 % sur un an [F2, F6].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Solaris Energy Infrastructure, Inc. : PER vs secteur +386,3 % (PER 61,7 ; médiane du secteur 12,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Solaris Energy Infrastructure, Inc. : dette nette / EBITDA de 3,2×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Solaris Energy Infrastructure, Inc. : cours −0,1 % sur 3 mois, −20,4 % sur 6 mois, +48,9 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Solaris Energy Infrastructure, Inc. : croissance du bénéfice +104,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Solaris Energy Infrastructure, Inc. : conversion du bénéfice en cash de −1450,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Solaris Energy Infrastructure, Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 39,6 % sur un an",
-          "source": "agent entreprises (fiche)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F5",
-        "F6"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les données concernant les réserves d'or officielles souffrent d'un décalage de 1 à 2 mois lié aux publications mensuelles [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|alerte_comptable|DE|2026-12-17",
@@ -1234,25 +1157,6 @@
         "date": "2026-12-16",
         "importance": "forte",
         "titre": "Citi Trends Inc : 3 dirigeants achètent sur le marché en 30 jours (score 85/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|ELWT|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "ELWT",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Elauwit Connection, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
