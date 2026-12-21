@@ -41,6 +41,7 @@ from . import reference as RF
 from . import regles as R
 from . import secteurs as SC
 from . import signaux_achat as SA
+from . import valorisation as VA
 from . import stats as S
 from . import tendance as T
 
@@ -295,8 +296,16 @@ def nouveaux_signaux(f, c: dict, lot: dict, regimes, sep) -> dict | None:
                 publications = f.publications_resultats(list(lot["prix"].columns))
             except Exception as e:  # noqa: BLE001 — calendrier des résultats indisponible : surprise non testée ce mois-ci
                 LOG.warning("calendrier des résultats indisponible : %s", e)
-        return SA.tester(lot, publications, cfg, c["entreprises"]["signaux_achat"],
-                         lambda sig: analyser(sig, lot, "entreprises", cfg, regimes, sep), sep)
+        res = SA.tester(lot, publications, cfg, c["entreprises"]["signaux_achat"],
+                        lambda sig: analyser(sig, lot, "entreprises", cfg, regimes, sep), sep)
+        # Valorisation historique (filtre de l'écran « Signaux d'achat forts »), seule et combinée au momentum
+        try:
+            if lot.get("valorisation"):
+                res["valorisation_historique"] = VA.tester(lot, cfg, c["entreprises"]["valorisation_historique"], c["chef"]["signaux_forts"]["valorisation"],
+                                                           lambda sig: analyser(sig, lot, "entreprises", cfg, regimes, sep), sep)
+        except Exception as e:  # noqa: BLE001
+            LOG.exception("valorisation historique en échec : %s", e)
+        return res
     except Exception as e:  # noqa: BLE001
         LOG.exception("nouveaux signaux d'achat en échec : %s", e)
         return None

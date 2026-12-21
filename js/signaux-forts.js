@@ -58,6 +58,26 @@ export function signauxParFamille(l) {
   }));
 }
 
+const BADGES_VALO = {
+  tendue: { texte: '⚠ Valorisation tendue', classe: 'sf-valo--tendue' },
+  attractive: { texte: 'Valorisation attractive', classe: 'sf-valo--attractive' },
+};
+
+/** Valorisation en une ligne : PER actuel, moyenne historique, écart au secteur ; avertissement ou mention. */
+export function ligneValorisation(v) {
+  if (!v) return null;
+  const badge = BADGES_VALO[v.statut] ?? null;
+  return { texte: v.ligne ?? 'valorisation non disponible', badge: badge?.texte ?? null, classe: badge?.classe ?? `sf-valo--${v.statut ?? 'inconnue'}`, detail: v.texte ?? '' };
+}
+
+function blocValorisation(v) {
+  const x = ligneValorisation(v);
+  if (!x) return null;
+  return el('p', { class: `sf-valo ${x.classe}`, title: [x.detail, v.historique].filter(Boolean).join(' — ') },
+    el('strong', {}, 'Valorisation : '), x.texte,
+    x.badge ? el('span', { class: 'sf-valo-badge' }, x.badge) : null);
+}
+
 function etatSignal(s) {
   if (s.ok === true) return { classe: 'sf-ok', marque: '✓', lecteur: 'coché' };
   if (s.ok === false) return { classe: 'sf-non', marque: '✕', lecteur: 'non coché' };
@@ -100,6 +120,7 @@ function carte(l, nav) {
     }))));
   return el('article', { class: 'carte sf-carte' }, tete,
     el('p', { class: 'sf-verdict' }, l.verdict),
+    blocValorisation(l.valorisation),
     ...familles,
     (l.manquants ?? []).length ? el('p', { class: 'chef-petit' }, `Manquent : ${l.manquants.map((m) => m.libelle.toLowerCase() + (m.inconnu ? ' (donnée absente)' : '')).join(', ')}.`) : null,
     tendance, taille);
@@ -139,7 +160,11 @@ export function ecranSignauxForts(sf, nav) {
       : el('p', { class: 'sf-aucun', role: 'status' }, sf.message ?? 'Aucun signal fort aujourd’hui'),
     el('p', { class: 'chef-petit' },
       `${c.societes_analysees ?? 0} sociétés analysées ; ${c.securite_passee ?? 0} passent les filtres de sécurité, ${c.deux_moteurs ?? 0} cochent au moins 2 signaux moteurs, ${c.retenues ?? 0} ont aussi une confirmation ; `
-      + `${c.exclues_vente_decouvert ?? 0} exclue(s) par la vente à découvert ; ${c.matieres_signal_fort ?? 0} matière(s) première(s) avec un signal fort de l’agent anticipation.`),
+      + `${c.exclues_vente_decouvert ?? 0} exclue(s) par la vente à découvert ; ${c.exclues_valorisation ?? 0} exclue(s) par le filtre de valorisation ; ${c.matieres_signal_fort ?? 0} matière(s) première(s) avec un signal fort de l’agent anticipation.`),
+    (sf.filtre_valorisation?.ecartes ?? []).length ? el('details', { class: 'pe-replie' },
+      el('summary', {}, `Écartées par le filtre de valorisation (${sf.filtre_valorisation.ecartes.length}) : plus de ${nombre(sf.filtre_valorisation.seuil_pct, 0)} % au-dessus de leur secteur et de leur moyenne historique`),
+      el('ul', { class: 'pf-fil' }, sf.filtre_valorisation.ecartes.map((x) => el('li', {}, lienNom(x, nav),
+        el('p', { class: 'chef-petit' }, `${x.ligne} — ${x.texte}`))))) : null,
     (sf.presque ?? []).length ? el('details', { class: 'pe-replie' },
       el('summary', {}, `Presque (${sf.presque.length}) : sécurité passée et 2 signaux moteurs, sans confirmation`),
       el('ul', { class: 'pf-fil' }, sf.presque.map((x) => el('li', {}, lienNom(x, nav),

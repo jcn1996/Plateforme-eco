@@ -138,6 +138,10 @@ def exces_univers(prix: pd.DataFrame, indice: pd.Series | None, masque: pd.DataF
     return S._r(100 * e.mean() * 12 / h, 2) if len(e) else None
 
 
+# Multiples mensuels (capitalisation à la date / comptes déposés à la date) et écarts à la médiane du secteur
+VALORISATION = ("per", "ev_ebitda", "per_secteur", "ev_ebitda_secteur")
+
+
 def construire(fournisseur, societes: list[dict], cfg_ent: dict, cfg: dict, debut: str, tranche: tuple[int, int] | None = None,
                lire_seulement: bool = False) -> dict | None:
     """Télécharge (lot `tranche`) ou assemble (tout l'univers) le panneau des entreprises."""
@@ -180,7 +184,8 @@ def construire(fournisseur, societes: list[dict], cfg_ent: dict, cfg: dict, debu
     couverture = cfg_af.get("couverture_sur")
     comptes = {t: Comptes(faits[t]) for t in tickers}
     cles = list(poids)
-    notes = {k: np.full((len(mois), len(tickers)), np.nan) for k in cles + ["note_globale", "note_globale_brute", "capitalisation"] + list(VARIATIONS)}
+    notes = {k: np.full((len(mois), len(tickers)), np.nan)
+             for k in cles + ["note_globale", "note_globale_brute", "capitalisation"] + list(VARIATIONS) + list(VALORISATION)}
     for i, t in enumerate(mois):
         jour = t.strftime("%Y-%m-%d")
         mes = {}
@@ -213,6 +218,9 @@ def construire(fournisseur, societes: list[dict], cfg_ent: dict, cfg: dict, debu
         med = A.medianes_sectorielles([{"mesures": m, "secteur_gics": secteur.get(tk), "region": "amerique_nord"} for tk, (_, m) in mes.items()])
         for tk, (j, m) in mes.items():
             m.update(A.comparer(m, secteur.get(tk), "amerique_nord", med))
+            for k in VALORISATION:  # PER et VE/EBITDA tels qu'ils étaient connus : valorisation historique (poids 0)
+                if m.get(k) is not None:
+                    notes[k][i, j] = m[k]
             n = A.notes(m, None)
             n.update(F.notes(m, None, cfg_af))
             for k in cles:
@@ -238,6 +246,7 @@ def construire(fournisseur, societes: list[dict], cfg_ent: dict, cfg: dict, debu
             panneaux[k] = panneaux[k].where(retenues)
     return {"prix": prix, "indice": indice, "notes": {k: panneaux[k] for k in cles if panneaux[k].notna().any().any()},
             "variations": {k: panneaux[k] for k in VARIATIONS if panneaux[k].notna().any().any()}, "retenues": retenues,
+            "valorisation": {k: panneaux[k] for k in VALORISATION},
             "note_globale": panneaux["note_globale"], "note_globale_brute": panneaux["note_globale_brute"],
             "mois": mois, "quotidien": quotidien[tickers], "secteurs": secteur, "capitalisation": panneaux["capitalisation"],
             "biais_survivant": biais}
