@@ -15,6 +15,7 @@ export const SECTIONS_MENU = [
   { titre: 'Synthèse', entrees: [
     { libelle: 'Accueil · réseau des agents', detail: 'le chef d’orchestre et ses 12 agents', route: { type: 'accueil' } },
     { libelle: 'Où investir', detail: 'chef d’orchestre : verdicts et allocation', route: { type: 'investir' } },
+    { libelle: 'Signaux d’achat forts', detail: 'les actifs où les signaux convergent (5 au plus)', route: { type: 'signaux-forts' } },
     { libelle: 'Briefing', detail: 'briefing complet du jour', action: 'briefing' },
   ] },
   { titre: 'Analyses', entrees: [

@@ -265,6 +265,36 @@ def conclusion_stops(st: dict) -> list[str]:
             "- Sorties : " + ", ".join(f"{k} {x}" for k, x in st.get("motifs", {}).items()) + "."]
 
 
+def nouveaux_signaux_markdown(ns: dict | None) -> list[str]:
+    """Surprise sur les résultats et proximité du plus haut sur 52 semaines (poids 0), seuls et combinés au momentum."""
+    L = ["### Nouveaux signaux d'achat (poids 0, écran « Signaux d'achat forts »)", ""]
+    if not ns:
+        return L + ["Non calculés ce mois-ci (voir le journal du workflow).", ""]
+    L += [ns["mention"], ""]
+    if not ns.get("surprise_testee"):
+        L += ["Surprise sur les résultats : calendrier des résultats indisponible ce mois-ci, signal non testé.", ""]
+    c = ns.get("couverture_surprises")
+    if c:
+        L += [f"Calendrier des résultats (Yahoo Finance) : historique lu pour {c['societes_avec_historique']} sociétés sur {c['societes']}.", ""]
+    if ns.get("signaux"):
+        h = next(iter(ns["signaux"].values()))["horizon_reference"]
+        L += [f"| Signal | Verdict | IC apprentissage | IC hors échantillon | Meilleurs − pires ({h} m) | Meilleurs − indice ({h} m) "
+              "| Écart après frais, hors échantillon (/an) | Réussite des meilleurs | IC calme / tension | Années positives | Mois |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"] + [_ligne_signal(r) for r in ns["signaux"].values()] + [""]
+        L += [f"- {r['libelle']} — {r['verdict']} : {r['raison']}." for r in ns["signaux"].values()] + [""]
+    if ns.get("regles"):
+        L += [f"Règles testées : {ns['regle']}.", "",
+              "| Règle | Verdict | Actifs retenus (moyenne) | Écart à l'indice hors échantillon (/an) | Écart au momentum seul (/an) | p corrigée (Holm) |",
+              "|---|---|---|---|---|---|"]
+        for r in ns["regles"]:
+            v = (r.get("comparaison") or {}).get("verification") or {}
+            L.append(f"| {r['libelle']} | **{r['verdict']}** | {n(r.get('taille_moyenne'), 1)} | {n(v.get('vs_indice_annuel_pct'), 1, True, ' %')} "
+                     f"| {n(v.get('vs_momentum_annuel_pct'), 1, True, ' %')} | {n(r.get('p_holm'), 3)} |")
+        L.append("")
+    L += ["Vente à découvert : non testable (historique gratuit du flottant indisponible), filtre d'exclusion seulement.", ""]
+    return L
+
+
 def rapport_markdown(res: dict, prop: dict) -> str:
     L = [f"# Backtest des règles de notation — {res['jour'][:7]}", "",
          "Rapport produit automatiquement par l'agent backtest (`agents/backtest/`, méthode : `agents/backtest/methode.md`). "
@@ -301,6 +331,7 @@ def rapport_markdown(res: dict, prop: dict) -> str:
         if ng:
             L += ["Note globale actuelle, par horizon :", ""] + _horizons(ng) + [""]
         if nom == "entreprises":
+            L += nouveaux_signaux_markdown(s.get("nouveaux_signaux"))
             L += ["### Règles de l'ancienne méthode du trader (satellites, retirées en novembre 2026)", ""] + conclusion_stops((s.get("regles") or {}).get("stops")) + [""]
         if nom == "secteurs" and s.get("phases"):
             L += ["Phases reconstituées (mois) : " + ", ".join(f"{k} {v}" for k, v in s["phases"].items()) + ".", ""]

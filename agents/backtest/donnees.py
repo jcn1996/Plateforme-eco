@@ -167,6 +167,45 @@ class FournisseurReel:
             time.sleep(1)
         return {k: (pd.concat(v, axis=1).sort_index() if v else pd.DataFrame()) for k, v in morceaux.items()}
 
+    def publications_resultats(self, tickers: list[str], limite: int = 100) -> dict[str, list]:
+        """Calendrier des résultats (Yahoo Finance) : [(date de publication, surprise en %), …] par société, des plus
+        anciennes aux plus récentes (environ 25 ans avec `limite` = 100 trimestres). Cache local de 20 jours."""
+        import yfinance as yf
+        warnings.filterwarnings("ignore")
+        chemin = self.cache / "resultats"
+        chemin.mkdir(parents=True, exist_ok=True)
+        res = {}
+        for k, t in enumerate(tickers):
+            f = chemin / f"{t.replace('/', '_')}.json"
+            if f.exists() and time.time() - f.stat().st_mtime < 20 * 86400:
+                res[t] = [tuple(x) for x in json.loads(f.read_text(encoding="utf-8"))]
+                self._etat("Yahoo Finance (calendrier des résultats)", True)
+                continue
+            try:
+                df = yf.Ticker(t).get_earnings_dates(limit=limite)
+                pts = []
+                if df is not None and not df.empty:
+                    col = next((c for c in df.columns if c.lower().startswith("surprise")), None)
+                    for d, ligne in df.iterrows():
+                        pub, est = ligne.get("Reported EPS"), ligne.get("EPS Estimate")
+                        sp = ligne.get(col) if col else None
+                        if pd.isna(pub) or pd.isna(est):
+                            continue  # trimestre à venir, ou estimation absente : rien d'estimé
+                        if pd.isna(sp) and est:
+                            sp = (pub - est) / abs(est) * 100
+                        if not pd.isna(sp):
+                            pts.append((pd.Timestamp(d).strftime("%Y-%m-%d"), round(float(sp), 2)))
+                pts.sort()
+                f.write_text(json.dumps(pts), encoding="utf-8")
+                res[t] = pts
+                self._etat("Yahoo Finance (calendrier des résultats)", True)
+            except Exception as e:  # noqa: BLE001 — société sans historique : non classée sur ce signal
+                self._etat("Yahoo Finance (calendrier des résultats)", False, f"{t} : {e}")
+            time.sleep(0.3)
+            if k % 100 == 0:
+                LOG.info("Calendrier des résultats : %d/%d sociétés", k, len(tickers))
+        return res
+
     # --- FRED ---
     def fred(self, serie: str) -> pd.Series:
         try:
@@ -418,6 +457,22 @@ class FournisseurTest:
                 fins = [d for d in fins if d.month % 3 == 0]
                 div.loc[fins, s] = c.loc[fins, s] * taux / 4
         return {"ajuste": c, "cloture": c, "dividendes": div, "divisions": pd.DataFrame(0.0, index=c.index, columns=cols)}
+
+    def publications_resultats(self, tickers: list[str], limite: int = 100) -> dict[str, list]:
+        """Quatre publications par an ; la surprise annonce (faiblement) la performance du trimestre suivant."""
+        if self._cours is None:
+            self._construire()
+        res = {}
+        for t in tickers:
+            if t not in self._cours.columns:
+                continue
+            pts = []
+            for d in pd.date_range("2008-02-01", self.jours[-1], freq="QS-FEB") + pd.Timedelta(days=20):
+                fut = self._cours[t].loc[d:d + pd.Timedelta(days=90)]
+                avance = (fut.iloc[-1] / fut.iloc[0] - 1) * 100 if len(fut) > 2 else 0.0
+                pts.append((d.strftime("%Y-%m-%d"), round(float(avance + self.r.normal(0, 6)), 2)))
+            res[t] = pts
+        return res
 
     def fred(self, serie: str) -> pd.Series:
         idx = pd.bdate_range(self.jours[0], self.jours[-1])

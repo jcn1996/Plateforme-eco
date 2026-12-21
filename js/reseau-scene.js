@@ -342,9 +342,10 @@ export class SceneReseau {
   /**
    * @param {HTMLElement} conteneur  zone de la scène (taille fixée par la feuille de style)
    * @param {object} options  { reseau: { centre, agents }, mode: '3d' | '2d', surChoix(cle), surCentre(),
-   *   focus: hauteur visée pour la bulle choisie (fraction de la scène depuis le haut, ou fonction qui la renvoie) }
+   *   focus: hauteur visée pour la bulle choisie (fraction de la scène depuis le haut, ou fonction qui la renvoie),
+   *   pastille: { texte, surClic() } : bouton placé sous le libellé de la bulle centrale (ex. « Signaux d'achat forts ») }
    */
-  constructor(conteneur, { reseau, mode = '3d', surChoix = () => {}, surCentre = () => {}, focus = 0.3 }) {
+  constructor(conteneur, { reseau, mode = '3d', surChoix = () => {}, surCentre = () => {}, focus = 0.3, pastille = null }) {
     this.conteneur = conteneur;
     this.surChoix = surChoix;
     this.surCentre = surCentre;
@@ -372,6 +373,7 @@ export class SceneReseau {
     this.calque.setAttribute('aria-label', 'Réseau des agents : chaque bulle ouvre la synthèse de l’agent');
     conteneur.replaceChildren(this.fond, this.calque);
     this.#creerBoutons();
+    this.definirPastille(pastille);
     this.#brancherGestes();
     this.observateur = new ResizeObserver(() => this.redimensionner());
     this.observateur.observe(conteneur);
@@ -419,6 +421,33 @@ export class SceneReseau {
     this.#majBoutons();
   }
 
+  /** Pastille sous la bulle centrale (null : retirée). Un vrai bouton, séparé des libellés comme eux. */
+  definirPastille(p) {
+    if (!p?.texte) {
+      this.pastille?.bouton.remove();
+      this.pastille = null;
+      this.signature = '';
+      return;
+    }
+    if (!this.pastille) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'reseau-signaux';
+      const lib = document.createElement('span');
+      lib.className = 'reseau-signaux-texte';
+      b.append(lib);
+      b.addEventListener('click', () => this.pastille?.surClic?.());
+      this.calque.append(b);
+      this.pastille = { bouton: b, texte: lib, l: 0, h: 0, x: 0, y: 0, cle: '__pastille' };
+    }
+    this.pastille.surClic = p.surClic;
+    this.pastille.texte.textContent = p.texte;
+    this.pastille.bouton.setAttribute('aria-label', p.aria ?? p.texte);
+    this.pastille.l = 0; // à mesurer
+    this.signature = '';
+    this.#demander?.();
+  }
+
   #majBoutons() {
     for (const n of this.#noeuds()) {
       const e = this.boutons.get(n.cle);
@@ -452,6 +481,10 @@ export class SceneReseau {
       e.l = Math.ceil(e.libelle.offsetWidth);
       e.h = Math.ceil(e.libelle.offsetHeight);
     }
+    if (this.pastille && !this.pastille.l) {
+      this.pastille.l = Math.ceil(this.pastille.bouton.offsetWidth);
+      this.pastille.h = Math.ceil(this.pastille.bouton.offsetHeight);
+    }
   }
 
   /** Place libellés et boutons d'après les positions des bulles à l'écran. */
@@ -464,7 +497,21 @@ export class SceneReseau {
       obstacles.push({ cle: p.cle, proprietaire: p.cle, x: p.x - p.r, y: p.y - p.r, l: 2 * p.r, h: 2 * p.r });
       etiquettes.push(Object.assign(e, { x: p.x - e.l / 2, y: p.y + p.r + 3 }));
     }
+    // Pastille de la bulle centrale : juste sous son libellé, séparée des autres libellés comme eux
+    const pc = this.pastille && projections.find((p) => p.cle === this.reseau.centre.cle);
+    if (pc) {
+      const ec = this.boutons.get(pc.cle);
+      etiquettes.push(Object.assign(this.pastille, { x: pc.x - this.pastille.l / 2, y: pc.y + pc.r + 3 + ec.h + 2 }));
+    }
     separerEtiquettes(etiquettes, obstacles, borner ? { l: this.largeur, h: this.hauteur } : null);
+    if (pc) {
+      const e = this.pastille;
+      const cle = `${Math.round(e.x)},${Math.round(e.y)}`;
+      if (e.place !== cle) {
+        e.place = cle;
+        e.bouton.style.transform = `translate(${Math.round(e.x)}px, ${Math.round(e.y)}px)`;
+      }
+    }
     for (const p of projections) {
       const e = this.boutons.get(p.cle);
       e.x = Math.round(e.x); e.y = Math.round(e.y); // au pixel près : texte net

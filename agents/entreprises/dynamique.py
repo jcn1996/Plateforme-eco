@@ -112,6 +112,12 @@ def lire_analystes(brut: dict | None) -> dict | None:
                   "revisions": {k: (int(_v(rv.get(src))) if _v(rv.get(src)) is not None else None)
                                 for k, src in (("hausse_7j", "upLast7days"), ("hausse_30j", "upLast30days"),
                                                ("baisse_7j", "downLast7Days"), ("baisse_30j", "downLast30days"))}}
+    # Date de publication de chaque trimestre (module earnings : périodes closes → date de publication)
+    publications = {}
+    for q in ((brut.get("earnings") or {}).get("earningsChart") or {}).get("quarterly") or []:
+        fin, pub = _date_trimestre(q.get("periodEndDate")), _date_trimestre(q.get("reportedDate"))
+        if fin and pub:
+            publications[fin] = pub
     surprises = []
     for h in (brut.get("earningsHistory") or {}).get("history") or []:
         pub, est_q = _v(h.get("epsActual")), _v(h.get("epsEstimate"))
@@ -120,8 +126,10 @@ def lire_analystes(brut: dict | None) -> dict | None:
             continue
         if sp is None and est_q:
             sp = (pub - est_q) / abs(est_q)
-        surprises.append({"trimestre": _date_trimestre(h.get("quarter")), "publie": round(pub, 4), "estime": round(est_q, 4),
-                          "surprise_pct": round(sp * 100, 1) if sp is not None else None})
+        trimestre = _date_trimestre(h.get("quarter"))
+        surprises.append({"trimestre": trimestre, "publie": round(pub, 4), "estime": round(est_q, 4),
+                          "surprise_pct": round(sp * 100, 1) if sp is not None else None,
+                          "publie_le": publications.get(trimestre)})
     surprises = sorted((s for s in surprises if s["trimestre"]), key=lambda s: s["trimestre"])[-4:]
     fd = brut.get("financialData") or {}
     cours, moyen = _v(fd.get("currentPrice")), _v(fd.get("targetMeanPrice"))
@@ -133,9 +141,29 @@ def lire_analystes(brut: dict | None) -> dict | None:
                      "ecart_pct": round((moyen / cours - 1) * 100, 1) if cours else None,
                      "analystes": int(n_obj) if n_obj is not None else None}
     analystes = max(nb_max, int(n_obj or 0)) or None
-    if not est and not surprises and not objectifs:
+    vd = vente_decouvert(brut.get("defaultKeyStatistics"))
+    if not est and not surprises and not objectifs and not vd:
         return None
-    return {"estimations": est, "surprises": surprises, "objectifs": objectifs, "analystes": analystes}
+    r = {"estimations": est, "surprises": surprises, "objectifs": objectifs, "analystes": analystes}
+    if vd:
+        r["vente_decouvert"] = vd
+    return r
+
+
+def vente_decouvert(ks: dict | None) -> dict | None:
+    """Module defaultKeyStatistics → vente à découvert (part du flottant, jours pour couvrir, date du relevé) et
+    flottant (nombre d'actions), gardé même sans relevé : il sert au secours FINRA (signaux_achat.py)."""
+    ks = ks or {}
+    part, jours, actions, flottant = (_v(ks.get(k)) for k in ("shortPercentOfFloat", "shortRatio", "sharesShort", "floatShares"))
+    if part is None and actions is not None and flottant:
+        part = actions / flottant
+    d = _date_trimestre(ks.get("dateShortInterest"))
+    if part is None and flottant is None:
+        return None
+    return {"part_flottant_pct": round(part * 100, 2) if part is not None else None,
+            "jours_couverture": round(jours, 2) if jours is not None else None,
+            "actions": int(actions) if actions is not None else None, "flottant": int(flottant) if flottant else None,
+            "date": d if part is not None else None, "source": "Yahoo Finance" if part is not None else None}
 
 
 def variation_pct(actuel, ancien) -> float | None:
@@ -544,6 +572,11 @@ def collecter_analystes(yahoo, tickers: list[str], soc: dict, cfg: dict, aujourd
             a = lire_analystes(yahoo.analystes(t))
             entree = soc.setdefault(t, {})
             if a:
+                # Relevé FINRA (secours de la vente à découvert, signaux_achat.py) gardé tant que Yahoo n'en publie pas
+                vd_ancien = (entree.get("analystes") or {}).get("vente_decouvert") or {}
+                vd = a.get("vente_decouvert")
+                if vd and vd.get("part_flottant_pct") is None and vd_ancien.get("source") == "FINRA":
+                    a["vente_decouvert"] = {**vd_ancien, "flottant": vd.get("flottant") or vd_ancien.get("flottant")}
                 entree["analystes"] = {**a, "maj": aujourdhui.isoformat()}
             else:
                 # Réponse vide : erreur passagère (crumb refusé…) ou société sans couverture. La dernière donnée
@@ -571,6 +604,13 @@ def executer(f, base: dict, config: dict, data: Path, aujourdhui: date, cle_gemi
     soc = {t: v for t, v in soc.items() if t in base}  # sociétés sorties de l'univers
     etat = lire_json(chemin_etat) or {}
     analystes = collecter_analystes(f.yahoo, list(base), soc, cfg, aujourdhui)
+    # Vente à découvert : secours FINRA pour les sociétés américaines sans relevé Yahoo (signaux_achat.py, poids 0)
+    from . import signaux_achat as SA
+    try:
+        analystes["finra"] = SA.completer_finra(soc, {t: r.get("pays") for t, r in base.items()}, getattr(f, "finra", None),
+                                                config["signaux_achat"]["vente_decouvert"], aujourdhui)
+    except Exception as e:  # noqa: BLE001 — le secours ne doit jamais bloquer l'agent
+        analystes["finra"] = {"ok": 0, "echecs": 1, "exemples_echecs": [str(e)[:100]]}
     guidance = collecter_guidance(f, base, soc, cfg, data, aujourdhui, cle_gemini, etat, poster, horloge, dormir)
     etat["derniere_execution"] = maintenant()
     ecrire_json(chemin_etat, etat)

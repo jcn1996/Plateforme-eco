@@ -35,6 +35,7 @@ from . import comptes as C
 from . import dynamique as D
 from . import financier as F
 from . import recommandation as R
+from . import signaux_achat as SA
 from . import univers as U
 
 LOG = journal("agent-entreprises")
@@ -64,6 +65,7 @@ class Fournisseur:
         self.edinet = C.Edinet(self.t)
         self.dart = C.Dart(self.t)
         self.composition = U.Composition(self.t, config, self.yahoo)
+        self.finra = SA.Finra()  # vente à découvert, secours de Yahoo (sociétés américaines)
 
     def officiel(self, s: dict, ids: dict) -> tuple[dict | None, str | None, dict]:
         """Comptes officiels de la société (ou None) et nom de la source ; complète les identifiants (LEI, CIK)."""
@@ -233,6 +235,7 @@ def collecter_societe(f, s: dict, ancien: dict | None, seuil_ecart: float) -> di
         "cours": cours_compacts(y["cours"]), "annuel": annuel,
         # Clôtures hebdomadaires sur un an : graphique de secours de l'appli (Lightweight Charts)
         "cours_hebdo": serie_graphique(y["cours"], hebdo=True), "place": s.get("place") or (ancien or {}).get("place"),
+        "plus_haut_52s": SA.plus_haut_52s(y["cours"]),  # signal « proximité du plus haut » (poids 0)
         "trimestre": {"fin": trim[0]["fin"], "resultat_net_ttm": ttm} if trim else None,
         "officiel": officiel, "source_officielle": source_off, "verification": verification, "ids": ids,
         "surveillance": bool(s.get("surveillance")), "source_composition": s.get("source_composition"),
@@ -276,6 +279,7 @@ def mise_a_jour_quotidienne(f, base: dict, config: dict, aujourdhui: date) -> di
     for t, c in cours.items():
         base[t]["cours"] = cours_compacts(c)
         base[t]["cours_hebdo"] = serie_graphique(c, hebdo=True)
+        base[t]["plus_haut_52s"] = SA.plus_haut_52s(c)
     a_revoir = []
     for t, r in base.items():
         pubs = (r.get("ids") or {}).get("publications") or []
@@ -635,6 +639,9 @@ def analyser_societe(s: dict, med: dict, config: dict, pays_json: dict, zones: d
         "surveillance": s.get("surveillance", False),
         "place": s.get("place"),
         "cours_hebdo": s.get("cours_hebdo") or [],
+        # Surprise sur les résultats, proximité du plus haut sur 52 semaines, vente à découvert : poids 0 dans la note
+        # et la recommandation (écran « Signaux d'achat forts » et backtest seulement)
+        "signaux_achat": SA.bloc(dyn, s, config["signaux_achat"], aujourdhui),
     }
     if revue:
         e["revue_critique"] = revue_c

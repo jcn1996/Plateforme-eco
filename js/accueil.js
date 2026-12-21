@@ -49,7 +49,7 @@ async function lireDonnees(fichier) {
  * - contexte() : { chef, alertes, entrepriseExiste(ticker), paysExiste(code) } ;
  * - naviguer(route), fermer() : navigation de l'appli.
  */
-export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, naviguer, fermer, leger = false }) {
+export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, naviguer, fermer, leger = false, pastilleCentre = null }) {
   let config = null;
   let scene = null;
   let reseau = null;
@@ -117,11 +117,24 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       surCentre: () => naviguer({ type: 'investir' }),
     });
     const mode = await scene.demarrer();
+    poserPastille();
     etatScene.textContent = mode === '2d'
       ? (modeLeger ? 'Version à plat (mode léger), sans impulsions.' : mouvementReduit.matches ? 'Version à plat : l’appareil demande de réduire les animations.' : 'Version à plat : la 3D n’est pas disponible sur cet appareil.')
       : 'Faites tourner le réseau du doigt, pincez pour zoomer, touchez une bulle pour sa synthèse.';
     scene.focaliser(agentOuvert);
     scene.definirActif(actif);
+  }
+
+  // Pastille sous la bulle centrale (chargée une fois, sans bloquer la scène ; absente si les données manquent)
+  let pastille;
+  function poserPastille() {
+    if (!pastilleCentre) return;
+    pastille ??= Promise.resolve().then(pastilleCentre).catch(() => null);
+    const s = scene;
+    pastille.then((p) => {
+      if (!p || s !== scene) return;
+      s.definirPastille({ texte: p.texte, surClic: () => naviguer(p.route) });
+    });
   }
 
   mouvementReduit.addEventListener?.('change', () => { if (scene) lancerScene(); });

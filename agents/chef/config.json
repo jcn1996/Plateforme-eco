@@ -376,6 +376,29 @@
   },
 
   "mention": "Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle.",
+  "signaux_forts": {
+    "_commentaire": "Écran « Signaux d'achat forts » (agents/chef/signaux_forts.py, methode.md § 4 quater) : aide à la décision seulement, poids de 0 ; aucune règle de sélection du chef d'orchestre ni du trader ne change (méthode gelée jusqu'à fin février 2027). Une société n'y apparaît que si elle passe les trois filtres de sécurité (note de qualité ≥ qualite_min, pas de zone de détresse d'Altman, vente à découvert ≤ 10 % du flottant, seuil de l'agent entreprises) ET coche au moins moteurs_min signaux moteurs (momentum 12-1 positif au percentile ≥ momentum_percentile_min des sociétés analysées ; révisions : BPA attendu relevé d'au moins hausse_90j_min_pct % sur 90 jours sans baisse sur 30 jours, au moins analystes_min analystes ; surprise sur les résultats de l'agent entreprises) et confirmations_min signal de confirmation (au moins achats_groupes_min dirigeants acheteurs en 30 jours, agent initiés ; rachats « importants » de l'agent anticipation, ou rachats d'au moins rachats.pct_capi_min % de la capitalisation couverts par le flux de trésorerie disponible avec un nombre d'actions en baisse ; proximité du plus haut sur 52 semaines). Vente à découvert inconnue hors États-Unis : admise (aucune source gratuite), affichée « non vérifiable ». Au plus max_actifs actifs, dont au plus max_matieres matières premières (signal fort de l'agent anticipation). Taille de ligne selon le palier de risque. Suivi à 1, 3 et 6 mois contre le MSCI World.",
+    "qualite_min": 60,
+    "momentum_percentile_min": 70,
+    "revisions": {"hausse_90j_min_pct": 3.0, "hausse_30j_min_pct": 0.0, "analystes_min": 3},
+    "achats_groupes_min": 3,
+    "rachats": {"pct_capi_min": 3.0},
+    "vente_decouvert_inconnue_admise_hors_us": true,
+    "moteurs_min": 2,
+    "confirmations_min": 1,
+    "max_actifs": 5,
+    "max_matieres": 2,
+    "presque_max": 5,
+    "tailles": {
+      "Calme": {"libelle": "normale", "part": 1.0, "explication": "taille habituelle d'une ligne"},
+      "Vigilance": {"libelle": "réduite", "part": 0.75, "explication": "environ trois quarts d'une ligne normale"},
+      "Tension": {"libelle": "petite", "part": 0.5, "explication": "environ la moitié d'une ligne normale"},
+      "Crise": {"libelle": "très petite", "part": 0.25, "explication": "environ un quart d'une ligne normale"}
+    },
+    "suivi": {"indice": "URTH", "horizons_mois": [1, 3, 6], "abandon_jours": 20},
+    "regle": "Sécurité (tous) : note de qualité ≥ 60, pas de zone de détresse d'Altman, vente à découvert ≤ 10 % du flottant. Puis au moins 2 signaux moteurs (momentum 12-1, révisions des analystes, surprise sur les résultats) et 1 de confirmation (achats groupés de dirigeants, rachats financés par le cash, proximité du plus haut sur 52 semaines). Au plus 5 actifs, classés par nombre de signaux ; or et matières premières avec un signal fort de l'agent anticipation.",
+    "mention": "Aide à la décision, sans effet sur « Où investir » ni sur le portefeuille démo. Signaux nouveaux (surprise, plus haut, vente à découvert) au poids de 0 tant que le backtest ne les a pas validés. Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle."
+  },
   "anticipation": {
     "_commentaire": "Signaux de l'agent anticipation (data/anticipation.json) : AFFICHÉS sur les fiches avec un poids de 0. Un type de signal ne pèse dans la note que s'il est validé par le suivi de l'agent anticipation (taux de réussite et rendement à 3, 6 et 12 mois) ET inscrit ici à la main dans types_admis (décision humaine, après la période de test en cours). Liste vide : aucun effet sur les notes ni sur les alertes.",
     "types_admis": [],

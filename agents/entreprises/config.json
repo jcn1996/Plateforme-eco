@@ -1030,6 +1030,13 @@
       "delai_reponse_secondes": 90
     }
   },
+  "signaux_achat": {
+    "_commentaire": "Trois signaux d'achat supplémentaires (agents/entreprises/signaux_achat.py, règles dans signaux_achat.md). POIDS DE 0 : ni note, ni recommandation, ni sélections du chef d'orchestre ou du trader tant que le backtest ne les a pas validés (méthode gelée jusqu'à fin février 2027). Surprise : dernière surprise de BPA > seuil_pct, publiée depuis moins de age_max_jours. Plus haut sur 52 semaines : dernier cours / plus haute clôture des 52 semaines > seuil_pct. Vente à découvert : part du flottant > seuil_pct = signal négatif (exclusion de l'écran « Signaux d'achat forts ») ; relevé de plus de age_max_jours non retenu ; secours FINRA (sociétés américaines) pour au plus finra_max_par_execution sociétés par exécution, chacune revue tous les finra_frequence_jours.",
+    "mention": "Signal affiché pour information, poids de 0 dans la note et la recommandation tant que le backtest ne l'a pas validé.",
+    "surprise": {"seuil_pct": 5.0, "age_max_jours": 60},
+    "plus_haut_52s": {"seuil_pct": 90.0},
+    "vente_decouvert": {"seuil_pct": 10.0, "age_max_jours": 45, "finra_max_par_execution": 400, "finra_frequence_jours": 7}
+  },
   "analyse_financiere": {
     "_commentaire": "Analyse financière approfondie (agents/entreprises/financier.py, règles dans analyse_financiere.md) : indicateurs, barèmes (valeur → note /100, interpolation linéaire bornée), familles des sous-notes, coût du capital. Pondérations dans « ponderations ».",
     "couverture_sur": ["croissance_ca", "croissance_benefice", "marge_op", "conversion_cash", "dette_ebitda", "couverture_interets", "roic", "per_secteur", "ev_ebitda_secteur", "momentum_12m", "fscore", "roe", "cout_revenu", "croissance_bilan"],

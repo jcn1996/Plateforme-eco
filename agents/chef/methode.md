@@ -230,6 +230,29 @@ Le chef d'orchestre ne publie plus qu'**une seule liste d'investissement**, filt
 - **Fiches lisibles** (`agents/chef/fiches.py`, champ `fiche` de chaque ligne publiée) : en-tête (conviction, poids dans le portefeuille démo, verdict de 20 mots au plus), « Pourquoi investir » (3 points chiffrés au plus), « Pourquoi pas » (1 à 3 points), momentum (3, 6 et 12 mois ; contradiction avec le dossier signalée), « Ce qui ferait sortir », base statistique ; version courte (`fiche.courte`) dans le briefing. Construites par règles, sans IA ; une donnée manquante est signalée, jamais estimée. Momentum : défavorable si −10 % ou moins sur 12 mois, ou baisse sur 3, 6 et 12 mois ; « défavorable (retournement récent) » si la baisse dépasse 15 % sur 3 ou 6 mois, même avec un 12 mois positif (ex. Dana : −22 % / −29 % / +21 %) ; favorable si +10 % ou plus sur 12 mois sans repli de plus de 5 % sur 3 mois, ou hausse sur les trois périodes ; neutre sinon.
 - Réglages : `config.json` → `liste` (`max_lignes`, `max_matieres`, `max_pays`, `min_entreprises`, `jours_confirmation`, `horizon_gagnants_mois`). État : `data/chef/etat.json` → `liste`.
 
+## 4 quater. Écran « Signaux d'achat forts » (`agents/chef/signaux_forts.py`, consigne n° 13)
+
+**Aide à la décision seulement** : aucune règle de sélection du chef d'orchestre ni du trader ne change (méthode gelée jusqu'à fin février 2027). L'écran n'entre ni dans la liste d'investissement unique, ni dans « Où investir », ni dans le portefeuille démo, ni dans les alertes ; les nouveaux signaux (surprise, plus haut sur 52 semaines, vente à découvert) ont un **poids de 0** dans toutes les notes tant que le backtest ne les a pas validés. Réglages : `config.json` → `signaux_forts`. Calculé à chaque analyse complète (7 h 15 UTC), publié dans `data/signaux_forts.json`.
+
+| Famille | Signal | Coché si |
+|---|---|---|
+| Moteur | Momentum 12 mois hors dernier mois | performance positive ET dans les 30 % les plus forts des sociétés analysées (percentile ≥ 70) |
+| Moteur | Révisions des analystes | au moins 3 analystes (fiabilité normale), BPA attendu en hausse d'au moins 3 % sur 90 jours et pas en baisse sur 30 jours |
+| Moteur | Surprise sur les résultats | dernière surprise > +5 % publiée il y a moins de 60 jours (agent entreprises, `signaux_achat.md`) |
+| Confirmation | Achats groupés de dirigeants | au moins 3 dirigeants acheteurs sur le marché en 30 jours (agent initiés) |
+| Confirmation | Rachats financés par le cash | signal « rachats importants » de l'agent anticipation ; à défaut, rachats ≥ 3 % de la capitalisation sur le dernier exercice, couverts par le flux de trésorerie disponible, nombre d'actions en baisse sur 3 ans |
+| Confirmation | Proximité du plus haut sur 52 semaines | cours > 90 % du plus haut sur 52 semaines |
+| Sécurité | Note de qualité | sous-note « qualité » ≥ 60/100 |
+| Sécurité | Altman | pas en zone de détresse (sans objet pour les financières) |
+| Sécurité | Vente à découvert | moins de 10 % du flottant (Yahoo, à défaut FINRA). **Au-delà : exclusion.** Inconnue aux États-Unis : exclusion (filtre non vérifié) ; hors États-Unis (aucune source gratuite) : admise, marquée « non vérifiable » |
+
+- **Règle** : une société n'apparaît que si elle passe **tous** les filtres de sécurité ET coche **au moins 2 signaux moteurs** ET **au moins 1 de confirmation**. Holdings et fonds exclus comme dans « Où investir ». Une donnée absente n'est jamais estimée : le signal est « inconnu » (non coché).
+- **Or et matières premières** : présents quand l'agent anticipation leur donne un **signal fort** (familles concordantes) ; les filtres de sécurité des sociétés sont sans objet ; 2 au plus.
+- **5 actifs au plus**, classés par nombre de signaux cochés (moteurs + confirmations ; familles concordantes pour une matière), puis nombre de moteurs, puis note de l'agent entreprises. Les 5 premières sociétés qui passent la sécurité avec 2 moteurs mais sans confirmation sont listées à part (« presque »).
+- **Chaque actif** : phrase-verdict construite par règles, signaux cochés et manquants par famille, tendance à 3, 6 et 12 mois, palier de risque de l'agent risque et **taille de ligne suggérée** : normale en « Calme », réduite (¾) en « Vigilance », **petite (½) en « Tension »**, très petite (¼) en « Crise ».
+- Aucun actif : « **Aucun signal fort aujourd'hui** ».
+- **Suivi** (`data/chef/suivi_signaux_forts.json`) : chaque actif qui **entre** dans l'écran (absent de l'écran précédent) est daté ; sa performance à **1, 3 et 6 mois** est comparée au **MSCI World** (ETF URTH, cours ajustés Yahoo), avec les mêmes règles d'échéance que le suivi des verdicts (§ 6). Bilan par horizon : part des entrées qui battent l'indice, écart moyen. C'est ce suivi, avec le backtest, qui dira si l'écran mérite un jour d'entrer dans la méthode (pas avant mars 2027).
+
 ## 5. Synthèse et alertes
 
 **Panorama** (`panorama`) : toujours calculé dans `data/chef.json` (compatibilité, revue hebdomadaire), mais **plus affiché** : « Où investir » ne présente que la liste unique.

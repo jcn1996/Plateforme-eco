@@ -56,7 +56,7 @@ class TestAnalystes(unittest.TestCase):
                 "earningsHistory": {"history": [{"epsActual": 1.1, "epsEstimate": 1.0, "quarter": {"raw": 1767139200}}]},
                 "financialData": {"currentPrice": 50.0, "targetMeanPrice": 60.0, "targetHighPrice": 70, "targetLowPrice": 40, "numberOfAnalystOpinions": 5}}
         a = D.lire_analystes(brut)
-        self.assertEqual(a["surprises"][0], {"trimestre": "2025-12-31", "publie": 1.1, "estime": 1.0, "surprise_pct": 10.0})
+        self.assertEqual(a["surprises"][0], {"trimestre": "2025-12-31", "publie": 1.1, "estime": 1.0, "surprise_pct": 10.0, "publie_le": None})
         self.assertEqual(a["objectifs"]["ecart_pct"], 20.0)
         rv = D.revisions(a)
         self.assertEqual(rv["30j_pct"], 10.0)
