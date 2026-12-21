@@ -1,13 +1,32 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-20T23:03:53Z",
+    "genere_le": "2026-12-21T01:35:09Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-21",
+      "revu_le": "2026-12-21T01:34:13Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-21",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 26/100, +16 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|hausse_score|NL|2026-12-20",
       "revu_le": "2026-12-20T23:02:33Z",
@@ -37,44 +56,6 @@
         "date": "2026-12-20",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Poursuite des opérations militaires israéliennes dans la région"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|PL|2026-12-20",
-      "revu_le": "2026-12-20T01:27:21Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "PL",
-        "date": "2026-12-20",
-        "importance": "moyenne",
-        "titre": "Pologne : score de risque géopolitique 25/100, +14 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CL|2026-12-20",
-      "revu_le": "2026-12-20T01:27:21Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-20",
-        "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 24/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -1601,113 +1582,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|TR|2026-12-14",
-      "revu_le": "2026-12-15T07:31:56Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "TR",
-        "date": "2026-12-14",
-        "importance": "moyenne",
-        "titre": "Turquie : les flux de l'ETF TUR passent des sorties aux entrées"
-      },
-      "objection": "L'inflation reste élevée à 29,8 % face à une cible de 5,0 %, tandis que l'ETF TUR demeure à −32,9 % de son plus haut sur 12 mois [F1, F3]. La volatilité à 3 mois de l'ETF atteint 31,5 % dans un contexte de tension mondiale [F3, F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Turquie : inflation à 29,8 %, cible de 5,0 %",
-          "source": "agent pays / FMI"
-        },
-        {
-          "id": "F2",
-          "texte": "Turquie : TRY : volatilité à 1 mois de 1,5 %, −5,0 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, TRY=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F3",
-          "texte": "Turquie : ETF TUR à −32,9 % de son plus haut sur 12 mois, volatilité à 3 mois de 31,5 %",
-          "source": "Yahoo Finance via yfinance, ETF TUR"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "TR": {
-          "objection": "Objections spécifiques : inflation à 29,8 % pour une cible de 5,0 % [F1] ; devise à −5,0 % contre le dollar sur 3 mois (volatilité à 1 mois de 1,5 %) [F2] ; ETF TUR à −32,9 % de son plus haut sur 12 mois [F3].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|changement_verdict|cuivre|2026-12-14",
-      "revu_le": "2026-12-14T23:01:43Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "changement_verdict",
-        "cle": "cuivre",
-        "date": "2026-12-14",
-        "importance": "forte",
-        "titre": "Cuivre : passage de « Neutre » à « Sous-pondérer »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|evenement_grave|evt-b1c94eedc048|2026-12-14",
-      "revu_le": "2026-12-14T07:31:34Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "evt-b1c94eedc048",
-        "date": "2026-12-14",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Offensive des Houthis et tensions régionales en Arabie saoudite et au Yémen"
-      },
-      "objection": "En dépit des tensions régionales, l'Arabie saoudite maintient des réserves de 15,6 mois et une dette contenue à 35 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     }
   ]
 }
