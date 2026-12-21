@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-18T13:28:56Z",
+    "genere_le": "2026-12-21T07:05:25Z",
     "source": "agent-anticipation",
     "version_agent": "1.1",
     "description": "État des sources, signaux et suivi, à chaque exécution",
@@ -9,9 +9,9 @@
       "libelle": "Agent anticipation",
       "ordre": 13,
       "workflow": "agent-anticipation.yml",
-      "derniere_execution": "2026-12-18T13:28:56Z",
-      "prochaine_prevue": "2026-12-21T06:53:00Z",
-      "intervalle_min": 4320,
+      "derniere_execution": "2026-12-21T07:05:25Z",
+      "prochaine_prevue": "2026-12-22T06:53:00Z",
+      "intervalle_min": 1440,
       "planning": {
         "crons": [
           "53 6 * * 1",
@@ -23,21 +23,9 @@
       "sources_ok": 12,
       "sources": [
         {
-          "nom": "Émetteurs des ETF or : SSGA (fichier des VL quotidiennes de GLD), iShares (page du fonds IAU)",
-          "etat": "ok",
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z",
-          "detail": null
-        },
-        {
-          "nom": "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis",
-          "etat": "ok",
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z",
-          "detail": null
-        },
-        {
           "nom": "FMI, réserves d'or officielles (API SDMX, jeu IL, mensuel ; Chine : déclarations de la PBoC)",
           "etat": "ok",
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z",
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z",
           "detail": null
         },
         {
@@ -47,58 +35,70 @@
           "derniere_donnee_valide": null
         },
         {
+          "nom": "Émetteurs des ETF or : SSGA (fichier des VL quotidiennes de GLD), iShares (page du fonds IAU)",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z",
+          "detail": null
+        },
+        {
+          "nom": "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis",
+          "etat": "ok",
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z",
+          "detail": null
+        },
+        {
           "nom": "Yahoo Finance via yfinance, rachats, cash-flow disponible et nombre d'actions trimestriels",
           "etat": "ok",
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z",
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z",
           "detail": null
         },
         {
           "nom": "Lecture de data/pays.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/matieres_premieres.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/entreprises.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/entreprises/dynamique.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/entreprises/comptes.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/inities.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/donnees_alternatives.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         },
         {
           "nom": "Lecture de data/macro.json (autre agent)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T13:28:56Z"
+          "derniere_donnee_valide": "2026-12-21T07:05:25Z"
         }
       ],
       "degrade": false,
@@ -774,11 +774,70 @@
         "ajouts": 0,
         "mesures": 0
       }
+    },
+    {
+      "genere_le": "2026-12-21T07:05:25Z",
+      "mode": "complet",
+      "etat_des_sources": {
+        "fmi_or": "ok",
+        "wgc": "erreur : https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx : HTTP 403",
+        "etf_parts": "ok",
+        "cours": "ok",
+        "rachats": "ok"
+      },
+      "signaux": [
+        "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)",
+        "Or : 5 constat(s) favorable(s) sur les achats officiels et les flux",
+        "Or : commerciaux à un extrême (percentile 94 sur 3 ans)",
+        "Argent : commerciaux à un extrême (percentile 99 sur 3 ans)",
+        "Platine : commerciaux à un extrême (percentile 99 sur 3 ans)",
+        "Palladium : commerciaux à un extrême (percentile 94 sur 3 ans)",
+        "Aluminium : commerciaux à un extrême (percentile 96 sur 3 ans)",
+        "Pétrole WTI : commerciaux à un extrême (percentile 100 sur 3 ans)",
+        "Gaz naturel américain : commerciaux à un extrême (percentile 95 sur 3 ans)",
+        "Café : commerciaux à un extrême (percentile 98 sur 3 ans)",
+        "Airbnb, Inc. : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an",
+        "Adobe Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −6,9 % sur un an",
+        "CarGurus, Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −7,3 % sur un an",
+        "Chord Energy Corporation : rachats de 6,7 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
+        "Chewy, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an",
+        "Columbia Sportswear Company : rachats de 6,8 % de la capitalisation, payés par le cash-flow, actions −6,8 % sur un an",
+        "DXC Technology Company : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions −10,9 % sur un an",
+        "Brinker International, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,7 % sur un an",
+        "TechnipFMC plc : BPA attendu relevé de +5,7 % en 90 jours, cours −12,3 % sous sa MM200",
+        "The Gap, Inc. : rachats de 8,5 % de la capitalisation, payés par le cash-flow, actions −5,4 % sur un an",
+        "Kirby Corporation : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −4,5 % sur un an",
+        "lululemon athletica inc. : rachats de 12,4 % de la capitalisation, payés par le cash-flow, actions −5,8 % sur un an",
+        "Lyft, Inc. : rachats de 9,8 % de la capitalisation, payés par le cash-flow, actions −5,5 % sur un an",
+        "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours −10,0 % sous sa MM200",
+        "Newmont Corporation : rachats de 5,1 % de la capitalisation, payés par le cash-flow, actions −3,9 % sur un an",
+        "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours −8,6 % sous sa MM200",
+        "Par Pacific Holdings, Inc. : BPA attendu relevé de +22,4 % en 90 jours, cours −5,7 % sous sa MM200",
+        "Powell Industries, Inc. : BPA attendu relevé de +12,9 % en 90 jours, cours −20,9 % sous sa MM200",
+        "Ryder System, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an",
+        "RingCentral, Inc. : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −4,7 % sur un an",
+        "Signet Jewelers Limited : rachats de 6,1 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
+        "T-Mobile US, Inc. : rachats de 6,9 % de la capitalisation, payés par le cash-flow, actions −5,0 % sur un an",
+        "The Trade Desk, Inc. : BPA attendu relevé de +15,1 % en 90 jours, cours −12,3 % sous sa MM200",
+        "Valero Energy Corporation : rachats de 7,3 % de la capitalisation, payés par le cash-flow, actions −8,6 % sur un an",
+        "Weatherford International Corp : BPA attendu relevé de +13,8 % en 90 jours, cours −8,7 % sous sa MM200",
+        "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours −17,5 % sous sa MM200",
+        "HF Sinclair Corporation : rachats de 5,8 % de la capitalisation, payés par le cash-flow, actions −7,6 % sur un an",
+        "Penguin Solutions, Inc. : BPA attendu relevé de +36,0 % en 90 jours, cours −9,4 % sous sa MM200",
+        "Hilton Grand Vacations Inc. : BPA attendu relevé de +35,6 % en 90 jours, cours −13,6 % sous sa MM200",
+        "Lenovo Group Limited : BPA attendu relevé de +30,0 % en 90 jours, cours −9,4 % sous sa MM200",
+        "Cenovus Energy Inc. : BPA attendu relevé de +29,1 % en 90 jours, cours −5,7 % sous sa MM200",
+        "Acadia Pharmaceuticals Inc. : BPA attendu relevé de +28,7 % en 90 jours, cours −18,5 % sous sa MM200"
+      ],
+      "suivi": {
+        "ajouts": 0,
+        "mesures": 0
+      }
     }
   ],
-  "derniere_execution": "2026-12-18T13:28:56Z",
-  "prochaine_prevue": "2026-12-21T06:53:00Z",
-  "intervalle_min": 4320,
+  "derniere_execution": "2026-12-21T07:05:25Z",
+  "prochaine_prevue": "2026-12-22T06:53:00Z",
+  "intervalle_min": 1440,
   "derniere_tentative": null,
   "planning": {
     "crons": [
