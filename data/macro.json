@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-22T06:47:30Z",
+    "genere_le": "2026-12-22T14:35:27Z",
     "source": "agent-macro",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-21T16:08:09Z",
+    "mise_a_jour_precedente": "2026-12-22T06:47:30Z",
     "etat_des_sources": {
       "FRED, écart 10 ans − 2 ans (T10Y2Y)": "ok",
       "FRED, écart 10 ans − 3 mois (T10Y3M)": "ok",
@@ -29,7 +29,7 @@
       "Eurostat, IPCH de la zone euro (prc_hicp_minr)": "ok",
       "BCE, taux de la facilité de dépôt": "ok",
       "Banque du Canada, taux cible (V39079)": "ok",
-      "Banco Central do Brasil, Selic cible (SGS 432)": "ok",
+      "Banco Central do Brasil, Selic cible (SGS 432)": "erreur : Expecting value: line 1 column 1 (char 0)",
       "Yahoo Finance via yfinance (cuivre, pétrole, dollar, or, taux US)": "ok"
     },
     "calendrier_releve_le": "2026-11-02"
@@ -126,7 +126,6 @@
           "phase_brute": "Ralentissement inflationniste",
           "confirmation_v": 1,
           "changement_en_cours": null,
-          "confirme_le": "2026-12-22",
           "cle": "monde",
           "nom": "Monde",
           "texte": "Monde : phase « Ralentissement inflationniste » depuis 22/12/2026 (précédente : « Expansion sans inflation »). Indicateur avancé de l'OCDE (G20) à 100,0, −0,25 pt sur 3 mois ; inflation à 4,3 %, +0,3 pt sur 3 mois (septembre 2026). Le FMI prévoit 3,1 % de croissance en 2026 contre 3,5 % en 2025, et 4,7 % d'inflation contre 4,1 %.",
@@ -477,7 +476,6 @@
           "phase_brute": "Ralentissement inflationniste",
           "confirmation_v": 1,
           "changement_en_cours": null,
-          "confirme_le": "2026-12-22",
           "cle": "chine",
           "nom": "Chine",
           "texte": "Chine : phase « Ralentissement inflationniste » depuis 22/12/2026 (précédente : « Expansion sans inflation »). Indicateur avancé de l'OCDE (Chine) à 96,9, −1,22 pt sur 3 mois ; inflation à 0,7 %, +0,2 pt sur 3 mois (octobre 2026). Le FMI prévoit 4,5 % de croissance en 2026 contre 5,0 % en 2025, et 1,0 % d'inflation contre 0,0 %.",
@@ -718,7 +716,6 @@
           "phase_brute": "Ralentissement inflationniste",
           "confirmation_v": 1,
           "changement_en_cours": null,
-          "confirme_le": "2026-12-22",
           "cle": "emergents",
           "nom": "Émergents",
           "texte": "Émergents : phase « Ralentissement inflationniste » depuis 22/12/2026 (précédente : « Expansion sans inflation »). Indicateur avancé de l'OCDE (moyenne Brésil, Inde, Indonésie, Mexique, Afrique du Sud, Turquie) à 100,9, −0,01 pt sur 3 mois ; inflation à 4,8 %, +0,6 pt sur 3 mois (octobre 2026). Le FMI prévoit 3,7 % de croissance en 2026 contre 4,5 % en 2025, et 5,7 % d'inflation contre 5,2 %.",
@@ -784,13 +781,13 @@
         {
           "cle": "courbe_allemagne_10_2",
           "libelle": "Courbe Allemagne 10 ans − 2 ans",
-          "valeur": 0.24,
-          "date": "2026-12-21",
+          "valeur": 0.25,
+          "date": "2026-12-22",
           "inversee": false,
           "desinversion": "2024-09-09",
           "duree_inversion": 654,
-          "niveau": "orange",
-          "texte": "positive mais proche de zéro",
+          "niveau": "vert",
+          "texte": "positive ; dernière inversion terminée le 09/09/2024",
           "source": "Bundesbank, rendements de l'État fédéral à 10 et 2 ans",
           "verification": "concordant",
           "note_verification": "BCE, courbe AAA de la zone euro : +0,27 pt"
@@ -830,7 +827,7 @@
           "verification": "source_unique"
         }
       ],
-      "synthese": "1 signal rouge, 2 oranges sur 6. En rouge : Indicateur avancé de l'OCDE, G20.",
+      "synthese": "1 signal rouge, 1 orange sur 6. En rouge : Indicateur avancé de l'OCDE, G20.",
       "confiance": "élevé"
     },
     "banques_centrales": [
@@ -839,7 +836,7 @@
         "nom": "Fed",
         "pays": "États-Unis",
         "taux": 4.125,
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "source": "Réserve fédérale via FRED, milieu de la fourchette cible (DFEDTARL, DFEDTARU)",
         "dernier_mouvement": {
           "date": "2026-12-10",
@@ -968,7 +965,7 @@
         "nom": "Banque du Canada",
         "pays": "Canada",
         "taux": 2.75,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "source": "Banque du Canada, taux cible du financement à un jour (Valet V39079)",
         "dernier_mouvement": {
           "date": "2026-12-10",
@@ -1018,8 +1015,8 @@
         "nom": "BCB",
         "pays": "Brésil",
         "taux": 13.75,
-        "date": "2027-01-27",
-        "source": "Banco Central do Brasil, Selic cible (SGS 432)",
+        "date": "2026-12-15",
+        "source": "BRI, taux directeurs (WS_CBPOL, quotidien)",
         "dernier_mouvement": {
           "date": "2026-09-17",
           "avant": 14.0,
@@ -1035,7 +1032,7 @@
           "date": "2027-01-27",
           "jours": 36
         },
-        "verification": "concordant",
+        "verification": "source_unique",
         "calendrier_source": "https://www.bcb.gov.br/controleinflacao/copom (API : /api/servico/sitebcb/calendario/anual, liste « Reuniões do Copom »)"
       },
       {
@@ -1973,7 +1970,7 @@
         "passe": {
           "valeur": 0.39,
           "taux_directeur": 4.125,
-          "date_taux": "2026-12-21",
+          "date_taux": "2026-12-22",
           "inflation": 3.74,
           "date_inflation": "2026-09",
           "variation_12m": -0.32,
@@ -2023,40 +2020,40 @@
         "symbole": "HG=F",
         "nom": "Cuivre",
         "unite": "$/livre",
-        "valeur": 5.475,
+        "valeur": 5.4425,
         "date": "2026-12-22",
-        "variation_3m": -19.0,
-        "variation_12m": 0.69,
+        "variation_3m": -19.48,
+        "variation_12m": 0.09,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "CL=F",
         "nom": "Pétrole WTI",
         "unite": "$/baril",
-        "valeur": 81.38,
+        "valeur": 84.25,
         "date": "2026-12-22",
-        "variation_3m": -13.97,
-        "variation_12m": 40.29,
+        "variation_3m": -10.93,
+        "variation_12m": 45.23,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "DX-Y.NYB",
         "nom": "Indice dollar (DXY)",
         "unite": "pts",
-        "valeur": 106.294,
+        "valeur": 106.092,
         "date": "2026-12-22",
-        "variation_3m": 5.66,
-        "variation_12m": 8.14,
+        "variation_3m": 5.46,
+        "variation_12m": 7.94,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "GC=F",
         "nom": "Or",
         "unite": "$/once",
-        "valeur": 3617.8999,
+        "valeur": 3609.8,
         "date": "2026-12-22",
-        "variation_3m": -17.33,
-        "variation_12m": -19.05,
+        "variation_3m": -17.52,
+        "variation_12m": -19.23,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       }
     ],
@@ -2069,7 +2066,7 @@
     ],
     "lectures_pays": {
       "US": {
-        "texte": "Fourchette cible de la Fed à 4,00–4,25 % (21/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,9 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle américain : phase « Surchauffe ».",
+        "texte": "Fourchette cible de la Fed à 4,00–4,25 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,9 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle américain : phase « Surchauffe ».",
         "date": "2026-12-22",
         "sources": [
           "Réserve fédérale via FRED, milieu de la fourchette cible (DFEDTARL, DFEDTARU)",
@@ -2078,7 +2075,7 @@
         ]
       },
       "CA": {
-        "texte": "Taux directeur de la Banque du Canada à 2,75 % (18/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,5 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
+        "texte": "Taux directeur de la Banque du Canada à 2,75 % (21/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,5 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
         "date": "2026-12-22",
         "sources": [
           "Banque du Canada, taux cible du financement à un jour (Valet V39079)",
@@ -2096,10 +2093,10 @@
         ]
       },
       "BR": {
-        "texte": "Taux directeur de la BCB à 13,75 % (27/01/2027), dernier mouvement : baisse de 0,25 pt le 17/09/2026 ; −1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,1 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
+        "texte": "Taux directeur de la BCB à 13,75 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 17/09/2026 ; −1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,1 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
         "date": "2026-12-22",
         "sources": [
-          "Banco Central do Brasil, Selic cible (SGS 432)",
+          "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
           "Agent macro, phase du cycle"
         ]
