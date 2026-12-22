@@ -1,13 +1,230 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-22T03:34:59Z",
+    "genere_le": "2026-12-22T07:32:20Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "macro|changement_de_phase|monde|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "macro",
+        "type": "changement_de_phase",
+        "cle": "monde",
+        "date": "2026-12-22",
+        "importance": "forte",
+        "titre": "Monde : passage de « Expansion sans inflation » à « Ralentissement inflationniste »"
+      },
+      "objection": "La robustesse de ce changement de phase est incertaine au vu des 2 changements observés sur 6 mois [F1] et de l'inflation validée par 2 votes sur 3 [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Monde : phases sur 6 mois : Ralentissement inflationniste → Expansion sans inflation (2 changements)",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Monde : inflation, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "macro|changement_de_phase|chine|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "macro",
+        "type": "changement_de_phase",
+        "cle": "chine",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Chine : passage de « Expansion sans inflation » à « Ralentissement inflationniste »"
+      },
+      "objection": "Le changement de phase manque de solidité avec 2 changements sur 6 mois [F1] et seulement 2 votes concordants sur 3 concernant l'inflation [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Chine : phases sur 6 mois : Ralentissement inflationniste → Expansion sans inflation (2 changements)",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Chine : inflation, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "macro|changement_de_phase|emergents|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "macro",
+        "type": "changement_de_phase",
+        "cle": "emergents",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Émergents : passage de « Expansion sans inflation » à « Ralentissement inflationniste »"
+      },
+      "objection": "La pérennité de la transition reste fragile avec un indicateur avancé à 100,9 en recul de −0,01 pt sur 3 mois [F2] et 2 changements de phase sur 6 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Émergents : phases sur 6 mois : Ralentissement inflationniste → Expansion sans inflation (2 changements)",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Émergents : indicateur avancé à 100,9, −0,01 pt sur 3 mois",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Émergents : croissance, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Émergents : inflation, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "inities|achats_groupes|BBT|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "BBT",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Beacon Financial Corporation : 4 dirigeants achètent sur le marché en 30 jours (score 78/100)"
+      },
+      "objection": "Ces achats d'initiés contrastent avec une croissance du chiffre d'affaires en recul de −91,6 % [F1] et une alerte de dilution forte avec une hausse des actions de 124,0 % sur un an [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Beacon Financial Corporation : croissance du CA −91,6 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Beacon Financial Corporation : alerte « Dilution forte » : nombre d'actions en hausse de 124,0 % sur un an",
+          "source": "agent entreprises (fiche)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "inities|achats_groupes|DLHC|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "DLHC",
+        "date": "2026-12-22",
+        "importance": "forte",
+        "titre": "DLH Holdings Corp. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|AGIG|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "AGIG",
+        "date": "2026-12-22",
+        "importance": "forte",
+        "titre": "ABUNDIA GLOBAL IMPACT GROUP, INC. : 3 dirigeants achètent sur le marché en 30 jours (score 89/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-22",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Le positionnement extrême des commerciaux au percentile 94 comporte un risque de retournement, d'autant que les réserves d'or officielles présentent un décalage de 1 à 2 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|evt-670904f2579a|2026-12-22",
       "revu_le": "2026-12-22T03:31:56Z",
@@ -47,6 +264,97 @@
       "version_regles": 3
     },
     {
+      "id": "pays|inversion_flux|US|2026-12-21",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-21",
+        "importance": "moyenne",
+        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
+      },
+      "objection": "Ce retour des flux sur l'ETF SPY intervient dans un contexte de vulnérabilité macroéconomique marqué par une dette publique de 127 % du PIB [F1] et un solde courant à −3,9 % du PIB [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|entrees_inhabituelles|US|2026-12-21",
+      "revu_le": "2026-12-22T07:31:54Z",
+      "signal": {
+        "agent": "pays",
+        "type": "entrees_inhabituelles",
+        "cle": "US",
+        "date": "2026-12-21",
+        "importance": "forte",
+        "titre": "États-Unis : entrées inhabituelles sur l'ETF SPY"
+      },
+      "objection": "Cet afflux massif de 29559,1 M$ signale une position encombrée, fragile face à des fondamentaux caractérisés par des réserves de seulement 2,8 mois d'importations [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "geopolitique|evenement_grave|theme-evt-2cc4667c0bed|2026-12-21",
       "revu_le": "2026-12-21T19:32:01Z",
       "signal": {
@@ -82,31 +390,6 @@
       "specifique": false,
       "methode": "règles",
       "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-21",
-      "revu_le": "2026-12-21T07:32:21Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-21",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Objections spécifiques : donnée ancienne : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois) [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "règles",
-      "confiance": "faible",
       "version_regles": 3
     },
     {
