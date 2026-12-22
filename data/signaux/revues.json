@@ -1,13 +1,51 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-21T23:33:53Z",
+    "genere_le": "2026-12-22T03:34:59Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-670904f2579a|2026-12-22",
+      "revu_le": "2026-12-22T03:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-670904f2579a",
+        "date": "2026-12-22",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Cuba met en garde les États-Unis contre tout projet d'invasion militaire"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-22",
+      "revu_le": "2026-12-22T03:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 20/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-2cc4667c0bed|2026-12-21",
       "revu_le": "2026-12-21T19:32:01Z",
@@ -72,23 +110,74 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|CL|2026-12-21",
-      "revu_le": "2026-12-21T01:34:13Z",
+      "id": "geopolitique|hausse_score|PL|2026-12-20",
+      "revu_le": "2026-12-22T03:31:56Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-21",
+        "cle": "PL",
+        "date": "2026-12-20",
         "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 26/100, +16 pts sur 7 jours"
+        "titre": "Pologne : score de risque géopolitique 25/100, +14 pts sur 7 jours"
       },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
+      "objection": "Malgré la hausse du score, l'ETF EPOL (Pologne) progresse de +1,6 % depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EPOL (Pologne) : +1,6 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EPOL"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "PL": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Pologne (ETF EPOL à +1,6 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|NL|2026-12-20",
+      "revu_le": "2026-12-22T03:31:56Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "NL",
+        "date": "2026-12-20",
+        "importance": "moyenne",
+        "titre": "Pays-Bas : score de risque géopolitique 23/100, +10 pts sur 7 jours"
+      },
+      "objection": "La réaction des marchés reste très limitée avec une hausse de seulement +0,1 % pour l'ETF EWN (Pays-Bas) depuis la veille du signal [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EWN (Pays-Bas) : +0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EWN"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "NL": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Pays-Bas (ETF EWN à +0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|theme-evt-ced0cebddc67|2026-12-20",
@@ -1157,285 +1246,6 @@
         "date": "2026-12-16",
         "importance": "forte",
         "titre": "Citi Trends Inc : 3 dirigeants achètent sur le marché en 30 jours (score 85/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|entrees_inhabituelles|ES|2026-12-15",
-      "revu_le": "2026-12-15T23:02:17Z",
-      "signal": {
-        "agent": "pays",
-        "type": "entrees_inhabituelles",
-        "cle": "ES",
-        "date": "2026-12-15",
-        "importance": "moyenne",
-        "titre": "Espagne : entrées inhabituelles sur l'ETF EWP"
-      },
-      "objection": "Objections spécifiques : Espagne : dette publique de 98 % du PIB [F1] ; réserves de change de 2,0 mois d'importations seulement [F2] ; devise à −6,1 % contre le dollar sur 3 mois (volatilité à 1 mois de 5,8 %) [F3]. Contexte : palier de risque mondial « Tension » [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Espagne : dette publique de 98 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "Espagne : réserves de 2,0 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        },
-        {
-          "id": "F3",
-          "texte": "Espagne : EUR : volatilité à 1 mois de 5,8 %, −6,1 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, EURUSD=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "ES": {
-          "objection": "Objections spécifiques : Espagne : dette publique de 98 % du PIB [F1] ; réserves de change de 2,0 mois d'importations seulement [F2] ; devise à −6,1 % contre le dollar sur 3 mois (volatilité à 1 mois de 5,8 %) [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|mesure_officielle|evt-b0d70ad32965|2026-12-15",
-      "revu_le": "2026-12-15T10:31:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "mesure_officielle",
-        "cle": "evt-b0d70ad32965",
-        "date": "2026-12-15",
-        "importance": "moyenne",
-        "titre": "Commerce et droits de douane (source officielle) : Détermination américaine des excédents commerciaux sucriers pour plusieurs pays partenaires"
-      },
-      "objection": "Malgré la détermination américaine sur les excédents sucriers, la Colombie supporte une dette publique de 60 % du PIB [F1]. Ses réserves couvrent 7,3 mois d'importations, limitant sa flexibilité face aux tensions commerciales [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Colombie : réserves de 7,3 mois, dette de 60 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "CO": {
-          "objection": "Objections spécifiques : Colombie dispose d'amortisseurs (réserves de 7,3 mois d'importations, dette publique de 60 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|MTDR|2026-12-15",
-      "revu_le": "2026-12-15T07:31:56Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "MTDR",
-        "date": "2026-12-15",
-        "importance": "forte",
-        "titre": "Matador Resources Company : 4 dirigeants achètent sur le marché en 30 jours (score 84/100)"
-      },
-      "objection": "Malgré ces achats, le cours affiche une baisse de −29,8 % sur 3 mois et la conversion du bénéfice en cash se limitte à 31,8 % [F1, F2]. Le contexte de tension mondiale pèse également sur l'ensemble de la période [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Matador Resources Company : cours −29,8 % sur 3 mois, −15,8 % sur 6 mois, −0,8 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Matador Resources Company : conversion du bénéfice en cash de 31,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|CLF|2026-12-15",
-      "revu_le": "2026-12-15T07:31:56Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "CLF",
-        "date": "2026-12-15",
-        "importance": "forte",
-        "titre": "Cleveland-Cliffs Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
-      },
-      "objection": "L'entreprise présente un EBITDA négatif et un taux de couverture des intérêts de −2,4×, conjugués à une alerte de dilution forte avec un nombre d'actions en hausse de 15,3 % sur un an [F2, F3, F6]. Le momentum à 12 mois reste négatif à −20,2 % [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Cleveland-Cliffs Inc. : VE/EBITDA vs secteur +21029,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Cleveland-Cliffs Inc. : dette nette / EBITDA de EBITDA négatif",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Cleveland-Cliffs Inc. : couverture des intérêts de −2,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F4",
-          "texte": "Cleveland-Cliffs Inc. : momentum 12 mois −20,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Cleveland-Cliffs Inc. : croissance du bénéfice −94,5 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Cleveland-Cliffs Inc. : alerte « Dilution forte » : nombre d'actions en hausse de 15,3 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F7",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F2",
-        "F3",
-        "F4",
-        "F6"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|BG|2026-12-15",
-      "revu_le": "2026-12-15T07:31:56Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "BG",
-        "date": "2026-12-15",
-        "importance": "forte",
-        "titre": "Bunge Global SA : 3 dirigeants achètent sur le marché en 30 jours (score 84/100)"
-      },
-      "objection": "La structure financière montre une dette nette sur EBITDA de 5,4× et une conversion négative du bénéfice en cash de −107,7 % [F1, F6]. De plus, les créances augmentent de 80,2 % alors que le CA est en baisse de −68,1 %, le tout dans un climat de tension mondiale [F8, F9].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Bunge Global SA : dette nette / EBITDA de 5,4×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Bunge Global SA : couverture des intérêts de 2,1×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Bunge Global SA : cours −27,5 % sur 3 mois, −28,1 % sur 6 mois, −3,6 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Bunge Global SA : croissance du bénéfice −28,2 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Bunge Global SA : croissance du CA −68,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F6",
-          "texte": "Bunge Global SA : conversion du bénéfice en cash de −107,7 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F7",
-          "texte": "Bunge Global SA : alerte « Dilution forte » : nombre d'actions en hausse de 44,4 % sur un an",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F8",
-          "texte": "Bunge Global SA : alerte « Hausse anormale des créances » : créances en hausse de 80,2 % pour un CA en hausse de −68,1 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F9",
-          "texte": "Palier de risque mondial « Tension » (score de stress 75/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|VN|2026-12-15",
-      "revu_le": "2026-12-15T03:34:11Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "VN",
-        "date": "2026-12-15",
-        "importance": "moyenne",
-        "titre": "Vietnam : score de risque géopolitique 18/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
