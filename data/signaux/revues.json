@@ -1,13 +1,124 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-22T23:09:45Z",
+    "genere_le": "2026-12-23T01:21:00Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|PL|2026-12-23",
+      "revu_le": "2026-12-23T01:20:40Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "PL",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Pologne : score de risque géopolitique 21/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-23",
+      "revu_le": "2026-12-23T01:20:40Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 33/100, +20 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|INTU|2026-12-22",
+      "revu_le": "2026-12-23T01:20:40Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "INTU",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Intuit Inc. entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré de solides fondamentaux, le momentum à 12 mois de −58,2 % suggère un risque de piège de valeur [F1] [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Intuit Inc. : momentum 12 mois −58,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Intuit Inc. : piège de valeur possible : décote marquée associée à un cours ou à un bénéfice en recul (revue critique)",
+          "source": "agent entreprises (data/pepites.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|ACGL|2026-12-22",
+      "revu_le": "2026-12-23T01:20:40Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "ACGL",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Arch Capital Group Ltd. entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|guidance_relevee|PAYX|2026-12-22",
+      "revu_le": "2026-12-23T01:20:40Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "guidance_relevee",
+        "cle": "PAYX",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "Paychex, Inc. : guidance relevée (22/12/2026)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-1da3b77516ac|2026-12-22",
       "revu_le": "2026-12-22T17:31:51Z",
@@ -348,25 +459,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|CL|2026-12-22",
-      "revu_le": "2026-12-22T03:31:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-22",
-        "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 20/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "pays|inversion_flux|US|2026-12-21",
       "revu_le": "2026-12-22T07:31:54Z",
       "signal": {
@@ -494,41 +586,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|PL|2026-12-20",
-      "revu_le": "2026-12-22T03:31:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "PL",
-        "date": "2026-12-20",
-        "importance": "moyenne",
-        "titre": "Pologne : score de risque géopolitique 25/100, +14 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score, l'ETF EPOL (Pologne) progresse de +1,6 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EPOL (Pologne) : +1,6 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EPOL"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "PL": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Pologne (ETF EPOL à +1,6 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|hausse_score|NL|2026-12-20",
@@ -1075,522 +1132,6 @@
         "date": "2026-12-17",
         "importance": "forte",
         "titre": "NB Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|GFNORTEO.MX|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "GFNORTEO.MX",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Grupo Financiero Banorte, S.A.B. de C.V. entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré des fondamentaux solides, l'entreprise subit l'exposition au peso mexicain, dont la volatilité à 1 mois atteint 11,8 % et qui recule de −13,7 % contre le dollar sur 3 mois [F1]. Cette situation s'inscrit dans un palier de risque mondial de « Tension » affichant un score de stress de 76/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Mexique : MXN : volatilité à 1 mois de 11,8 %, −13,7 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, MXN=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_relevee|JBL|2026-12-16",
-      "revu_le": "2026-12-17T00:00:15Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "JBL",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Jabil Inc. : guidance relevée (16/12/2026)"
-      },
-      "objection": "Malgré la guidance relevée, les créances sont en hausse de 61,3 % et les stocks de 58,4 % pour un chiffre d'affaires en hausse de 20,6 % [F2, F3]. Le cours affiche en outre une baisse de 3,3 % sur 3 mois et de 23,3 % sur 6 mois [F1], dans un contexte mondial de tension (score de stress 76/100) [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Jabil Inc. : cours −3,3 % sur 3 mois, −23,3 % sur 6 mois, +35,4 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Jabil Inc. : alerte « Hausse anormale des créances » : créances en hausse de 61,3 % pour un CA en hausse de 20,6 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F3",
-          "texte": "Jabil Inc. : alerte « Hausse anormale des stocks » : stocks en hausse de 58,4 % pour un CA en hausse de 20,6 %",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_abaissee|MLKN|2026-12-16",
-      "revu_le": "2026-12-17T00:00:15Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_abaissee",
-        "cle": "MLKN",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "MillerKnoll, Inc. : guidance abaissée (16/12/2026)"
-      },
-      "objection": "La révision à la baisse intervient avec un ratio dette nette sur EBITDA de 4,6x [F1] et un cours en repli de 20,4 % sur 3 mois [F3]. Cette fragilité s'inscrit dans un palier de risque mondial de tension avec un score de stress de 76/100 [F5].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "MillerKnoll, Inc. : dette nette / EBITDA de 4,6×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "MillerKnoll, Inc. : couverture des intérêts de 3,0×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "MillerKnoll, Inc. : cours −20,4 % sur 3 mois, +6,9 % sur 6 mois, +3,0 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F4",
-          "texte": "MillerKnoll, Inc. : croissance du bénéfice +348,0 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F5",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3",
-        "F5"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|NHC|2026-12-16",
-      "revu_le": "2026-12-17T00:00:15Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "NHC",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "National HealthCare Corporation entre dans la liste « Pépites »"
-      },
-      "objection": "L'entrée dans la liste des pépites coïncide avec une baisse du cours de 19,6 % sur 3 mois et de 4,9 % sur 6 mois [F1]. Cette contraction boursière intervient dans un palier de risque mondial de tension avec un score de stress de 76/100 [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "National HealthCare Corporation : cours −19,6 % sur 3 mois, −4,9 % sur 6 mois, +31,9 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Palier de risque mondial « Tension » (score de stress 76/100)",
-          "source": "agent risque (data/risque.json)",
-          "contexte": true
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|mesure_officielle|evt-84096675c6d9|2026-12-16",
-      "revu_le": "2026-12-16T14:32:07Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "mesure_officielle",
-        "cle": "evt-84096675c6d9",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Sanctions (source officielle) : Nouvelles sanctions américaines ciblant des entreprises liées à l'Iran et à Cuba"
-      },
-      "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,4 % depuis la veille du signal) [F1] ; le marché ne confirme pas pour Chine (ETF MCHI à +0,1 % depuis la veille du signal) [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF SPY (États-Unis) : +0,4 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, SPY"
-        },
-        {
-          "id": "F2",
-          "texte": "ETF MCHI (Chine) : +0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, MCHI"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "règles",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,4 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        },
-        "CN": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Chine (ETF MCHI à +0,1 % depuis la veille du signal) [F2].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|HBCP|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "HBCP",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "HOME BANCORP, INC. : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|CAPL|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "CAPL",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "CrossAmerica Partners LP : 3 dirigeants achètent sur le marché en 30 jours (score 79/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|FLNT|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "FLNT",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Fluent, Inc. : 4 dirigeants achètent sur le marché en 30 jours (score 60/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|BLBD|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "BLBD",
-        "date": "2026-12-16",
-        "importance": "forte",
-        "titre": "Blue Bird Corp : 3 dirigeants achètent sur le marché en 30 jours (score 89/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|LFMD|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "LFMD",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "LifeMD, Inc. : 4 dirigeants achètent sur le marché en 30 jours (score 60/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|EMYB|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "EMYB",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Embassy Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|TRIN|2026-12-16",
-      "revu_le": "2026-12-16T07:31:41Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "TRIN",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Trinity Capital Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|LFT|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "LFT",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Lument Finance Trust, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|GRNT|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "GRNT",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "Granite Ridge Resources, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|UEC|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "UEC",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "URANIUM ENERGY CORP : 3 dirigeants achètent sur le marché en 30 jours (score 70/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|UPST|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "UPST",
-        "date": "2026-12-16",
-        "importance": "forte",
-        "titre": "Upstart Holdings, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|OSTX|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "OSTX",
-        "date": "2026-12-16",
-        "importance": "forte",
-        "titre": "OS Therapies Inc : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|TISI|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "TISI",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "TEAM INC : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|REI|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "REI",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "RING ENERGY, INC. : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|TSM|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "TSM",
-        "date": "2026-12-16",
-        "importance": "moyenne",
-        "titre": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|CTRN|2026-12-16",
-      "revu_le": "2026-12-16T02:55:44Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "CTRN",
-        "date": "2026-12-16",
-        "importance": "forte",
-        "titre": "Citi Trends Inc : 3 dirigeants achètent sur le marché en 30 jours (score 85/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
