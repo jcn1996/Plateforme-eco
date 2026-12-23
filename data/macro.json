@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-22T14:35:27Z",
+    "genere_le": "2026-12-23T06:48:26Z",
     "source": "agent-macro",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-22T06:47:30Z",
+    "mise_a_jour_precedente": "2026-12-22T14:35:27Z",
     "etat_des_sources": {
       "FRED, écart 10 ans − 2 ans (T10Y2Y)": "ok",
       "FRED, écart 10 ans − 3 mois (T10Y3M)": "ok",
@@ -29,13 +29,13 @@
       "Eurostat, IPCH de la zone euro (prc_hicp_minr)": "ok",
       "BCE, taux de la facilité de dépôt": "ok",
       "Banque du Canada, taux cible (V39079)": "ok",
-      "Banco Central do Brasil, Selic cible (SGS 432)": "erreur : Expecting value: line 1 column 1 (char 0)",
+      "Banco Central do Brasil, Selic cible (SGS 432)": "ok",
       "Yahoo Finance via yfinance (cuivre, pétrole, dollar, or, taux US)": "ok"
     },
     "calendrier_releve_le": "2026-11-02"
   },
   "donnees": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "cycle": {
       "zones": [
         {
@@ -594,14 +594,14 @@
           "changement_en_cours": {
             "vers": "Ralentissement inflationniste",
             "depuis": "2026-12-09",
-            "jours": 13,
+            "jours": 14,
             "jours_requis": 21,
             "signaux_concordants": true,
-            "texte": "Changement de phase en cours de confirmation : « Ralentissement inflationniste » observée depuis le 09/12/2026 (13 jours sur 21 requis) ; la phase publiée reste « Surchauffe »."
+            "texte": "Changement de phase en cours de confirmation : « Ralentissement inflationniste » observée depuis le 09/12/2026 (14 jours sur 21 requis) ; la phase publiée reste « Surchauffe »."
           },
           "cle": "japon",
           "nom": "Japon",
-          "texte": "Japon : phase « Surchauffe » depuis juin 2026 (précédente : « Reprise »). Indicateur avancé de l'OCDE (Japon) à 100,2, −0,10 pt sur 3 mois ; inflation à 2,3 %, +0,4 pt sur 3 mois (octobre 2026). Le FMI prévoit 0,7 % de croissance en 2026 contre 1,2 % en 2025, et 2,0 % d'inflation contre 3,2 %. Changement de phase en cours de confirmation : « Ralentissement inflationniste » observée depuis le 09/12/2026 (13 jours sur 21 requis) ; la phase publiée reste « Surchauffe ».",
+          "texte": "Japon : phase « Surchauffe » depuis juin 2026 (précédente : « Reprise »). Indicateur avancé de l'OCDE (Japon) à 100,2, −0,10 pt sur 3 mois ; inflation à 2,3 %, +0,4 pt sur 3 mois (octobre 2026). Le FMI prévoit 0,7 % de croissance en 2026 contre 1,2 % en 2025, et 2,0 % d'inflation contre 3,2 %. Changement de phase en cours de confirmation : « Ralentissement inflationniste » observée depuis le 09/12/2026 (14 jours sur 21 requis) ; la phase publiée reste « Surchauffe ».",
           "confiance": "moyen",
           "contre_scenario": [
             "Une remontée de l'indicateur avancé (Japon) sur 3 mois, confirmée par un second signal, ferait passer la croissance en accélération.",
@@ -754,8 +754,8 @@
         {
           "cle": "courbe_us_10_2",
           "libelle": "Courbe US 10 ans − 2 ans",
-          "valeur": 0.16,
-          "date": "2026-12-21",
+          "valeur": 0.17,
+          "date": "2026-12-22",
           "inversee": false,
           "desinversion": "2024-09-06",
           "duree_inversion": 0,
@@ -768,7 +768,7 @@
           "cle": "courbe_us_10_3m",
           "libelle": "Courbe US 10 ans − 3 mois",
           "valeur": 0.57,
-          "date": "2026-12-21",
+          "date": "2026-12-22",
           "inversee": false,
           "desinversion": "2025-10-17",
           "duree_inversion": 0,
@@ -851,7 +851,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-01-27",
-          "jours": 36
+          "jours": 35
         },
         "verification": "concordant",
         "fourchette": [
@@ -864,25 +864,26 @@
         "cle": "bce",
         "nom": "BCE",
         "pays": "Zone euro",
-        "taux": 2.5,
-        "date": "2026-12-22",
+        "taux": 2.75,
+        "date": "2026-12-23",
         "source": "BCE, taux de la facilité de dépôt (Data Portal)",
         "dernier_mouvement": {
-          "date": "2026-09-16",
-          "avant": 2.25,
-          "apres": 2.5,
+          "date": "2026-12-23",
+          "avant": 2.5,
+          "apres": 2.75,
           "sens": "hausse",
           "ampleur_pts": 0.25
         },
         "tendance_12m": {
-          "variation_pts": 0.5,
+          "variation_pts": 0.75,
           "sens": "hausse"
         },
         "prochaine_reunion": {
           "date": "2027-02-04",
-          "jours": 44
+          "jours": 43
         },
-        "verification": "concordant",
+        "verification": "non comparable",
+        "note_verification": "la BRI n'intègre pas encore le dernier mouvement (dernier point du 15/12/2026 à 2,50 %)",
         "calendrier_source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
       },
       {
@@ -905,7 +906,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-01-22",
-          "jours": 31
+          "jours": 30
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
@@ -930,7 +931,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-02-04",
-          "jours": 44
+          "jours": 43
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
@@ -955,7 +956,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-03-18",
-          "jours": 86
+          "jours": 85
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.snb.ch/en/services-events/digital-services/event-schedule"
@@ -980,7 +981,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-01-27",
-          "jours": 36
+          "jours": 35
         },
         "verification": "concordant",
         "calendrier_source": "https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/"
@@ -1005,7 +1006,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-02-09",
-          "jours": 49
+          "jours": 48
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html"
@@ -1015,8 +1016,8 @@
         "nom": "BCB",
         "pays": "Brésil",
         "taux": 13.75,
-        "date": "2026-12-15",
-        "source": "BRI, taux directeurs (WS_CBPOL, quotidien)",
+        "date": "2027-01-27",
+        "source": "Banco Central do Brasil, Selic cible (SGS 432)",
         "dernier_mouvement": {
           "date": "2026-09-17",
           "avant": 14.0,
@@ -1030,9 +1031,9 @@
         },
         "prochaine_reunion": {
           "date": "2027-01-27",
-          "jours": 36
+          "jours": 35
         },
-        "verification": "source_unique",
+        "verification": "concordant",
         "calendrier_source": "https://www.bcb.gov.br/controleinflacao/copom (API : /api/servico/sitebcb/calendario/anual, liste « Reuniões do Copom »)"
       },
       {
@@ -1055,7 +1056,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-02-05",
-          "jours": 45
+          "jours": 44
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.rbi.org.in/Scripts/AnnualPolicy.aspx (Meeting Schedule of the Monetary Policy Committee for 2026-2027)"
@@ -1106,7 +1107,7 @@
         },
         "prochaine_reunion": {
           "date": "2027-01-21",
-          "jours": 30
+          "jours": 29
         },
         "verification": "source_unique",
         "calendrier_source": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/announcements/calendar"
@@ -1532,8 +1533,8 @@
             0.17
           ],
           [
-            "2026-12-21",
-            0.16
+            "2026-12-22",
+            0.17
           ]
         ],
         "T10Y3M": [
@@ -1954,7 +1955,7 @@
             0.56
           ],
           [
-            "2026-12-21",
+            "2026-12-22",
             0.57
           ]
         ]
@@ -1978,36 +1979,36 @@
           "source": "FRED, milieu de la fourchette cible de la Fed (DFEDTARL, DFEDTARU) ; OCDE, inflation des États-Unis (IPC, glissement annuel)"
         },
         "attendu_10a": {
-          "valeur": 2.84,
-          "date": "2026-12-18",
-          "variation_12m": 0.96,
+          "valeur": 2.87,
+          "date": "2026-12-21",
+          "variation_12m": 0.95,
           "sens": "hausse",
           "source": "FRED, rendement réel des obligations du Trésor indexées à 10 ans (DFII10), API",
           "verification": "concordant",
-          "note_verification": "Yahoo Finance ^TNX (4,98 %) moins le point mort à 10 ans : 2,84 %"
+          "note_verification": "Yahoo Finance ^TNX (5,01 %) moins le point mort à 10 ans : 2,86 %"
         },
         "attendu_5a": {
-          "valeur": 2.69,
-          "date": "2026-12-18",
-          "variation_12m": 1.29,
+          "valeur": 2.73,
+          "date": "2026-12-21",
+          "variation_12m": 1.3,
           "sens": "hausse",
           "source": "FRED, rendement réel des obligations du Trésor indexées à 5 ans (DFII5), API"
         },
         "point_mort_10a": {
-          "valeur": 2.15,
-          "date": "2026-12-21",
-          "variation_12m": -0.09,
+          "valeur": 2.16,
+          "date": "2026-12-22",
+          "variation_12m": -0.07,
           "sens": "baisse",
           "source": "FRED, point mort d'inflation à 10 ans (T10YIE), API"
         },
         "point_mort_5a": {
-          "valeur": 2.13,
-          "date": "2026-12-21",
-          "variation_12m": -0.14,
+          "valeur": 2.16,
+          "date": "2026-12-22",
+          "variation_12m": -0.09,
           "sens": "baisse",
           "source": "FRED, point mort d'inflation à 5 ans (T5YIE), API"
         },
-        "texte": "Le taux réel passé (4,12 % pour la Fed, milieu de la fourchette, moins 3,7 % d'inflation sur 12 mois) est de +0,39 % : il mesure la politique monétaire par rapport à l'inflation déjà constatée. Le taux réel attendu à 10 ans (2,84 %) est le rendement des obligations du Trésor indexées sur l'inflation ; le point mort (2,15 %) est l'inflation moyenne que le marché anticipe sur la même durée (rendement nominal moins rendement réel). Le taux réel attendu à 10 ans est supérieur de 2,4 pt au taux réel passé. Sur 12 mois, le taux réel attendu est en hausse de 0,96 pt : les conditions financières se resserrent."
+        "texte": "Le taux réel passé (4,12 % pour la Fed, milieu de la fourchette, moins 3,7 % d'inflation sur 12 mois) est de +0,39 % : il mesure la politique monétaire par rapport à l'inflation déjà constatée. Le taux réel attendu à 10 ans (2,87 %) est le rendement des obligations du Trésor indexées sur l'inflation ; le point mort (2,16 %) est l'inflation moyenne que le marché anticipe sur la même durée (rendement nominal moins rendement réel). Le taux réel attendu à 10 ans est supérieur de 2,5 pt au taux réel passé. Sur 12 mois, le taux réel attendu est en hausse de 0,95 pt : les conditions financières se resserrent."
       },
       "zone_euro": {
         "point_mort_5a5a": null,
@@ -2020,40 +2021,40 @@
         "symbole": "HG=F",
         "nom": "Cuivre",
         "unite": "$/livre",
-        "valeur": 5.4425,
-        "date": "2026-12-22",
-        "variation_3m": -19.48,
-        "variation_12m": 0.09,
+        "valeur": 5.4325,
+        "date": "2026-12-23",
+        "variation_3m": -18.65,
+        "variation_12m": -0.79,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "CL=F",
         "nom": "Pétrole WTI",
         "unite": "$/baril",
-        "valeur": 84.25,
-        "date": "2026-12-22",
-        "variation_3m": -10.93,
-        "variation_12m": 45.23,
+        "valeur": 83.66,
+        "date": "2026-12-23",
+        "variation_3m": -9.22,
+        "variation_12m": 43.3,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "DX-Y.NYB",
         "nom": "Indice dollar (DXY)",
         "unite": "pts",
-        "valeur": 106.092,
-        "date": "2026-12-22",
-        "variation_3m": 5.46,
-        "variation_12m": 7.94,
+        "valeur": 106.319,
+        "date": "2026-12-23",
+        "variation_3m": 5.16,
+        "variation_12m": 8.56,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       },
       {
         "symbole": "GC=F",
         "nom": "Or",
         "unite": "$/once",
-        "valeur": 3609.8,
-        "date": "2026-12-22",
-        "variation_3m": -17.52,
-        "variation_12m": -19.23,
+        "valeur": 3606.7,
+        "date": "2026-12-23",
+        "variation_3m": -16.48,
+        "variation_12m": -19.95,
         "source": "Yahoo Finance via yfinance, clôture quotidienne"
       }
     ],
@@ -2067,7 +2068,7 @@
     "lectures_pays": {
       "US": {
         "texte": "Fourchette cible de la Fed à 4,00–4,25 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,9 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle américain : phase « Surchauffe ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "Réserve fédérale via FRED, milieu de la fourchette cible (DFEDTARL, DFEDTARU)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2076,7 +2077,7 @@
       },
       "CA": {
         "texte": "Taux directeur de la Banque du Canada à 2,75 % (21/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,5 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "Banque du Canada, taux cible du financement à un jour (Valet V39079)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2085,7 +2086,7 @@
       },
       "MX": {
         "texte": "Taux directeur à 6,25 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 06/11/2026 ; −0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,2 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2093,17 +2094,17 @@
         ]
       },
       "BR": {
-        "texte": "Taux directeur de la BCB à 13,75 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 17/09/2026 ; −1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,1 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCB à 13,75 % (27/01/2027), dernier mouvement : baisse de 0,25 pt le 17/09/2026 ; −1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,1 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
+        "date": "2026-12-23",
         "sources": [
-          "BRI, taux directeurs (WS_CBPOL, quotidien)",
+          "Banco Central do Brasil, Selic cible (SGS 432)",
           "OCDE, indicateur avancé (DF_CLI)",
           "Agent macro, phase du cycle"
         ]
       },
       "AR": {
         "texte": "Taux directeur à 29,00 % (10/07/2025), dernier mouvement : baisse de 3,00 pt le 31/01/2025 ; inchangé sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2112,7 +2113,7 @@
       },
       "GB": {
         "texte": "Taux directeur de la BoE à 4,00 % (14/12/2026), dernier mouvement : hausse de 0,25 pt le 05/11/2026 ; +0,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,2 (novembre 2026), stable sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2120,8 +2121,8 @@
         ]
       },
       "FR": {
-        "texte": "Taux directeur de la BCE à 2,50 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 16/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,8 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCE à 2,75 % (23/12/2026), dernier mouvement : hausse de 0,25 pt le 23/12/2026 ; +0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,8 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
+        "date": "2026-12-23",
         "sources": [
           "BCE, taux de la facilité de dépôt (Data Portal)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2129,8 +2130,8 @@
         ]
       },
       "DE": {
-        "texte": "Taux directeur de la BCE à 2,50 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 16/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,1 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCE à 2,75 % (23/12/2026), dernier mouvement : hausse de 0,25 pt le 23/12/2026 ; +0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,1 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
+        "date": "2026-12-23",
         "sources": [
           "BCE, taux de la facilité de dépôt (Data Portal)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2139,7 +2140,7 @@
       },
       "CH": {
         "texte": "Taux directeur de la BNS à 0,00 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 20/06/2025 ; inchangé sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle mondial : phase « Ralentissement inflationniste » (septembre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2148,7 +2149,7 @@
       },
       "SA": {
         "texte": "Taux directeur à 4,75 % (13/12/2026), dernier mouvement : hausse de 0,25 pt le 10/12/2026 ; +0,50 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2157,7 +2158,7 @@
       },
       "ZA": {
         "texte": "Taux directeur à 7,25 % (11/12/2026), dernier mouvement : hausse de 0,25 pt le 25/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 99,9 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2166,7 +2167,7 @@
       },
       "IN": {
         "texte": "Taux directeur de la RBI à 5,50 % (19/10/2026), dernier mouvement : hausse de 0,25 pt le 07/10/2026 ; +0,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 102,1 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2175,7 +2176,7 @@
       },
       "CN": {
         "texte": "Taux directeur de la PBoC à 3,00 % (15/12/2026), dernier mouvement : baisse de 0,10 pt le 20/05/2025 ; inchangé sur 12 mois. Indicateur avancé de l'OCDE à 96,5 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle chinois : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2184,7 +2185,7 @@
       },
       "KR": {
         "texte": "Taux directeur à 3,25 % (07/12/2026), dernier mouvement : hausse de 0,25 pt le 26/11/2026 ; +0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,3 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2193,7 +2194,7 @@
       },
       "JP": {
         "texte": "Taux directeur de la BoJ à 1,25 % (15/12/2026), dernier mouvement : hausse de 0,25 pt le 24/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,1 (novembre 2026), en baisse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle japonais : phase « Surchauffe ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2202,7 +2203,7 @@
       },
       "AU": {
         "texte": "Taux directeur de la RBA à 4,85 % (10/12/2026), dernier mouvement : hausse de 0,25 pt le 04/11/2026 ; +1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 100,0 (novembre 2026), stable sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle mondial : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2210,8 +2211,8 @@
         ]
       },
       "IT": {
-        "texte": "Taux directeur de la BCE à 2,50 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 16/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 99,6 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCE à 2,75 % (23/12/2026), dernier mouvement : hausse de 0,25 pt le 23/12/2026 ; +0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 99,6 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
+        "date": "2026-12-23",
         "sources": [
           "BCE, taux de la facilité de dépôt (Data Portal)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2219,8 +2220,8 @@
         ]
       },
       "ES": {
-        "texte": "Taux directeur de la BCE à 2,50 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 16/09/2026 ; +0,50 pt sur 12 mois. Indicateur avancé de l'OCDE à 99,4 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCE à 2,75 % (23/12/2026), dernier mouvement : hausse de 0,25 pt le 23/12/2026 ; +0,75 pt sur 12 mois. Indicateur avancé de l'OCDE à 99,4 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle de la zone euro : phase « Ralentissement inflationniste ».",
+        "date": "2026-12-23",
         "sources": [
           "BCE, taux de la facilité de dépôt (Data Portal)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2228,8 +2229,8 @@
         ]
       },
       "NL": {
-        "texte": "Taux directeur de la BCE à 2,50 % (22/12/2026), dernier mouvement : hausse de 0,25 pt le 16/09/2026 ; +0,50 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle de la zone euro : phase « Ralentissement inflationniste » (novembre 2026).",
-        "date": "2026-12-22",
+        "texte": "Taux directeur de la BCE à 2,75 % (23/12/2026), dernier mouvement : hausse de 0,25 pt le 23/12/2026 ; +0,75 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle de la zone euro : phase « Ralentissement inflationniste » (novembre 2026).",
+        "date": "2026-12-23",
         "sources": [
           "BCE, taux de la facilité de dépôt (Data Portal)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2238,7 +2239,7 @@
       },
       "SE": {
         "texte": "Taux directeur à 2,00 % (15/12/2026), dernier mouvement : hausse de 0,25 pt le 11/11/2026 ; +0,25 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle mondial : phase « Ralentissement inflationniste » (septembre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2247,7 +2248,7 @@
       },
       "PL": {
         "texte": "Taux directeur à 3,75 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 05/03/2026 ; −0,25 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle mondial : phase « Ralentissement inflationniste » (septembre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2256,7 +2257,7 @@
       },
       "TW": {
         "texte": "Taux directeur non disponible dans les sources consultées (BRI). Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle mondial : phase « Ralentissement inflationniste » (septembre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2265,7 +2266,7 @@
       },
       "ID": {
         "texte": "Taux directeur à 6,00 % (15/12/2026), dernier mouvement : hausse de 0,25 pt le 18/11/2026 ; +1,25 pt sur 12 mois. Indicateur avancé de l'OCDE à 98,4 (novembre 2026), en baisse sur 3 mois et en dessous de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2274,7 +2275,7 @@
       },
       "VN": {
         "texte": "Taux directeur non disponible dans les sources consultées (BRI). Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2283,7 +2284,7 @@
       },
       "SG": {
         "texte": "Taux directeur non disponible dans les sources consultées (BRI). Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle mondial : phase « Ralentissement inflationniste » (septembre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2292,7 +2293,7 @@
       },
       "TH": {
         "texte": "Taux directeur à 1,00 % (09/12/2026), dernier mouvement : baisse de 0,25 pt le 25/02/2026 ; −0,25 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2301,7 +2302,7 @@
       },
       "CL": {
         "texte": "Taux directeur à 4,50 % (15/12/2026), dernier mouvement : baisse de 0,25 pt le 17/12/2025 ; inchangé sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2310,7 +2311,7 @@
       },
       "CO": {
         "texte": "Taux directeur à 12,25 % (14/12/2026), dernier mouvement : hausse de 0,25 pt le 01/10/2026 ; +3,00 pt sur 12 mois. Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2319,7 +2320,7 @@
       },
       "AE": {
         "texte": "Taux directeur non disponible dans les sources consultées (BRI). Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2328,7 +2329,7 @@
       },
       "TR": {
         "texte": "Taux directeur de la CBRT à 36,00 % (04/12/2026), dernier mouvement : baisse de 1,00 pt le 23/10/2026 ; −2,00 pt sur 12 mois. Indicateur avancé de l'OCDE à 101,0 (novembre 2026), en hausse sur 3 mois et au-dessus de sa tendance de long terme (100) ; cycle des pays émergents : phase « Ralentissement inflationniste ».",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs (WS_CBPOL, quotidien)",
           "OCDE, indicateur avancé (DF_CLI)",
@@ -2337,7 +2338,7 @@
       },
       "EG": {
         "texte": "Taux directeur non disponible dans les sources consultées (BRI). Pas d'indicateur avancé de l'OCDE pour ce pays ; cycle des pays émergents : phase « Ralentissement inflationniste » (octobre 2026).",
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "sources": [
           "BRI, taux directeurs",
           "OCDE, indicateur avancé (DF_CLI)",
