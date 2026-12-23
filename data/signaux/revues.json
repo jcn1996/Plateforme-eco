@@ -1,13 +1,266 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-23T02:58:38Z",
+    "genere_le": "2026-12-23T07:32:37Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "macro|mouvement_banque_centrale|bce|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "macro",
+        "type": "mouvement_banque_centrale",
+        "cle": "bce",
+        "date": "2026-12-23",
+        "importance": "forte",
+        "titre": "BCE : hausse de 0,25 pt, à 2,75 %"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|JUSH|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "JUSH",
+        "date": "2026-12-23",
+        "importance": "forte",
+        "titre": "Jushi Holdings Inc. : 4 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|UBCP|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "UBCP",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "UNITED BANCORP INC /OH/ : 6 dirigeants achètent sur le marché en 30 jours (score 70/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|KTTA|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "KTTA",
+        "date": "2026-12-23",
+        "importance": "forte",
+        "titre": "Pasithea Therapeutics Corp. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|XZO|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "XZO",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Exzeo Group, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|nouveau_13d|FLO|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "nouveau_13d",
+        "cle": "FLO",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Hestia Capital Management, LLC déclare 7,2 % de FLOWERS FOODS INC (13D, intention d'influencer)"
+      },
+      "objection": "Flowers Foods, Inc. affiche un PER de 32,2, soit un niveau supérieur de 40,5 % à la médiane du secteur de 22,9, combiné à une dette nette sur EBITDA de 4,1× [F1, F2]. De plus, la croissance du bénéfice s'établit à −66,2 % avec un momentum sur 12 mois de −55,2 % [F3, F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Flowers Foods, Inc. : PER vs secteur +40,5 % (PER 32,2 ; médiane du secteur 22,9)",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Flowers Foods, Inc. : dette nette / EBITDA de 4,1×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Flowers Foods, Inc. : momentum 12 mois −55,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "Flowers Foods, Inc. : croissance du bénéfice −66,2 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "inities|nouveau_13d|CVI|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "inities",
+        "type": "nouveau_13d",
+        "cle": "CVI",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Trafigura US Holdings, Inc. déclare 9,5 % de CVR ENERGY, INC. (13D, intention d'influencer)"
+      },
+      "objection": "CVR Energy, Inc. présente une couverture des intérêts limitée à 1,7× et une conversion du bénéfice en cash de −881,5 % [F1, F4]. Le cours accuse un recul de −52,2 % sur 3 mois malgré une croissance du bénéfice de +285,7 % [F2, F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "CVR Energy, Inc. : couverture des intérêts de 1,7×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "CVR Energy, Inc. : cours −52,2 % sur 3 mois, −8,7 % sur 6 mois, −7,3 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F3",
+          "texte": "CVR Energy, Inc. : croissance du bénéfice +285,7 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F4",
+          "texte": "CVR Energy, Inc. : conversion du bénéfice en cash de −881,5 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|LPG|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "LPG",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Dorian LPG Ltd. entre dans la liste « Pépites »"
+      },
+      "objection": "Dorian LPG Ltd. enregistre une croissance du bénéfice de +114,8 %, mais sa conversion du bénéfice en cash se limite à 60,1 % [F1, F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Dorian LPG Ltd. : croissance du bénéfice +114,8 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Dorian LPG Ltd. : conversion du bénéfice en cash de 60,1 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-23",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les données sur les réserves d'or officielles comportent un décalage de 1 à 2 mois en raison de la publication mensuelle du FMI et des délais de communication de la Chine [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|PL|2026-12-23",
       "revu_le": "2026-12-23T01:20:40Z",
@@ -45,6 +298,53 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "pays|inversion_flux|US|2026-12-22",
+      "revu_le": "2026-12-23T07:32:04Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-22",
+        "importance": "moyenne",
+        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
+      },
+      "objection": "Ces entrées sur le SPY masquent mal la vulnérabilité extérieure du pays, illustrée par un solde courant de −3,9 % du PIB [F2]. De plus, les réserves officielles se limitent à 2,8 mois d'importations [F3], tandis que la dette publique atteint 127 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|nouvelle_pepite|INTU|2026-12-22",
@@ -411,35 +711,6 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|signal_fort|or|2026-12-22",
-      "revu_le": "2026-12-22T07:31:54Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-22",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Le positionnement extrême des commerciaux au percentile 94 comporte un risque de retournement, d'autant que les réserves d'or officielles présentent un décalage de 1 à 2 mois [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|evenement_grave|evt-670904f2579a|2026-12-22",
       "revu_le": "2026-12-22T03:31:56Z",
       "signal": {
@@ -457,52 +728,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|US|2026-12-21",
-      "revu_le": "2026-12-22T07:31:54Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "US",
-        "date": "2026-12-21",
-        "importance": "moyenne",
-        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
-      },
-      "objection": "Ce retour des flux sur l'ETF SPY intervient dans un contexte de vulnérabilité macroéconomique marqué par une dette publique de 127 % du PIB [F1] et un solde courant à −3,9 % du PIB [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|entrees_inhabituelles|US|2026-12-21",
