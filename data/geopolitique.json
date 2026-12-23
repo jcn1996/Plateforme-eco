@@ -1,13 +1,13 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-23T09:48:55Z",
+    "genere_le": "2026-12-23T10:17:24Z",
     "source": "agent-geopolitique",
     "fictif": false,
     "version_agent": "1.0",
-    "mise_a_jour_precedente": "2026-12-23T09:17:15Z",
+    "mise_a_jour_precedente": "2026-12-23T09:48:55Z",
     "etat_des_sources": {
-      "GDELT, API DOC 2.0 (articles par thème)": "échec",
+      "GDELT, API DOC 2.0 (articles par thème)": "ok",
       "GDELT 2.0, fichiers d'événements géolocalisés (15 min)": "ok",
       "Federal Register (API)": "ok",
       "OFAC, actions récentes (Trésor américain)": "partielle",
@@ -41,50 +41,80 @@
   "donnees": {
     "date": "2026-12-23",
     "mode_ia": "gemini",
-    "avertissement_ia": null,
+    "avertissement_ia": "Analyse par IA indisponible pour cette mise à jour (gemini-3.6-flash : HTTP 503 : { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Sp) : les nouveaux événements sont présentés sans IA (titre de l'article le plus repris, avec sa langue et la mention « non traduit », tonalité GDELT, gravité estimée par règles).",
     "evenements": [
       {
-        "id": "evt-6b62f0830533",
-        "titre": "Poutine exclut tout cessez-le-feu après les attaques de ponts en Ukraine",
-        "titre_origine": "Pakistani airstrike in Afghanistan kills 12, Taliban government says",
+        "id": "theme-evt-ced0cebddc67",
+        "titre": "Poursuite des opérations militaires israéliennes dans la région",
+        "titre_origine": "Gaza: plusieurs morts, dont des enfants, dans de nouvelles frappes israéliennes",
         "categorie": "conflit",
         "titre_langue": null,
         "mention": null,
         "categorie_libelle": "Conflit armé",
         "pays": [
-          "RU",
-          "UA"
+          "IL",
+          "PS"
         ],
         "pays_noms": [
-          "Russie",
-          "Ukraine"
+          "Israël",
+          "Territoires palestiniens"
         ],
         "mondial": false,
         "pays_suivis": [],
         "lieux": [],
         "lieux_noms": [],
-        "theme": false,
-        "chronologie": [],
+        "theme": true,
+        "chronologie": [
+          {
+            "id": "evt-ced0cebddc67",
+            "date": "2026-12-21T18:16:23Z",
+            "titre": "Frappes israéliennes à Gaza et accusations du Hamas envers Eisenkot",
+            "gravite": 3,
+            "resume": "Des frappes menées par les forces israéliennes à Gaza ont causé la mort de onze personnes selon les informations rapportées.",
+            "nb_sources": 12,
+            "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYXE3Q1JfTUlmbHdpLThFYjQtMWJHNURnSWdoS0hoTDd5TzhPaHlqM0NpQ3EzcXdydFI5Y2dTNDFDTURlc0lQdmRoN0xVSm5YbVlkdkV4eThvS2ZrU0h4RVFVTUZwWmFyS0Vxb05mS1J3d3lvbnlPTGRMS05ZbFkzaFA4RWk4eDJtVENj?oc=5"
+          },
+          {
+            "id": "evt-2cc4667c0bed",
+            "date": "2026-12-22T16:57:36Z",
+            "titre": "Poursuite des opérations militaires israéliennes à Gaza et au Liban",
+            "gravite": 4,
+            "resume": "Des bombardements israéliens dans la bande de Gaza et au Liban-Sud ont entraîné la mort de plusieurs personnes et des destructions matérielles.",
+            "nb_sources": 12,
+            "source": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc19rU3hDVFRJeE9OUElKTVlkZ1haQkVKMXB3V1FIWXpoWlVvbTZJWXM5Q05yY0NpUjc0Y091WFhJVm9HRGJBN2M5TW1KczF0a09FdlRhRE56Mk5WN296NU1FSUZ3WmFiSDNGQTVkQlpxdmJibEk5cTgxY01PUXNzVVc4cERoMkpEYk9hZ2tkS0oyTGVsakpiVlNaYWF2MWlxM054cTVaNXlkbURoNXVOSWZNUmJkb0s1WXhMV3VrZkVfR3RSWGc2eXhkT1ZyaXBjS2ZTOA?oc=5"
+          },
+          {
+            "id": "evt-c7116d7979c9",
+            "date": "2026-12-23T10:11:59Z",
+            "titre": "Frappe israélienne sur l'hôpital Nasser à Gaza",
+            "gravite": 3,
+            "resume": "Une frappe israélienne sur l'hôpital Nasser à Gaza a entraîné la mort de six personnes, dont un chirurgien, selon des responsables palestiniens.",
+            "nb_sources": 12,
+            "source": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS2IwTVJlSVJzdUFOd2hLT3RhTVBOY0QzUXlmSDZtekgxWWVxQXV4Nm9DYXBZQ3lVeXNiNE5zWVB5d3E4VTZ4SVZraVlrLWhpQy1ndXVaenE5WF9GVW55MHNlM3VfbDBjUjFTVlVyNW9vUFNEbEZuTFN2TUFIQ016MUdCVkg4NDItVHg3RWVQdHRvSGF0bTFwbGtfTVVIUEROZEp0RQ?oc=5"
+          }
+        ],
         "regions": [
-          "europe"
+          "moyen_orient"
         ],
         "gravite": 4,
         "gravite_regles": 4,
         "note_gravite": null,
         "ia": true,
         "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-11-20T18:16:42Z",
+        "analyse_le": "2026-12-12T20:36:55Z",
         "resume": [
           {
-            "texte": "Le président russe Vladimir Poutine a exclu toute négociation de cessez-le-feu limité avec l'Ukraine à la suite des attaques visant le pont de Crimée.",
+            "texte": "Une frappe israélienne sur l'hôpital Nasser à Gaza a entraîné la mort de six personnes, dont un chirurgien, selon des responsables palestiniens.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWRBRlZDUGpUT19hOEdIV2VydU9BeVZJUVVRaUhMSU9vUl80MVN4NFdvS2p1TkZETjZJWEJkQnZjc0FHOVlPUVFHRFR4TW0wWXlKZVZ4QmdrU2dza0dsQzV6YkJWZm11MTZibDhXUGNKUUxnV3ZPZzkzX0I5eS1NcVRYb1EtbUxaNWhhMm9UNGMycmJ3TUhBR2pfTU9FdTg4R3ItSld6QQ?oc=5"
+              "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wSmF0ZUxJSUJ3d21yZGkzM2l5b0Y4TUJnQ21Ecjg3TGJzQ3N4bFY5aGxSeTNiQTRycjhCUHQtT1M1bGFIZU5PMVRtQlh5VDJxZm55Nmh2R2NvUQ?oc=5"
             ]
           },
           {
-            "texte": "Des frappes de missiles russes ont simultanément endommagé des ponts dans la ville de Kiev.",
+            "texte": "Plusieurs organisations internationales et des pays comme la Turquie ont vivement condamné cette attaque survenue dans une infrastructure médicale.",
             "sources": [
-              "https://www.ft.com/content/d76c0ce7-ba3b-42b3-8efa-7724cc0900d7?syn-25a6b1a6=1"
+              "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9XRE1RakQwdl9Sdi1Hdnp1TkRsRndiU01NMVpIUXFYMXdnWEdzTDVkeHRIbWZuQlE4N2lkZ2Z0X3lCMzhHQ29CY2tWWUo?oc=5",
+              "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVThkOUdZWmlGeGU4eEg0cERfVlhJcEwwaXRid0FyODU4cHhnVHJxX2ktMS1tN1pwWGo4OFpJcHZZR01wSGo5RWdlUkdVQXFBY0dialEyQWphUVFaT1NBTGxlX2pudlhfYlB6QjgxTHhOOXM0ak55dHl0ZVJ3bmJpMktCeHkwNjZIMTN5T2NBeF94WERGbVhSRjZ3?oc=5",
+              "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUndpU2htTjZLVzZMbklKU2JRYlVLTmJYUFdja2hZbTd6YW9pclZ6X1ROSnI1QjZ6VnBhMDhXT1c2X2lYVGxYeTRuRUxWbGJXY09ERTllN1NhM2NHUy1fbzdYZVMzSUQ0NXpiakVDRlBPclZYS3RuWjBIQkhRaVJrV1NKRjJkaEFUTUJXR05fWi1yaXlyVU1abVVpd3I?oc=5"
             ]
           }
         ],
@@ -92,9 +122,10 @@
           {
             "actif": "pétrole",
             "sens": "hausse",
-            "texte": "L'intensification des hostilités et le refus de pourparlers font craindre des perturbations durables de l'offre énergétique.",
+            "texte": "La persistance des tensions militaires au Proche-Orient soutient une prime de risque sur les marchés énergétiques.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQjlBNWc1UUlJQjlqakhrT1JGbFQ1NVg4YUU4S2lSUkF5YmVxSktORjFlN29sSkloMEVRNUFjeGpNaDFJdVRwZ2JXMlRzWWVEUE9RNzVCa2JCMHVxSGxmcUdZNXNlbDFTRUFsZUlfMk5rYkxVX3ZrRmxZbWlEV0ZoQUF6RWJVMC1hcEZEbzJfQklNc2R6UjZ0LXc5UUoyVnZ5MXBwSUtOampyUFBxU0R4TGtES1VoTmJ3T0dlYllnVU5pOHVuNUR3?oc=5"
+              "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbnpPcElERG9FbGp3bmRjLXJtclZxSlpMY1FteUFSeldKU2VKUUptZHNDQ2ItVlFxRk0weDZJRjVTX0sxRlJVcUdMR1V4b2pJRThWV2xFc1ZKb09WbGY0TXhYN3ZqdkdYNHdZdERZbEhCM3lHTndzdXd6Q0x0NUtLNE0wWTJkTHV0SnJOWkdnam11TWxDeGphM9IBmAFBVV95cUxPbnpPcElERG9FbGp3bmRjLXJtclZxSlpMY1FteUFSeldKU2VKUUptZHNDQ2ItVlFxRk0weDZJRjVTX0sxRlJVcUdMR1V4b2pJRThWV2xFc1ZKb09WbGY0TXhYN3ZqdkdYNHdZdERZbEhCM3lHTndzdXd6Q0x0NUtLNE0wWTJkTHV0SnJOWkdnam11TWxDeGphMw?oc=5",
+              "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRGctZHNLN2Q1eTBFai1EMWNPYnkwX3JLZWh5UllybXRyMF9hX1d6M1k4WFloT0xuYnk3STl6cXhPeTEtYTVCM01qMzhtMTZES1R1MC1Za2dCWUh6bmw3TU1DV0FYUFJvMmo2MTV6UlNqSE9vODc5QldiV1dKZlk5bGJtV09DOS1helJVOWVKNWh6cDlCZmQwVEtaVFV3YTE1ekhWa25xSnJjYXFzeTdYT21acEVvdW5OeEpNS1FBeEVRcF9wakpidmVZOFFnZzRfS1NndUZCVlg3R0lVYVlRTg?oc=5"
             ]
           }
         ],
@@ -102,118 +133,144 @@
         "confiance": "élevée",
         "contre": [
           {
-            "texte": "Une reprise inattendue des discussions diplomatiques entre les belligérants pourrait atténuer la pression sur les cours.",
+            "texte": "L'ouverture de pourparlers diplomatiques imprévus pourrait réduire la prime de risque géopolitique.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNU2VLd01hSTJKU0V2UUNRUVJBR2xuQXdJX0c1SjFobERIUkQxa0tJWHUtS0c0Zm5JYmItVWp0ZTBmOWRFOGxaemZjcmNxWV81aEc2Y1U3OEFMelV5VEM1Y3RjTnMyeHlpTlFWMTFsY3FTQVp3UC1QWmtsN0g2ZVNLczBucl92a2UwVDZzMFJZNlRrbjNQMTR1cld3N2ZyY1VzTmRaQV9ldW1KcDhpVnVhYWJuWVZ5TXplS2ppV1JWWUlHNjBWU3p4Ukg5d2c5bm02clpfcHdHZi1nYXM0RnZFTmppUTR5dWdWX2c?oc=5"
+              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPOHF6VU45b0xCZmtYQ3poQXJvNEZmUDAzdExySzNMaDN5UGxUR0pXakFPVE0zTFVlUVVtLTBqejFoRW5KeWpNR09fd3FSSXVnc0J6ZlFYRVJncFZTZ3hDd2JaY2lmcU5waXVyVks5OTQyWlYzZkVia1BmV3F3ejgxWHItcmR4SUczU2lzMC1DTGJ0MGtQQzFueDRkX19vU3pLdExIRnlzQlpqb2hnandJSzdzbXJILVpKZzBCRjRxdTE1SXEwMVZBTVVqeGRtNUZtTk1GdFhMWG8?oc=5"
             ]
           }
         ],
         "sources_independantes": 4,
         "sources": [
           {
-            "titre": "Russian missile barrages kill civilians in Ukrainian cities on eve of Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTnJ2ZUVKUmhMQmN3Wm0zWTNtUDMzTDRnVzdZY3ptWXZRdy1IY0tnYjVLSW5Ud0FqV3BTbnJxaGlaZHRBSEJ2aDNiNi0tUTRPN0Z1aDF1ZDJ3N1U5UTE2OXd5czIyNENwLWdPMjdiTmFIUU5uMDBQVEQzMjB5ZmU4dS1XaUp3RXJsM0hFSWlYREdCR2pjbVdEQ0hESzJfSnhnWTl3cDlTQVhmODI5ZGlsNndDUGFPelBhbTJyNkJrMk1RN2Z6a3VSd2hYMHJRQVNqaGdCWUVVRzU?oc=5",
-            "domaine": "bastillepost.com",
-            "date": "2026-12-23T09:28:09Z",
+            "titre": "Pakistani airstrike in Paktika leaves 12 civilians martyred, 20 injured",
+            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS2IwTVJlSVJzdUFOd2hLT3RhTVBOY0QzUXlmSDZtekgxWWVxQXV4Nm9DYXBZQ3lVeXNiNE5zWVB5d3E4VTZ4SVZraVlrLWhpQy1ndXVaenE5WF9GVW55MHNlM3VfbDBjUjFTVlVyNW9vUFNEbEZuTFN2TUFIQ016MUdCVkg4NDItVHg3RWVQdHRvSGF0bTFwbGtfTVVIUEROZEp0RQ?oc=5",
+            "domaine": "pajhwok.com",
+            "date": "2026-12-23T10:11:59Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Russian airstrikes kill 10 in Ukraine ahead of proposed Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTVZhMFFXYzRFRFQ3UWhpSkw0VFM1YmtNWUVqUENhdkJyTmhjVUZLVXFzNkFrVHVtU2RKa3RfU0ZkbzJFODZOeFc2UzlmYnNLdkV3MksyMHd0VG51c0o1ZXpEQi14bDhFNFU1dTFreHVmc1R0UTBpcE9YU1dxOHRsQ05zMlYyNTVvbS0zYjhJZFZXemFEQy14aTgzTm1DXy1HZGRFdXhQSVU4MFE1Q3c?oc=5",
-            "domaine": "connectedtoindia.com",
-            "date": "2026-12-23T09:16:44Z",
+            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
+            "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQU5BZHVQYW5zazRqdDdMTElFMEt4U3dSZGhQWXFRUGMxZERzTEhaMWtFN1FzaEJ6WGFQS1BRVGhRZmllUFA1d0ZfbXlzWFJKZHZJMHROeHk5RGFSdjUzcV9FeDlpeEZLaXRGcXg2SFhhOXlJbDg1TmViNnN1Q3dYZVZicnZnTU5ncEZ5anQ3cWRJZnFJeTRBZUV6T3lNNjJ3SlB1YzItQQ?oc=5",
+            "domaine": "lmtonline.com",
+            "date": "2026-12-23T09:04:36Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Several killed in Russian strikes in Ukraine on eve of Christmas ceasefire | BBC News",
-            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QeEJiZzlkWTRVZ0xIQ1R3OGxCQ1NMLWR3U2Ffc2VXRGg5dzN3QUxna2RscEd4c2ZWYlJYLVlxQUFvRjBuQTJsdld4VUJnbUNCVHFyQUtxUWpLWmkwdTNJ0gFcQVVfeXFMTU01QjlLaW1rOTRlcjZBMWFnSXRjWDAzY2JVb0xEMjlIdVNHSVFkeU9ROW9ydFNiZTNuMnFuWkNPTzF4ODQxMHpadjczTUdaVWNTb2g2U3VRVl9jUWo?oc=5",
-            "domaine": "modernghana.com",
-            "date": "2026-12-23T08:40:00Z",
+            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
+            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTHBqSElIRHJtaWtBWHNFbjJOb29WWUFsdjJiQWI0NWxsWUtkbjZVSGQ3OVRIc1pMaVRqOUtXUDlWQVluOHIxekFBN0JZZkJpZTcxVEh2dy1tMS1JbFExRXQ1MDBialRIcXA3OWJlX3hYVEFwRlpJTzdaZy1FVURDSExycTNfSjFFcDNhU0VMNlItNDVXTEIwN2ZzQjBmS1ZaeG9PdGFaRmxlM1VkdU00RA?oc=5",
+            "domaine": "theintelligencer.com",
+            "date": "2026-12-23T08:48:22Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Russian strikes kill at least 12 in Ukraine on eve of Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQzUyRm51NmJONlRNNXpERHVkU0pFT2ZOcDk2VHBHSUFNalo0Y1NTNWxJM0FDM2VkVjNHV21rUXd4eFpmZDUtaDl5aGdlM2I3aXN3V0luc3F1cmxrM3RDMDNqM3RGMmpxMEFwM05qNU1ic2xYQXJGeXljdWtlZFRBWFVfQndJdWk1aU5RMWNrcUpCdzN1SkZTSXFzMGdxNHNvbFhMNU5rOEtwT1BEWngzRElGVDF2QdIBuwFBVV95cUxNc0k5clBpT3FqWHAxTHpqX0s1emhid2FvN2NuZ29fUHpDNi04bG9fN2p2UWtFS2puWFE2eGI5ZTBLT2VCN19CNlhBTHVHcHY1UEZHSzVfSm9vMThIUlh5SldFbXpBN0paZW9ubkV6cDB0X2pVMzcxS3ZFMTVaeWtRLTRYU3hyNDBpZ0ROQkFlR0ZGYUtuby1EMmRIUV9XQk84REhfalhNMk5nVEYwSHItemo4NHdDdjh6cDlz?oc=5",
-            "domaine": "freepresskashmir.news",
-            "date": "2026-12-23T07:54:42Z",
+            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
+            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOM29NMnhER09rVktBMlQ5cUxoYmdOX095U05uUlkwdC1YcGdHWWljOW5wZDhYODY0WlpEc2FtaWNfYk1QYzVfRkJKN1ZjTldGU1FRSmJvalQzZG12VHJzQ3ByQzIyamFhUDdpODVUNFJsNFNFUlI0MExnU0htVXZSWnFMa2lNamRPVzZTSHNBRnE3N01IY2NaN1c4MFljS250Zmh4OTBOUXk?oc=5",
+            "domaine": "nhregister.com",
+            "date": "2026-12-23T08:39:54Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Russian strikes kill at least 10 in Ukraine ahead of Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeDFuNERRcFE3V25kZWkwWHYzNE1VQkdQNTBlTjhlS1J3NURNQk9tRVcwS3lSclZGZ19CVVl3QTBpdnotbHdpSGdPSlhsZl9hNmUxdVVfWll6RzFpYjhKV0xJVUI2c2lhZTRGVVRZZV9ZVGtKQ0JHaFlzNjk5LTR5N0hyS2RtNzVzTlJ2eWpQVlFLeEt2NFdidWlIc3B3THlIaVc1YWdGNjhTeXdLZzcybF9aY19VZw?oc=5",
-            "domaine": "turkiyetoday.com",
-            "date": "2026-12-23T07:45:18Z",
+            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
+            "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOMnk3UUNJbWExNjVvbDdPQmYyV0REUW8wQ3hkZWZrM3oyT0JhSi1hUWJvSWRUQkRGQW1UWUVRTjcxaG12SHplMi1nTm81aTJoVDR1eFB0V2pqbWZhaUpJMjQ3M1J1QVFoUF85MU90ODY5Z193dEpfSnZVUGNDcWV1OXE0ZG1zdkdMTlVYMHVTckluOF9lOXRqLXBReG82ZGJ3anBTdk15Y2ttZDJFTTlRQ2lXZ3ZDNzBteHdYOGhNcERycW96cG9wQWx1YXFDX1R4Q0lLVS1yckNnLTcwaG14cnprS191eFkxZjdEQTJKeUxjVzVIUkdJRml3?oc=5",
+            "domaine": "cecildaily.com",
+            "date": "2026-12-23T08:31:12Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Deadly Russian attacks hit Ukraine ahead of promised ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRmtrNFFQNnFVaHRUbWp6Z0cycDc2cXVteFFyLW81eG5SUGdkQjB2aHdvb2RsaGdsODdVeVkxbXJueHBjamJVQlZmakZyWFhjUjdZZnVkQkhCT1A5QTJoalkwMWpvWU9jVWRuUUh4elJqRXlQcFNmQkM4U2FLcFJEZHFFMUk5SVRPZmVkVWVrZ2k2SG13NVVj?oc=5",
-            "domaine": "tvpworld.com",
-            "date": "2026-12-23T07:29:00Z",
+            "titre": "Israeli army kills 3 Gazans in new violation of ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeTlxazhlNTU5eWdFU280dnNxTDBOMGp5SEp3TXNNeDY3bTdwYjFKSV9XV2RLeDdwQUc2TTd4dGRROHRZQXBWTTNIck1Ba2J0TnJYaVlFZlJSbEV5RmhEaDVKMDlPV2YzVi1YZE14emhLeU9IUzVOWC1CaktXSnZTbnY4UEEtVVE0eFcyeE84aWx2YkZkNmE1ZElPbTJXUVk?oc=5",
+            "domaine": "aa.com.tr",
+            "date": "2026-12-23T08:11:01Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Russian air strikes across Ukraine kill 12 ahead of holiday ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcGVvUFdmQU1XMDRVNEM1dnpabjhMdTI5c1VkdXd6V3Y2ajR2cXpTaVVRWTRMb3dzSVVuWFM0eE42MVJzVm9rYllxNUliU3p5eEU4WHNpbXFKbDljbXJUZWZiZW5MVy01Z3V3dGZDSndqOWc3OTlGR3Y0aEdJTERrM3ROQ1F1bmxrdmwwQm1mRlB2MHc3RC00QzgyNnNzZGl3Q002aGJ4aXJQZw?oc=5",
-            "domaine": "zaobao.com.sg",
-            "date": "2026-12-23T06:50:20Z",
+            "titre": "Israeli Strikes Hit Southern Lebanon Despite Ceasefire | Middle East News",
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNmJWNlZ0RVc0bnBzWnJPazFub3JKZVNybUYzaWN5THBKNlBtQ1ItVWZYRDhUdlBKR1hnc01HSkxqUWtualQ0SXpaaDN3VUN6U0NaZC1TTFpDbW8tNVMzTVB4ZVlTam9oWk9sbWNFZ2dTRnVlSnFKbEFKanhvalF6LU00ZHZab3VPeXJZYW4tWjhVU2p5R245Zw?oc=5",
+            "domaine": "yenisafak.com",
+            "date": "2026-12-23T06:56:13Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "At least 12 killed, 20 injured after Pakistani airstrike in Afghanistan, says Taliban",
-            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd1R5ZGtYUHh0THVmQl9mRUdhd3hCOGdJWkZyZk85cXpoRW9FWE5WRjlMRjVXREFtV1dDMlZiQ1JnN3BBb2VRRy1Ka254dUNXRGRvYTVqV3VDXzAyc1phVlNMcUNGZjB6Sk1NSmJtNWtfYk5BR1VVRXNwNDNBVUloSGlMRThLcTZYM0dRYlFWYWtkaEhPQlROUXExQzdxMXc3MWhWSUV2UmFQX3hW0gGzAUFVX3lxTE9lN044d3EzdF9DZTF0QTJKN2YxcVZVVFBpQTJ3OWlqdDZKQTBoMS1VeFlMSzJVV18zR1dXZjRoNWdWUWlfMm5qUC1ycWlKM0VMajI5TEdsOXZTNG1vcHkzamZ5dlhxU0ZETmNSX25VWTlheTdLUUpETUFPZ1h6aGF3MDJZN1plM3d2YUpqa1docTdXYU82S2lCOUJjNzNIN2Y1UlgzOFctdThWRkJLbU1namFr?oc=5",
-            "domaine": "indianexpress.com",
-            "date": "2026-12-23T06:29:09Z",
+            "titre": "US military kills two people in strike on alleged drug boat in Caribbean",
+            "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+            "domaine": "aljazeera.com",
+            "date": "2026-12-23T06:49:52Z",
+            "officiel": false,
+            "source": "Al Jazeera (RSS)"
+          },
+          {
+            "titre": "Netanyahu Claims New Israeli Government Canceled Iran Airstrike",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOd195LWtmVUkwZ0Nhcm9Gd1NjclJ3WXNOazJ6LXhKOWphR3NHM0ZoR096Z3p2YURZM0c3eUZBTE9EZWhWZlhLQjFEdVdyLU0zcURYejZyb1NOSGdVSlBkOHpXUWRxZjhvX05SMHdGQ01JQllBTkkwdXZ6SFg2Ql9veTdBUXU?oc=5",
+            "domaine": "chosun.com",
+            "date": "2026-12-23T00:24:39Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Ukraine war latest: Several killed as Russian missiles hit Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOM2NaUnBvcGlWRWRpTlVxZmNiM1E4N3RhWFhfckNTTTFVV3d4dkd1emFoY2FVOFByVzVnQ1dKbkZSdkdjanRSRXV0UzBubjdLOXdmb2x0WWdyQ3c5UWp1dHFUb0FXaG1FeG9XVS1zT0lkV3hzbGpLNXpWQUF2ejlYNVNENWxxb2R0NFdOS3AtcUVJcTljRFJNZ1BZRmM0MVB6NEdMWHdrYnRTbUZxeXg2alhHUEZuUmlieUdqZ2s1em9LMlk?oc=5",
-            "domaine": "news.az",
-            "date": "2026-12-23T06:14:24Z",
+            "titre": "Lebanon: Israeli enemy intensifies ceasefire violations, launches multiple drone strikes on Shoukin",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BZW5yazVKS1gtQUdDYTkzYVZ2d0RLUUxULUZzbU8wYk9sUFFzMkoyR3NpS2ZpdXgySkpVcHN5TWg1aUw2S2ZFZDJmQmpmMUU?oc=5",
+            "domaine": "saba.ye",
+            "date": "2026-12-22T20:39:20Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Pakistan airstrike kills 12 civilians, injures 20 in Afghanistan’s Paktika",
-            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUVp0UEIyNGx0ckJBaWFlTTFrS1RudFNYak5OSXdnd2NxNksySHY4NlR5V3V2Sm43bG5WbnVHYXlQUXA3UzQzM1pvSHN2OTJRd0RReDk3NzBDd3l4R09qMGd4b095cGc3QWlPSUhvcW43MjRORlBkU056X2NLRUIzOUpDLWNkS29nSldvc3oyT3ZZaVVhUTdDZnJOWXMwLS0ySmc?oc=5",
-            "domaine": "telanganatoday.com",
-            "date": "2026-12-23T05:43:37Z",
+            "titre": "Prélèvements forcés d'organes en Chine: Washington passe à l'offensive",
+            "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcEw5bnhQcG9mdlg4dkpaRjRWVWx4aENBUDJkb1VnUzdXeUsyME0zcFJ0T0VfR0x2eGJJbnRISGVJYm4yZzVoeF9QSUpfaGc4NFdDRi1PNDgwV3B2eFFqZHNQN0RBNlk0TVBtaTBwVFNRZzNFZlRYWmZCVkdaRzJtUGJqUlBwc3JXWWRFVHR5eTl6UURZN0YyLTlDR2xuaVJuRkt2UXF2QnluaTJGT2RVUFZDaTI5U1p3eW1rMWV4UGtuRlN0?oc=5",
+            "domaine": "epochtimes.fr",
+            "date": "2026-12-22T18:38:39Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
+          },
+          {
+            "titre": "Terrorist who funneled tens of millions of shekels to Hamas killed in Gaza airstrike",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBVRkNTbmJCX0lZcEs0SFdXSVdicVdxcWVfSG9UU21JR09aZkROZHVtTGdlcERoOEJ5cWNBOXIxenZsLTM0M0FMZlBwTEFlalh5QlZOT3VfcWpGdw?oc=5",
+            "domaine": "israelnationalnews.com",
+            "date": "2026-12-22T17:58:59Z",
             "officiel": false,
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Russia pounds Ukraine’s Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZFhBRlk4QTdSbTZ6aDhVb0VmN2tZaV9RWVBLdldnUkZvWmNySkNfTTdBSl9sQ0JORVVrZ2NjMkw2anExUm95WWFFamE1UEpJZG1uSkhmYy1RQ2d5NXo5WXZ2SXVjYzgyZVFUM2h5c1ZCbXlOR2l1ODJaNHY5V0J4b0d3RF9PajhsTTkzX0FMZkNuVFBvOUlqWG9HUF90T1lhOGpLOHpwRG12UV8xOEZ1SlVBbHJpWmlJcWc?oc=5",
-            "domaine": "saudigazette.com.sa",
-            "date": "2026-12-23T05:28:00Z",
+            "titre": "Des frappes israéliennes font cinq morts dans la bande de Gaza",
+            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc19rU3hDVFRJeE9OUElKTVlkZ1haQkVKMXB3V1FIWXpoWlVvbTZJWXM5Q05yY0NpUjc0Y091WFhJVm9HRGJBN2M5TW1KczF0a09FdlRhRE56Mk5WN296NU1FSUZ3WmFiSDNGQTVkQlpxdmJibEk5cTgxY01PUXNzVVc4cERoMkpEYk9hZ2tkS0oyTGVsakpiVlNaYWF2MWlxM054cTVaNXlkbURoNXVOSWZNUmJkb0s1WXhMV3VrZkVfR3RSWGc2eXhkT1ZyaXBjS2ZTOA?oc=5",
+            "domaine": "franceinfo.fr",
+            "date": "2026-12-22T16:57:36Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Pakistan airstrike kills 12 civilians, injures 20 in Afghanistan's Paktika",
-            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWFdOR3R3NUtETHluQkdmZ053VUZ0VzhEZlM0dHNYTUFJd2tZYjdQa2NNa2pvaHNTNnYtNjJPZXU4dWw0Wmx2RHBHRWNiZmRzMWg0TXBfNy1CWXRzNGxueGRIWFhqY0dRbld0Qk5KTE1sZFRQbEpkMXVVUmJaVWk0Tk90dS0tczZZM2hWamZueWJXaWFqQzBWblA5Zy0yUXJyR3dOQg?oc=5",
-            "domaine": "morungexpress.com",
-            "date": "2026-12-23T05:24:19Z",
+            "titre": "Cinq morts dans des frappes israéliennes à Gaza, malgré le cessez-le-feu",
+            "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTGM3Ty10UDZIbWdLaEpsMUxYRjJFV2lkOXE5TW9XUVpXVEJQUXJ3ZTczRXFrVWo4TUxnekJEdHdvVWQyaE9LdVE0ZlNDS3RvNmszaWI1cnhMXzNtR3R3Sk9YSldqeGJqMmluU0l3Qm5JWUtJenViZVUtVzJHZFRiNjJBYmI0N1FYYkV4R3NrMHhZNFAybE5wV1BTWThuWUdZUXdiMzJiakFDd2pKRlBBLW1fLVJPUnJJYzlLbjNkRGgtUS1yeHdtdUUyMVlfT0V1RGZwMVpFMVBiRFYyRzAtR0ZCeVdFQQ?oc=5",
+            "domaine": "bfmtv.com",
+            "date": "2026-12-22T15:50:56Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "source": "Google Actualités : conflits (français)"
+          },
+          {
+            "titre": "Gaza: cinq morts dans des frappes israéliennes - Monde Arabe - International",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hS2UxNGVqR0dNbG15YzZSODdtQU9nNE1SZFVXeGZMWW13MmVJUzNFUjRKQ2hWM3lqU1N0N2t6enk2Z2J3cUd3YzNKdTBFSi02MmlWN2JB?oc=5",
+            "domaine": "ahram.org.eg",
+            "date": "2026-12-22T15:23:23Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           }
         ],
-        "nb_articles": 41,
-        "nb_domaines": 25,
+        "nb_articles": 120,
+        "nb_domaines": 23,
         "officiel": false,
-        "premier": "2026-11-02T17:33:19Z",
-        "dernier": "2026-12-23T09:28:09Z",
+        "premier": "2026-11-03T06:30:00Z",
+        "dernier": "2026-12-23T10:11:59Z",
         "tonalite_gdelt": null,
-        "score_selection": 13.9
+        "score_selection": 10.55,
+        "theme_confirme": true,
+        "nb_evenements": 3
       },
       {
         "id": "evt-9024bdfb458f",
@@ -291,6 +348,22 @@
         ],
         "sources_independantes": 7,
         "sources": [
+          {
+            "titre": "Donald Trump minimise les chances d’une nouvelle offensive des États-Unis et Israël contre l’Iran.",
+            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQYmFKRmV2dmNRV2k5QkQ0TnJhekl5ZDRWa0liZkVuXzFmRklQdUlDYUUtdjdKWFY0cDc0MXRWbGRzZ0ZNRTA1T2lIUlE1eEV2SVVmazF1QVVPMFJXcGZsNDdKcjdhRmVEUUNjc082RlBpWGVpRE8yeTlwN3MyejJEX050YkhIQ01mcE1TRUhDcUh1SGJtVHFGaHJWSFMxTmRFbmdSVnN4aVhuOHJobVJuMVJ1cXVkNnJKNmhrVnI1MDBoR19kemxzSllPenI?oc=5",
+            "domaine": "israelvalley.com",
+            "date": "2026-12-23T10:07:45Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
+          },
+          {
+            "titre": "Iran: après sa rencontre avec Eisenkot, Trump dit ne pas prévoir de nouvelle offensive dans l’immédiat",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWC00aDRiZU5YMjBMeTgwbUdDaGdUNVM0enZ6RHhRcmtTTjhMNmI2dkFyS0E4U1lJVmxZaTA2bWRrby0wRWRCb3BOdmhxNHQxamFvSlA1SG8tdHRTTXdmUXNRQVV2dlQ5ejB3SjR3S2h3X0QyV0lHUWxoSkF2MnM1bUFRdw?oc=5",
+            "domaine": "tunisienumerique.com",
+            "date": "2026-12-23T09:40:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
+          },
           {
             "titre": "Guerre en Ukraine: des frappes massives russes s'abattent en Ukraine, quelques heures avant la trêve",
             "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVGJBYW1oMnhxdF9QNnZ0MnJsZzZrdmVRU3N0dmxXX2dEUjZHNXp4NG1wLXJSNjNwUDNSRG1nMmpLck1YNHpSalJ3bXhXUUY2VElPWkdIT1VINVZ2REhLb3F4ak5fU0J4Q05tdnVkNUllVUNxVnpsVzJsX1l2QktOYzNqS3hmOWg1cFAxeElRcmRWM2Y1eDgzd2EzUFg?oc=5",
@@ -370,31 +443,15 @@
             "date": "2026-12-23T04:10:35Z",
             "officiel": false,
             "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Trump n’envisage pas d’offensive immédiate contre l’Iran",
-            "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWERtMU01M3phaGlhT2dON3ZWUDRTY0o3OWFrRGhYcVdoSC1wc1lxNGpXYk91ZHBxcVl1NTN4Zm5NeXlHYk84NGFmOHFkcW9PQXJTd05WTmVKQW91dnk4ejVsNEVxNzJENVcyTnNGSUd4dVZubXEyMzZMVzYzZWVrLU5fU0Rydw?oc=5",
-            "domaine": "latele.ch",
-            "date": "2026-12-23T00:54:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Trump écarte de nouvelles frappes contre l’Iran après sa rencontre avec le Premier ministre israélien",
-            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPXzJkNW0xRTNrOVRnTmN3RjdDNnhxTlcwQk5OMzdKWkZUVFprekhyV3pvVnphbGVFRXU4VWhQdkFLTUZtc0s0ZkRwTE5oZVhBTVNsNXJfUmljV3hpUzBrb3p4RHJtZTJFSGh5T0Mxbll6cC1WSm1jd0Fvay0zOWF1ZUZ4SVY3WjE0WEhR?oc=5",
-            "domaine": "yahoo.com",
-            "date": "2026-12-22T22:15:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
           }
         ],
-        "nb_articles": 40,
-        "nb_domaines": 35,
+        "nb_articles": 42,
+        "nb_domaines": 37,
         "officiel": false,
         "premier": "2026-11-03T01:10:38Z",
-        "dernier": "2026-12-23T09:23:00Z",
+        "dernier": "2026-12-23T10:07:45Z",
         "tonalite_gdelt": -2.15,
-        "score_selection": 14.84
+        "score_selection": 15.0
       },
       {
         "id": "theme-evt-1da3b77516ac",
@@ -619,20 +676,20 @@
         "nb_evenements": 2
       },
       {
-        "id": "theme-evt-fb3cb91257e1",
-        "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
-        "titre_origine": "Notice of OFAC Sanctions Action",
-        "categorie": "sanctions",
+        "id": "theme-evt-fbd5cc3a9ec9",
+        "titre": "Poutine exclut tout cessez-le-feu après les attaques de ponts en Ukraine",
+        "titre_origine": "Pakistani airstrike in Afghanistan kills 12, Taliban government says",
+        "categorie": "conflit",
         "titre_langue": null,
         "mention": null,
-        "categorie_libelle": "Sanctions",
+        "categorie_libelle": "Conflit armé",
         "pays": [
-          "RU",
-          "UE"
+          "UA",
+          "RU"
         ],
         "pays_noms": [
-          "Russie",
-          "Union européenne"
+          "Ukraine",
+          "Russie"
         ],
         "mondial": false,
         "pays_suivis": [],
@@ -641,57 +698,54 @@
         "theme": true,
         "chronologie": [
           {
-            "id": "evt-fb3cb91257e1",
-            "date": "2026-12-20T06:15:25Z",
-            "titre": "Gerhard Schröder quitte un conseil d'administration russe suite aux sanctions de l'Union européenne",
-            "gravite": 2,
-            "resume": "L'ancien chancelier allemand Gerhard Schröder a quitté le conseil de surveillance d'une entreprise de vente au détail en Russie à la suite de nouvelles sanctions de l'Union européenne.",
-            "nb_sources": 12,
-            "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUFJBV3AtZFRMS2hUenk4X29HMVZvWVJPNm5XSWxxTFRRUHp3WHhXR2ZESUhrb1VRZzFVQ01nZEZRVEtza3Z0SE1GTTdHdVZBVnpJYTR2UURKbVNCRWdPZlNqOGZ0RlFablJrcnVJR1RYZ0g2TmVsa1pMVWlGXzZVTU00Znk2NmVHUFFr?oc=5"
-          },
-          {
-            "id": "evt-6a7e702c31c0",
-            "date": "2026-12-23T08:09:13Z",
-            "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
+            "id": "evt-fbd5cc3a9ec9",
+            "date": "2026-12-16T10:31:30Z",
+            "titre": "Frappes ukrainiennes sur un site industriel à Perm en Russie",
             "gravite": 3,
-            "resume": "Le Royaume-Uni a annoncé de nouvelles sanctions ciblant le secteur énergétique russe, incluant notamment dix grands producteurs de pétrole et la société Slavneft.",
-            "nb_sources": 12,
-            "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/"
+            "resume": "Des frappes ukrainiennes ont touché un site industriel à Perm, faisant un mort et sept blessés.",
+            "nb_sources": 7,
+            "source": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5"
           },
           {
-            "id": "evt-feb49b87e2d1",
-            "date": "2026-12-23T09:38:20Z",
-            "titre": "L'Union européenne propose un nouveau train de sanctions contre la Russie",
-            "gravite": 2,
-            "resume": "L'Union européenne envisage de nouvelles mesures restrictives incluant des restrictions commerciales et ciblant des entités ainsi que des plateformes d'échange de cryptomonnaies.",
+            "id": "evt-6b62f0830533",
+            "date": "2026-12-23T10:00:00Z",
+            "titre": "Poutine exclut tout cessez-le-feu après les attaques de ponts en Ukraine",
+            "gravite": 4,
+            "resume": "Le président russe Vladimir Poutine a exclu toute négociation de cessez-le-feu limité avec l'Ukraine à la suite des attaques visant le pont de Crimée.",
             "nb_sources": 12,
-            "source": "https://www.federalregister.gov/documents/2026/11/13/2026-23196/publication-of-russian-harmful-foreign-activities-sanctions-regulations-web-general-licenses-55f-and"
+            "source": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzblptSDhudUJpQm9TekIzVzczUUdUSEp1VkIxVzE4eUJ1bkFVNXpkb2lRN2Y1QVVZM2NoR0l0eEFfUUctRFRtY0xRVkpYMUpPYjFJcnZDb1pTTGF0dHFR0gFcQVVfeXFMTU1IeWlQaHVpTHBYb0hiSE5hLUpHaW9uZlNZRVFvSW8zNmRRbGYwMkIydGI2anpydmotUnFkNUhicTlxUTR2aDFPTy1JbVZTeGx6QWNoUF9mOVo5OEY?oc=5"
+          },
+          {
+            "id": "evt-1ac6ec8f323e",
+            "date": "2026-12-23T10:14:00Z",
+            "titre": "L'Ukraine et la Russie conviennent d'un cessez-le-feu temporaire pour les fêtes",
+            "gravite": 3,
+            "resume": "La Russie et l'Ukraine se sont entendues sur un cessez-le-feu temporaire pour les fêtes de fin d'année, selon des déclarations appuyées par Donald Trump et Volodymyr Zelensky.",
+            "nb_sources": 12,
+            "source": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQY3BwVHd2Y215d0VON0VtNTRjU0d4SGpoSVNJSGpFVHhXRkJFb256eU9ENDhVQnRIX1BjeXdqa3JRRzh5ZTBuTEhmTXpUOW5ETG1NRG9fS19Ec3dhWUpoTVIzaWdRYXF0cTNhd1ktd2VzYTVfWW9vZWdtWUlHVnBVUG5Ha1ZRUzZFeDEzV3UyMmVwZnNldDNuVmc1WEVIM1ppUzB4ODNMZ3VRTktqSS1naEtVeWs1SXB3VzNwWGhtbkhacjNsdjlUeVYzM0EzWkNKNERtQlVEdkJ1b0lHU1R5RXR2OHZWUTFhODFHZnl2dlkxZ3YyMlh4c1JDMDYzZGJ6QUJmZkZtMmpOcUlqZ1RWOVNuZHIxU0tHS1pLYXZRT08?oc=5"
           }
         ],
         "regions": [
           "europe"
         ],
         "gravite": 3,
-        "gravite_regles": 3,
-        "note_gravite": null,
+        "gravite_regles": 4,
+        "note_gravite": "ramené à 3 : distribution cible (au plus 3 événements en 4 sur 24 h)",
         "ia": true,
         "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-11-12T19:16:38Z",
+        "analyse_le": "2026-11-20T18:16:42Z",
         "resume": [
           {
-            "texte": "L'Union européenne envisage de nouvelles mesures restrictives incluant des restrictions commerciales et ciblant des entités ainsi que des plateformes d'échange de cryptomonnaies.",
+            "texte": "La Russie et l'Ukraine se sont entendues sur un cessez-le-feu temporaire pour les fêtes de fin d'année, selon des déclarations appuyées par Donald Trump et Volodymyr Zelensky.",
             "sources": [
-              "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
-              "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4wS1FWbGZSaHVIUjQtaHBMcjh5a195VzQyYnFFQ1N5c0h3TE1nMWl3N1ZCNnRqSU1UNVRSZWo2dVEwQUZ1dlZxbm9HQzVjZUpKekQyaUFn?oc=5",
-              "https://news.google.com/rss/articles/CBMijwFBVV95cUxPU21QWlhRTnE4aGxPbjQtaTcyRTZneW5PZTNDZU5tM0ZSb1JNNTlEblNFdXZNTUxqazIwZWdrc09LWnhGMGRfd1JPY3FGOWJkYlBiNG9TQlU4VWE0MmthNGdSU2dfcGlvTU93U1Q5M2R2NVdtQ2ZFaS0yMTlmUnA0NDY0TFpyOUhHOVhiY1hUYw?oc=5"
+              "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUjBDTzRpNHVuTGk3bE1QWkw3UzFwQVBVdTNGZjlaZG0yNk5KY1hMT28xZ3FTOWhrcEZrV0tBQ1F1NjhPdXZGVzc1ZERQUGphUWU0cnA2Y1NsY3FCeGduU3pMSEE1X0hiMlRNeUMzSjZJWWdNSEVIYTU5cnVQOFB1LTJ0dXNPSXNXdU1HVkNJcUFLd0hUeGEwUHVJbVdBcEs4cWpMY0o2Tk9uOGJfYmRqNnNGQ2w3RXlQWFd3RjNPMkpUdVlJcW0yUTUwUHZQQVdl?oc=5",
+              "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNV3Nmb0NMcmRoTW0yTk00RGNhQ0dIWnp5VHo4ak1yZnVUbjM5THE0ZDdTOVhaWGhPVzZrSU9MR3RsOEUySWFNRm1OdGVEU1JyS000c0JnTVEteUUyX29KNVJoMDQzTE93MG1DWmZxQmxUdW1VNmxUU0tqNlRrako1SkxybU5vdzJtbU5Qam4wajg2TjFoT3k1MGVYSmZOS2lKSFl4XzR2Wnk0czluNXQ4cXpJOVNPRVJiUFNxV2ZPamJ0SUlkVzRrZ1RSTWxHMnBLaVhsZTZHRW9wR0hfUFVMMVVkdEpWMkNwQTBR0gHwAUFVX3lxTE9rX0V4MGsybXJ0LUJKV3E5dU5sbXY0QXN5eERLa0lWZU9lbHpXVUxVMTVkX3FDNzEzakxKbzFVdUhzNHVzRThlNF9IOUVsSFIwOW5yWmRadElrSl94cllBUTVINmFPN1BfLTNTcmdQY0JKMjZ1aDk4U2NhZGUzYnI2NFhPRWR6bER0eENna2ZHYXBzcmZRVEtZZEdTRkcybk1vYlJ5dVBkUFVuc0FzTlgwTDB1SVRVUGVGNGo5M0dmclB6bk82SEVVTkxLeGtoRFNfMzRrdGxDbnNFeHdFZnV1dlRKazBZc2JnVHQxaXR5Tg?oc=5"
             ]
           },
           {
-            "texte": "Cette proposition s'inscrit dans le cadre de la poursuite des sanctions liées au conflit en Ukraine.",
+            "texte": "Volodymyr Zelensky espère que cette trêve de Noël débouchera sur des négociations en vue d'une paix durable.",
             "sources": [
-              "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2521",
-              "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2563",
-              "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/"
+              "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaUE0YkJDS2s4Z1hQQWxhTGV3YWpKSHVBb0hMZ3VIbDNqRjl5eldLZVVoRk83Rmc1VEFLdHBKUDItU1owc0ppUHBIdmVwQlo5dTdKcmNBVV9TQ3hLRGZLN3JVdFI3dUV2REQ1ZXZ1aEpES1ZZY0lGVnBaaE5BTGZnSlBZZlp6Tl9qdWs1NmJORDEydGFCUXBHQjVvZ0ZOUFlYejFXblNOWHlYSm96QVZyMEw5NGdPR240RjI4?oc=5"
             ]
           }
         ],
@@ -699,10 +753,9 @@
           {
             "actif": "pétrole",
             "sens": "hausse",
-            "texte": "Les restrictions ciblant les principaux producteurs russes risquent de contraindre l'offre sur les marchés internationaux.",
+            "texte": "L'intensification des hostilités et le refus de pourparlers font craindre des perturbations durables de l'offre énergétique.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLVpCeHVqcmM2SUdEVGE0MTZCeFM4V3lmR243X2p2MHRybE5DNU9pV3lENF90MW1OdWt3UjAwTG54Wk03NHBlT0V2QXJqM3gtU3hBQ0h0RElfR3VJQTVzaF9ZREJkbDdQSE9ONDlsM2RWOGpXbkhicFRqbnFxY0c3UGZSYUllSmdyY0g1dGZTR1d3R3BxUlJhLXZPVTR0MFhPOFNOMw?oc=5",
-              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkFzQkduT3N3My1GOVhkaXVKX19vTzg3ZG8xSHE1bkQ1Q0FQNmgzbGdiV3RHUGxhNWtkNDVCNk9Ua0FSRTJnbFZjVld6TXB4NVhKZVZCblRHS2x1NWdwQUdvYldxd19pelZfOHc0RU1SamU4b3lUMDI1dENKOUhpd1FlRTNZOTl3Q3ZqeUYyajBvZmZzRm5VT1lacHd4dU02TTdVSHV4eUtKc0tvVWNTbGp6YzdFazk4aV9jUWVwQTJ2WEIxN2dHRw?oc=5"
+              "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQjlBNWc1UUlJQjlqakhrT1JGbFQ1NVg4YUU4S2lSUkF5YmVxSktORjFlN29sSkloMEVRNUFjeGpNaDFJdVRwZ2JXMlRzWWVEUE9RNzVCa2JCMHVxSGxmcUdZNXNlbDFTRUFsZUlfMk5rYkxVX3ZrRmxZbWlEV0ZoQUF6RWJVMC1hcEZEbzJfQklNc2R6UjZ0LXc5UUoyVnZ5MXBwSUtOampyUFBxU0R4TGtES1VoTmJ3T0dlYllnVU5pOHVuNUR3?oc=5"
             ]
           }
         ],
@@ -710,143 +763,143 @@
         "confiance": "élevée",
         "contre": [
           {
-            "texte": "Une augmentation des exportations par des acteurs non concernés pourrait compenser la baisse des volumes russes.",
+            "texte": "Une reprise inattendue des discussions diplomatiques entre les belligérants pourrait atténuer la pression sur les cours.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkFzQkduT3N3My1GOVhkaXVKX19vTzg3ZG8xSHE1bkQ1Q0FQNmgzbGdiV3RHUGxhNWtkNDVCNk9Ua0FSRTJnbFZjVld6TXB4NVhKZVZCblRHS2x1NWdwQUdvYldxd19pelZfOHc0RU1SamU4b3lUMDI1dENKOUhpd1FlRTNZOTl3Q3ZqeUYyajBvZmZzRm5VT1lacHd4dU02TTdVSHV4eUtKc0tvVWNTbGp6YzdFazk4aV9jUWVwQTJ2WEIxN2dHRw?oc=5"
+              "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNU2VLd01hSTJKU0V2UUNRUVJBR2xuQXdJX0c1SjFobERIUkQxa0tJWHUtS0c0Zm5JYmItVWp0ZTBmOWRFOGxaemZjcmNxWV81aEc2Y1U3OEFMelV5VEM1Y3RjTnMyeHlpTlFWMTFsY3FTQVp3UC1QWmtsN0g2ZVNLczBucl92a2UwVDZzMFJZNlRrbjNQMTR1cld3N2ZyY1VzTmRaQV9ldW1KcDhpVnVhYWJuWVZ5TXplS2ppV1JWWUlHNjBWU3p4Ukg5d2c5bm02clpfcHdHZi1nYXM0RnZFTmppUTR5dWdWX2c?oc=5"
             ]
           }
         ],
-        "sources_independantes": 5,
+        "sources_independantes": 4,
         "sources": [
           {
-            "titre": "Publication of Russian Harmful Foreign Activities Sanctions Regulations Web General Licenses 55F and 115D",
-            "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23196/publication-of-russian-harmful-foreign-activities-sanctions-regulations-web-general-licenses-55f-and",
-            "domaine": "federalregister.gov",
-            "date": "2026-11-13T12:00:00Z",
-            "officiel": true,
-            "source": "Federal Register"
+            "titre": "DECRYPTAGE. Guerre en Ukraine: une mère et ses filles tuées juste avant la trêve de Noël, 5000 frappes en une semaine... pourquoi la Russie s'acharne sur Zaporijia",
+            "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQY3BwVHd2Y215d0VON0VtNTRjU0d4SGpoSVNJSGpFVHhXRkJFb256eU9ENDhVQnRIX1BjeXdqa3JRRzh5ZTBuTEhmTXpUOW5ETG1NRG9fS19Ec3dhWUpoTVIzaWdRYXF0cTNhd1ktd2VzYTVfWW9vZWdtWUlHVnBVUG5Ha1ZRUzZFeDEzV3UyMmVwZnNldDNuVmc1WEVIM1ppUzB4ODNMZ3VRTktqSS1naEtVeWs1SXB3VzNwWGhtbkhacjNsdjlUeVYzM0EzWkNKNERtQlVEdkJ1b0lHU1R5RXR2OHZWUTFhODFHZnl2dlkxZ3YyMlh4c1JDMDYzZGJ6QUJmZkZtMmpOcUlqZ1RWOVNuZHIxU0tHS1pLYXZRT08?oc=5",
+            "domaine": "ladepeche.fr",
+            "date": "2026-12-23T10:14:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Commission adopts guidelines implementing the visa ban on combatants in Russia's war of aggression against Ukraine",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2521",
-            "domaine": "europa.eu",
-            "date": "2026-11-22T23:00:00Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "Guerre en Ukraine: les frappes russes se multiplient sur Kiev et Zaporijia avant Noël",
+            "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNXBkWDVKcjMxSE96dVQ0N1RQT0JNaXFvVlhqeVpSaUF6YjlWY0lwOE5hX2htSGVmOFBqUzRkbjhDX250c3lSX1l6TUViS3Y1YVN4NFcwNndPbWMtTlNaNmlaT2dhMzNWenFybGVoQWNPWE5oYXVKdnV2c3JtN0tfU1htel9YVmtSSDNWN1FQM0xWdDF6U3Q1VzJTcUV3RHFrak1aMGVFY2k1aWpGXzhtd3otQ3BoRlRh?oc=5",
+            "domaine": "cnews.fr",
+            "date": "2026-12-23T09:53:10Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Statement by President von der Leyen on the 22nd package of sanctions against Russia",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2563",
-            "domaine": "europa.eu",
-            "date": "2026-11-23T11:51:34Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "Guerre en Ukraine: frappes russes meurtrières à quelques heures de la trêve de Noël",
+            "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-guerre-en-ukraine-frappes-russes-meurtri%C3%A8res-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
+            "domaine": "france24.com",
+            "date": "2026-12-23T09:49:16Z",
+            "officiel": false,
+            "source": "France 24 (dépêches AFP) (RSS)"
           },
           {
-            "titre": "Russia’s war of aggression against Ukraine: EU restricts trade with 15 entities linked to Russia’s military and industrial complex",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
-            "domaine": "europa.eu",
-            "date": "2026-11-25T10:09:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "L'Ukraine et les États-Unis discutent de la possibilité d'un cessez-le-feu et d'un échange de prisonniers avec la Russie.",
+            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRDZkSzZUak1NcmZNankxdlQyUWpaUjhRdVdrNXhSYVd1bGpoYlQxTEtUOHNQenhvSEtSQ2hzU2l3LTdQaURicEl6Wm9XVmRFNUF5RnFLSEFSUEtDWDZZS05zQTlVcG1WRENJaEpzOWNSMVhndmRDUVNKYlRzdGtGdGhaVnI3ZUEyRzBDay12cUR2NTZ1?oc=5",
+            "domaine": "vietnam.vn",
+            "date": "2026-12-23T09:02:15Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Human Rights: Council renews EU sanctions regime for five years",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/human-rights-council-renews-eu-sanctions-regime-for-five-years/",
-            "domaine": "europa.eu",
-            "date": "2026-12-01T14:51:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "« À la veille du cessez-le-feu de Noël convenu… »: Volodymyr Zelensky dénonce la cruauté de l’armée de Vladimir Poutine",
+            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOLWRLSVU4ZXYzdWpZQy1RRW9xUmVnZ1NPSkNrTjJ1cHFQY21MejNDN0RDVmlyMXpQRVdaVEMwbU51U19TQ2JjaUx5RUduNzBXbVZXU0V4X0dHekt4cVB5cl9YMTlmcTlYa0xWODAyLU14VWNrelBWWWVqbEVJOUFuUGloME5xSkJQQlJXRXpwVmZhd3o1X0hOSjJia05FT1hEeHozZ2V1VDVUa3VQOFZPXzQ0QzdraWlKRmhOaUROTWR5bGk4cjViOVg3aGU?oc=5",
+            "domaine": "sudinfo.be",
+            "date": "2026-12-23T08:41:47Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Video message by President von der Leyen at the Adopt AI Summit 2026",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2683",
-            "domaine": "europa.eu",
-            "date": "2026-12-03T11:35:22Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "Des frappes russes touchent Kiev et Zaporijjia avant la trêve de Noël",
+            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeUgxUXBoNk0wMGhicnZEUE5EU01GZ3ltZDZBZnNYMTFVMG9aMk5yb01tODNQYUdYSWE5cmtaNG9sYUhicHhOWFZQbk9lUkRla1NNVmNoc19sSXY4QUlYN0FoVUVocnR5bmtpY1JmMnV2djhCZjVYUXRfLXdNTy1mLThyelpzdUVfZEs3VVI0ZkszTGhnTWRDdGtrQnZqUE1vLUh2ajNBbEhiRUhGT1NwOHU4Y2ctQQ?oc=5",
+            "domaine": "prudencia.media",
+            "date": "2026-12-23T08:14:37Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Questions and answers on the new EU sanctions framework countering threats posed by organised crime",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2821",
-            "domaine": "europa.eu",
-            "date": "2026-12-14T08:58:44Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "Frappes meurtrières en Ukraine, drones abattus par la Russie... À quelques heures de la trêve de Noël, une nouvelle poussée de fièvre",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZGdVcUxZYUxWXzhxSnpvQ2ZGcHVMekNYU0RfV0ZtcmJNTUJHZ0MzY2hJVFVWYW43V3prNENLM2NNWl93a25uRkJoalJvRlpPaVIwbWpscmJoN2g1RGpmVXNOUkprd3BpRDJ1Q0FJaFc4MWhJUlhyR3dvTk1EOXpxemVPMFpaSjd0eERZNDl3WWtqbUFMUnVR?oc=5",
+            "domaine": "headtopics.com",
+            "date": "2026-12-23T06:08:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Russian hybrid threats: EU lists eight individuals and three entities over information manipulation and interference (FIMI)",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
-            "domaine": "europa.eu",
-            "date": "2026-12-14T10:39:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "Frappes massives sur Kiev et Zaporijjia avant une trêve de Noël",
+            "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUzlhbEVJTHFRM09DLWxWSkFmUlBHM055SG9XMlRFaUFRQWt4V2FzbTIxVUs0d0NvcFRMSnlsdEo0YjVERGVKNzNlQmx2X0xSYjJjUG4yaUExbmVHeGh2WmJWcVJSc2YxMUxWR2VkTDRWbTQ4cDFqeExNUFZuMEhkcFFRZTh2Q0IwUHVueXFQRUpwNzhCY3c?oc=5",
+            "domaine": "lesinguliersete.fr",
+            "date": "2026-12-23T04:16:20Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Statement by the High Representative on behalf of the EU on Russia’s intensifying hybrid activity against the EU and its member states",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/statement-by-the-high-representative-on-behalf-of-the-eu-on-russia-s-intensifying-hybrid-activity-against-the-eu-and-its-member-states/",
-            "domaine": "europa.eu",
-            "date": "2026-12-14T11:00:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "Guerre en Ukraine: frappes russes meurtrières, échange entre Zelensky et Trump… Le point sur la nuit",
+            "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNaFZyTVhKRXcwaHJ2UUh6NC11V18yUmZ4VnltSU5KMHU2dVJET0NqV0p6Y2g0VUhad3FXR0Jzclk4eTd3MHliSlQ4NVQ3R1djcXRDWUxoME1PLWNoeHV3MGUwc1h1RllhSHdEYmdCcWdwZ1NGUHY2cjAxY0hmWUpkb2M2dzhwbkVyV2pWMlVnMFBhSE95SEdsaWp1bms0MVhlVEJ3OGRDaS11aHJqZEpwNU8xdmxMV2YwNjlGN1BwYnFLckVMczVFY3E1cG5uRjZOOEdEb0ZCa2hVbnBpQ040WmNTbm90aDlLRUI3TnE1Um9aVVpZcUlsYl9mT3JxUVdxeFRzRzJka1g?oc=5",
+            "domaine": "ouest-france.fr",
+            "date": "2026-12-23T03:30:03Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "EU adopts 22nd package of sanctions against Russia",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2867",
-            "domaine": "europa.eu",
-            "date": "2026-12-17T08:28:44Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
+            "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMW05ZFBCSE02VUtfMGxiRnhUMmdMbmNEckYwOHQtaTFNUWNlYm0yelZFQ0Z1M01QUHNNdHBhQU4zbXJ0SFM5S09Nd0EzSEUzM1FUc09xZHhBVXVWNVM3Nk1BYmZWRGs5RnlNelRmVzUtcHJ2XzhJR1oybzJSU1FqckQ2MlM3TWp0MzBEVkJDS2JYY0RiWjhVQ3ZGYl9wejVidjNhZGtOZkhOYkQ0cmtTbVU0ZnZtcDlUSG1CN2xyaS1TZENLa1JRckhtS09DRnNDQ09UNFdLV04ydW9kVjRF?oc=5",
+            "domaine": "rfi.fr",
+            "date": "2026-12-23T03:09:52Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Questions and Answers on the 22nd package of sanctions against Russia",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
-            "domaine": "europa.eu",
-            "date": "2026-12-17T08:34:49Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
+            "titre": "(Multimédia) Zelensky et Trump discutent d'un cessez-le-feu pour les fêtes et d'un échange de prisonniers",
+            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE40MWJPZ1VOSTY1cFY0amJwTTJUY0pSellWeC1OWTRwMkpzNm84TXdvZWJXRTJvNll2N0tvaFFHV19zUS1sMDg4ckZJQkZ0cVlNMFdra0RjUHVGdjU4STJXUy1wSzlkdnJrT3FBZE81NTAxdnl6eWwxcTVjbw?oc=5",
+            "domaine": "news.cn",
+            "date": "2026-12-23T01:17:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "22nd package of sanctions: EU extends sanctions for three more years and cuts off Russia’s financial networks, revenue streams, and access to the EU",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
-            "domaine": "europa.eu",
-            "date": "2026-12-17T10:20:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZndqdkFIVUNuY01JNU0zZURHM3ZicW5JS1dmMk1SM2k1NnZhNTd5LW0tR2Nzd0htWDBOR3lKd2dRWjNLY1l5Y3FvOXJfbjR3MEJvaUVaYXBpNUgtbUplcmxMdTBXU3E2T3V1RGtMRzVGM1F3cUxhWUVPYmNXUGRZVExVNzU?oc=5",
+            "domaine": "yahoo.com",
+            "date": "2026-12-22T19:09:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
           },
           {
-            "titre": "Russia’s FIMI and malicious cyber activities: Council imposes sanctions on 30 individuals and two entities",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/",
-            "domaine": "europa.eu",
-            "date": "2026-11-16T11:10:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "Russia strikes Ukraine ahead of holiday ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzblptSDhudUJpQm9TekIzVzczUUdUSEp1VkIxVzE4eUJ1bkFVNXpkb2lRN2Y1QVVZM2NoR0l0eEFfUUctRFRtY0xRVkpYMUpPYjFJcnZDb1pTTGF0dHFR0gFcQVVfeXFMTU1IeWlQaHVpTHBYb0hiSE5hLUpHaW9uZlNZRVFvSW8zNmRRbGYwMkIydGI2anpydmotUnFkNUhicTlxUTR2aDFPTy1JbVZTeGx6QWNoUF9mOVo5OEY?oc=5",
+            "domaine": "modernghana.com",
+            "date": "2026-12-23T10:00:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Ukraine: EU lists 113 individuals and entities to further restrict Russia’s ability to finance its war of aggression",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/ukraine-eu-lists-113-individuals-and-entities-to-further-restrict-russia-s-ability-to-finance-its-war-of-aggression/",
-            "domaine": "europa.eu",
-            "date": "2026-11-16T11:35:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
+            "titre": "Russia strikes Ukraine ahead of ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbXJrSEl0OTR6TWJ3ZUhVd094VGZhQWJzX3FCamlrOGtOVDhGNHNXTnhsbEY0ZVc0elRSZmV1LW5GOXdublRkZS15SWtXdWF1MmlYWjZTeTJUQjY1cVVoQmlyMElRWHlQck83Um1jSy1sY1JQOVR0ZFdfUERIbFlVVngzVQ?oc=5",
+            "domaine": "egyptian-gazette.com",
+            "date": "2026-12-23T09:46:05Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "Notice of OFAC Sanctions Actions",
-            "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23208/notice-of-ofac-sanctions-actions",
-            "domaine": "federalregister.gov",
-            "date": "2026-11-16T12:00:00Z",
-            "officiel": true,
-            "source": "Federal Register"
+            "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWEltcHhSN2JxQ01DUWlQckV0RVE5dEgxRHdGYU9WT20yZDJ5dXNmX3M4TmtsdkIyY2RuMHdIR2YyVDFkOThKTXlfZ3Q5cjU3cXFLaDJYdFpxVF9VX0xkMm42aGx0QXVDNm9HamkyTEt1TmxIQlNPUVkzb0F5RmRGVHdtZ1BIUGljeDhuYVBRdU4?oc=5",
+            "domaine": "yahoo.com",
+            "date": "2026-12-23T09:31:51Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
           }
         ],
-        "nb_articles": 93,
+        "nb_articles": 89,
         "nb_domaines": 23,
-        "officiel": true,
-        "premier": "2026-11-03T08:36:26Z",
-        "dernier": "2026-12-23T09:38:20Z",
-        "tonalite_gdelt": -1.34,
-        "score_selection": 16.55,
-        "theme_confirme": true,
+        "officiel": false,
+        "premier": "2026-11-02T17:33:19Z",
+        "dernier": "2026-12-23T10:14:00Z",
+        "tonalite_gdelt": null,
+        "score_selection": 13.67,
+        "theme_confirme": false,
         "nb_evenements": 3
       },
       {
@@ -916,6 +969,30 @@
         ],
         "sources_independantes": 4,
         "sources": [
+          {
+            "titre": "Nouvelles frappes russes meurtrières en Ukraine: Volodymyr Zelensky dénonce la «cruauté insensée» de l'armée russe",
+            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOdWhKQjRURVA0V3YzUnVoTG0yUzk1YkpXVWpqUThjOS1YdUNYbjhUcXpnZTJ6a0NxQjRmV2wycHZhSEl0NXA3b0gxcjY1TkEyLWpTV2hobDdiTHdXVm5nWXE5ajM2RW1UeElrSXc0TVdLNjhLQWpqSk9wajhYcERHOWk3eVVpY2hTY3VjNlZmaWNZZWxVbUFCMHpqSkdlRlVvSmhaVW1qeHFBelZncTNKZTFBX2RXdTd5WXhfX3d0QV9ib0pDUHUxdExMMG1LZEdkbGxoWVc2OTVMSHlzQk9sN1dvOHY0Rkd1UTI2SEcwNA?oc=5",
+            "domaine": "lefigaro.fr",
+            "date": "2026-12-23T10:10:14Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
+          },
+          {
+            "titre": "Russia fires missiles and drones at Ukrainian cities hours before Christmas ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdDYya3Zuem5penRkal9zNUJ4c3psNkY2aDU4XzU1eHpWZGxJVWxldzk2MUNrTk1ic0xneXdRcko1LVMxT3Y1ZURLVnNNT0JGRjNkLTNQRklVQnZzNGpOc19ZeTdteVhCYmd0T0EzYXZCU2hLZlJWRmttOWkwUkZqXzdBY1pFeFE1a1FadmplcllJQ1JzZ2FJZlBJTGlFTWUyWUNwdERiMHEzcGM?oc=5",
+            "domaine": "primexbt.com",
+            "date": "2026-12-23T10:03:02Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
+          },
+          {
+            "titre": "Invasion de l'Ukraine - Au moins deux morts à Kiev dans de nouvelles frappes russes",
+            "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPV3F5WlQtdEs3TGxXenJWajlfZ1B4dVJHVURjNENra240VHYwX1lkTlZBTFZLVVQ4Sl9NRlJOMW40MTlTaXJVSG5MZXJmODg0cGVXcHpBcWxoOWxaWVNIbnZrTmJ0UUgycHFaMXN4VWtjR3NJcXhHazlodkxRQ2tHdVY2XzBRcDJHRG16Wkw2aEFxUTFfbXVDd0FtNlhIUzdmQjRkUXYwSm03cElnRmFBdS04dThST25GbVRSdjVwUVlfUm9sSng2VHRBSmJWX2MwU3NWZnMweFA2S2JQMEZKaEZfMFdEZkRjYUY0TXF5YklXNU0?oc=5",
+            "domaine": "lalibre.be",
+            "date": "2026-12-23T09:54:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (français)"
+          },
           {
             "titre": "Russie: 59 citoyens tués et 216 autres blessés en une semaine suite à des frappes ukrainiennes",
             "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBhNE5POUY5empDUldEM1RpTmhLa2VqaHJWdW1uWTBpaVZCem85S1h5S1JNQXUxaXlsLVhaamZuY0VwYWlpTWduWlJycXVwODQ?oc=5",
@@ -987,55 +1064,31 @@
             "date": "2026-12-23T03:34:00Z",
             "officiel": false,
             "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Ukraine: tirs de missiles balistiques russes sur Kiev, frappes meurtrières sur Zaporijjia",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNUtucENXUHUycGdIbV9wWWFla3NjOWhIVVY2cjYxVTN5aG1vMjhCeVhNOF9ZSnhKR0pqSWV0TFlVWEpwVFNBc24xRzdKSVVMa3RxVVFadWxPeVB4Mzg1a0JmOVEwaVUzTXE0Rk1iY1J4VzBEVTVwdHpvazVaZWp0WHlicFdIcEJSWHNhaC1IaWNkZWdiUU1v?oc=5",
-            "domaine": "headtopics.com",
-            "date": "2026-12-22T23:23:03Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Tirs de missiles balistiques russes sur Kiev, frappes meurtrières sur Zaporijjia",
-            "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQc056OG92aG5YeHVKUXRUWjE1c2V2TU9WLWRNQUZJa3F1N3hwWEV0Zkh1M1g4SmZVMXdhc0tFd0pieGdOMURTVlZoaGZ3VWFPNUJsVG9aUklSX0VVSjRWMHBKOHByLVcybW9KUk9OVWY0emg0OVc5bVZaYXlycVpuTS1sbC1hU1l2dDB6ek1GMlA0Q0JxRGNyN0dfSXE1RUlCNWxsODJEN1FnRXhTNUdiSllJMnY?oc=5",
-            "domaine": "ledevoir.com",
-            "date": "2026-12-22T23:22:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Ukraine en direct: tirs de missiles balistiques russes sur Kiev, frappes meurtrières sur Zaporijjia",
-            "url": "https://www.france24.com/fr/europe/20261222-en-direct-ukraine-russie-tirs-missiles-balistiques-russes-kiev-frappes-meurtrieres-zaporijjia",
-            "domaine": "france24.com",
-            "date": "2026-12-22T23:16:15Z",
-            "officiel": false,
-            "source": "France 24 (dépêches AFP) (RSS)"
           }
         ],
         "nb_articles": 40,
-        "nb_domaines": 20,
+        "nb_domaines": 21,
         "officiel": false,
         "premier": "2026-11-02T21:07:54Z",
-        "dernier": "2026-12-23T09:36:07Z",
+        "dernier": "2026-12-23T10:10:14Z",
         "tonalite_gdelt": null,
-        "score_selection": 13.28
+        "score_selection": 13.42
       },
       {
-        "id": "theme-evt-ced0cebddc67",
-        "titre": "Poursuite des opérations militaires israéliennes dans la région",
-        "titre_origine": "Gaza: plusieurs morts, dont des enfants, dans de nouvelles frappes israéliennes",
-        "categorie": "conflit",
+        "id": "theme-evt-fb3cb91257e1",
+        "titre": "Nouvelles sanctions de l'Union européenne contre la Russie",
+        "titre_origine": "Notice of OFAC Sanctions Action",
+        "categorie": "sanctions",
         "titre_langue": null,
         "mention": null,
-        "categorie_libelle": "Conflit armé",
+        "categorie_libelle": "Sanctions",
         "pays": [
-          "IL",
-          "PS"
+          "RU",
+          "UE"
         ],
         "pays_noms": [
-          "Israël",
-          "Territoires palestiniens"
+          "Russie",
+          "Union européenne"
         ],
         "mondial": false,
         "pays_suivis": [],
@@ -1044,55 +1097,56 @@
         "theme": true,
         "chronologie": [
           {
-            "id": "evt-ced0cebddc67",
-            "date": "2026-12-21T18:16:23Z",
-            "titre": "Frappes israéliennes à Gaza et accusations du Hamas envers Eisenkot",
-            "gravite": 3,
-            "resume": "Des frappes menées par les forces israéliennes à Gaza ont causé la mort de onze personnes selon les informations rapportées.",
+            "id": "evt-fb3cb91257e1",
+            "date": "2026-12-20T06:15:25Z",
+            "titre": "Gerhard Schröder quitte un conseil d'administration russe suite aux sanctions de l'Union européenne",
+            "gravite": 2,
+            "resume": "L'ancien chancelier allemand Gerhard Schröder a quitté le conseil de surveillance d'une entreprise de vente au détail en Russie à la suite de nouvelles sanctions de l'Union européenne.",
             "nb_sources": 12,
-            "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYXE3Q1JfTUlmbHdpLThFYjQtMWJHNURnSWdoS0hoTDd5TzhPaHlqM0NpQ3EzcXdydFI5Y2dTNDFDTURlc0lQdmRoN0xVSm5YbVlkdkV4eThvS2ZrU0h4RVFVTUZwWmFyS0Vxb05mS1J3d3lvbnlPTGRMS05ZbFkzaFA4RWk4eDJtVENj?oc=5"
+            "source": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUFJBV3AtZFRMS2hUenk4X29HMVZvWVJPNm5XSWxxTFRRUHp3WHhXR2ZESUhrb1VRZzFVQ01nZEZRVEtza3Z0SE1GTTdHdVZBVnpJYTR2UURKbVNCRWdPZlNqOGZ0RlFablJrcnVJR1RYZ0g2TmVsa1pMVWlGXzZVTU00Znk2NmVHUFFr?oc=5"
           },
           {
-            "id": "evt-2cc4667c0bed",
-            "date": "2026-12-22T16:57:36Z",
-            "titre": "Poursuite des opérations militaires israéliennes à Gaza et au Liban",
-            "gravite": 4,
-            "resume": "Des bombardements israéliens dans la bande de Gaza et au Liban-Sud ont entraîné la mort de plusieurs personnes et des destructions matérielles.",
+            "id": "evt-feb49b87e2d1",
+            "date": "2026-12-23T09:54:35Z",
+            "titre": "L'Union européenne propose un nouveau train de sanctions contre la Russie",
+            "gravite": 2,
+            "resume": "L'Union européenne envisage de nouvelles mesures restrictives incluant des restrictions commerciales et ciblant des entités ainsi que des plateformes d'échange de cryptomonnaies.",
             "nb_sources": 12,
-            "source": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc19rU3hDVFRJeE9OUElKTVlkZ1haQkVKMXB3V1FIWXpoWlVvbTZJWXM5Q05yY0NpUjc0Y091WFhJVm9HRGJBN2M5TW1KczF0a09FdlRhRE56Mk5WN296NU1FSUZ3WmFiSDNGQTVkQlpxdmJibEk5cTgxY01PUXNzVVc4cERoMkpEYk9hZ2tkS0oyTGVsakpiVlNaYWF2MWlxM054cTVaNXlkbURoNXVOSWZNUmJkb0s1WXhMV3VrZkVfR3RSWGc2eXhkT1ZyaXBjS2ZTOA?oc=5"
+            "source": "https://www.federalregister.gov/documents/2026/11/13/2026-23196/publication-of-russian-harmful-foreign-activities-sanctions-regulations-web-general-licenses-55f-and"
           },
           {
-            "id": "evt-c7116d7979c9",
-            "date": "2026-12-23T09:04:36Z",
-            "titre": "Frappe israélienne sur l'hôpital Nasser à Gaza",
+            "id": "evt-6a7e702c31c0",
+            "date": "2026-12-23T10:01:00Z",
+            "titre": "Le Royaume-Uni et l'Union européenne renforcent les sanctions contre la Russie",
             "gravite": 3,
-            "resume": "Une frappe israélienne sur l'hôpital Nasser à Gaza a entraîné la mort de six personnes, dont un chirurgien, selon des responsables palestiniens.",
+            "resume": "Le Royaume-Uni a annoncé de nouvelles sanctions ciblant le secteur énergétique russe, incluant notamment dix grands producteurs de pétrole et la société Slavneft.",
             "nb_sources": 12,
-            "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQU5BZHVQYW5zazRqdDdMTElFMEt4U3dSZGhQWXFRUGMxZERzTEhaMWtFN1FzaEJ6WGFQS1BRVGhRZmllUFA1d0ZfbXlzWFJKZHZJMHROeHk5RGFSdjUzcV9FeDlpeEZLaXRGcXg2SFhhOXlJbDg1TmViNnN1Q3dYZVZicnZnTU5ncEZ5anQ3cWRJZnFJeTRBZUV6T3lNNjJ3SlB1YzItQQ?oc=5"
+            "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/"
           }
         ],
         "regions": [
-          "moyen_orient"
+          "europe"
         ],
         "gravite": 3,
-        "gravite_regles": 4,
-        "note_gravite": "ramené à 3 : distribution cible (au plus 3 événements en 4 sur 24 h)",
+        "gravite_regles": 3,
+        "note_gravite": null,
         "ia": true,
         "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-12-12T20:36:55Z",
+        "analyse_le": "2026-11-12T19:16:38Z",
         "resume": [
           {
-            "texte": "Une frappe israélienne sur l'hôpital Nasser à Gaza a entraîné la mort de six personnes, dont un chirurgien, selon des responsables palestiniens.",
+            "texte": "Le Royaume-Uni a annoncé de nouvelles sanctions ciblant le secteur énergétique russe, incluant notamment dix grands producteurs de pétrole et la société Slavneft.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wSmF0ZUxJSUJ3d21yZGkzM2l5b0Y4TUJnQ21Ecjg3TGJzQ3N4bFY5aGxSeTNiQTRycjhCUHQtT1M1bGFIZU5PMVRtQlh5VDJxZm55Nmh2R2NvUQ?oc=5"
+              "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56czZXREIxUzVMVEpsLU5jQ1R3Y0VLdlRKZWNfeDVqZHlLaEhkN1pmcmNRcFdNZXh6OUtWWVd2MGhoV2IwbHBicndQYUlEdmhvZzlCR0xn?oc=5",
+              "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLVpCeHVqcmM2SUdEVGE0MTZCeFM4V3lmR243X2p2MHRybE5DNU9pV3lENF90MW1OdWt3UjAwTG54Wk03NHBlT0V2QXJqM3gtU3hBQ0h0RElfR3VJQTVzaF9ZREJkbDdQSE9ONDlsM2RWOGpXbkhicFRqbnFxY0c3UGZSYUllSmdyY0g1dGZTR1d3R3BxUlJhLXZPVTR0MFhPOFNOMw?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkFzQkduT3N3My1GOVhkaXVKX19vTzg3ZG8xSHE1bkQ1Q0FQNmgzbGdiV3RHUGxhNWtkNDVCNk9Ua0FSRTJnbFZjVld6TXB4NVhKZVZCblRHS2x1NWdwQUdvYldxd19pelZfOHc0RU1SamU4b3lUMDI1dENKOUhpd1FlRTNZOTl3Q3ZqeUYyajBvZmZzRm5VT1lacHd4dU02TTdVSHV4eUtKc0tvVWNTbGp6YzdFazk4aV9jUWVwQTJ2WEIxN2dHRw?oc=5"
             ]
           },
           {
-            "texte": "Plusieurs organisations internationales et des pays comme la Turquie ont vivement condamné cette attaque survenue dans une infrastructure médicale.",
+            "texte": "L'Union européenne prépare de son côté un train de mesures visant cent cinquante entités et cinquante banques.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9XRE1RakQwdl9Sdi1Hdnp1TkRsRndiU01NMVpIUXFYMXdnWEdzTDVkeHRIbWZuQlE4N2lkZ2Z0X3lCMzhHQ29CY2tWWUo?oc=5",
-              "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVThkOUdZWmlGeGU4eEg0cERfVlhJcEwwaXRid0FyODU4cHhnVHJxX2ktMS1tN1pwWGo4OFpJcHZZR01wSGo5RWdlUkdVQXFBY0dialEyQWphUVFaT1NBTGxlX2pudlhfYlB6QjgxTHhOOXM0ak55dHl0ZVJ3bmJpMktCeHkwNjZIMTN5T2NBeF94WERGbVhSRjZ3?oc=5",
-              "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUndpU2htTjZLVzZMbklKU2JRYlVLTmJYUFdja2hZbTd6YW9pclZ6X1ROSnI1QjZ6VnBhMDhXT1c2X2lYVGxYeTRuRUxWbGJXY09ERTllN1NhM2NHUy1fbzdYZVMzSUQ0NXpiakVDRlBPclZYS3RuWjBIQkhRaVJrV1NKRjJkaEFUTUJXR05fWi1yaXlyVU1abVVpd3I?oc=5"
+              "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbVZ4Yk5reXJtZUs3M2J4cWUzT2F6Qm1WUlZfaW92S1V1VlVYeTJuaEpFRUtVSXpIbEw1MlB3SGJWVDN6YmN0ZjZ0V0JyN1dORHZGU2psUDk4Ni1qQ2ZVbHQzWXRrUmVLbWl0WDJvUS1fOG5vV0NoYzQwUE5KVnpIdjVJMjlFN2R4X1ZJRmR1MmZ0NlRZUmZkWVd2b1N2dWc?oc=5",
+              "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQWFpa254Y3duSDdqZU42SXA1ODR5cVdjSzNzYmttTmVsbFJzbU5JVHY4U2JzVzJmTXc1Z1BKelFOVTNuczlNOWRiX01YZVI1SC02MEVQdy02ZHRFajdUeDFwZUJkc1FHQ1M1MXZWVUVvcnU4dkZlb3czUXNFWWRfUzVkZGFyR1U?oc=5"
             ]
           }
         ],
@@ -1100,10 +1154,10 @@
           {
             "actif": "pétrole",
             "sens": "hausse",
-            "texte": "La persistance des tensions militaires au Proche-Orient soutient une prime de risque sur les marchés énergétiques.",
+            "texte": "Les restrictions ciblant les principaux producteurs russes risquent de contraindre l'offre sur les marchés internationaux.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbnpPcElERG9FbGp3bmRjLXJtclZxSlpMY1FteUFSeldKU2VKUUptZHNDQ2ItVlFxRk0weDZJRjVTX0sxRlJVcUdMR1V4b2pJRThWV2xFc1ZKb09WbGY0TXhYN3ZqdkdYNHdZdERZbEhCM3lHTndzdXd6Q0x0NUtLNE0wWTJkTHV0SnJOWkdnam11TWxDeGphM9IBmAFBVV95cUxPbnpPcElERG9FbGp3bmRjLXJtclZxSlpMY1FteUFSeldKU2VKUUptZHNDQ2ItVlFxRk0weDZJRjVTX0sxRlJVcUdMR1V4b2pJRThWV2xFc1ZKb09WbGY0TXhYN3ZqdkdYNHdZdERZbEhCM3lHTndzdXd6Q0x0NUtLNE0wWTJkTHV0SnJOWkdnam11TWxDeGphMw?oc=5",
-              "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRGctZHNLN2Q1eTBFai1EMWNPYnkwX3JLZWh5UllybXRyMF9hX1d6M1k4WFloT0xuYnk3STl6cXhPeTEtYTVCM01qMzhtMTZES1R1MC1Za2dCWUh6bmw3TU1DV0FYUFJvMmo2MTV6UlNqSE9vODc5QldiV1dKZlk5bGJtV09DOS1helJVOWVKNWh6cDlCZmQwVEtaVFV3YTE1ekhWa25xSnJjYXFzeTdYT21acEVvdW5OeEpNS1FBeEVRcF9wakpidmVZOFFnZzRfS1NndUZCVlg3R0lVYVlRTg?oc=5"
+              "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLVpCeHVqcmM2SUdEVGE0MTZCeFM4V3lmR243X2p2MHRybE5DNU9pV3lENF90MW1OdWt3UjAwTG54Wk03NHBlT0V2QXJqM3gtU3hBQ0h0RElfR3VJQTVzaF9ZREJkbDdQSE9ONDlsM2RWOGpXbkhicFRqbnFxY0c3UGZSYUllSmdyY0g1dGZTR1d3R3BxUlJhLXZPVTR0MFhPOFNOMw?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkFzQkduT3N3My1GOVhkaXVKX19vTzg3ZG8xSHE1bkQ1Q0FQNmgzbGdiV3RHUGxhNWtkNDVCNk9Ua0FSRTJnbFZjVld6TXB4NVhKZVZCblRHS2x1NWdwQUdvYldxd19pelZfOHc0RU1SamU4b3lUMDI1dENKOUhpd1FlRTNZOTl3Q3ZqeUYyajBvZmZzRm5VT1lacHd4dU02TTdVSHV4eUtKc0tvVWNTbGp6YzdFazk4aV9jUWVwQTJ2WEIxN2dHRw?oc=5"
             ]
           }
         ],
@@ -1111,142 +1165,142 @@
         "confiance": "élevée",
         "contre": [
           {
-            "texte": "L'ouverture de pourparlers diplomatiques imprévus pourrait réduire la prime de risque géopolitique.",
+            "texte": "Une augmentation des exportations par des acteurs non concernés pourrait compenser la baisse des volumes russes.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPOHF6VU45b0xCZmtYQ3poQXJvNEZmUDAzdExySzNMaDN5UGxUR0pXakFPVE0zTFVlUVVtLTBqejFoRW5KeWpNR09fd3FSSXVnc0J6ZlFYRVJncFZTZ3hDd2JaY2lmcU5waXVyVks5OTQyWlYzZkVia1BmV3F3ejgxWHItcmR4SUczU2lzMC1DTGJ0MGtQQzFueDRkX19vU3pLdExIRnlzQlpqb2hnandJSzdzbXJILVpKZzBCRjRxdTE1SXEwMVZBTVVqeGRtNUZtTk1GdFhMWG8?oc=5"
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkFzQkduT3N3My1GOVhkaXVKX19vTzg3ZG8xSHE1bkQ1Q0FQNmgzbGdiV3RHUGxhNWtkNDVCNk9Ua0FSRTJnbFZjVld6TXB4NVhKZVZCblRHS2x1NWdwQUdvYldxd19pelZfOHc0RU1SamU4b3lUMDI1dENKOUhpd1FlRTNZOTl3Q3ZqeUYyajBvZmZzRm5VT1lacHd4dU02TTdVSHV4eUtKc0tvVWNTbGp6YzdFazk4aV9jUWVwQTJ2WEIxN2dHRw?oc=5"
             ]
           }
         ],
-        "sources_independantes": 4,
+        "sources_independantes": 5,
         "sources": [
           {
-            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
-            "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQU5BZHVQYW5zazRqdDdMTElFMEt4U3dSZGhQWXFRUGMxZERzTEhaMWtFN1FzaEJ6WGFQS1BRVGhRZmllUFA1d0ZfbXlzWFJKZHZJMHROeHk5RGFSdjUzcV9FeDlpeEZLaXRGcXg2SFhhOXlJbDg1TmViNnN1Q3dYZVZicnZnTU5ncEZ5anQ3cWRJZnFJeTRBZUV6T3lNNjJ3SlB1YzItQQ?oc=5",
-            "domaine": "lmtonline.com",
-            "date": "2026-12-23T09:04:36Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Russia’s FIMI and malicious cyber activities: Council imposes sanctions on 30 individuals and two entities",
+            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/",
+            "domaine": "europa.eu",
+            "date": "2026-11-16T11:10:00Z",
+            "officiel": true,
+            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
           },
           {
-            "titre": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
-            "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOMnk3UUNJbWExNjVvbDdPQmYyV0REUW8wQ3hkZWZrM3oyT0JhSi1hUWJvSWRUQkRGQW1UWUVRTjcxaG12SHplMi1nTm81aTJoVDR1eFB0V2pqbWZhaUpJMjQ3M1J1QVFoUF85MU90ODY5Z193dEpfSnZVUGNDcWV1OXE0ZG1zdkdMTlVYMHVTckluOF9lOXRqLXBReG82ZGJ3anBTdk15Y2ttZDJFTTlRQ2lXZ3ZDNzBteHdYOGhNcERycW96cG9wQWx1YXFDX1R4Q0lLVS1yckNnLTcwaG14cnprS191eFkxZjdEQTJKeUxjVzVIUkdJRml3?oc=5",
-            "domaine": "cecildaily.com",
-            "date": "2026-12-23T08:31:12Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Ukraine: EU lists 113 individuals and entities to further restrict Russia’s ability to finance its war of aggression",
+            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/ukraine-eu-lists-113-individuals-and-entities-to-further-restrict-russia-s-ability-to-finance-its-war-of-aggression/",
+            "domaine": "europa.eu",
+            "date": "2026-11-16T11:35:00Z",
+            "officiel": true,
+            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
           },
           {
-            "titre": "Israeli army kills 3 Gazans in new violation of ceasefire",
-            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeTlxazhlNTU5eWdFU280dnNxTDBOMGp5SEp3TXNNeDY3bTdwYjFKSV9XV2RLeDdwQUc2TTd4dGRROHRZQXBWTTNIck1Ba2J0TnJYaVlFZlJSbEV5RmhEaDVKMDlPV2YzVi1YZE14emhLeU9IUzVOWC1CaktXSnZTbnY4UEEtVVE0eFcyeE84aWx2YkZkNmE1ZElPbTJXUVk?oc=5",
-            "domaine": "aa.com.tr",
-            "date": "2026-12-23T08:11:01Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Actions",
+            "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23208/notice-of-ofac-sanctions-actions",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-16T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Israeli Strikes Hit Southern Lebanon Despite Ceasefire | Middle East News",
-            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNmJWNlZ0RVc0bnBzWnJPazFub3JKZVNybUYzaWN5THBKNlBtQ1ItVWZYRDhUdlBKR1hnc01HSkxqUWtualQ0SXpaaDN3VUN6U0NaZC1TTFpDbW8tNVMzTVB4ZVlTam9oWk9sbWNFZ2dTRnVlSnFKbEFKanhvalF6LU00ZHZab3VPeXJZYW4tWjhVU2p5R245Zw?oc=5",
-            "domaine": "yenisafak.com",
-            "date": "2026-12-23T06:56:13Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23456/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-18T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "US military kills two people in strike on alleged drug boat in Caribbean",
-            "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
-            "domaine": "aljazeera.com",
-            "date": "2026-12-23T06:49:52Z",
-            "officiel": false,
-            "source": "Al Jazeera (RSS)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23785/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-23T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Netanyahu Claims New Israeli Government Canceled Iran Airstrike",
-            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOd195LWtmVUkwZ0Nhcm9Gd1NjclJ3WXNOazJ6LXhKOWphR3NHM0ZoR096Z3p2YURZM0c3eUZBTE9EZWhWZlhLQjFEdVdyLU0zcURYejZyb1NOSGdVSlBkOHpXUWRxZjhvX05SMHdGQ01JQllBTkkwdXZ6SFg2Ql9veTdBUXU?oc=5",
-            "domaine": "chosun.com",
-            "date": "2026-12-23T00:24:39Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23772/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-23T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Lebanon: Israeli enemy intensifies ceasefire violations, launches multiple drone strikes on Shoukin",
-            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BZW5yazVKS1gtQUdDYTkzYVZ2d0RLUUxULUZzbU8wYk9sUFFzMkoyR3NpS2ZpdXgySkpVcHN5TWg1aUw2S2ZFZDJmQmpmMUU?oc=5",
-            "domaine": "saba.ye",
-            "date": "2026-12-22T20:39:20Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23908/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-24T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Prélèvements forcés d'organes en Chine: Washington passe à l'offensive",
-            "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcEw5bnhQcG9mdlg4dkpaRjRWVWx4aENBUDJkb1VnUzdXeUsyME0zcFJ0T0VfR0x2eGJJbnRISGVJYm4yZzVoeF9QSUpfaGc4NFdDRi1PNDgwV3B2eFFqZHNQN0RBNlk0TVBtaTBwVFNRZzNFZlRYWmZCVkdaRzJtUGJqUlBwc3JXWWRFVHR5eTl6UURZN0YyLTlDR2xuaVJuRkt2UXF2QnluaTJGT2RVUFZDaTI5U1p3eW1rMWV4UGtuRlN0?oc=5",
-            "domaine": "epochtimes.fr",
-            "date": "2026-12-22T18:38:39Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23961/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-25T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Terrorist who funneled tens of millions of shekels to Hamas killed in Gaza airstrike",
-            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBVRkNTbmJCX0lZcEs0SFdXSVdicVdxcWVfSG9UU21JR09aZkROZHVtTGdlcERoOEJ5cWNBOXIxenZsLTM0M0FMZlBwTEFlalh5QlZOT3VfcWpGdw?oc=5",
-            "domaine": "israelnationalnews.com",
-            "date": "2026-12-22T17:58:59Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24511/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-03T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "IDF Strike Killed Hamas Commander Involved In Transferring Tens Of Millions Of Shekels",
-            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPb005dDB0SHFfQ2wzOFhBUE1PVFJEOVBtNC1WOU8xclllTGdPZDZqOTc2aXRhanZrWWRmaWtnNUk1ZTcwNWFQckU5cjBVX2lYWXFfTUluc2pDWDZ0dGlRVlYtTzZNVzZIRDRrWkIxdEZnbWREQXNUYUQ2VVBIVXZ0TElrUTRjYWlJWm1McGxUZXA5LXB4bEVZZjd4VjZfZ25jakNEbVhSMHAwdkhzTXF0dVFLaVF6M2tDcDNMSXpOUnZQT2t0X3JlVEdXRjBFdGhHc0tyWDBEYWo5ZE9wY3NxdmRpY3BJWUVKU0UtUFlqVQ?oc=5",
-            "domaine": "i24news.tv",
-            "date": "2026-12-22T17:29:01Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25230/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-11T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Hamas moneyman killed in central Gaza airstrike, says IDF",
-            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV2N2R09yWXdBWnRLMC1ab3lhQTE4UDhMZUQwdlVBMndTTFNXUnYwM2gtMlhkNnJmYWtWVWdYbDBtbm5RNUZfbFFNRWRvMFBkQUh4SFZpZ1NlR0FMYVQ3QUg0dmZoTVFuVjNEZy0tNndZcWRUelR3WTlUZV9JSnpRV3k2TGJnODFpRHZuVm5HR3ZFa091T2x5NVAtMGltT29NdTh5Uw?oc=5",
-            "domaine": "timesofisrael.com",
-            "date": "2026-12-22T17:20:10Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
+            "titre": "Notice of OFAC Sanctions Action",
+            "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25214/notice-of-ofac-sanctions-action",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-11T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Houthis and Yemen government trade blame after strike kills 17",
-            "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
-            "domaine": "bbc.co.uk",
-            "date": "2026-12-22T17:11:51Z",
-            "officiel": false,
-            "source": "BBC News, monde (RSS)"
+            "titre": "Notice of OFAC Sanctions Actions",
+            "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25450/notice-of-ofac-sanctions-actions",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-15T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Des frappes israéliennes font cinq morts dans la bande de Gaza",
-            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc19rU3hDVFRJeE9OUElKTVlkZ1haQkVKMXB3V1FIWXpoWlVvbTZJWXM5Q05yY0NpUjc0Y091WFhJVm9HRGJBN2M5TW1KczF0a09FdlRhRE56Mk5WN296NU1FSUZ3WmFiSDNGQTVkQlpxdmJibEk5cTgxY01PUXNzVVc4cERoMkpEYk9hZ2tkS0oyTGVsakpiVlNaYWF2MWlxM054cTVaNXlkbURoNXVOSWZNUmJkb0s1WXhMV3VrZkVfR3RSWGc2eXhkT1ZyaXBjS2ZTOA?oc=5",
-            "domaine": "franceinfo.fr",
-            "date": "2026-12-22T16:57:36Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Publication of Russian Harmful Foreign Activities Sanctions Regulations Web General Licenses 55F and 115D",
+            "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23196/publication-of-russian-harmful-foreign-activities-sanctions-regulations-web-general-licenses-55f-and",
+            "domaine": "federalregister.gov",
+            "date": "2026-11-13T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Cinq morts dans des frappes israéliennes à Gaza, malgré le cessez-le-feu",
-            "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTGM3Ty10UDZIbWdLaEpsMUxYRjJFV2lkOXE5TW9XUVpXVEJQUXJ3ZTczRXFrVWo4TUxnekJEdHdvVWQyaE9LdVE0ZlNDS3RvNmszaWI1cnhMXzNtR3R3Sk9YSldqeGJqMmluU0l3Qm5JWUtJenViZVUtVzJHZFRiNjJBYmI0N1FYYkV4R3NrMHhZNFAybE5wV1BTWThuWUdZUXdiMzJiakFDd2pKRlBBLW1fLVJPUnJJYzlLbjNkRGgtUS1yeHdtdUUyMVlfT0V1RGZwMVpFMVBiRFYyRzAtR0ZCeVdFQQ?oc=5",
-            "domaine": "bfmtv.com",
-            "date": "2026-12-22T15:50:56Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Commission adopts guidelines implementing the visa ban on combatants in Russia's war of aggression against Ukraine",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2521",
+            "domaine": "europa.eu",
+            "date": "2026-11-22T23:00:00Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
           },
           {
-            "titre": "Gaza: cinq morts dans des frappes israéliennes - Monde Arabe - International",
-            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hS2UxNGVqR0dNbG15YzZSODdtQU9nNE1SZFVXeGZMWW13MmVJUzNFUjRKQ2hWM3lqU1N0N2t6enk2Z2J3cUd3YzNKdTBFSi02MmlWN2JB?oc=5",
-            "domaine": "ahram.org.eg",
-            "date": "2026-12-22T15:23:23Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Statement by President von der Leyen on the 22nd package of sanctions against Russia",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2563",
+            "domaine": "europa.eu",
+            "date": "2026-11-23T11:51:34Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
           }
         ],
-        "nb_articles": 120,
-        "nb_domaines": 24,
-        "officiel": false,
-        "premier": "2026-11-03T06:30:00Z",
-        "dernier": "2026-12-23T09:04:36Z",
-        "tonalite_gdelt": null,
-        "score_selection": 10.55,
+        "nb_articles": 93,
+        "nb_domaines": 23,
+        "officiel": true,
+        "premier": "2026-11-03T08:36:26Z",
+        "dernier": "2026-12-23T10:01:00Z",
+        "tonalite_gdelt": -1.34,
+        "score_selection": 16.42,
         "theme_confirme": true,
         "nb_evenements": 3
       },
@@ -1323,6 +1377,14 @@
         "sources_independantes": 6,
         "sources": [
           {
+            "titre": "Afghanistan reports 12 dead in Pakistani airstrike",
+            "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Sc2ZIYzFGOVhXZk9MOXBUTmg5SzVfclNGbW9Pa3pIdjVkNjIybW1Vek5jYW02eFdUb2hEOWx6ZW9yLTlCQzA4b2Y3VlBOYWxHVV82VFFEVklJYkNqc1B4elp5ZUF3T3ZVTS1oOUNxMjdHS3hLR3h0QkFB?oc=5",
+            "domaine": "ukrmedia.news",
+            "date": "2026-12-23T09:18:05Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
+          },
+          {
             "titre": "LIVE: Afghanistan condemns Pakistani airstrike after 12 civilians reported killed",
             "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOXzZnNmtKa3pzUHZCb1laZVVnYUlZOWRsY25nWllZUDZ3OEgySzd2M2RfQWNmZlVqTERtREZ3UzlpNnNrRjJnWWk5cFJNLTV4RGVyMVl6bTFaQ1Q3VC1IVy1JWXZNQ3otb2xBR0dSbkFjdl9ZV1RScDVtaVBhWEJwendOMkhnSWlqeWo3ZU1VeXNXNktQeF9JamF5SEpSQjVXa280?oc=5",
             "domaine": "news.az",
@@ -1387,13 +1449,13 @@
             "source": "Google Actualités : conflits (anglais)"
           }
         ],
-        "nb_articles": 8,
-        "nb_domaines": 8,
+        "nb_articles": 9,
+        "nb_domaines": 9,
         "officiel": false,
         "premier": "2026-12-23T03:22:55Z",
-        "dernier": "2026-12-23T08:56:53Z",
+        "dernier": "2026-12-23T09:18:05Z",
         "tonalite_gdelt": null,
-        "score_selection": 6.34
+        "score_selection": 6.64
       },
       {
         "id": "evt-84096675c6d9",
@@ -1581,7 +1643,7 @@
       {
         "id": "theme-evt-b1c94eedc048",
         "titre": "Conflit au Yémen et tensions avec l'Arabie saoudite",
-        "titre_origine": "Les Houthis affirment que des frappes saoudiennes à Sanaa ont fait 10 morts",
+        "titre_origine": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
         "categorie": "conflit",
         "titre_langue": null,
         "mention": null,
@@ -1730,6 +1792,14 @@
           },
           {
             "titre": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
+            "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5",
+            "domaine": "apnews.com",
+            "date": "2026-12-22T19:05:00Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
+          },
+          {
+            "titre": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
             "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUklweDNmT3g1TlBUQTQwQWVfUGVhNGFJSGV4SF9GdDBoY2NYQzFVR0VHb1pKM2tKaUJiLWQ2T0FkUGljR1psWWNWaW5qMHlRNVQ3UmtMb0dvSjd5TlV1clBZeWgzUUJ5dmZRaTUzYVdmc0JINlpWT0NiOVBHWEdhM1Jn?oc=5",
             "domaine": "yahoo.com",
             "date": "2026-12-22T19:04:52Z",
@@ -1761,14 +1831,6 @@
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "L'armée yéménite rejette la «propagande» des Houthis concernant des frappes aériennes contre des civils à Taïz",
-            "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1pWVR0SGF4THlLay0yX3Rxal9PTEFJSmJjYXJYTUpjWWNpdDBWem9SeWNYOFVndDEybFJN?oc=5",
-            "domaine": "t.co",
-            "date": "2026-12-21T08:10:33Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
             "titre": "L'aviation de l'ennemi saoudien mène trois frappes aériennes contre l'île de Kamaran à Al-Hodeïda",
             "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MX0xfVUU2Q3dOX3pPbW9obkdSZ2pKUHVjX0VKck51T1NSLUZJUG5FQ1dQVl9aRDVRSnRpc0NvZ3p5eW5LSEwwOTVOMjUxc2c?oc=5",
             "domaine": "saba.ye",
@@ -1798,7 +1860,7 @@
         "officiel": false,
         "premier": "2026-11-04T06:20:19Z",
         "dernier": "2026-12-23T05:05:44Z",
-        "tonalite_gdelt": -2.43,
+        "tonalite_gdelt": -2.37,
         "score_selection": 13.67,
         "theme_confirme": true,
         "nb_evenements": 2
@@ -2805,7 +2867,7 @@
         "officiel": false,
         "premier": "2026-12-11T03:14:00Z",
         "dernier": "2026-12-17T17:45:58Z",
-        "tonalite_gdelt": -1.66,
+        "tonalite_gdelt": -1.64,
         "score_selection": 12.14
       },
       {
@@ -2996,7 +3058,7 @@
         "officiel": false,
         "premier": "2026-12-09T17:26:30Z",
         "dernier": "2026-12-17T12:31:58Z",
-        "tonalite_gdelt": -1.41,
+        "tonalite_gdelt": -1.39,
         "score_selection": 11.64
       },
       {
@@ -3175,142 +3237,185 @@
         "officiel": false,
         "premier": "2026-12-11T12:49:20Z",
         "dernier": "2026-12-17T05:00:22Z",
-        "tonalite_gdelt": -1.1,
+        "tonalite_gdelt": -1.16,
         "score_selection": 10.28
       },
       {
-        "id": "evt-fbd5cc3a9ec9",
-        "titre": "Frappes ukrainiennes sur un site industriel à Perm en Russie",
-        "titre_origine": "Des frappes ukrainiennes font un mort et sept blessés sur un site industriel de Perm",
-        "categorie": "conflit",
+        "id": "evt-4a87273a286c",
+        "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
+        "titre_origine": "ADJUSTING IMPORTS OF ANTHRACITE COAL INTO THE UNITED STATES",
+        "categorie": "election",
         "titre_langue": null,
         "mention": null,
-        "categorie_libelle": "Conflit armé",
+        "categorie_libelle": "Élections",
         "pays": [
-          "UA",
-          "RU"
+          "US",
+          "CA",
+          "ZA",
+          "IN"
         ],
         "pays_noms": [
-          "Ukraine",
-          "Russie"
+          "États-Unis",
+          "Canada",
+          "Afrique du Sud",
+          "Inde"
         ],
         "mondial": false,
-        "pays_suivis": [],
+        "pays_suivis": [
+          "US",
+          "CA",
+          "ZA",
+          "IN"
+        ],
         "lieux": [],
         "lieux_noms": [],
         "theme": false,
         "chronologie": [],
         "regions": [
-          "europe"
+          "afrique",
+          "amerique_nord",
+          "asie"
         ],
-        "gravite": 3,
-        "gravite_regles": 4,
-        "note_gravite": null,
+        "gravite": 2,
+        "gravite_regles": 1,
+        "note_gravite": "gravité 3 proposée par Gemini, ramenée à 2 (repères : base election : 1)",
         "ia": true,
         "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-12-16T13:16:55Z",
+        "analyse_le": "2026-11-04T10:16:49Z",
         "resume": [
           {
-            "texte": "Des frappes ukrainiennes ont touché un site industriel à Perm, faisant un mort et sept blessés.",
+            "texte": "Les élections de mi-mandat aux États-Unis ont été marquées par des débats intenses autour des droits de douane et des relations commerciales avec le Canada, l'Inde et d'autres partenaires internationaux.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5",
-              "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbkpJSzZTTFlvdXMzNnhmOXRSQzVJOEs2b2Y0dS11NXQ2NGNVaTN5SjlzM2JvRk1DMFItMDJ1TzJWbFpjS0VVNFpzSld0SVFuNFNkaFlQei1ISmtaTW5WS3Rrc1dXNVZQVll1b1dpY3E0aHhYM3JBelhoV24zTzRrY3RvWXNnM0NERVZZSzltVFphT19XT25ka3pXVlU0ZTlmYjUxM0VUVVJNeG93TmYtZW1iQU9nUXgwV1kwNzBESlF5elNieFZsWktZZlpoX2NOb3U1TzdfbFpkWmpaakZ3?oc=5"
+              "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSW1SbHhEUnJXWjFSdnZoRHJnckpLcnpkZHJGZzhTLVZIVUcxNkJjb3BBVklpbVlnYld4ZmthV3lDQ3B0WDRDYWZsUjVXeFlEcHhCU181N2NzTFB3REM0NjBNUEpvUXRsOHF1bHNPX2NvUk1Ud0ZVUXYwRG5MLWZBVzI0VldoV3VTdW5XY2tfZ2dEdFhJNXdheTlvVUhhcUJ2bl9qOUsyZ3RxbW53NkktZ0hoTzVRNEE2clVkQ1ozU3YwLTI3eHdyX0FwTG1kNnFkVUNPbklNVUVIelRJRXBSSTg3S2NxbXA2V3hlVVRXangtdmZyREdRLUZzWTV6Z3VaV3c?oc=5",
+              "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNQUwybVE5VWJCQ1lWRW9fWTd2am9HLXB3X2pDcWZqN0JRTWdJMVZkVXh5eHZKaE1iTlctRFIzMzVJMTBBLXV6eHYwYXpraThFTVA2MzB1RF81SnNJQXNaeFRQUnFieEF2VXc0M1BjTUFOdnFqWnZIampGb2JRaUthbVFhdFRZQjJkVFRBSS1Fd182bFI5d3J2LVkzYWxvbXlTbTNubDVMcUdyOWpNT1hoNG1lc2M2Q1g4UXpKTUdVcDNpd3NXTmQ1RXhvTWZjdzUteXljRlBKeENtMFVNcEQwd0dHNTJJS3M1RXVrbG54alRXc1g0UkZnQjI3MWhnaG8?oc=5"
             ]
           },
           {
-            "texte": "Ces opérations s'inscrivent dans le cadre du conflit en cours entre l'Ukraine et la Russie.",
+            "texte": "Parallèlement, Washington envisage d'exclure l'Afrique du Sud et le Rwanda d'un accord commercial bilatéral.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5"
+              "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMER3bU5BVkQ5WmJPSWdHU05sUElJbkZkaHVTZEE4RmRlRnhQMlFyckNZTkV1OHN0d0FhM3IzTmdNYUgyeFNyXzVxU0dXVHNjUVhFM2JkbWJ3WExnTFFHbUJ4WGFidGtxa09MbUNVVVdKdU5ibXE1QmNtd1hMQW9JZ3diMF9ibzFRY1VUU2Y4WXJHeHgxTHgxNWFKNkRLRUJCbGk1ZnJ1OU5Day1RRDd0X0ZNck0xdmFDc19DT2RDRXZrTVlaMVZ6OUZRRGtLSDdrbVE?oc=5"
             ]
           }
         ],
         "actifs": [
           {
-            "actif": "énergie",
+            "actif": "actions",
             "sens": "incertain",
-            "texte": "Les tensions sur les infrastructures industrielles russes entretiennent l'incertitude sur les marchés énergétiques.",
+            "texte": "L'incertitude politique issue des élections et des tensions douanières pèse sur la visibilité des marchés.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5",
-              "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbkpJSzZTTFlvdXMzNnhmOXRSQzVJOEs2b2Y0dS11NXQ2NGNVaTN5SjlzM2JvRk1DMFItMDJ1TzJWbFpjS0VVNFpzSld0SVFuNFNkaFlQei1ISmtaTW5WS3Rrc1dXNVZQVll1b1dpY3E0aHhYM3JBelhoV24zTzRrY3RvWXNnM0NERVZZSzltVFphT19XT25ka3pXVlU0ZTlmYjUxM0VUVVJNeG93TmYtZW1iQU9nUXgwV1kwNzBESlF5elNieFZsWktZZlpoX2NOb3U1TzdfbFpkWmpaakZ3?oc=5"
+              "https://news.google.com/rss/articles/CBMilgJBVV95cUxORUl4b3NlM3B5LXZNMGF3R3l4S1NTcjk3cE5GSVdrX2J3NjBLWjVzcjEyZHM1VjZJazRja3Q1QmVzbC1wcHQzRGNDLURGcUEwV3lCTDJqbUxCTTVBV1pBdVoxWS1BMktkSUFrZk9zSG5WR1A3ZGh5QWM1Mmh6WHFwd2dkZXA0cFNqZk01RjJKUHg1NldlR0oyQ19XTW50OUFJU29oS2hCUFNRY0R3RGlXY29GZU1uVTk4ZFdfMDFiSG9sbUtiOC1pWVlnZjNfcmlQNk9vQmZadzBWM0pzTGlHamNTd0xKMTNSZC0yT2k1ZGJPczFRTk1WSWpwdzRnRnBKcnEwZHhsVjJpanpEM1l5bVU4VXhYZw?oc=5"
             ]
           }
         ],
         "horizon": "semaines",
-        "confiance": "élevée",
-        "contre": [
-          {
-            "texte": "Une absence de répercussion sur les volumes de production industrielle ou énergétique pourrait limiter l'effet sur les marchés.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5"
-            ]
-          }
-        ],
-        "sources_independantes": 2,
+        "confiance": "moyenne",
+        "contre": [],
+        "sources_independantes": 4,
         "sources": [
           {
-            "titre": "Des frappes ukrainiennes font un mort et sept blessés sur un site industriel de Perm",
-            "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwY9IB-wFBVV95cUxQRmdzWDZnZl9aUVVwUy16elJobThFS3dfZWNTTjl4VUQwbEx0MWZwXzhxcjRuaC0tZUg2UndqMkZ5LVFJSDczcUdCOEM1UXJ2bkFzZjNheTdpbWVwU1o4SkROb29rRVJlTDBmeXoxZXRNRHh6ZlpFLURMT2NVM3U0ZWRtbTNHTVQzbFB3alRGUmp1MWk0d0hLN1hJUjlJNWNmRGRWRGx2MUw0TnNtWU16cHdMakhVMEV6MVNUeThUMi1WMmtvam4xbHJEdTVzVVFFWnlpQU9ucE1zZi15MERyVktHRHZWckFmUlZLaXA1YjRsN2dHN3hjekFwYw?oc=5",
-            "domaine": "boursorama.com",
-            "date": "2026-12-16T10:31:30Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "EU and Indonesia sign ambitious trade and investment agreements",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2532",
+            "domaine": "europa.eu",
+            "date": "2026-11-20T23:00:00Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
           },
           {
-            "titre": "Des frappes ukrainiennes font un mort et sept blessés sur une site industriel de Perm",
-            "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbkpJSzZTTFlvdXMzNnhmOXRSQzVJOEs2b2Y0dS11NXQ2NGNVaTN5SjlzM2JvRk1DMFItMDJ1TzJWbFpjS0VVNFpzSld0SVFuNFNkaFlQei1ISmtaTW5WS3Rrc1dXNVZQVll1b1dpY3E0aHhYM3JBelhoV24zTzRrY3RvWXNnM0NERVZZSzltVFphT19XT25ka3pXVlU0ZTlmYjUxM0VUVVJNeG93TmYtZW1iQU9nUXgwV1kwNzBESlF5elNieFZsWktZZlpoX2NOb3U1TzdfbFpkWmpaakZ3?oc=5",
-            "domaine": "zonebourse.com",
-            "date": "2026-12-16T10:29:24Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Revisions to Syria's Country Group Status Under the Export Administration Regulations",
+            "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-10T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "LE CHANGEMENT DE GOUVERNEMENT N’A APPORTÉ AUCUN RÉPIT AUX FRAPPES SIONISTES: Ghaza toujours sous les bombes",
-            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMDh4U1QyT2ZmRWpzcjluazM3V3hCU1J5dlVmOEtJMndVbjJJZm1IaWpWNkNySlpSNmk2cWNQTWNaOG9qSl9ac0d4aTg5akhuTjdidEtZeVVSNklTdDBEeU8zTS1xZ01GZ3NLY0JDcGJVTFUxYU8xeTNLTUlvNHBGaVlMZ2JQQi11T0pmS3QwUnFYREZidVl3YjFzZURKYTZCd1FfOEN5VUxIT2hERzJVNWNEWWJZSjcwZm53N0xuTFhwSEo0ZTFJeGpRS0xmeXYxbHd0eQ?oc=5",
-            "domaine": "lecourrier-dalgerie.com",
-            "date": "2026-12-14T23:06:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Procedures To Apply for Company-Specific Onshoring Agreements To Obtain Tariff Adjustments for UAS Under Proclamation 11055",
+            "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25491/procedures-to-apply-for-company-specific-onshoring-agreements-to-obtain-tariff-adjustments-for-uas",
+            "domaine": "federalregister.gov",
+            "date": "2026-12-15T12:00:00Z",
+            "officiel": true,
+            "source": "Federal Register"
           },
           {
-            "titre": "Sept martyrs dans des frappes sionistes à Ghaza",
-            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9OSXBNb0l2U2otTXdUVlNXVUR4b0k5ZkFfODFyVThJcFZOZDRUU3RqV0pHZEd0cWVOSWhTbVE3ek5uNTRTZjFwcHAtRWYwWE5KaWx4Y2F3?oc=5",
-            "domaine": "radioalgerie.dz",
-            "date": "2026-12-14T08:22:33Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "EU and India sign landmark Free Trade Agreement",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838",
+            "domaine": "europa.eu",
+            "date": "2026-12-15T23:00:00Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
           },
           {
-            "titre": "À Ghaza, des frappes sionistes font sept martyrs, dont une fillette",
-            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORXk3ZVlscjU3a0xMRUZocGVzX3I0UEVwVER3bE92S1hqbTYtZGQ0ZXB6Zm5ha0hGbnNDMXphd1FpZTVCc3ZtMVRlWUtNdHV4S1JGcTEteXNUNW5JRFRuR194SDhicFZha3lfcHNFQjlnQ19jZk5vcHBpM2xOLTRkUHFTUEtYX05BREU5cm9ZSDRMR1hOUHJmRi0yVFZmTmVFblhLb0FGOXF5aURZYWc?oc=5",
-            "domaine": "lesoirdalgerie.com",
-            "date": "2026-12-14T05:43:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026",
+            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
+            "domaine": "europa.eu",
+            "date": "2026-12-16T23:00:00Z",
+            "officiel": true,
+            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
           },
           {
-            "titre": "Agression sioniste: dix martyrs dans des frappes à Ghaza",
-            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORTh5SGZ4MjhIZnRUc0NzcndhWGNXY0pKMXZNa0M3ajdTUXBpOVVCSkNfSkJGOUJWYVR3VGFMVXVXLS1OZGJMc0RlS2xVbXk2THY3c3lGNTZaR29PdXpfZ004REh5d0tlclV2ZzMySkNRdkZnc203WGFlUzhqZHNsWEZ3WkN4SmdLSDZad2tObnZkUjZhQlNod3F3TnpacXFMd2V0Y01qVlN2MnhB?oc=5",
-            "domaine": "lexpressiondz.com",
-            "date": "2026-12-12T13:24:53Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "titre": "Commission disburses nearly €3 billion under Ukraine Facility and signs EU-Ukraine Defence Industrial Partnership",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2860",
+            "domaine": "europa.eu",
+            "date": "2026-12-16T23:00:00Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
           },
           {
-            "titre": "Au moins 15 martyrs dans les frappes sionistes à Ghaza",
-            "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaWNFay1fOU56TTlhTW0zaXNRQjF4YXNvNkhNMmYyeFB3aGNZYU95TFlIR2QyTm5nanp0YWc4R3NXNnkyQUdFYUswUklOS2RYcFFkemZmc3JHRllPM2d0ajdRdUlFT1BWSnZlUlhvUGpXdW9DcnQ4NG1mOWxIUzhpX21JMTVUdnBjUVNoLWFhME4?oc=5",
-            "domaine": "horizons.dz",
-            "date": "2026-12-12T09:29:37Z",
+            "titre": "Commission updates EU steel tariff quota distribution",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2852",
+            "domaine": "europa.eu",
+            "date": "2026-12-17T23:00:00Z",
+            "officiel": true,
+            "source": "Commission européenne, communiqués (RSS)"
+          },
+          {
+            "titre": "ADJUSTING IMPORTS OF ANTHRACITE COAL INTO THE UNITED STATES",
+            "url": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
+            "domaine": "whitehouse.gov",
+            "date": "2026-12-21T21:29:20Z",
+            "officiel": true,
+            "source": "Maison-Blanche, décisions présidentielles (RSS)"
+          },
+          {
+            "titre": "Trump warns China chip export bill could spark trade war - report (SPY)",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRThVTnhDemw1UkZCT3Q4N1BtRFNNR1JUemFxa0t3dGE4bWRtUTFoN0pvbGx6M1lob29nRERmSW0tczBRT3ozR2xiWW9TSTBidDVwdFhSZm5GQzMwZ2NGWExBQnh3YkZfa0ZiTVZLZkJZSkFENkJrem8wQ3VDQU8wUEpxeVJWTk0tQ2FTVTFJbTVGckQ5U3pvSjdCbnc1blR1YzlPbnRB?oc=5",
+            "domaine": "seekingalpha.com",
+            "date": "2026-12-23T10:09:50Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
+          },
+          {
+            "titre": "Opinion: Trump’s tariffs on Canadian and Mexican autos have failed to shift production to the U.S.",
+            "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRzF0LXZXSU9MVk9yVGZmQXBFWW1Gajc4cFFndUQxUGxodWRkbXFfYnlOZ0ZOdUdkcFlEZ29PbHplcXZyam5jZzdabW1tbE1jbjNrVF82dEdJVjhFTmRxNzEyOEo3NG45NF9XM0t6MjZxdDVzMmRMYXpxYWpMaFRfd01WcGdzSmZaWlZaTFMydGpld2VXYlJ4aThvS1N2U2JLMFpzeGNwSzB5ZDF5YTlUaDJNVHl5WFVMMkFtc1E0bTllTERNV2xabjZB?oc=5",
+            "domaine": "theglobeandmail.com",
+            "date": "2026-12-23T10:00:00Z",
+            "officiel": false,
+            "source": "Google Actualités : droits de douane (anglais)"
+          },
+          {
+            "titre": "Trump reportedly warns AI chip export curbs risk ‘large scale trade war’",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZUVZsZld6QkNHdDdsdHdncnd3NTdsdnlpRXNkdWJlZUV2djhyX0N3NHBqWFJ0cWxQb1BrRWh2dWJmcm9vUnZPZHQ4LTgweTRIU0J4R0h2Q2FKYmhFN2FqZW45aWFxRkhsbjJHenBnRlBRY2ZEa0tPWFB5Y2huU3PSAYQBQVVfeXFMT0VWeGZ4ZFgtZ01qTUlpUkNPbEdYM1ppVGNaNEhLMnl6RlM1d0NNWmlGRzJWM09EbkdoSVcwaUotU0puWXQ2X1RDY2RQUHpKQ3VMSVEzMlJWRUFkNDVSSmFCbVA0N3U5cFdrYUU3X1QzU2dXNGNncHVTY1Npb3dhTk83Rlhu?oc=5",
+            "domaine": "cnbc.com",
+            "date": "2026-12-23T09:57:33Z",
+            "officiel": false,
+            "source": "Google Actualités : droits de douane (anglais)"
+          },
+          {
+            "titre": "India’s standalone battery storage tenders risk a race to the bottom on tariffs, IEEFA says",
+            "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMWtNREtFLS1Id2xJYzV2SUkyTDhqT0hWbDlDVUVXdnIwd3dya2otT0NIZElFYVRZeXVsLVBRM0J5dW93aHFXd0wzemMwMHNTd2F6M1daNHdIel9qcHhVWU0zMW9BSGVUQ04yVmxpbkZ5bnMxLV9HNmhmVXNLR0psa0szWVZzc3ZuVzRSQmE4eEdkOW1HMXRiRzljSXZZdVFubGQ5clVIOHFOVklVV2VfTWdMTGxmR0phUjM2aHctTQ?oc=5",
+            "domaine": "energy-storage.news",
+            "date": "2026-12-23T09:27:41Z",
+            "officiel": false,
+            "source": "Google Actualités : droits de douane (anglais)"
           }
         ],
-        "nb_articles": 8,
-        "nb_domaines": 7,
-        "officiel": false,
-        "premier": "2026-12-12T09:29:37Z",
-        "dernier": "2026-12-16T10:31:30Z",
-        "tonalite_gdelt": null,
-        "score_selection": 6.0
+        "nb_articles": 40,
+        "nb_domaines": 30,
+        "officiel": true,
+        "premier": "2026-11-02T19:41:33Z",
+        "dernier": "2026-12-23T10:09:50Z",
+        "tonalite_gdelt": -1.8,
+        "score_selection": 17.41
       },
       {
         "id": "theme-evt-966b96a6e64f",
@@ -3358,7 +3463,7 @@
           },
           {
             "id": "evt-646dd36f97c7",
-            "date": "2026-12-23T09:44:57Z",
+            "date": "2026-12-23T09:56:15Z",
             "titre": "Ouverture des pourparlers trilatéraques entre les États-Unis, la Russie et l'Ukraine",
             "gravite": 2,
             "resume": "Des négociations médiées par les États-Unis pour mettre fin au conflit entre la Russie et l'Ukraine ont démarrées à Abou Dabi avec la participation des trois pays.",
@@ -3441,6 +3546,14 @@
             "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
           },
           {
+            "titre": "Russia pounds Kyiv with missiles hours before Christmas ceasefire",
+            "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZmJEVEJoWmNWZW5lamFIMlFJWG5JbXZNdWFVVVd3X3VWa01sbkw5ckRidWppRkhsZUVPQlA0YmlkMHZxbm9LRkdzNzRTRFhoNVA2RGF5SHlPUS1TWDQwNFFrTHlfQ3dQS0ZWWGhiYkt4bHZreGZBMjdUbzlwVm1CXzlTQXh0Ti0xbWJ5eVlvYmJ5Yjk5X0dlWlpKQmhPLXBPaTlIaDNQcGZrMkRHQk5yckxSa2ZzVUM1UDBQV9IBwgFBVV95cUxQMTVGTmpFd2NfSmUyRWhyNlc0ODQxb0YwbDNOV2w4eDdGVGs2Vmp3NnkyOEZjcENkTEtpaHk1R3Fic0FqTVJxeUxSSVJGRGVkeXRNYXh3dlJLeWhCYVB5UWFyMVhOZ1BNZFhpblhGazh2TWg2MjN2eGpXVlZ6MWFWbHRINTBjVjlldTZLODR2TEI4dTBkREtqVUNqVWxzWGZ3Q1g0UGU5UkJkeWM1NndMb3JycG16TklFVjgwVmRnM0hkZw?oc=5",
+            "domaine": "malaymail.com",
+            "date": "2026-12-23T09:56:15Z",
+            "officiel": false,
+            "source": "Google Actualités : conflits (anglais)"
+          },
+          {
             "titre": "Russia strikes Ukraine ahead of holiday ceasefire",
             "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPT01TRDBTRkk2ZlhUX0o1djdyOEhUcksxdnhaZ1ZvaXlvdW5NQVZGVlczd3Jzd3ZRUTdFZldxMk5WSGprTmp2VjNUcnhlNUdqWkNrS016ZlZOMmRRaEwyZmx3bWh1OVVRTkhVYmRlZWZfeDVkLUo3cENfekhLNXdMNWdSUWEyR01yX1hGS0xCT05lYXNEdWtxVHI4cUJ2QVJs?oc=5",
             "domaine": "nbcnews.com",
@@ -3505,14 +3618,6 @@
             "source": "Google Actualités : conflits (anglais)"
           },
           {
-            "titre": "US Rejects EU, Ukraine Ceasefire Demand: Media",
-            "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNelNrcTA1NmdDNkhQUHpYUlg1VmdiODVlVk15QVYwaWlhMzdnYmtOdzNvZmZ6ZjliZmFodDJZeXQ4WEFIRjdfSDRvNFV6a1E5MXVTQk1iQ0hsMUxQOGZUMWxkY2lJZXVNZDNkMFQ4OFlZd2tfd044TldMRndRVHUzOEZPUG1WdHVUU1FkWWQ2TFA?oc=5",
-            "domaine": "islamtimes.com",
-            "date": "2026-12-23T05:05:14Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (anglais)"
-          },
-          {
             "titre": "Donald Trump's envoys, Steve Witkoff and Jared Kushner, avoided acknowledging Russia's invasion of Ukraine, sparking criticism and calls for their dismissal in the US Congress",
             "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYktiajJ4QXh3NnR5bDgzZkhHaS1uakNydUZ1b0pYMUw1QWttX1RKdXlFSlZKS2JuaDh6c3B4QnJrbTJrbWd2d0MzeEpMV1UzR3ZfSTJOSUE1U3FMRWROdUZYOFRtTVNsT19hZkhYR1V0blhlUEdVMFdKLUFDb0s0a3ZjRVRkemJrNWtfRExjenozRkZiYVNRTmJQVUJVQnJDaEV4RnN3QnJjQnc?oc=5",
             "domaine": "informat.ro",
@@ -3541,189 +3646,158 @@
         "nb_domaines": 30,
         "officiel": true,
         "premier": "2026-11-03T11:15:00Z",
-        "dernier": "2026-12-23T09:44:57Z",
+        "dernier": "2026-12-23T09:56:15Z",
         "tonalite_gdelt": -2.33,
         "score_selection": 17.41,
         "theme_confirme": true,
         "nb_evenements": 2
       },
       {
-        "id": "evt-1ac6ec8f323e",
-        "titre": "L'Ukraine et la Russie conviennent d'un cessez-le-feu temporaire pour les fêtes",
-        "titre_origine": "Guerre en Ukraine: le pape Léon XIV salue les trois trêves annoncées et espère \"un cessez-le-feu définitif\"",
-        "categorie": "conflit",
+        "id": "evt-22b11bd17907",
+        "titre": "Décisions sur les tarifs d'électricité et régulation sectorielle",
+        "titre_origine": "Utility Tariffs Increase in 2027: Electricity Up 3.80%, Water Tariffs Rise by 2.35%",
+        "categorie": "commerce",
         "titre_langue": null,
         "mention": null,
-        "categorie_libelle": "Conflit armé",
-        "pays": [
-          "UA",
-          "RU",
-          "US"
-        ],
+        "categorie_libelle": "Commerce et droits de douane",
+        "pays": [],
         "pays_noms": [
-          "Ukraine",
-          "Russie",
-          "États-Unis"
+          "Monde"
         ],
-        "mondial": false,
-        "pays_suivis": [
-          "US"
-        ],
+        "mondial": true,
+        "pays_suivis": [],
         "lieux": [],
         "lieux_noms": [],
         "theme": false,
         "chronologie": [],
         "regions": [
-          "amerique_nord",
-          "europe"
+          "monde"
         ],
         "gravite": 2,
         "gravite_regles": 2,
-        "note_gravite": "gravité 4 proposée par Gemini, ramenée à 3 (repères : base conflit : 2) ; ramené à 2 : distribution cible (au plus 8 événements en 3 sur 24 h)",
+        "note_gravite": null,
         "ia": true,
         "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-12-12T20:36:55Z",
+        "analyse_le": "2026-12-21T04:17:08Z",
         "resume": [
           {
-            "texte": "La Russie et l'Ukraine se sont entendues sur un cessez-le-feu temporaire pour les fêtes de fin d'année, selon des déclarations appuyées par Donald Trump et Volodymyr Zelensky.",
+            "texte": "Plusieurs juridictions et régulateurs ont statué sur l'évolution des tarifs électriques et les ajustements de coûts.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUjBDTzRpNHVuTGk3bE1QWkw3UzFwQVBVdTNGZjlaZG0yNk5KY1hMT28xZ3FTOWhrcEZrV0tBQ1F1NjhPdXZGVzc1ZERQUGphUWU0cnA2Y1NsY3FCeGduU3pMSEE1X0hiMlRNeUMzSjZJWWdNSEVIYTU5cnVQOFB1LTJ0dXNPSXNXdU1HVkNJcUFLd0hUeGEwUHVJbVdBcEs4cWpMY0o2Tk9uOGJfYmRqNnNGQ2w3RXlQWFd3RjNPMkpUdVlJcW0yUTUwUHZQQVdl?oc=5",
-              "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNV3Nmb0NMcmRoTW0yTk00RGNhQ0dIWnp5VHo4ak1yZnVUbjM5THE0ZDdTOVhaWGhPVzZrSU9MR3RsOEUySWFNRm1OdGVEU1JyS000c0JnTVEteUUyX29KNVJoMDQzTE93MG1DWmZxQmxUdW1VNmxUU0tqNlRrako1SkxybU5vdzJtbU5Qam4wajg2TjFoT3k1MGVYSmZOS2lKSFl4XzR2Wnk0czluNXQ4cXpJOVNPRVJiUFNxV2ZPamJ0SUlkVzRrZ1RSTWxHMnBLaVhsZTZHRW9wR0hfUFVMMVVkdEpWMkNwQTBR0gHwAUFVX3lxTE9rX0V4MGsybXJ0LUJKV3E5dU5sbXY0QXN5eERLa0lWZU9lbHpXVUxVMTVkX3FDNzEzakxKbzFVdUhzNHVzRThlNF9IOUVsSFIwOW5yWmRadElrSl94cllBUTVINmFPN1BfLTNTcmdQY0JKMjZ1aDk4U2NhZGUzYnI2NFhPRWR6bER0eENna2ZHYXBzcmZRVEtZZEdTRkcybk1vYlJ5dVBkUFVuc0FzTlgwTDB1SVRVUGVGNGo5M0dmclB6bk82SEVVTkxLeGtoRFNfMzRrdGxDbnNFeHdFZnV1dlRKazBZc2JnVHQxaXR5Tg?oc=5"
+              "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GRk9hVDlTOHB3NzdKaVNSUWxrUWdfazg5cmpHVFZKTzJybUh6ZTJYSVNaRmJ4Z0xTZEN3dGJnc19Wby1HMElZNnNsTnJ4MnZPTUwtRkNwaXZSX1o2TWoxNkRPVTVyajBoTlhCTWZn?oc=5",
+              "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5"
             ]
           },
           {
-            "texte": "Volodymyr Zelensky espère que cette trêve de Noël débouchera sur des négociations en vue d'une paix durable.",
+            "texte": "Des syndicats et des analystes soulignent les risques de difficultés accrues pour les consommateurs et la viabilité des opérateurs.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaUE0YkJDS2s4Z1hQQWxhTGV3YWpKSHVBb0hMZ3VIbDNqRjl5eldLZVVoRk83Rmc1VEFLdHBKUDItU1owc0ppUHBIdmVwQlo5dTdKcmNBVV9TQ3hLRGZLN3JVdFI3dUV2REQ1ZXZ1aEpES1ZZY0lGVnBaaE5BTGZnSlBZZlp6Tl9qdWs1NmJORDEydGFCUXBHQjVvZ0ZOUFlYejFXblNOWHlYSm96QVZyMEw5NGdPR240RjI4?oc=5"
+              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSjJubU00Q09BOHJDUE5ab3B2ZC0tSEppNE4tRngwOWt4elFUR254NHkyN1NPWHZHQWlaWXV4UWlJekFOclZDOHRySXRsUG5JWHEyMGRPRFBRZlc5LTc1c0hxWFEwVHJ5ZzBTOVVPajVQT0ppWXJJZlVDR1o1WDhSSXEzNEV1aHN6MVZ1aXpFV3VjUUR0NVZlNVNzYUpSTTZLZnRjNW5ZdkU3WnFGUGlJS1IzVS02cDNRYnhBQnNHNnJ1S2MtRXBSNU1qb1d5bEVPNThXUmhxMDU?oc=5",
+              "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTjVaZmFvV2lWLWdxSmtEOS1Bcm8zTi1zU3VNVnN1VzR2YTJrMDdvYVJ6OVBKYXhtSXRDU2xneDNUTUlaZmE4dUx1MnV0dmZXQlY4bGdoeFZoZ180UXZuU2lKZjYzOFRaSk93X3pOTk04aGw4TjZ5SFdiUjJSZXVnU2p6RkdtaFZrV3JnaXl1S2tMRlFvZGJHSUNhWUVJMG1yd2ZiZFVXc1FRck1nbUNWTU9hbHRZNExuWHlJ?oc=5"
             ]
           }
         ],
         "actifs": [
           {
-            "actif": "pétrole",
-            "sens": "baisse",
-            "texte": "Une perspective de désescalade et de trêve dans le conflit russo-ukrainien pèse sur les cours du brut.",
+            "actif": "énergie",
+            "sens": "hausse",
+            "texte": "L'approbation de hausses tarifaires pèse directement sur les coûts énergétiques des ménages et des entreprises.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUjBDTzRpNHVuTGk3bE1QWkw3UzFwQVBVdTNGZjlaZG0yNk5KY1hMT28xZ3FTOWhrcEZrV0tBQ1F1NjhPdXZGVzc1ZERQUGphUWU0cnA2Y1NsY3FCeGduU3pMSEE1X0hiMlRNeUMzSjZJWWdNSEVIYTU5cnVQOFB1LTJ0dXNPSXNXdU1HVkNJcUFLd0hUeGEwUHVJbVdBcEs4cWpMY0o2Tk9uOGJfYmRqNnNGQ2w3RXlQWFd3RjNPMkpUdVlJcW0yUTUwUHZQQVdl?oc=5"
+              "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZHdFekVVeFk5NDhBeFZMYk5zMmVZSWlTcU5QdXZLdGkxQmNZV0tRY2JwQUJPVjdUYkFPVjkwcGx5eVBLVW5hdzhfUm5qQmduNjBoS3NrN1FXLVJTbVVncjM5TlhpdmNUZ0xUNllHZ2hFdjdqcHRjcGxWTE53bWFYcDVMQl9TSGVhZ01n?oc=5",
+              "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5"
             ]
           }
         ],
-        "horizon": "semaines",
-        "confiance": "moyenne",
+        "horizon": "mois",
+        "confiance": "élevée",
         "contre": [
           {
-            "texte": "La persistance des frappes récentes et l'absence d'accord pérenne pourraient invalider l'impact de cette trêve temporaire.",
+            "texte": "Des gels de tarifs décidés par ailleurs pourraient tempérer la tendance inflationniste de l'énergie.",
             "sources": [
-              "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeTNMYzk3YVlFMUdQWHNEM0xSRWFKcDBwNUtOa3B1S1FncjVXSlpWOWNEQUM1MjJCN0RTRHZ3WkJkZC1tanBOWTZKQkxJQjUwME5SNjVoY3ptWG5oOW1UVUxMbVNmdlZMbWFFODg3eFIwZ0ZCMm9CQWtXZk0yVk9zN0doM01odnZnZHVRSkpfclZiWEh1OGlKWnVBMG1tZDF5RnhfN1cyS1hETW1zN2pCb3dqcw?oc=5"
+              "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GRk9hVDlTOHB3NzdKaVNSUWxrUWdfazg5cmpHVFZKTzJybUh6ZTJYSVNaRmJ4Z0xTZEN3dGJnc19Wby1HMElZNnNsTnJ4MnZPTUwtRkNwaXZSX1o2TWoxNkRPVTVyajBoTlhCTWZn?oc=5"
             ]
           }
         ],
-        "sources_independantes": 4,
+        "sources_independantes": 5,
         "sources": [
           {
-            "titre": "La Russie frappe Kiev à quelques heures de la trêve de Noël",
-            "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-la-russie-frappe-kiev-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
-            "domaine": "france24.com",
-            "date": "2026-12-23T09:41:40Z",
+            "titre": "Electricity, Water Tariffs Increase: Where Is the Value for Money? | Matters Arising",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE55ajlHdGhLTGVqOVQySjZDQUlhQjlxQjhCTFVGcGVSTVpVcU9ISFNCVFRfVHlPb0N1YXROdkdfX3hZd1ZjQXVlUlpTNEZHLU5ZT3hRenAzbWRmanFhakVhZjl5MkHSAVxBVV95cUxQTF8xZHlIcVMtR3c5ckJMV1lwRVNqYzN5WTIybGc0UzdrcUQ2QzJMbHREczVCLTQxLWowbHA1RkRLWnNnS3l2ZjFLaE9zc0kyOExTbElWMWNWLTFfMQ?oc=5",
+            "domaine": "modernghana.com",
+            "date": "2026-12-23T09:50:00Z",
             "officiel": false,
-            "source": "France 24 (dépêches AFP) (RSS)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "L'Ukraine et les États-Unis discutent de la possibilité d'un cessez-le-feu et d'un échange de prisonniers avec la Russie.",
-            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRDZkSzZUak1NcmZNankxdlQyUWpaUjhRdVdrNXhSYVd1bGpoYlQxTEtUOHNQenhvSEtSQ2hzU2l3LTdQaURicEl6Wm9XVmRFNUF5RnFLSEFSUEtDWDZZS05zQTlVcG1WRENJaEpzOWNSMVhndmRDUVNKYlRzdGtGdGhaVnI3ZUEyRzBDay12cUR2NTZ1?oc=5",
-            "domaine": "vietnam.vn",
-            "date": "2026-12-23T09:02:15Z",
+            "titre": "Walmart warns of higher prices due to tariffs",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBBOVk4ZWQ4eEZrLUtHdmxLYlBmeXRWRlpCSXFJb2gyV1ZqeE0zU0JvOFkxdmxmVm9BdU1iLWgzOVZFWHVHVDBGU0t1bVRsbUdidjlwckQxWExSS1hBcWVUMjRpN0NBa25nMmc?oc=5",
+            "domaine": "newagebd.net",
+            "date": "2026-12-22T03:06:58Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "« À la veille du cessez-le-feu de Noël convenu… »: Volodymyr Zelensky dénonce la cruauté de l’armée de Vladimir Poutine",
-            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOLWRLSVU4ZXYzdWpZQy1RRW9xUmVnZ1NPSkNrTjJ1cHFQY21MejNDN0RDVmlyMXpQRVdaVEMwbU51U19TQ2JjaUx5RUduNzBXbVZXU0V4X0dHekt4cVB5cl9YMTlmcTlYa0xWODAyLU14VWNrelBWWWVqbEVJOUFuUGloME5xSkJQQlJXRXpwVmZhd3o1X0hOSjJia05FT1hEeHozZ2V1VDVUa3VQOFZPXzQ0QzdraWlKRmhOaUROTWR5bGk4cjViOVg3aGU?oc=5",
-            "domaine": "sudinfo.be",
-            "date": "2026-12-23T08:41:47Z",
+            "titre": "Electricity Tariffs for Q1 Next Year Frozen at Current Level",
+            "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GRkYtblF0QldPZzhBRUF6ckhJSXBTOTBROTdWVWtGYTl1ME9tWjQ0ekh6WFcybWVZX0hWbDFGN2pia0RvOE1lMWw5TkZldlVWSGkwTzlDTktVallhaFFiTFpnNmpTbU95bHd3ZGdn0gFmQVVfeXFMTXI4SF9CQkt5Z2llZWtfRHJDLWl4RkR3dkt4QnNtUXNoLWxfcEhGZXFRdXRQcnR3OXZTRlA5SlJacklmaWZINWN1QUtfNExBSUtIOEE0ZDRvOUdkeFdMUVl4cHh2b3lB?oc=5",
+            "domaine": "sbs.co.kr",
+            "date": "2026-12-22T01:29:54Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "Des frappes russes touchent Kiev et Zaporijjia avant la trêve de Noël",
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeUgxUXBoNk0wMGhicnZEUE5EU01GZ3ltZDZBZnNYMTFVMG9aMk5yb01tODNQYUdYSWE5cmtaNG9sYUhicHhOWFZQbk9lUkRla1NNVmNoc19sSXY4QUlYN0FoVUVocnR5bmtpY1JmMnV2djhCZjVYUXRfLXdNTy1mLThyelpzdUVfZEs3VVI0ZkszTGhnTWRDdGtrQnZqUE1vLUh2ajNBbEhiRUhGT1NwOHU4Y2ctQQ?oc=5",
-            "domaine": "prudencia.media",
-            "date": "2026-12-23T08:14:37Z",
+            "titre": "Supreme Court Upholds State's Authority to Regulate Electricity Tariffs Under Essential Articles Act — Validity of Increased Rates Affirmed.",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBfc3dIbGl3VkE0Tkw1Ym5rRUpvNmEwdEh3UThtTHg2Wmd4NjhGTnBUZnlQN09rVlN0dzNHX3E0U0wxcGJnUXFTZmZBWWR2VEFfZFZvQnd3?oc=5",
+            "domaine": "lawtext.in",
+            "date": "2026-12-19T08:56:10Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "Frappes meurtrières en Ukraine, drones abattus par la Russie... À quelques heures de la trêve de Noël, une nouvelle poussée de fièvre",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZGdVcUxZYUxWXzhxSnpvQ2ZGcHVMekNYU0RfV0ZtcmJNTUJHZ0MzY2hJVFVWYW43V3prNENLM2NNWl93a25uRkJoalJvRlpPaVIwbWpscmJoN2g1RGpmVXNOUkprd3BpRDJ1Q0FJaFc4MWhJUlhyR3dvTk1EOXpxemVPMFpaSjd0eERZNDl3WWtqbUFMUnVR?oc=5",
-            "domaine": "headtopics.com",
-            "date": "2026-12-23T06:08:00Z",
+            "titre": "Cosatu warns of further hardship for workers as electricity tariffs set to rise in 2027",
+            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSjJubU00Q09BOHJDUE5ab3B2ZC0tSEppNE4tRngwOWt4elFUR254NHkyN1NPWHZHQWlaWXV4UWlJekFOclZDOHRySXRsUG5JWHEyMGRPRFBRZlc5LTc1c0hxWFEwVHJ5ZzBTOVVPajVQT0ppWXJJZlVDR1o1WDhSSXEzNEV1aHN6MVZ1aXpFV3VjUUR0NVZlNVNzYUpSTTZLZnRjNW5ZdkU3WnFGUGlJS1IzVS02cDNRYnhBQnNHNnJ1S2MtRXBSNU1qb1d5bEVPNThXUmhxMDU?oc=5",
+            "domaine": "weekendargus.co.za",
+            "date": "2026-12-19T02:47:26Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "Frappes massives sur Kiev et Zaporijjia avant une trêve de Noël",
-            "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUzlhbEVJTHFRM09DLWxWSkFmUlBHM055SG9XMlRFaUFRQWt4V2FzbTIxVUs0d0NvcFRMSnlsdEo0YjVERGVKNzNlQmx2X0xSYjJjUG4yaUExbmVHeGh2WmJWcVJSc2YxMUxWR2VkTDRWbTQ4cDFqeExNUFZuMEhkcFFRZTh2Q0IwUHVueXFQRUpwNzhCY3c?oc=5",
-            "domaine": "lesinguliersete.fr",
-            "date": "2026-12-23T04:16:20Z",
+            "titre": "Install water meter, save Rs 810 a month: New tariffs in Gurgaon from Feb 2027",
+            "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaTlUU21ldUE5RzUyVzQ1U3d2czVJcWVHRURxU19tYzhudVRKNW9zbjJySmtOOVQ3aHp3NkJtRGI2S0lITkRhM0s3aVVueVFlZ2tTZndMLU5fbVF5UDlKN2FiaTFfUjAwTTlSbHdSanVBdUxSaDhVWFNhSERLeXRGc253SV8xLVRlS09LUnpYM29DazlZYnhWQjQ2YVBKWkQ1YnJMa01TMFhMazZwZlFtOFNNZGd5WHJIbVNxakNwSnAzQUVVZXZ4U19OQU5fT2ZjTEVqbE1zcTdDVkpraFBESFVrdUN0UdIB6wFBVV95cUxQb3ljR1VSb2k1WEZQR3ZScTg1VzRwcldDUmFIVUhKa2hBVDloU19oWlhyVHRVQXllVGZKbzZHbXNEeUVkQ0xlY2hiaFZKLW9tYUFtcVFKd2dFVFVnZTFwS1VxRkkwU25ES2ljaG95dklKZEhaczRfX1hqNE9pVXlBWjUwMU9RRkI0UXFJTG9uWG1oemVMX1N5clVPZ1BMQU8yV1ZSU3NKNzBGNUNnNzN1OXNrVGZkNWZUTThwZS1iZFZXOUFYREIwQUk5ZllyNnMwc0VLRmdvSE4zcGhtalNCZ3JaNGZ5bWRhOURR?oc=5",
+            "domaine": "indiatimes.com",
+            "date": "2026-12-19T00:19:00Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "Guerre en Ukraine: frappes russes meurtrières, échange entre Zelensky et Trump… Le point sur la nuit",
-            "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNaFZyTVhKRXcwaHJ2UUh6NC11V18yUmZ4VnltSU5KMHU2dVJET0NqV0p6Y2g0VUhad3FXR0Jzclk4eTd3MHliSlQ4NVQ3R1djcXRDWUxoME1PLWNoeHV3MGUwc1h1RllhSHdEYmdCcWdwZ1NGUHY2cjAxY0hmWUpkb2M2dzhwbkVyV2pWMlVnMFBhSE95SEdsaWp1bms0MVhlVEJ3OGRDaS11aHJqZEpwNU8xdmxMV2YwNjlGN1BwYnFLckVMczVFY3E1cG5uRjZOOEdEb0ZCa2hVbnBpQ040WmNTbm90aDlLRUI3TnE1Um9aVVpZcUlsYl9mT3JxUVdxeFRzRzJka1g?oc=5",
-            "domaine": "ouest-france.fr",
-            "date": "2026-12-23T03:30:03Z",
+            "titre": "Rising electricity tariffs could undermine Eskom itself, warns energy analyst",
+            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTjVaZmFvV2lWLWdxSmtEOS1Bcm8zTi1zU3VNVnN1VzR2YTJrMDdvYVJ6OVBKYXhtSXRDU2xneDNUTUlaZmE4dUx1MnV0dmZXQlY4bGdoeFZoZ180UXZuU2lKZjYzOFRaSk93X3pOTk04aGw4TjZ5SFdiUjJSZXVnU2p6RkdtaFZrV3JnaXl1S2tMRlFvZGJHSUNhWUVJMG1yd2ZiZFVXc1FRck1nbUNWTU9hbHRZNExuWHlJ?oc=5",
+            "domaine": "sowetan.co.za",
+            "date": "2026-12-18T12:29:22Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
-            "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMW05ZFBCSE02VUtfMGxiRnhUMmdMbmNEckYwOHQtaTFNUWNlYm0yelZFQ0Z1M01QUHNNdHBhQU4zbXJ0SFM5S09Nd0EzSEUzM1FUc09xZHhBVXVWNVM3Nk1BYmZWRGs5RnlNelRmVzUtcHJ2XzhJR1oybzJSU1FqckQ2MlM3TWp0MzBEVkJDS2JYY0RiWjhVQ3ZGYl9wejVidjNhZGtOZkhOYkQ0cmtTbVU0ZnZtcDlUSG1CN2xyaS1TZENLa1JRckhtS09DRnNDQ09UNFdLV04ydW9kVjRF?oc=5",
-            "domaine": "rfi.fr",
-            "date": "2026-12-23T03:09:52Z",
+            "titre": "Eskom gets approval to raise electricity tariffs for 2027 and 2028",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZHdFekVVeFk5NDhBeFZMYk5zMmVZSWlTcU5QdXZLdGkxQmNZV0tRY2JwQUJPVjdUYkFPVjkwcGx5eVBLVW5hdzhfUm5qQmduNjBoS3NrN1FXLVJTbVVncjM5TlhpdmNUZ0xUNllHZ2hFdjdqcHRjcGxWTE53bWFYcDVMQl9TSGVhZ01n?oc=5",
+            "domaine": "businessfront.com",
+            "date": "2026-12-18T09:53:05Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           },
           {
-            "titre": "(Multimédia) Zelensky et Trump discutent d'un cessez-le-feu pour les fêtes et d'un échange de prisonniers",
-            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE40MWJPZ1VOSTY1cFY0amJwTTJUY0pSellWeC1OWTRwMkpzNm84TXdvZWJXRTJvNll2N0tvaFFHV19zUS1sMDg4ckZJQkZ0cVlNMFdra0RjUHVGdjU4STJXUy1wSzlkdnJrT3FBZE81NTAxdnl6eWwxcTVjbw?oc=5",
-            "domaine": "news.cn",
-            "date": "2026-12-23T01:17:00Z",
+            "titre": "NERSA Approves Eskom Retail Tariffs And Structural Adjustment For 2027/28 Financial Year",
+            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5",
+            "domaine": "tradingview.com",
+            "date": "2026-12-17T13:05:41Z",
             "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
-            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZndqdkFIVUNuY01JNU0zZURHM3ZicW5JS1dmMk1SM2k1NnZhNTd5LW0tR2Nzd0htWDBOR3lKd2dRWjNLY1l5Y3FvOXJfbjR3MEJvaUVaYXBpNUgtbUplcmxMdTBXU3E2T3V1RGtMRzVGM1F3cUxhWUVPYmNXUGRZVExVNzU?oc=5",
-            "domaine": "yahoo.com",
-            "date": "2026-12-22T19:09:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Netanyahu accuse Eisenkot de bloquer les frappes sur l’Iran",
-            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPU3ZiQW85RnU5ekFRcHBkX0F1N2x4V1o5Y05MMmEwcTJ6ZWNCNEY5NW5PbjZFN25EbGItUlR6RDRSSDRWS3VHVHdacXdiek1XLTcyNDZyVEl0VmdaMVdVMm5yNlVZZ1c4WktuY0xKQ1hLTEo1eVNjdjEzZjJpSGFVQmxvbnRoWTVLdGJjN0FB?oc=5",
-            "domaine": "jforum.fr",
-            "date": "2026-12-22T08:10:39Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
-          },
-          {
-            "titre": "Guerre en Ukraine: Zaporijjia sous les frappes russes, le pont de Crimée de nouveau visé… Le point sur la nuit",
-            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOaHUyMHB0SGstcXd1dXhUaXpmbFh6Q240WjVzN2ZXeUhqRk5DUGlickV1aFZqV21kVWdscmdlMWZJYXBrYUpGdmZfTTVLUDl4aS02dTg3QW1rZ0V3SUptSGl1bkl3S2NQVjhoeGNudk0yS24xcGlVeXkxenBTbFdGcTRFNmZXTnVmMTJkOFFFWlEyOXI2UjczVFBaTC1TTU1NcXBoVkMxTFR3TkxtM2oyNDVzaDlpMDVKNjhlSDhoSmxRWEJ1MEU5UHBmM3NTaVV3UHlNWnBQeWZPa1FlbWRONEVlVVRhYWlOVG45TlRiWC1zMFlGdDBMVG9EX04?oc=5",
-            "domaine": "maville.com",
-            "date": "2026-12-22T04:29:00Z",
-            "officiel": false,
-            "source": "Google Actualités : conflits (français)"
+            "source": "Google Actualités : droits de douane (anglais)"
           }
         ],
-        "nb_articles": 40,
-        "nb_domaines": 17,
+        "nb_articles": 18,
+        "nb_domaines": 9,
         "officiel": false,
-        "premier": "2026-12-10T12:05:35Z",
-        "dernier": "2026-12-23T09:41:40Z",
-        "tonalite_gdelt": -2.15,
-        "score_selection": 12.84
+        "premier": "2026-12-16T11:50:00Z",
+        "dernier": "2026-12-23T09:50:00Z",
+        "tonalite_gdelt": null,
+        "score_selection": 6.64
       },
       {
         "id": "evt-f7a1968f92cb",
@@ -3906,183 +3980,6 @@
         "dernier": "2026-12-23T09:33:46Z",
         "tonalite_gdelt": -2.15,
         "score_selection": 8.67
-      },
-      {
-        "id": "evt-4a87273a286c",
-        "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
-        "titre_origine": "ADJUSTING IMPORTS OF ANTHRACITE COAL INTO THE UNITED STATES",
-        "categorie": "election",
-        "titre_langue": null,
-        "mention": null,
-        "categorie_libelle": "Élections",
-        "pays": [
-          "US",
-          "CA",
-          "ZA",
-          "IN"
-        ],
-        "pays_noms": [
-          "États-Unis",
-          "Canada",
-          "Afrique du Sud",
-          "Inde"
-        ],
-        "mondial": false,
-        "pays_suivis": [
-          "US",
-          "CA",
-          "ZA",
-          "IN"
-        ],
-        "lieux": [],
-        "lieux_noms": [],
-        "theme": false,
-        "chronologie": [],
-        "regions": [
-          "afrique",
-          "amerique_nord",
-          "asie"
-        ],
-        "gravite": 2,
-        "gravite_regles": 1,
-        "note_gravite": "gravité 3 proposée par Gemini, ramenée à 2 (repères : base election : 1)",
-        "ia": true,
-        "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-11-04T10:16:49Z",
-        "resume": [
-          {
-            "texte": "Les élections de mi-mandat aux États-Unis ont été marquées par des débats intenses autour des droits de douane et des relations commerciales avec le Canada, l'Inde et d'autres partenaires internationaux.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSW1SbHhEUnJXWjFSdnZoRHJnckpLcnpkZHJGZzhTLVZIVUcxNkJjb3BBVklpbVlnYld4ZmthV3lDQ3B0WDRDYWZsUjVXeFlEcHhCU181N2NzTFB3REM0NjBNUEpvUXRsOHF1bHNPX2NvUk1Ud0ZVUXYwRG5MLWZBVzI0VldoV3VTdW5XY2tfZ2dEdFhJNXdheTlvVUhhcUJ2bl9qOUsyZ3RxbW53NkktZ0hoTzVRNEE2clVkQ1ozU3YwLTI3eHdyX0FwTG1kNnFkVUNPbklNVUVIelRJRXBSSTg3S2NxbXA2V3hlVVRXangtdmZyREdRLUZzWTV6Z3VaV3c?oc=5",
-              "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNQUwybVE5VWJCQ1lWRW9fWTd2am9HLXB3X2pDcWZqN0JRTWdJMVZkVXh5eHZKaE1iTlctRFIzMzVJMTBBLXV6eHYwYXpraThFTVA2MzB1RF81SnNJQXNaeFRQUnFieEF2VXc0M1BjTUFOdnFqWnZIampGb2JRaUthbVFhdFRZQjJkVFRBSS1Fd182bFI5d3J2LVkzYWxvbXlTbTNubDVMcUdyOWpNT1hoNG1lc2M2Q1g4UXpKTUdVcDNpd3NXTmQ1RXhvTWZjdzUteXljRlBKeENtMFVNcEQwd0dHNTJJS3M1RXVrbG54alRXc1g0UkZnQjI3MWhnaG8?oc=5"
-            ]
-          },
-          {
-            "texte": "Parallèlement, Washington envisage d'exclure l'Afrique du Sud et le Rwanda d'un accord commercial bilatéral.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMER3bU5BVkQ5WmJPSWdHU05sUElJbkZkaHVTZEE4RmRlRnhQMlFyckNZTkV1OHN0d0FhM3IzTmdNYUgyeFNyXzVxU0dXVHNjUVhFM2JkbWJ3WExnTFFHbUJ4WGFidGtxa09MbUNVVVdKdU5ibXE1QmNtd1hMQW9JZ3diMF9ibzFRY1VUU2Y4WXJHeHgxTHgxNWFKNkRLRUJCbGk1ZnJ1OU5Day1RRDd0X0ZNck0xdmFDc19DT2RDRXZrTVlaMVZ6OUZRRGtLSDdrbVE?oc=5"
-            ]
-          }
-        ],
-        "actifs": [
-          {
-            "actif": "actions",
-            "sens": "incertain",
-            "texte": "L'incertitude politique issue des élections et des tensions douanières pèse sur la visibilité des marchés.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMilgJBVV95cUxORUl4b3NlM3B5LXZNMGF3R3l4S1NTcjk3cE5GSVdrX2J3NjBLWjVzcjEyZHM1VjZJazRja3Q1QmVzbC1wcHQzRGNDLURGcUEwV3lCTDJqbUxCTTVBV1pBdVoxWS1BMktkSUFrZk9zSG5WR1A3ZGh5QWM1Mmh6WHFwd2dkZXA0cFNqZk01RjJKUHg1NldlR0oyQ19XTW50OUFJU29oS2hCUFNRY0R3RGlXY29GZU1uVTk4ZFdfMDFiSG9sbUtiOC1pWVlnZjNfcmlQNk9vQmZadzBWM0pzTGlHamNTd0xKMTNSZC0yT2k1ZGJPczFRTk1WSWpwdzRnRnBKcnEwZHhsVjJpanpEM1l5bVU4VXhYZw?oc=5"
-            ]
-          }
-        ],
-        "horizon": "semaines",
-        "confiance": "moyenne",
-        "contre": [],
-        "sources_independantes": 4,
-        "sources": [
-          {
-            "titre": "EU and Indonesia sign ambitious trade and investment agreements",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2532",
-            "domaine": "europa.eu",
-            "date": "2026-11-20T23:00:00Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
-          },
-          {
-            "titre": "Revisions to Syria's Country Group Status Under the Export Administration Regulations",
-            "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations",
-            "domaine": "federalregister.gov",
-            "date": "2026-12-10T12:00:00Z",
-            "officiel": true,
-            "source": "Federal Register"
-          },
-          {
-            "titre": "Procedures To Apply for Company-Specific Onshoring Agreements To Obtain Tariff Adjustments for UAS Under Proclamation 11055",
-            "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25491/procedures-to-apply-for-company-specific-onshoring-agreements-to-obtain-tariff-adjustments-for-uas",
-            "domaine": "federalregister.gov",
-            "date": "2026-12-15T12:00:00Z",
-            "officiel": true,
-            "source": "Federal Register"
-          },
-          {
-            "titre": "EU and India sign landmark Free Trade Agreement",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838",
-            "domaine": "europa.eu",
-            "date": "2026-12-15T23:00:00Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
-          },
-          {
-            "titre": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026",
-            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
-            "domaine": "europa.eu",
-            "date": "2026-12-16T23:00:00Z",
-            "officiel": true,
-            "source": "Conseil de l'UE, communiqués et sanctions (RSS)"
-          },
-          {
-            "titre": "Commission disburses nearly €3 billion under Ukraine Facility and signs EU-Ukraine Defence Industrial Partnership",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2860",
-            "domaine": "europa.eu",
-            "date": "2026-12-16T23:00:00Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
-          },
-          {
-            "titre": "Commission updates EU steel tariff quota distribution",
-            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2852",
-            "domaine": "europa.eu",
-            "date": "2026-12-17T23:00:00Z",
-            "officiel": true,
-            "source": "Commission européenne, communiqués (RSS)"
-          },
-          {
-            "titre": "ADJUSTING IMPORTS OF ANTHRACITE COAL INTO THE UNITED STATES",
-            "url": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
-            "domaine": "whitehouse.gov",
-            "date": "2026-12-21T21:29:20Z",
-            "officiel": true,
-            "source": "Maison-Blanche, décisions présidentielles (RSS)"
-          },
-          {
-            "titre": "India’s standalone battery storage tenders risk a race to the bottom on tariffs, IEEFA says",
-            "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMWtNREtFLS1Id2xJYzV2SUkyTDhqT0hWbDlDVUVXdnIwd3dya2otT0NIZElFYVRZeXVsLVBRM0J5dW93aHFXd0wzemMwMHNTd2F6M1daNHdIel9qcHhVWU0zMW9BSGVUQ04yVmxpbkZ5bnMxLV9HNmhmVXNLR0psa0szWVZzc3ZuVzRSQmE4eEdkOW1HMXRiRzljSXZZdVFubGQ5clVIOHFOVklVV2VfTWdMTGxmR0phUjM2aHctTQ?oc=5",
-            "domaine": "energy-storage.news",
-            "date": "2026-12-23T09:27:41Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "EU and UK avert EV tariffs with new rules of origin deal",
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONTd1QnY5UUljbzRuQm15aE53eGwzRkRwalJ4MFdvQjllMlNKYW11ai1hTWE3eHJnRmdWcXZpNDcxWEh6aEc3NUhSTllVUXRId2NINlZjd1IwQ1duR2NXSHVlWl9CNEh5bENNc2xrY0JEbGVSX2hGRzBWa25zTEs5XzZtOFA4NDJFUmRoV3pacHpEQ3pRVW95UU9MSlJLLW9iLTAwTFB2MWs0alF3SXNfUzlSelBtQQ?oc=5",
-            "domaine": "automotivelogistics.media",
-            "date": "2026-12-23T09:14:51Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "The China-US trade war entering a new era",
-            "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPNElHdlZzaUdCakIweGhrTi0tbndwbWZwN3htSzd6MXBNYUdBQjhXUGVsNkgzejA1d0o4RGRHVy1YS2RmaVZ6bFVRQ0pJbExLUml1OXhDNkNJMFU0NGM2SHRFV0ZNMXNBWHd1OHNYT2J2a0tTUTIxQ3lVY3hObTFlNUtzUUxBeDlDWXJxT052TDJFYkJPU01sMUZaN3JLRllvaW4zaTQ5RlFVLXFTNUF2M3J0UUVHT2gzUkJpZGhMcVNxZE5PV3dzUGVZVnphNXB1eENyaTIxc3VUcFltWlZxR3R2cE1KSkN3UGVmaEtVcEVsckJkS3VLQ0FQdUFicEJ6aENwMFhva2wzeWlzRllaa1NCeWk1VGgwT3lud014bVdJT2V0R3pNXzQyYkE5alc3YWJsc3F4ZXFwaU1qdjlj?oc=5",
-            "domaine": "techpana.com",
-            "date": "2026-12-23T08:57:54Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "EU, UK agree to suspend tariffs on electric vehicles, batteries",
-            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUjdSaXo4VDBfSWZtSE1pSkZTZzhQUUhjMHdLVzZBU3AzalAyOHJWblRQdkZQaXRZUVBDVXRIRnhTZ3FrUjNyN3N1M21famtKZS1aT1pTWUdpLWREckpXLXlBUE55Y19XRUh4cVltRWdGT1V0T1VIU3BjQVM3eG0tWnJBOERnY3Q2QWt6M2FESnVmclh3am1NYk1Ed1JzQjFIT1NyQ24tc2lJMTVVdTVFWDk2QQ?oc=5",
-            "domaine": "bastillepost.com",
-            "date": "2026-12-23T08:21:00Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          }
-        ],
-        "nb_articles": 40,
-        "nb_domaines": 29,
-        "officiel": true,
-        "premier": "2026-11-02T19:41:33Z",
-        "dernier": "2026-12-23T09:27:41Z",
-        "tonalite_gdelt": -1.81,
-        "score_selection": 17.31
       },
       {
         "id": "evt-285109a18481",
@@ -4383,6 +4280,14 @@
             "source": "Google Actualités : sanctions (anglais)"
           },
           {
+            "titre": "NVIDIA Chips Found in U.S. Military Attack Drones, Smuggled Past Iran Sanctions",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1sWEs5VTZ1UWlud055Umg2cVgyeTQtOXhRblFFMl9yRGd2T2Q2QWVMLVE5djNUTVpqamx1Y2YxRVE3NnJMeUlRZjhTMmRhc2ljWGFNQURoZmFRMkdmRXVLbFhFcVFWQmM1cnloVnYxREgyT3NnN3c?oc=5",
+            "domaine": "biggo.com",
+            "date": "2026-12-23T04:05:00Z",
+            "officiel": false,
+            "source": "Google Actualités : sanctions (anglais)"
+          },
+          {
             "titre": "Sacks Says Nvidia Drone Chips Fell Under Iran Embargo",
             "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVWlDem1oakY4ZUtBb01fUGcxR0hQNndMRTBVVVU5UFBwU1RRRmh4Wmc5THAzQWkySmFRTmQ0dHFERURxcWd4ejNwbGt6OGtZU1FtWFdBTVY4ME9zbzhTeGZRN3M2MXItNEtVNkRaSkhrRjVQVUNzbjBmcV96bFJyaXY4UVRKa0xhVGx2Y3V6NkJ5U3RlcEZwdmVPTQ?oc=5",
             "domaine": "thedefiant.io",
@@ -4403,14 +4308,6 @@
             "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVV9tNXh0NG1RTW1xdGVKaGc3Vmc0ZnowM1AzT1FjSFlsT1AwVHlscDRHeGtuUWZqVmg4VFpFcHdQWDJsMWZmV2djZ01YbjYzWnVkZkR0OEVfWXRURHJFcV9nZjlMWVdEN2wzd2Y5OWc5MnZ5aEszb09kNG9OMHpaZk83MFpvM0g0UnRBcUlQSEs4ZDZMY1ZBaktBN0Y4UGM?oc=5",
             "domaine": "gcaptain.com",
             "date": "2026-12-22T20:19:08Z",
-            "officiel": false,
-            "source": "Google Actualités : sanctions (anglais)"
-          },
-          {
-            "titre": "EU Moves To Restore Funding and Research Ties With Israel, Reconsiders Sanctions",
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUWFkd0NmcG16MTJ2WVQ1d3B4VW9LaGxDTTBwMldHcWVaVmFXNU5yX05fTjVPNHFMUlRWNWs5SjM4dEYtbXFuQ2xBTWtoZEd4Z2NOdWNPTy1tSFZWYWFNZVlTRTNjRzRnN3RISDNaU0VkY1lnV3BmMUIzaXJKY1dtcXFGdmI5MWp6LVloRC14LXJ4eFhRdzVVLWdWR0NkNmdyVWhNUUhrbHpyaV9idG1TZktqcmllUQ?oc=5",
-            "domaine": "themedialine.org",
-            "date": "2026-12-22T19:18:22Z",
             "officiel": false,
             "source": "Google Actualités : sanctions (anglais)"
           }
@@ -4764,147 +4661,8 @@
         "officiel": false,
         "premier": "2026-12-21T16:44:00Z",
         "dernier": "2026-12-22T23:00:00Z",
-        "tonalite_gdelt": -5.13,
+        "tonalite_gdelt": -5.14,
         "score_selection": 6.67
-      },
-      {
-        "id": "evt-22b11bd17907",
-        "titre": "Décisions sur les tarifs d'électricité et régulation sectorielle",
-        "titre_origine": "Electricity Tariffs for Q1 Next Year Frozen at Current Level",
-        "categorie": "commerce",
-        "titre_langue": null,
-        "mention": null,
-        "categorie_libelle": "Commerce et droits de douane",
-        "pays": [],
-        "pays_noms": [
-          "Monde"
-        ],
-        "mondial": true,
-        "pays_suivis": [],
-        "lieux": [],
-        "lieux_noms": [],
-        "theme": false,
-        "chronologie": [],
-        "regions": [
-          "monde"
-        ],
-        "gravite": 2,
-        "gravite_regles": 2,
-        "note_gravite": null,
-        "ia": true,
-        "modele": "gemini-3.5-flash-lite",
-        "analyse_le": "2026-12-21T04:17:08Z",
-        "resume": [
-          {
-            "texte": "Plusieurs juridictions et régulateurs ont statué sur l'évolution des tarifs électriques et les ajustements de coûts.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GRk9hVDlTOHB3NzdKaVNSUWxrUWdfazg5cmpHVFZKTzJybUh6ZTJYSVNaRmJ4Z0xTZEN3dGJnc19Wby1HMElZNnNsTnJ4MnZPTUwtRkNwaXZSX1o2TWoxNkRPVTVyajBoTlhCTWZn?oc=5",
-              "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5"
-            ]
-          },
-          {
-            "texte": "Des syndicats et des analystes soulignent les risques de difficultés accrues pour les consommateurs et la viabilité des opérateurs.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSjJubU00Q09BOHJDUE5ab3B2ZC0tSEppNE4tRngwOWt4elFUR254NHkyN1NPWHZHQWlaWXV4UWlJekFOclZDOHRySXRsUG5JWHEyMGRPRFBRZlc5LTc1c0hxWFEwVHJ5ZzBTOVVPajVQT0ppWXJJZlVDR1o1WDhSSXEzNEV1aHN6MVZ1aXpFV3VjUUR0NVZlNVNzYUpSTTZLZnRjNW5ZdkU3WnFGUGlJS1IzVS02cDNRYnhBQnNHNnJ1S2MtRXBSNU1qb1d5bEVPNThXUmhxMDU?oc=5",
-              "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTjVaZmFvV2lWLWdxSmtEOS1Bcm8zTi1zU3VNVnN1VzR2YTJrMDdvYVJ6OVBKYXhtSXRDU2xneDNUTUlaZmE4dUx1MnV0dmZXQlY4bGdoeFZoZ180UXZuU2lKZjYzOFRaSk93X3pOTk04aGw4TjZ5SFdiUjJSZXVnU2p6RkdtaFZrV3JnaXl1S2tMRlFvZGJHSUNhWUVJMG1yd2ZiZFVXc1FRck1nbUNWTU9hbHRZNExuWHlJ?oc=5"
-            ]
-          }
-        ],
-        "actifs": [
-          {
-            "actif": "énergie",
-            "sens": "hausse",
-            "texte": "L'approbation de hausses tarifaires pèse directement sur les coûts énergétiques des ménages et des entreprises.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZHdFekVVeFk5NDhBeFZMYk5zMmVZSWlTcU5QdXZLdGkxQmNZV0tRY2JwQUJPVjdUYkFPVjkwcGx5eVBLVW5hdzhfUm5qQmduNjBoS3NrN1FXLVJTbVVncjM5TlhpdmNUZ0xUNllHZ2hFdjdqcHRjcGxWTE53bWFYcDVMQl9TSGVhZ01n?oc=5",
-              "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5"
-            ]
-          }
-        ],
-        "horizon": "mois",
-        "confiance": "élevée",
-        "contre": [
-          {
-            "texte": "Des gels de tarifs décidés par ailleurs pourraient tempérer la tendance inflationniste de l'énergie.",
-            "sources": [
-              "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GRk9hVDlTOHB3NzdKaVNSUWxrUWdfazg5cmpHVFZKTzJybUh6ZTJYSVNaRmJ4Z0xTZEN3dGJnc19Wby1HMElZNnNsTnJ4MnZPTUwtRkNwaXZSX1o2TWoxNkRPVTVyajBoTlhCTWZn?oc=5"
-            ]
-          }
-        ],
-        "sources_independantes": 5,
-        "sources": [
-          {
-            "titre": "PURC Hikes Electricity and Water Tariffs; Fire Destroys Bole Hospital’s Entire Theatre Department",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94MUx6TjRkeVdHeEs5WlNQamM0R1pnS0VpWDI2eEtvVk5xV2M5bk1yd295eEw1aEM0VGFVVk1YOEMyZUxOVS04aHJ0NmJoZTVlZUdZcjZpcUdjSTdmTjc4Ykhkb1LSAVxBVV95cUxOekJFUFZXSzk4T09VTGhmUlhablEyYjl1dEd1MXZEalRUWHNqd0VlUGg0Wk56UVJJSnMtU01HTVJNSkZGRkZ6a1ZWME81Xy1aZXU5bnpjVF9Va1V4LQ?oc=5",
-            "domaine": "modernghana.com",
-            "date": "2026-12-22T20:50:00Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Walmart warns of higher prices due to tariffs",
-            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBBOVk4ZWQ4eEZrLUtHdmxLYlBmeXRWRlpCSXFJb2gyV1ZqeE0zU0JvOFkxdmxmVm9BdU1iLWgzOVZFWHVHVDBGU0t1bVRsbUdidjlwckQxWExSS1hBcWVUMjRpN0NBa25nMmc?oc=5",
-            "domaine": "newagebd.net",
-            "date": "2026-12-22T03:06:58Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Electricity Tariffs for Q1 Next Year Frozen at Current Level",
-            "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GRkYtblF0QldPZzhBRUF6ckhJSXBTOTBROTdWVWtGYTl1ME9tWjQ0ekh6WFcybWVZX0hWbDFGN2pia0RvOE1lMWw5TkZldlVWSGkwTzlDTktVallhaFFiTFpnNmpTbU95bHd3ZGdn0gFmQVVfeXFMTXI4SF9CQkt5Z2llZWtfRHJDLWl4RkR3dkt4QnNtUXNoLWxfcEhGZXFRdXRQcnR3OXZTRlA5SlJacklmaWZINWN1QUtfNExBSUtIOEE0ZDRvOUdkeFdMUVl4cHh2b3lB?oc=5",
-            "domaine": "sbs.co.kr",
-            "date": "2026-12-22T01:29:54Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Supreme Court Upholds State's Authority to Regulate Electricity Tariffs Under Essential Articles Act — Validity of Increased Rates Affirmed.",
-            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBfc3dIbGl3VkE0Tkw1Ym5rRUpvNmEwdEh3UThtTHg2Wmd4NjhGTnBUZnlQN09rVlN0dzNHX3E0U0wxcGJnUXFTZmZBWWR2VEFfZFZvQnd3?oc=5",
-            "domaine": "lawtext.in",
-            "date": "2026-12-19T08:56:10Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Cosatu warns of further hardship for workers as electricity tariffs set to rise in 2027",
-            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSjJubU00Q09BOHJDUE5ab3B2ZC0tSEppNE4tRngwOWt4elFUR254NHkyN1NPWHZHQWlaWXV4UWlJekFOclZDOHRySXRsUG5JWHEyMGRPRFBRZlc5LTc1c0hxWFEwVHJ5ZzBTOVVPajVQT0ppWXJJZlVDR1o1WDhSSXEzNEV1aHN6MVZ1aXpFV3VjUUR0NVZlNVNzYUpSTTZLZnRjNW5ZdkU3WnFGUGlJS1IzVS02cDNRYnhBQnNHNnJ1S2MtRXBSNU1qb1d5bEVPNThXUmhxMDU?oc=5",
-            "domaine": "weekendargus.co.za",
-            "date": "2026-12-19T02:47:26Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Rising electricity tariffs could undermine Eskom itself, warns energy analyst",
-            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTjVaZmFvV2lWLWdxSmtEOS1Bcm8zTi1zU3VNVnN1VzR2YTJrMDdvYVJ6OVBKYXhtSXRDU2xneDNUTUlaZmE4dUx1MnV0dmZXQlY4bGdoeFZoZ180UXZuU2lKZjYzOFRaSk93X3pOTk04aGw4TjZ5SFdiUjJSZXVnU2p6RkdtaFZrV3JnaXl1S2tMRlFvZGJHSUNhWUVJMG1yd2ZiZFVXc1FRck1nbUNWTU9hbHRZNExuWHlJ?oc=5",
-            "domaine": "sowetan.co.za",
-            "date": "2026-12-18T12:29:22Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "Eskom gets approval to raise electricity tariffs for 2027 and 2028",
-            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZHdFekVVeFk5NDhBeFZMYk5zMmVZSWlTcU5QdXZLdGkxQmNZV0tRY2JwQUJPVjdUYkFPVjkwcGx5eVBLVW5hdzhfUm5qQmduNjBoS3NrN1FXLVJTbVVncjM5TlhpdmNUZ0xUNllHZ2hFdjdqcHRjcGxWTE53bWFYcDVMQl9TSGVhZ01n?oc=5",
-            "domaine": "businessfront.com",
-            "date": "2026-12-18T09:53:05Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          },
-          {
-            "titre": "NERSA Approves Eskom Retail Tariffs And Structural Adjustment For 2027/28 Financial Year",
-            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUZqU0dNYl9CVDdDeElfMjlOY0tNTVJmQ1R0VkppU0RmTzhqVjJaTlp5dmxuMDJtMkdLc1ROTVppaXN6eWNIZ05fYzA3QnRsVkhfYzUzLXpXeFUxUG5WNFJ2eUpYWEp6NEg2ZTZPWWdLVEJld0gxbUhYeG9HMUt0WjhsSlFYUUd3VlZINEdpeXBEOHFseHJSMmZ1cnpEVml3REU4c0xpVmQtUVVFTnpmOVNEVzUzdV8wTTNqdGlHUjdFMFkzWlhiQTFJUDY3U0U1TnVWMlFsYnJ0YVJ4RHFyQXFoMHpZODlOY1VSeEl3QQ?oc=5",
-            "domaine": "tradingview.com",
-            "date": "2026-12-17T13:05:41Z",
-            "officiel": false,
-            "source": "Google Actualités : droits de douane (anglais)"
-          }
-        ],
-        "nb_articles": 15,
-        "nb_domaines": 8,
-        "officiel": false,
-        "premier": "2026-12-16T11:50:00Z",
-        "dernier": "2026-12-22T20:50:00Z",
-        "tonalite_gdelt": null,
-        "score_selection": 6.34
       },
       {
         "id": "evt-78c0189048a7",
@@ -5609,7 +5367,7 @@
         "officiel": false,
         "premier": "2026-12-12T17:12:17Z",
         "dernier": "2026-12-22T01:54:19Z",
-        "tonalite_gdelt": -1.9,
+        "tonalite_gdelt": -1.88,
         "score_selection": 13.28
       },
       {
@@ -6574,7 +6332,7 @@
         "officiel": false,
         "premier": "2026-12-17T20:40:27Z",
         "dernier": "2026-12-18T21:25:37Z",
-        "tonalite_gdelt": -2.43,
+        "tonalite_gdelt": -2.44,
         "score_selection": 7.0
       },
       {
@@ -7425,7 +7183,7 @@
         "officiel": false,
         "premier": "2026-12-17T09:46:55Z",
         "dernier": "2026-12-18T01:49:20Z",
-        "tonalite_gdelt": -1.9,
+        "tonalite_gdelt": -1.88,
         "score_selection": 6.14
       },
       {
@@ -7550,7 +7308,7 @@
         "officiel": true,
         "premier": "2026-12-13T04:00:31Z",
         "dernier": "2026-12-17T09:11:57Z",
-        "tonalite_gdelt": -1.1,
+        "tonalite_gdelt": -1.09,
         "score_selection": 10.67
       },
       {
@@ -7744,7 +7502,7 @@
         "composantes": {
           "evenements": 99.1,
           "tonalite": 29.6,
-          "tendance": 51.1
+          "tendance": 51.0
         },
         "tonalite_gdelt": -2.15,
         "evenements_14j": 23,
@@ -7753,37 +7511,37 @@
         "region": "amerique_nord",
         "derniers_evenements": [
           {
+            "id": "evt-4a87273a286c",
+            "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
+            "gravite": 2,
+            "date": "2026-12-23T10:09:50Z",
+            "categorie_libelle": "Élections",
+            "titre_langue": null,
+            "mention": null,
+            "resume": "Les élections de mi-mandat aux États-Unis ont été marquées par des débats intenses autour des droits de douane et des relations commerciales avec le Canada, l'Inde et d'autres partenaires internationaux.",
+            "source": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2532"
+          },
+          {
+            "id": "evt-9024bdfb458f",
+            "titre": "Frappes américaines contre l'Iran et tensions accrues dans le Golfe",
+            "gravite": 4,
+            "date": "2026-12-23T10:07:45Z",
+            "categorie_libelle": "Conflit armé",
+            "titre_langue": null,
+            "mention": null,
+            "resume": "Des frappes aériennes américaines ont visé l'île de Qeshm en Iran, entraînant des menaces de riposte des autorités iraniennes et des incidents dans le détroit d'Ormuz.",
+            "source": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQYmFKRmV2dmNRV2k5QkQ0TnJhekl5ZDRWa0liZkVuXzFmRklQdUlDYUUtdjdKWFY0cDc0MXRWbGRzZ0ZNRTA1T2lIUlE1eEV2SVVmazF1QVVPMFJXcGZsNDdKcjdhRmVEUUNjc082RlBpWGVpRE8yeTlwN3MyejJEX050YkhIQ01mcE1TRUhDcUh1SGJtVHFGaHJWSFMxTmRFbmdSVnN4aVhuOHJobVJuMVJ1cXVkNnJKNmhrVnI1MDBoR19kemxzSllPenI?oc=5"
+          },
+          {
             "id": "theme-evt-966b96a6e64f",
             "titre": "Négociations et échanges de prisonniers entre l'Ukraine et la Russie",
             "gravite": 2,
-            "date": "2026-12-23T09:44:57Z",
+            "date": "2026-12-23T09:56:15Z",
             "categorie_libelle": "Diplomatie et sommets",
             "titre_langue": null,
             "mention": null,
             "resume": "Des négociations médiées par les États-Unis pour mettre fin au conflit entre la Russie et l'Ukraine ont démarrées à Abou Dabi avec la participation des trois pays.",
             "source": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2580"
-          },
-          {
-            "id": "evt-1ac6ec8f323e",
-            "titre": "L'Ukraine et la Russie conviennent d'un cessez-le-feu temporaire pour les fêtes",
-            "gravite": 2,
-            "date": "2026-12-23T09:41:40Z",
-            "categorie_libelle": "Conflit armé",
-            "titre_langue": null,
-            "mention": null,
-            "resume": "La Russie et l'Ukraine se sont entendues sur un cessez-le-feu temporaire pour les fêtes de fin d'année, selon des déclarations appuyées par Donald Trump et Volodymyr Zelensky.",
-            "source": "https://www.france24.com/fr/vid%C3%A9o/20261223-la-russie-frappe-kiev-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl"
-          },
-          {
-            "id": "evt-f7a1968f92cb",
-            "titre": "Résultats des élections de mi-mandat et locales aux États-Unis",
-            "gravite": 2,
-            "date": "2026-12-23T09:33:46Z",
-            "categorie_libelle": "Élections",
-            "titre_langue": null,
-            "mention": null,
-            "resume": "Les résultats des élections de mi-mandat et des scrutins locaux se déroulent dans plusieurs États américains, incluant la Californie, le Nevada et le Dakota du Sud.",
-            "source": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2393"
           }
         ]
       },
@@ -7792,7 +7550,7 @@
         "niveau": "faible",
         "variation_7j": -18,
         "composantes": {
-          "evenements": 29.5,
+          "evenements": 29.4,
           "tonalite": 15.5,
           "tendance": 39.5
         },
@@ -7806,7 +7564,7 @@
             "id": "evt-4a87273a286c",
             "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
             "gravite": 2,
-            "date": "2026-12-23T09:27:41Z",
+            "date": "2026-12-23T10:09:50Z",
             "categorie_libelle": "Élections",
             "titre_langue": null,
             "mention": null,
@@ -7844,9 +7602,9 @@
         "composantes": {
           "evenements": 0.0,
           "tonalite": 46.9,
-          "tendance": 46.8
+          "tendance": 46.6
         },
-        "tonalite_gdelt": -3.5,
+        "tonalite_gdelt": -3.49,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Mexique",
@@ -7859,8 +7617,8 @@
         "variation_7j": -8,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 10.6,
-          "tendance": 50.3
+          "tonalite": 10.5,
+          "tendance": 49.7
         },
         "tonalite_gdelt": -1.04,
         "evenements_14j": 0,
@@ -7875,8 +7633,8 @@
         "variation_7j": -1,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 16.4,
-          "tendance": 39.1
+          "tonalite": 16.2,
+          "tendance": 39.3
         },
         "tonalite_gdelt": -0.93,
         "evenements_14j": 0,
@@ -7890,9 +7648,9 @@
         "niveau": "modéré",
         "variation_7j": -2,
         "composantes": {
-          "evenements": 52.9,
-          "tonalite": 22.0,
-          "tendance": 44.3
+          "evenements": 53.1,
+          "tonalite": 21.9,
+          "tendance": 44.5
         },
         "tonalite_gdelt": -1.34,
         "evenements_14j": 5,
@@ -7940,9 +7698,9 @@
         "niveau": "faible",
         "variation_7j": 2,
         "composantes": {
-          "evenements": 21.1,
-          "tonalite": 35.4,
-          "tendance": 51.9
+          "evenements": 21.0,
+          "tonalite": 35.5,
+          "tendance": 52.1
         },
         "tonalite_gdelt": -2.51,
         "evenements_14j": 3,
@@ -7954,7 +7712,7 @@
             "id": "theme-evt-966b96a6e64f",
             "titre": "Négociations et échanges de prisonniers entre l'Ukraine et la Russie",
             "gravite": 2,
-            "date": "2026-12-23T09:44:57Z",
+            "date": "2026-12-23T09:56:15Z",
             "categorie_libelle": "Diplomatie et sommets",
             "titre_langue": null,
             "mention": null,
@@ -7994,7 +7752,7 @@
           "tonalite": 33.4,
           "tendance": 45.9
         },
-        "tonalite_gdelt": -1.9,
+        "tonalite_gdelt": -1.91,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Allemagne",
@@ -8007,8 +7765,8 @@
         "variation_7j": 7,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 16.9,
-          "tendance": 47.9
+          "tonalite": 17.1,
+          "tendance": 47.5
         },
         "tonalite_gdelt": -1.65,
         "evenements_14j": 0,
@@ -8018,15 +7776,15 @@
         "derniers_evenements": []
       },
       "SA": {
-        "score": 45,
+        "score": 44,
         "niveau": "modéré",
-        "variation_7j": -9,
+        "variation_7j": -10,
         "composantes": {
-          "evenements": 52.7,
-          "tonalite": 33.9,
-          "tendance": 40.7
+          "evenements": 52.5,
+          "tonalite": 33.5,
+          "tendance": 40.8
         },
-        "tonalite_gdelt": -2.43,
+        "tonalite_gdelt": -2.37,
         "evenements_14j": 2,
         "composantes_manquantes": [],
         "nom": "Arabie saoudite",
@@ -8050,11 +7808,11 @@
         "niveau": "faible",
         "variation_7j": -3,
         "composantes": {
-          "evenements": 14.7,
-          "tonalite": 32.5,
-          "tendance": 38.1
+          "evenements": 14.8,
+          "tonalite": 32.8,
+          "tendance": 38.7
         },
-        "tonalite_gdelt": -2.27,
+        "tonalite_gdelt": -2.3,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Afrique du Sud",
@@ -8064,7 +7822,7 @@
             "id": "evt-4a87273a286c",
             "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
             "gravite": 2,
-            "date": "2026-12-23T09:27:41Z",
+            "date": "2026-12-23T10:09:50Z",
             "categorie_libelle": "Élections",
             "titre_langue": null,
             "mention": null,
@@ -8079,10 +7837,10 @@
         "variation_7j": -14,
         "composantes": {
           "evenements": 38.0,
-          "tonalite": 25.2,
-          "tendance": 47.5
+          "tonalite": 25.0,
+          "tendance": 47.8
         },
-        "tonalite_gdelt": -1.65,
+        "tonalite_gdelt": -1.6,
         "evenements_14j": 5,
         "composantes_manquantes": [],
         "nom": "Inde",
@@ -8092,7 +7850,7 @@
             "id": "evt-4a87273a286c",
             "titre": "Élections de mi-mandat aux États-Unis sur fond de guerres commerciales",
             "gravite": 2,
-            "date": "2026-12-23T09:27:41Z",
+            "date": "2026-12-23T10:09:50Z",
             "categorie_libelle": "Élections",
             "titre_langue": null,
             "mention": null,
@@ -8128,11 +7886,11 @@
         "niveau": "modéré",
         "variation_7j": -10,
         "composantes": {
-          "evenements": 54.7,
+          "evenements": 54.5,
           "tonalite": 16.1,
-          "tendance": 49.8
+          "tendance": 49.9
         },
-        "tonalite_gdelt": -1.1,
+        "tonalite_gdelt": -1.09,
         "evenements_14j": 4,
         "composantes_manquantes": [],
         "nom": "Chine",
@@ -8179,10 +7937,10 @@
         "variation_7j": 5,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 20.9,
-          "tendance": 63.6
+          "tonalite": 20.5,
+          "tendance": 63.7
         },
-        "tonalite_gdelt": -1.14,
+        "tonalite_gdelt": -1.12,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Corée du Sud",
@@ -8194,8 +7952,8 @@
         "niveau": "faible",
         "variation_7j": -4,
         "composantes": {
-          "evenements": 25.4,
-          "tonalite": 15.2,
+          "evenements": 25.3,
+          "tonalite": 14.9,
           "tendance": 42.3
         },
         "tonalite_gdelt": -0.99,
@@ -8222,9 +7980,9 @@
         "niveau": "faible",
         "variation_7j": 2,
         "composantes": {
-          "evenements": 14.4,
-          "tonalite": 33.2,
-          "tendance": 42.7
+          "evenements": 14.3,
+          "tonalite": 33.3,
+          "tendance": 42.6
         },
         "tonalite_gdelt": -2.78,
         "evenements_14j": 1,
@@ -8251,10 +8009,10 @@
         "variation_7j": -6,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 14.2,
-          "tendance": 40.9
+          "tonalite": 14.0,
+          "tendance": 41.1
         },
-        "tonalite_gdelt": -0.45,
+        "tonalite_gdelt": -0.46,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Italie",
@@ -8267,10 +8025,10 @@
         "variation_7j": -12,
         "composantes": {
           "evenements": 8.2,
-          "tonalite": 20.6,
-          "tendance": 34.9
+          "tonalite": 20.8,
+          "tendance": 35.0
         },
-        "tonalite_gdelt": -1.1,
+        "tonalite_gdelt": -1.16,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Espagne",
@@ -8295,10 +8053,10 @@
         "variation_7j": 8,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 38.8,
-          "tendance": 42.5
+          "tonalite": 39.4,
+          "tendance": 43.2
         },
-        "tonalite_gdelt": -2.47,
+        "tonalite_gdelt": -2.44,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Pays-Bas",
@@ -8311,10 +8069,10 @@
         "variation_7j": -8,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 6.3,
+          "tonalite": 6.5,
           "tendance": 38.2
         },
-        "tonalite_gdelt": -0.03,
+        "tonalite_gdelt": -0.05,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Suède",
@@ -8327,10 +8085,10 @@
         "variation_7j": 8,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 37.3,
-          "tendance": 40.2
+          "tonalite": 36.9,
+          "tendance": 39.9
         },
-        "tonalite_gdelt": -2.21,
+        "tonalite_gdelt": -2.19,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Pologne",
@@ -8338,15 +8096,15 @@
         "derniers_evenements": []
       },
       "TW": {
-        "score": 17,
+        "score": 16,
         "niveau": "faible",
-        "variation_7j": 5,
+        "variation_7j": 4,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 22.5,
-          "tendance": 49.2
+          "tonalite": 22.2,
+          "tendance": 49.0
         },
-        "tonalite_gdelt": -1.93,
+        "tonalite_gdelt": -1.91,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Taïwan",
@@ -8354,15 +8112,15 @@
         "derniers_evenements": []
       },
       "ID": {
-        "score": 15,
+        "score": 14,
         "niveau": "faible",
-        "variation_7j": 1,
+        "variation_7j": 0,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 25.3,
-          "tendance": 34.9
+          "tonalite": 23.6,
+          "tendance": 34.7
         },
-        "tonalite_gdelt": -1.23,
+        "tonalite_gdelt": -1.15,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Indonésie",
@@ -8375,10 +8133,10 @@
         "variation_7j": -7,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 4.6,
-          "tendance": 36.7
+          "tonalite": 4.5,
+          "tendance": 36.9
         },
-        "tonalite_gdelt": 0.57,
+        "tonalite_gdelt": 0.6,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Vietnam",
@@ -8391,10 +8149,10 @@
         "variation_7j": 2,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 12.0,
+          "tonalite": 11.7,
           "tendance": 51.6
         },
-        "tonalite_gdelt": -1.22,
+        "tonalite_gdelt": -1.19,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Singapour",
@@ -8407,10 +8165,10 @@
         "variation_7j": 6,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 35.6,
-          "tendance": 40.2
+          "tonalite": 35.9,
+          "tendance": 40.6
         },
-        "tonalite_gdelt": -2.49,
+        "tonalite_gdelt": -2.54,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Thaïlande",
@@ -8423,10 +8181,10 @@
         "variation_7j": 22,
         "composantes": {
           "evenements": 13.4,
-          "tonalite": 51.1,
-          "tendance": 65.7
+          "tonalite": 51.8,
+          "tendance": 65.8
         },
-        "tonalite_gdelt": -5.13,
+        "tonalite_gdelt": -5.14,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Chili",
@@ -8446,15 +8204,15 @@
         ]
       },
       "CO": {
-        "score": 16,
+        "score": 17,
         "niveau": "faible",
-        "variation_7j": -25,
+        "variation_7j": -24,
         "composantes": {
           "evenements": 5.5,
-          "tonalite": 24.2,
+          "tonalite": 24.7,
           "tendance": 31.9
         },
-        "tonalite_gdelt": -2.71,
+        "tonalite_gdelt": -2.73,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Colombie",
@@ -8479,10 +8237,10 @@
         "variation_7j": 5,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 13.3,
+          "tonalite": 12.2,
           "tendance": 60.0
         },
-        "tonalite_gdelt": -1.43,
+        "tonalite_gdelt": -1.32,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Émirats arabes unis",
@@ -8494,11 +8252,11 @@
         "niveau": "faible",
         "variation_7j": -10,
         "composantes": {
-          "evenements": 30.1,
-          "tonalite": 14.6,
-          "tendance": 39.4
+          "evenements": 30.2,
+          "tonalite": 14.2,
+          "tendance": 39.1
         },
-        "tonalite_gdelt": -1.54,
+        "tonalite_gdelt": -1.5,
         "evenements_14j": 1,
         "composantes_manquantes": [],
         "nom": "Turquie",
@@ -8511,10 +8269,10 @@
         "variation_7j": -6,
         "composantes": {
           "evenements": 0.0,
-          "tonalite": 9.2,
-          "tendance": 43.6
+          "tonalite": 8.9,
+          "tendance": 43.3
         },
-        "tonalite_gdelt": -0.85,
+        "tonalite_gdelt": -0.87,
         "evenements_14j": 0,
         "composantes_manquantes": [],
         "nom": "Égypte",
@@ -8751,12 +8509,12 @@
     },
     "quota_ia": {
       "jour": "2026-12-23",
-      "appels": 6,
+      "appels": 15,
       "quota_jour": 825,
       "modeles": [
         {
           "modele": "gemini-flash-latest",
-          "appels": 3,
+          "appels": 6,
           "limite_jour": 6,
           "limite_minute": 8,
           "epuise": false,
@@ -8764,7 +8522,7 @@
         },
         {
           "modele": "gemini-3.5-flash-lite",
-          "appels": 3,
+          "appels": 6,
           "limite_jour": 800,
           "limite_minute": 12,
           "epuise": false,
@@ -8772,7 +8530,7 @@
         },
         {
           "modele": "gemini-3.6-flash",
-          "appels": 0,
+          "appels": 3,
           "limite_jour": 19,
           "limite_minute": 8,
           "epuise": false,
