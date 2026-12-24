@@ -1,13 +1,146 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-23T23:03:57Z",
+    "genere_le": "2026-12-24T01:25:05Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|AR|2026-12-24",
+      "revu_le": "2026-12-24T01:24:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 24/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ZA|2026-12-24",
+      "revu_le": "2026-12-24T01:24:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ZA",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "Afrique du Sud : score de risque géopolitique 32/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CL|2026-12-24",
+      "revu_le": "2026-12-24T01:24:50Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CL",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "Chili : score de risque géopolitique 30/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|MTN.JO|2026-12-23",
+      "revu_le": "2026-12-24T01:24:50Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "MTN.JO",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "MTN Group Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré la couverture des intérêts de 3,2× [F1] et la croissance du bénéfice de +316,3 % [F2], la volatilité du ZAR à 1 mois atteint 9,6 % avec une baisse de −8,1 % contre le dollar sur 3 mois [F3], s'inscrivant dans un risque pays de 49/100 [F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "MTN Group Limited : couverture des intérêts de 3,2×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "MTN Group Limited : croissance du bénéfice +316,3 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 9,6 %, −8,1 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F4",
+          "texte": "Afrique du Sud : score de risque 49/100",
+          "source": "agent risque (data/risque.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|NHC|2026-12-23",
+      "revu_le": "2026-12-24T01:24:50Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "NHC",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "National HealthCare Corporation entre dans la liste « Pépites »"
+      },
+      "objection": "Malgré la solidité des comptes, le cours de l'entreprise affiche une baisse de −17,7 % sur 3 mois et de −8,5 % sur 6 mois [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "National HealthCare Corporation : cours −17,7 % sur 3 mois, −8,5 % sur 6 mois, +34,5 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "macro|mouvement_banque_centrale|bce|2026-12-23",
       "revu_le": "2026-12-23T07:32:04Z",
@@ -198,41 +331,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "entreprises|nouvelle_pepite|LPG|2026-12-23",
-      "revu_le": "2026-12-23T07:32:04Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "LPG",
-        "date": "2026-12-23",
-        "importance": "moyenne",
-        "titre": "Dorian LPG Ltd. entre dans la liste « Pépites »"
-      },
-      "objection": "Dorian LPG Ltd. enregistre une croissance du bénéfice de +114,8 %, mais sa conversion du bénéfice en cash se limite à 60,1 % [F1, F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Dorian LPG Ltd. : croissance du bénéfice +114,8 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Dorian LPG Ltd. : conversion du bénéfice en cash de 60,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "anticipation|signal_fort|or|2026-12-23",
       "revu_le": "2026-12-23T07:32:04Z",
       "signal": {
@@ -271,25 +369,6 @@
         "date": "2026-12-23",
         "importance": "moyenne",
         "titre": "Pologne : score de risque géopolitique 21/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|CL|2026-12-23",
-      "revu_le": "2026-12-23T01:20:40Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CL",
-        "date": "2026-12-23",
-        "importance": "moyenne",
-        "titre": "Chili : score de risque géopolitique 33/100, +20 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -1157,187 +1236,6 @@
         "date": "2026-12-18",
         "importance": "forte",
         "titre": "Pampa Energy Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|alerte_comptable|DE|2026-12-17",
-      "revu_le": "2026-12-17T23:36:53Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "DE",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Deere & Company : hausse anormale des stocks"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|guidance_relevee|CTAS|2026-12-17",
-      "revu_le": "2026-12-17T23:36:53Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_relevee",
-        "cle": "CTAS",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "Cintas Corporation : guidance relevée (17/12/2026)"
-      },
-      "objection": "Le PER de 43,6 pour Cintas Corporation dépasse de 76,2 % la médiane du secteur établie à 24,7 [F1], ce qui intègre déjà des attentes élevées et fragilise la valorisation en cas de ralentissement.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Cintas Corporation : PER vs secteur +76,2 % (PER 43,6 ; médiane du secteur 24,7)",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "matieres_premieres|changement_verdict|wti|2026-12-17",
-      "revu_le": "2026-12-17T23:02:04Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "changement_verdict",
-        "cle": "wti",
-        "date": "2026-12-17",
-        "importance": "forte",
-        "titre": "Pétrole WTI : passage de « Neutre » à « Surpondérer »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "matieres_premieres|changement_verdict|gaz_us|2026-12-17",
-      "revu_le": "2026-12-17T23:02:04Z",
-      "signal": {
-        "agent": "matieres_premieres",
-        "type": "changement_verdict",
-        "cle": "gaz_us",
-        "date": "2026-12-17",
-        "importance": "forte",
-        "titre": "Gaz naturel américain : passage de « Surpondérer » à « Neutre »"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|GAM|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "GAM",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "GENERAL AMERICAN INVESTORS CO INC : 3 dirigeants achètent sur le marché en 30 jours (score 76/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|FISI|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "FISI",
-        "date": "2026-12-17",
-        "importance": "forte",
-        "titre": "FINANCIAL INSTITUTIONS INC : 4 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|TMC|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "TMC",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "TMC the metals Co Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 70/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|USCB|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "USCB",
-        "date": "2026-12-17",
-        "importance": "moyenne",
-        "titre": "USCB FINANCIAL HOLDINGS, INC. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|NBBK|2026-12-17",
-      "revu_le": "2026-12-17T07:31:55Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "NBBK",
-        "date": "2026-12-17",
-        "importance": "forte",
-        "titre": "NB Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
