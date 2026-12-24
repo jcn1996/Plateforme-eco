@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-24T14:49:13Z",
+    "genere_le": "2026-12-24T15:02:32Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-24T14:49:13Z",
-      "prochaine_prevue": "2026-12-24T14:50:00Z",
+      "derniere_execution": "2026-12-24T15:02:32Z",
+      "prochaine_prevue": "2026-12-24T15:50:00Z",
       "intervalle_min": 60,
       "planning": {
         "crons": [
@@ -20,21 +20,9 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 15,
-      "sources_ok": 15,
+      "sources_total": 12,
+      "sources_ok": 12,
       "sources": [
-        {
-          "nom": "Yahoo Finance (cours des ETF sectoriels)",
-          "etat": "ok",
-          "detail": "33/33 ETF sectoriels",
-          "derniere_donnee_valide": "2026-12-24T14:49:13Z"
-        },
-        {
-          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
-          "etat": "ok",
-          "detail": "ssga : 11, ishares : 0, yahoo_parts : 15",
-          "derniere_donnee_valide": "2026-12-24T14:49:13Z"
-        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
@@ -44,7 +32,7 @@
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "dégradé (0 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-24T14:20:11Z"
         },
         {
@@ -57,12 +45,12 @@
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-24T14:31:52Z"
+          "derniere_donnee_valide": "2026-12-24T14:49:04Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
-          "detail": "à jour (0 h)",
+          "detail": "à jour (1 h)",
           "derniere_donnee_valide": "2026-12-24T14:17:02Z"
         },
         {
@@ -86,7 +74,7 @@
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "dégradé (0 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-24T14:26:39Z"
         },
         {
@@ -99,25 +87,13 @@
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-24T14:32:11Z"
+          "derniere_donnee_valide": "2026-12-24T14:49:19Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
-          "detail": "briefing rédigé par gemini-3.5-flash-lite ; 3/16 appels aujourd'hui (budget propre au chef d'orchestre)",
-          "derniere_donnee_valide": "2026-12-24T14:49:13Z"
-        },
-        {
-          "nom": "Google Drive (dépôt du briefing, facultatif)",
-          "etat": "non configurée",
-          "detail": "secrets GOOGLE_SERVICE_ACCOUNT_JSON et DRIVE_FOLDER_ID absents : dépôt ignoré",
-          "derniere_donnee_valide": null
-        },
-        {
-          "nom": "Yahoo Finance (suivi de performance des verdicts)",
-          "etat": "ok",
-          "detail": "0 mesure(s) ; 0 verdict(s) arrivé(s) à échéance",
-          "derniere_donnee_valide": "2026-12-24T14:49:13Z"
+          "detail": "briefing rédigé par gemini-3.5-flash-lite",
+          "derniere_donnee_valide": "2026-12-24T15:02:32Z"
         }
       ],
       "degrade": false,
@@ -127,56 +103,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-12-11T02:04:15Z",
-      "mode": "leger",
-      "recalcul": false,
-      "declencheurs": [],
-      "palier": "Tension",
-      "opportunites": 160,
-      "changements": [],
-      "alertes": 5,
-      "alertes_ecartees": [
-        "anticipation · Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Chord Energy Corporation : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "inities · Calamos Aksia Hedged Strategies Fund : 6 dirigeants achètent sur le marché en 30 jours (sc : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · TPG RE Finance Trust, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 72/100 : fonds, véhicule de crédit, holding ou SPAC"
-      ],
-      "exclues": [],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": null,
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 0,
-        "reussites": 0,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": []
-      },
-      "suivi": {
-        "ajoutes": null,
-        "mesures": null,
-        "en_attente": null,
-        "total": 356,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "en panne",
-        "matieres_premieres": "à jour",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-12-11T07:31:53Z",
       "mode": "complet",
@@ -12258,10 +12184,75 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-24T15:02:32Z",
+      "mode": "leger",
+      "recalcul": false,
+      "declencheurs": [],
+      "palier": "Vigilance",
+      "opportunites": 156,
+      "changements": [],
+      "alertes": 5,
+      "alertes_ecartees": [
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "inities · Lovesac Co : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
+        "inities · FIRST MERCHANTS CORP : 3 dirigeants achètent sur le marché en 30 jours (score 56/100) : société hors de l'univers analysé ou sans note",
+        "inities · Energy Services of America CORP : 3 dirigeants achètent sur le marché en 30 jours (score 7 : société hors de l'univers analysé ou sans note",
+        "inities · Tronox Holdings plc : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
+        "inities · IES Holdings, Inc. déclare 8,9 % de RANGER ENERGY SERVICES, INC. (13D, intention d'influen : société hors de l'univers analysé ou sans note",
+        "inities · Chu Yee Wan déclare 48,6 % de UMeWorld Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · Muddy Waters Capital LLC déclare 18,9 % de Mayfair Gold Corp. (13D, intention d'influencer : société hors de l'univers analysé ou sans note",
+        "inities · ZJW (BVI) LTD déclare 59,4 % de iTonic Holdings Ltd (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · XIAO Yanbing déclare 25,5 % de Southern Cross Acquisition II Corp. (13D, intention d'influ : société hors de l'univers analysé ou sans note",
+        "inities · Brookfield Corp Ltd. déclare 47,1 % de Brookfield Renewable Partners Inc. (13D, intention  : société hors de l'univers analysé ou sans note",
+        "inities · Jushi Holdings Inc. : 4 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
+        "inities · UNITED BANCORP INC /OH/ : 6 dirigeants achètent sur le marché en 30 jours (score 70/100) : société hors de l'univers analysé ou sans note",
+        "inities · NORTH ATLANTIC ENERGIES : 3 dirigeants achètent sur le marché en 30 jours (score 62/100) : société hors de l'univers analysé ou sans note",
+        "inities · Pasithea Therapeutics Corp. : 3 dirigeants achètent sur le marché en 30 jours (score 82/10 : société hors de l'univers analysé ou sans note",
+        "inities · Exzeo Group, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 66/100) : société hors de l'univers analysé ou sans note",
+        "inities · ENGINE CAPITAL, L.P. déclare 7,3 % de CARRIAGE SERVICES INC (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · SOROS FUND MANAGEMENT LLC déclare 5,8 % de EVgo Inc. (13D, intention d'influencer) : fonds, véhicule de crédit, holding ou SPAC"
+      ],
+      "exclues": [],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": null,
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 0,
+        "reussites": 0,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": null,
+        "mesures": null,
+        "en_attente": null,
+        "total": 423,
+        "erreur": null
+      },
+      "signaux_forts": null,
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "dégradé (dégradé)",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "dégradé (dégradé)",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "dégradé (dégradé)",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-24T14:49:13Z",
-  "prochaine_prevue": "2026-12-24T14:50:00Z",
+  "derniere_execution": "2026-12-24T15:02:32Z",
+  "prochaine_prevue": "2026-12-24T15:50:00Z",
   "intervalle_min": 60,
   "planning": {
     "crons": [
