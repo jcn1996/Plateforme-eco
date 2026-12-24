@@ -1,13 +1,118 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-24T02:57:30Z",
+    "genere_le": "2026-12-24T07:32:28Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "inities|achats_groupes|LOVE|2026-12-24",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "LOVE",
+        "date": "2026-12-24",
+        "importance": "forte",
+        "titre": "Lovesac Co : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|FRME|2026-12-24",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "FRME",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "FIRST MERCHANTS CORP : 3 dirigeants achètent sur le marché en 30 jours (score 56/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|ESOA|2026-12-24",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "ESOA",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "Energy Services of America CORP : 3 dirigeants achètent sur le marché en 30 jours (score 70/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "inities|achats_groupes|TROX|2026-12-24",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "inities",
+        "type": "achats_groupes",
+        "cle": "TROX",
+        "date": "2026-12-24",
+        "importance": "forte",
+        "titre": "Tronox Holdings plc : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-24",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-24",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les achats officiels reposent sur des réserves d'or officielles connues avec un décalage de 1 à 2 mois d'après la publication mensuelle du FMI [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|AR|2026-12-24",
       "revu_le": "2026-12-24T01:24:50Z",
@@ -64,6 +169,52 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "pays|inversion_flux|US|2026-12-23",
+      "revu_le": "2026-12-24T07:32:16Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-23",
+        "importance": "moyenne",
+        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
+      },
+      "objection": "Ce retour des flux sur l'ETF SPY intervient alors que la dette publique atteint 127 % du PIB [F1] et que les réserves se limitent à 2,8 mois d'importations [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|nouvelle_pepite|MTN.JO|2026-12-23",
@@ -331,35 +482,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "anticipation|signal_fort|or|2026-12-23",
-      "revu_le": "2026-12-23T07:32:04Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-23",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les données sur les réserves d'or officielles comportent un décalage de 1 à 2 mois en raison de la publication mensuelle du FMI et des délais de communication de la Chine [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "geopolitique|hausse_score|PL|2026-12-23",
       "revu_le": "2026-12-23T01:20:40Z",
       "signal": {
@@ -377,53 +499,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|US|2026-12-22",
-      "revu_le": "2026-12-23T07:32:04Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "US",
-        "date": "2026-12-22",
-        "importance": "moyenne",
-        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
-      },
-      "objection": "Ces entrées sur le SPY masquent mal la vulnérabilité extérieure du pays, illustrée par un solde courant de −3,9 % du PIB [F2]. De plus, les réserves officielles se limitent à 2,8 mois d'importations [F3], tandis que la dette publique atteint 127 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|nouvelle_pepite|INTU|2026-12-22",
