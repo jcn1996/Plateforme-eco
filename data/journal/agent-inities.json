@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-23T14:17:31Z",
+    "genere_le": "2026-12-24T06:49:47Z",
     "source": "agent-inities",
     "version_agent": "1.0",
     "description": "État des sources et signaux, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Agent initiés",
       "ordre": 9,
       "workflow": "agent-inities.yml",
-      "derniere_execution": "2026-12-23T14:17:31Z",
-      "prochaine_prevue": "2026-12-24T06:35:00Z",
+      "derniere_execution": "2026-12-24T06:49:47Z",
+      "prochaine_prevue": "2026-12-25T06:35:00Z",
       "intervalle_min": 1440,
       "planning": {
         "crons": [
@@ -20,55 +20,55 @@
         "fuseau": "UTC"
       },
       "sources_total": 13,
-      "sources_ok": 13,
+      "sources_ok": 11,
       "sources": [
         {
           "nom": "SEC EDGAR, correspondance ticker ↔ CIK",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "SEC EDGAR, index quotidiens des dépôts",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "SEC EDGAR, formulaires 4 (dirigeants)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "SEC EDGAR, formulaires 13D (activistes)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "AMF, base BDIF : déclarations des dirigeants",
-          "etat": "ok",
-          "detail": null,
+          "etat": "échec",
+          "detail": "https://bdif.amf-france.org/back/api/v1/informations : HTTP 503",
           "derniere_donnee_valide": "2026-12-23T14:17:31Z"
         },
         {
           "nom": "BaFin, base des « Directors' Dealings »",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "NSE (Inde), déclarations SAST (franchissements de 5 %)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "NSE (Inde), répartition de l'actionnariat (actionnaires de plus de 1 %)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "DART (Corée), déclarations de participation (clé DART_API_KEY)",
@@ -87,25 +87,25 @@
           "etat": "ok",
           "detail": null,
           "secondaire": true,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "AMF, base BDIF : franchissements de seuil",
-          "etat": "ok",
-          "detail": null,
+          "etat": "échec",
+          "detail": "https://bdif.amf-france.org/back/api/v1/informations : HTTP 503",
           "derniere_donnee_valide": "2026-12-23T14:17:31Z"
         },
         {
           "nom": "SEC EDGAR, rapports 13F (super-investisseurs)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "Chambre des représentants, déclarations de transactions",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         },
         {
           "nom": "Sénat, déclarations de transactions (efdsearch)",
@@ -117,12 +117,17 @@
           "nom": "Yahoo Finance via yfinance (cours sur 6 mois des sociétés achetées)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-23T14:17:31Z"
+          "derniere_donnee_valide": "2026-12-24T06:49:47Z"
         }
       ],
-      "degrade": false,
-      "raisons": [],
-      "raisons_depuis": {},
+      "degrade": true,
+      "raisons": [
+        "AMF, base BDIF : déclarations des dirigeants : 0 source valide au lieu de 1 (perdue : amf_dirigeants)",
+        "AMF, base BDIF : franchissements de seuil : 0 source valide au lieu de 1 (perdue : amf_seuils)"
+      ],
+      "raisons_depuis": {
+        "AMF, base BDIF": "2026-12-24T06:49:47Z"
+      },
       "references": {
         "SEC EDGAR, correspondance ticker ↔ CIK": [
           "sec_tickers"
@@ -164,152 +169,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-11-08T13:55:30Z",
-      "mode": "leger",
-      "etat_des_sources": {
-        "sec_tickers": "ok",
-        "nse_sast": "ok",
-        "nse_actionnariat": "ok",
-        "dart": "non configurée",
-        "edinet": "non configurée",
-        "kap": "ok",
-        "amf_seuils": "ok",
-        "edgar_13f": "ok",
-        "chambre": "ok",
-        "senat": "non configurée",
-        "yahoo_cours": "ok"
-      },
-      "achats_retenus": 0,
-      "signaux": [],
-      "recherche_hors_us": {
-        "noms_cherches": {
-          "pabrai": [
-            "Pabrai",
-            "Dalal Street, LLC",
-            "Dalal Street LLC",
-            "Dhandho India Zero Fee Fund",
-            "Dhandho",
-            "파브라이",
-            "パブライ"
-          ],
-          "buffett": [
-            "Berkshire Hathaway",
-            "National Indemnity"
-          ],
-          "li-lu": [
-            "Himalaya Capital"
-          ],
-          "ackman": [
-            "Pershing Square"
-          ],
-          "klarman": [
-            "Baupost"
-          ],
-          "tepper": [
-            "Appaloosa"
-          ],
-          "burry": [
-            "Scion Asset Management"
-          ],
-          "einhorn": [
-            "Greenlight Capital",
-            "DME Capital",
-            "Greenlight Masters"
-          ],
-          "loeb": [
-            "Third Point"
-          ],
-          "akre": [
-            "Akre Capital"
-          ],
-          "gayner": [
-            "Markel"
-          ],
-          "berkowitz": [
-            "Fairholme"
-          ],
-          "tweedy": [
-            "Tweedy, Browne",
-            "Tweedy Browne"
-          ],
-          "pzena": [
-            "Pzena"
-          ],
-          "marks": [
-            "Oaktree Capital"
-          ]
-        },
-        "sources": {
-          "nse_sast": {
-            "source": "NSE, déclarations SAST (franchissements de 5 %, nom de l'acquéreur)",
-            "etat": "ok",
-            "periodes": [
-              "2026-10-19",
-              "2026-11-08"
-            ],
-            "documents_examines": 123,
-            "trouves": [],
-            "detail": null,
-            "nb_periodes": 1
-          },
-          "nse_actionnariat": {
-            "source": "NSE, répartition trimestrielle de l'actionnariat (actionnaires de plus de 1 %)",
-            "etat": "ok",
-            "periodes": [
-              "2026-11-07",
-              "2026-11-08"
-            ],
-            "documents_examines": 0,
-            "trouves": [],
-            "detail": "62 société(s) suivie(s) (repérées par SAST : 4) ; 0 nouvelle(s) répartition(s) lue(s)",
-            "nb_periodes": 1
-          },
-          "dart": {
-            "source": "DART (Corée), déclarations de participation (règle des 5 %)",
-            "etat": "non configurée",
-            "periodes": null,
-            "documents_examines": 0,
-            "trouves": [],
-            "detail": "clé non configurée (secret DART_API_KEY absent) : aucune recherche",
-            "nb_periodes": 0
-          },
-          "edinet": {
-            "source": "EDINET (Japon), déclarations de grands actionnaires (5 %)",
-            "etat": "non configurée",
-            "periodes": null,
-            "documents_examines": 0,
-            "trouves": [],
-            "detail": "clé non configurée (secret EDINET_API_KEY absent) : aucune recherche",
-            "nb_periodes": 0
-          },
-          "kap": {
-            "source": "KAP (Turquie), notifications « Pay Alım Satım Bildirimi » (source secondaire)",
-            "etat": "ok",
-            "periodes": [
-              "2026-10-26",
-              "2026-11-08"
-            ],
-            "documents_examines": 52,
-            "trouves": [],
-            "detail": null,
-            "nb_periodes": 14
-          },
-          "amf_seuils": {
-            "source": "AMF, franchissements de seuil",
-            "etat": "ok",
-            "periodes": [
-              "2026-10-29",
-              "2026-11-08"
-            ],
-            "documents_examines": 0,
-            "trouves": [],
-            "detail": null,
-            "nb_periodes": 1
-          }
-        }
-      }
-    },
     {
       "genere_le": "2026-11-09T06:51:20Z",
       "mode": "leger",
@@ -13943,10 +13802,172 @@
           }
         }
       }
+    },
+    {
+      "genere_le": "2026-12-24T06:49:47Z",
+      "mode": "complet",
+      "etat_des_sources": {
+        "sec_tickers": "ok",
+        "edgar_index": "ok",
+        "edgar_form4": "ok",
+        "edgar_13d": "ok",
+        "amf_dirigeants": "erreur : https://bdif.amf-france.org/back/api/v1/informations : HTTP 503",
+        "bafin": "ok",
+        "nse_sast": "ok",
+        "nse_actionnariat": "ok",
+        "dart": "non configurée",
+        "edinet": "non configurée",
+        "kap": "ok",
+        "amf_seuils": "erreur : https://bdif.amf-france.org/back/api/v1/informations : HTTP 503",
+        "edgar_13f": "ok",
+        "chambre": "ok",
+        "senat": "non configurée",
+        "yahoo_cours": "ok"
+      },
+      "achats_retenus": 46,
+      "signaux": [
+        "Lovesac Co : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)",
+        "FIRST MERCHANTS CORP : 3 dirigeants achètent sur le marché en 30 jours (score 56/100)",
+        "Energy Services of America CORP : 3 dirigeants achètent sur le marché en 30 jours (score 70/100)",
+        "Tronox Holdings plc : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)",
+        "IES Holdings, Inc. déclare 8,9 % de RANGER ENERGY SERVICES, INC. (13D, intention d'influencer)",
+        "Chu Yee Wan déclare 48,6 % de UMeWorld Inc. (13D, intention d'influencer)",
+        "Muddy Waters Capital LLC déclare 18,9 % de Mayfair Gold Corp. (13D, intention d'influencer)",
+        "ZJW (BVI) LTD déclare 59,4 % de iTonic Holdings Ltd (13D, intention d'influencer)",
+        "XIAO Yanbing déclare 25,5 % de Southern Cross Acquisition II Corp. (13D, intention d'influencer)",
+        "Brookfield Corp Ltd. déclare 47,1 % de Brookfield Renewable Partners Inc. (13D, intention d'influencer)"
+      ],
+      "recherche_hors_us": {
+        "noms_cherches": {
+          "pabrai": [
+            "Pabrai",
+            "Dalal Street, LLC",
+            "Dalal Street LLC",
+            "Dhandho India Zero Fee Fund",
+            "Dhandho",
+            "파브라이",
+            "パブライ"
+          ],
+          "buffett": [
+            "Berkshire Hathaway",
+            "National Indemnity"
+          ],
+          "li-lu": [
+            "Himalaya Capital"
+          ],
+          "ackman": [
+            "Pershing Square"
+          ],
+          "klarman": [
+            "Baupost"
+          ],
+          "tepper": [
+            "Appaloosa"
+          ],
+          "burry": [
+            "Scion Asset Management"
+          ],
+          "einhorn": [
+            "Greenlight Capital",
+            "DME Capital",
+            "Greenlight Masters"
+          ],
+          "loeb": [
+            "Third Point"
+          ],
+          "akre": [
+            "Akre Capital"
+          ],
+          "gayner": [
+            "Markel"
+          ],
+          "berkowitz": [
+            "Fairholme"
+          ],
+          "tweedy": [
+            "Tweedy, Browne",
+            "Tweedy Browne"
+          ],
+          "pzena": [
+            "Pzena"
+          ],
+          "marks": [
+            "Oaktree Capital"
+          ]
+        },
+        "sources": {
+          "nse_sast": {
+            "source": "NSE, déclarations SAST (franchissements de 5 %, nom de l'acquéreur)",
+            "etat": "ok",
+            "periodes": [
+              "2026-12-04",
+              "2026-12-24"
+            ],
+            "documents_examines": 161,
+            "trouves": [],
+            "detail": null,
+            "nb_periodes": 1
+          },
+          "nse_actionnariat": {
+            "source": "NSE, répartition trimestrielle de l'actionnariat (actionnaires de plus de 1 %)",
+            "etat": "ok",
+            "periodes": [
+              "2026-12-14",
+              "2026-12-24"
+            ],
+            "documents_examines": 0,
+            "trouves": [],
+            "detail": "174 société(s) suivie(s) (repérées par SAST : 4) ; 0 nouvelle(s) répartition(s) lue(s)",
+            "nb_periodes": 1
+          },
+          "dart": {
+            "source": "DART (Corée), déclarations de participation (règle des 5 %)",
+            "etat": "non configurée",
+            "periodes": null,
+            "documents_examines": 0,
+            "trouves": [],
+            "detail": "clé non configurée (secret DART_API_KEY absent) : aucune recherche",
+            "nb_periodes": 0
+          },
+          "edinet": {
+            "source": "EDINET (Japon), déclarations de grands actionnaires (5 %)",
+            "etat": "non configurée",
+            "periodes": null,
+            "documents_examines": 0,
+            "trouves": [],
+            "detail": "clé non configurée (secret EDINET_API_KEY absent) : aucune recherche",
+            "nb_periodes": 0
+          },
+          "kap": {
+            "source": "KAP (Turquie), notifications « Pay Alım Satım Bildirimi » (source secondaire)",
+            "etat": "ok",
+            "periodes": [
+              "2024-05-08",
+              "2026-12-24"
+            ],
+            "documents_examines": 50,
+            "trouves": [],
+            "detail": null,
+            "nb_periodes": 18
+          },
+          "amf_seuils": {
+            "source": "AMF, franchissements de seuil",
+            "etat": "erreur : https://bdif.amf-france.org/back/api/v1/informations : HTTP 503",
+            "periodes": [
+              "2026-12-14",
+              "2026-12-24"
+            ],
+            "documents_examines": 0,
+            "trouves": [],
+            "detail": null,
+            "nb_periodes": 1
+          }
+        }
+      }
     }
   ],
-  "derniere_execution": "2026-12-23T14:17:31Z",
-  "prochaine_prevue": "2026-12-24T06:35:00Z",
+  "derniere_execution": "2026-12-24T06:49:47Z",
+  "prochaine_prevue": "2026-12-25T06:35:00Z",
   "intervalle_min": 1440,
   "planning": {
     "crons": [
