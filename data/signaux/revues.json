@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-24T23:04:19Z",
+    "genere_le": "2026-12-25T01:17:49Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -9,15 +9,53 @@
   },
   "donnees": [
     {
-      "id": "geopolitique|hausse_score|SG|2026-12-24",
-      "revu_le": "2026-12-24T10:32:21Z",
+      "id": "geopolitique|evenement_grave|theme-evt-9024bdfb458f|2026-12-25",
+      "revu_le": "2026-12-25T01:17:37Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-9024bdfb458f",
+        "date": "2026-12-25",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Tensions et confrontations militaires entre les États-Unis et l'Iran"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|ZA|2026-12-25",
+      "revu_le": "2026-12-25T01:17:37Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ZA",
+        "date": "2026-12-25",
+        "importance": "moyenne",
+        "titre": "Afrique du Sud : score de risque géopolitique 34/100, +12 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|SG|2026-12-25",
+      "revu_le": "2026-12-25T01:17:37Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
         "cle": "SG",
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "importance": "moyenne",
-        "titre": "Singapour : score de risque géopolitique 24/100, +10 pts sur 7 jours"
+        "titre": "Singapour : score de risque géopolitique 33/100, +19 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -152,25 +190,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|ZA|2026-12-24",
-      "revu_le": "2026-12-24T01:24:50Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ZA",
-        "date": "2026-12-24",
-        "importance": "moyenne",
-        "titre": "Afrique du Sud : score de risque géopolitique 32/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|CL|2026-12-24",
       "revu_le": "2026-12-24T01:24:50Z",
       "signal": {
@@ -232,53 +251,6 @@
       "faits_cites": [
         "F1",
         "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|MTN.JO|2026-12-23",
-      "revu_le": "2026-12-24T01:24:50Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "MTN.JO",
-        "date": "2026-12-23",
-        "importance": "moyenne",
-        "titre": "MTN Group Limited entre dans la liste « Qualité à prix raisonnable »"
-      },
-      "objection": "Malgré la couverture des intérêts de 3,2× [F1] et la croissance du bénéfice de +316,3 % [F2], la volatilité du ZAR à 1 mois atteint 9,6 % avec une baisse de −8,1 % contre le dollar sur 3 mois [F3], s'inscrivant dans un risque pays de 49/100 [F4].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "MTN Group Limited : couverture des intérêts de 3,2×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "MTN Group Limited : croissance du bénéfice +316,3 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F3",
-          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 9,6 %, −8,1 % contre le dollar sur 3 mois",
-          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
-        },
-        {
-          "id": "F4",
-          "texte": "Afrique du Sud : score de risque 49/100",
-          "source": "agent risque (data/risque.json)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3",
-        "F4"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -1208,136 +1180,6 @@
         "F3"
       ],
       "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "entreprises|guidance_abaissee|WGO|2026-12-18",
-      "revu_le": "2026-12-19T01:42:33Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "guidance_abaissee",
-        "cle": "WGO",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "Winnebago Industries, Inc. : guidance abaissée (18/12/2026)"
-      },
-      "objection": "La baisse des prévisions s'inscrit dans un momentum à 12 mois négatif de −44,1 % [F2], tandis que la couverture des intérêts se maintient à 3,2× [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Winnebago Industries, Inc. : couverture des intérêts de 3,2×",
-          "source": "agent entreprises (data/entreprises.json)"
-        },
-        {
-          "id": "F2",
-          "texte": "Winnebago Industries, Inc. : momentum 12 mois −44,1 %",
-          "source": "agent entreprises (data/entreprises.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "inities|achats_groupes|URSB|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "URSB",
-        "date": "2026-12-18",
-        "importance": "forte",
-        "titre": "URSB Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|EML|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "EML",
-        "date": "2026-12-18",
-        "importance": "moyenne",
-        "titre": "EASTERN CO : 4 dirigeants achètent sur le marché en 30 jours (score 60/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|EQBK|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "EQBK",
-        "date": "2026-12-18",
-        "importance": "forte",
-        "titre": "EQUITY BANCSHARES INC : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|CMCL|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "CMCL",
-        "date": "2026-12-18",
-        "importance": "forte",
-        "titre": "Caledonia Mining Corp Plc : 4 dirigeants achètent sur le marché en 30 jours (score 89/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "inities|achats_groupes|PAM|2026-12-18",
-      "revu_le": "2026-12-18T07:32:13Z",
-      "signal": {
-        "agent": "inities",
-        "type": "achats_groupes",
-        "cle": "PAM",
-        "date": "2026-12-18",
-        "importance": "forte",
-        "titre": "Pampa Energy Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100)"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
     }
   ]
 }
