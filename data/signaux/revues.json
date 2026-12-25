@@ -1,13 +1,61 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-25T02:49:12Z",
+    "genere_le": "2026-12-25T07:32:00Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-d145b0490e90|2026-12-25",
+      "revu_le": "2026-12-25T07:31:46Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-d145b0490e90",
+        "date": "2026-12-25",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Tensions et confrontations militaires entre les États-Unis et l'Iran"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "anticipation|signal_fort|or|2026-12-25",
+      "revu_le": "2026-12-25T07:31:46Z",
+      "signal": {
+        "agent": "anticipation",
+        "type": "signal_fort",
+        "cle": "or",
+        "date": "2026-12-25",
+        "importance": "moyenne",
+        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+      },
+      "objection": "Les réserves officielles du FMI présentent un décalage de publication d'un à deux mois, ce qui retarde la visibilité sur les achats réels [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
+          "source": "FMI (via l'agent anticipation)"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|evenement_grave|theme-evt-9024bdfb458f|2026-12-25",
       "revu_le": "2026-12-25T01:17:37Z",
@@ -140,35 +188,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "anticipation|signal_fort|or|2026-12-24",
-      "revu_le": "2026-12-24T07:32:16Z",
-      "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-24",
-        "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
-      },
-      "objection": "Les achats officiels reposent sur des réserves d'or officielles connues avec un décalage de 1 à 2 mois d'après la publication mensuelle du FMI [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|hausse_score|AR|2026-12-24",
