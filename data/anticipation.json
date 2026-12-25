@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-25T07:03:07Z",
+    "genere_le": "2026-12-25T14:22:01Z",
     "source": "agent-anticipation",
     "fictif": false,
     "version_agent": "1.1",
-    "mise_a_jour_precedente": "2026-12-24T14:27:54Z",
+    "mise_a_jour_precedente": "2026-12-25T07:03:07Z",
     "etat_des_sources": {
       "Émetteurs des ETF or : SSGA (fichier des VL quotidiennes de GLD), iShares (page du fonds IAU)": "ok",
       "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis": "ok"
@@ -617,6 +617,26 @@
         "raison": "signal isolé (une seule famille)"
       },
       {
+        "actif": "COPEC.SN",
+        "cle": "COPEC.SN",
+        "categorie": "entreprise",
+        "nom": "Empresas Copec S.A.",
+        "familles": [
+          "Compression de volatilité"
+        ],
+        "types": [
+          "compression"
+        ],
+        "titres": [
+          "Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200"
+        ],
+        "statut_entree": null,
+        "note": 45,
+        "valorisation_percentile": 71.6,
+        "ecart_mm200_pct": 0.0,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
         "actif": "gaz_us",
         "cle": "gaz_us",
         "categorie": "matiere",
@@ -1138,10 +1158,10 @@
       }
     ],
     "compteurs": {
-      "signaux_individuels": 40,
-      "actifs_signales": 39,
+      "signaux_individuels": 41,
+      "actifs_signales": 40,
       "signaux_forts": 1,
-      "a_surveiller": 38,
+      "a_surveiller": 39,
       "plafond": 10,
       "par_type": {
         "or": 1,
@@ -1150,7 +1170,7 @@
         "rachats_importants": 19,
         "achats_groupes": 0,
         "pays_retournement_cli": 0,
-        "compression": 0
+        "compression": 1
       }
     },
     "ecartes": {
@@ -1172,10 +1192,10 @@
         }
       },
       "convergence": {
-        "signal isolé (une seule famille)": 38
+        "signal isolé (une seule famille)": 39
       },
       "total_filtres": 86,
-      "total_convergence": 38
+      "total_convergence": 39
     },
     "signaux_actifs": [
       {
@@ -2066,6 +2086,26 @@
         "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
         "force": "à surveiller",
         "statut_validation": "en test"
+      },
+      {
+        "type": "compression",
+        "cle": "COPEC.SN",
+        "actif": "COPEC.SN",
+        "categorie": "entreprise",
+        "nom": "Empresas Copec S.A.",
+        "titre": "Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200",
+        "explication": "Volatilité à 3 mois de 18,5 % (percentile 8 sur 3 ans) ; cours repassé au-dessus de sa MM200 il y a 1 séance(s), +0,0 % au-dessus.",
+        "mesures": {
+          "volatilite_percentile_3a": 8.0,
+          "ecart_mm200_pct": 0.0
+        },
+        "date": "2026-12-25",
+        "importance": "moyenne",
+        "source": "agent anticipation",
+        "sens": "haussier",
+        "libelle_type": "Compression : volatilité au plus bas et franchissement récent de la MM200",
+        "force": "à surveiller",
+        "statut_validation": "en test"
       }
     ],
     "points_entree": {
@@ -2107,7 +2147,7 @@
         "CA": {
           "nom": "Canada",
           "symbole": "EWC",
-          "note": 58,
+          "note": 59,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2141,7 +2181,7 @@
         "MX": {
           "nom": "Mexique",
           "symbole": "EWW",
-          "note": 67,
+          "note": 68,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2209,7 +2249,7 @@
         "AR": {
           "nom": "Argentine",
           "symbole": "ARGT",
-          "note": 37,
+          "note": 38,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2240,7 +2280,7 @@
         "GB": {
           "nom": "Royaume-Uni",
           "symbole": "EWU",
-          "note": 61,
+          "note": 62,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2274,7 +2314,7 @@
         "FR": {
           "nom": "France",
           "symbole": "EWQ",
-          "note": 57,
+          "note": 58,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2308,7 +2348,7 @@
         "DE": {
           "nom": "Allemagne",
           "symbole": "EWG",
-          "note": 56,
+          "note": 57,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2478,7 +2518,7 @@
         "CN": {
           "nom": "Chine",
           "symbole": "MCHI",
-          "note": 54,
+          "note": 55,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2546,7 +2586,7 @@
         "JP": {
           "nom": "Japon",
           "symbole": "EWJ",
-          "note": 56,
+          "note": 57,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2648,7 +2688,7 @@
         "ES": {
           "nom": "Espagne",
           "symbole": "EWP",
-          "note": 55,
+          "note": 56,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2682,7 +2722,7 @@
         "NL": {
           "nom": "Pays-Bas",
           "symbole": "EWN",
-          "note": 55,
+          "note": 56,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2716,7 +2756,7 @@
         "SE": {
           "nom": "Suède",
           "symbole": "EWD",
-          "note": 65,
+          "note": 66,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2784,7 +2824,7 @@
         "TW": {
           "nom": "Taïwan",
           "symbole": "EWT",
-          "note": 79,
+          "note": 80,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2818,7 +2858,7 @@
         "ID": {
           "nom": "Indonésie",
           "symbole": "EIDO",
-          "note": 61,
+          "note": 62,
           "statut": "Délaissé à surveiller",
           "raison": "cours −16,5 % sous sa MM200, valorisation au percentile 2 de ses 5 ans",
           "mesures": {
@@ -2852,7 +2892,7 @@
         "VN": {
           "nom": "Vietnam",
           "symbole": "VNM",
-          "note": 76,
+          "note": 77,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2886,7 +2926,7 @@
         "SG": {
           "nom": "Singapour",
           "symbole": "EWS",
-          "note": 67,
+          "note": 68,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2920,7 +2960,7 @@
         "TH": {
           "nom": "Thaïlande",
           "symbole": "THD",
-          "note": 66,
+          "note": 67,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2954,7 +2994,7 @@
         "CL": {
           "nom": "Chili",
           "symbole": "ECH",
-          "note": 61,
+          "note": 62,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2988,7 +3028,7 @@
         "CO": {
           "nom": "Colombie",
           "symbole": "COLO",
-          "note": 61,
+          "note": 60,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -3704,11 +3744,11 @@
           "statut": "Bonne thèse, attendre un repli",
           "raison": "note 70/100, mais cours +16,9 % au-dessus de sa MM200, RSI 62",
           "mesures": {
-            "cours": 95.67,
+            "cours": 95.7,
             "date": "2026-12-25",
-            "mm200": 81.8494,
+            "mm200": 81.8496,
             "ecart_mm200_pct": 16.9,
-            "rsi14": 62.3,
+            "rsi14": 62.4,
             "volatilite_3m_pct": 20.2,
             "volatilite_percentile_3a": 37.7,
             "seances_depuis_sous_mm200": 125
@@ -4016,20 +4056,20 @@
           "symbole": "AAPL.BA",
           "note": 83,
           "statut": "Étiré",
-          "raison": "cours +22,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)",
+          "raison": "cours +22,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)",
           "mesures": {
-            "cours": 30080.0,
-            "date": "2026-12-23",
-            "mm200": 24611.8814,
-            "ecart_mm200_pct": 22.2,
-            "rsi14": 53.4,
+            "cours": 30320.0,
+            "date": "2026-12-24",
+            "mm200": 24666.0815,
+            "ecart_mm200_pct": 22.9,
+            "rsi14": 55.7,
             "volatilite_3m_pct": 24.1,
-            "volatilite_percentile_3a": 21.1,
+            "volatilite_percentile_3a": 19.7,
             "seances_depuis_sous_mm200": null
           },
           "valorisation": {
-            "percentile": 91.8,
-            "ratio": 3307.2,
+            "percentile": 92.7,
+            "ratio": 3333.6,
             "mesures": 245,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -5308,16 +5348,16 @@
           "symbole": "EMAAR.AE",
           "note": 80,
           "statut": "Étiré",
-          "raison": "cours +21,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)",
+          "raison": "cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)",
           "mesures": {
-            "cours": 14.5,
+            "cours": 14.46,
             "date": "2026-12-25",
-            "mm200": 11.9205,
-            "ecart_mm200_pct": 21.6,
-            "rsi14": 70.7,
-            "volatilite_3m_pct": 30.3,
-            "volatilite_percentile_3a": 54.8,
-            "seances_depuis_sous_mm200": 30
+            "mm200": 11.9278,
+            "ecart_mm200_pct": 21.2,
+            "rsi14": 68.0,
+            "volatilite_3m_pct": 30.4,
+            "volatilite_percentile_3a": 54.0,
+            "seances_depuis_sous_mm200": 31
           },
           "valorisation": {
             "percentile": 72.1,
@@ -6514,19 +6554,19 @@
           "symbole": "MC.PA",
           "note": 59,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −14,5 % sous sa MM200, valorisation au percentile 1 de ses 5 ans",
+          "raison": "cours −14,2 % sous sa MM200, valorisation au percentile 2 de ses 5 ans",
           "mesures": {
-            "cours": 372.3,
-            "date": "2026-12-23",
-            "mm200": 435.6494,
-            "ecart_mm200_pct": -14.5,
-            "rsi14": 42.6,
+            "cours": 373.2,
+            "date": "2026-12-24",
+            "mm200": 435.1915,
+            "ecart_mm200_pct": -14.2,
+            "rsi14": 43.4,
             "volatilite_3m_pct": 23.4,
-            "volatilite_percentile_3a": 20.3,
+            "volatilite_percentile_3a": 18.8,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 1.2,
+            "percentile": 1.6,
             "ratio": 17.0,
             "mesures": 257,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -6906,18 +6946,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 14995.0,
-            "date": "2026-12-23",
-            "mm200": 14439.1603,
-            "ecart_mm200_pct": 3.8,
-            "rsi14": 38.4,
+            "cours": 14980.0,
+            "date": "2026-12-24",
+            "mm200": 14450.247,
+            "ecart_mm200_pct": 3.7,
+            "rsi14": 38.1,
             "volatilite_3m_pct": 20.3,
-            "volatilite_percentile_3a": 24.3,
-            "seances_depuis_sous_mm200": 146
+            "volatilite_percentile_3a": 23.7,
+            "seances_depuis_sous_mm200": 147
           },
           "valorisation": {
-            "percentile": 82.2,
-            "ratio": 1973.4,
+            "percentile": 81.8,
+            "ratio": 1971.5,
             "mesures": 253,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -6966,20 +7006,20 @@
           "symbole": "PAF.L",
           "note": 77,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −19,4 % sous sa MM200, valorisation au percentile 23 de ses 5 ans",
+          "raison": "cours −16,7 % sous sa MM200, valorisation au percentile 25 de ses 5 ans",
           "mesures": {
-            "cours": 95.65,
-            "date": "2026-12-23",
-            "mm200": 118.7104,
-            "ecart_mm200_pct": -19.4,
-            "rsi14": 41.9,
-            "volatilite_3m_pct": 48.0,
-            "volatilite_percentile_3a": 44.1,
+            "cours": 98.7,
+            "date": "2026-12-24",
+            "mm200": 118.4531,
+            "ecart_mm200_pct": -16.7,
+            "rsi14": 48.7,
+            "volatilite_3m_pct": 47.5,
+            "volatilite_percentile_3a": 40.8,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 23.3,
-            "ratio": 542.8,
+            "percentile": 25.3,
+            "ratio": 560.2,
             "mesures": 253,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -7249,20 +7289,20 @@
           "symbole": "PRU.L",
           "note": 74,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −5,9 % sous sa MM200, valorisation au percentile 8 de ses 5 ans",
+          "raison": "cours −5,8 % sous sa MM200, valorisation au percentile 8 de ses 5 ans",
           "mesures": {
-            "cours": 956.0,
-            "date": "2026-12-23",
-            "mm200": 1015.4633,
-            "ecart_mm200_pct": -5.9,
+            "cours": 956.2,
+            "date": "2026-12-24",
+            "mm200": 1014.8579,
+            "ecart_mm200_pct": -5.8,
             "rsi14": 54.8,
             "volatilite_3m_pct": 25.3,
-            "volatilite_percentile_3a": 28.3,
+            "volatilite_percentile_3a": 27.6,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
             "percentile": 8.3,
-            "ratio": 608.4,
+            "ratio": 608.5,
             "mesures": 144,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -7662,20 +7702,20 @@
           "symbole": "TBCG.L",
           "note": 79,
           "statut": "Étiré",
-          "raison": "cours +23,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)",
+          "raison": "cours +24,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)",
           "mesures": {
-            "cours": 6000.0,
-            "date": "2026-12-23",
-            "mm200": 4844.8637,
-            "ecart_mm200_pct": 23.8,
-            "rsi14": 71.8,
+            "cours": 6060.0,
+            "date": "2026-12-24",
+            "mm200": 4853.8981,
+            "ecart_mm200_pct": 24.8,
+            "rsi14": 73.1,
             "volatilite_3m_pct": 42.5,
-            "volatilite_percentile_3a": 82.2,
-            "seances_depuis_sous_mm200": 36
+            "volatilite_percentile_3a": 82.9,
+            "seances_depuis_sous_mm200": 37
           },
           "valorisation": {
             "percentile": 100.0,
-            "ratio": 235.9,
+            "ratio": 238.2,
             "mesures": 253,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -8061,21 +8101,21 @@
           "symbole": "VOD.JO",
           "note": 74,
           "statut": "Étiré",
-          "raison": "cours +26,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)",
+          "raison": "cours +26,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)",
           "mesures": {
-            "cours": 19819.0,
-            "date": "2026-12-23",
-            "mm200": 15659.8051,
-            "ecart_mm200_pct": 26.6,
-            "rsi14": 83.5,
-            "volatilite_3m_pct": 21.3,
-            "volatilite_percentile_3a": 18.0,
-            "seances_depuis_sous_mm200": 57
+            "cours": 19806.0,
+            "date": "2026-12-24",
+            "mm200": 15681.2011,
+            "ecart_mm200_pct": 26.3,
+            "rsi14": 82.9,
+            "volatilite_3m_pct": 21.0,
+            "volatilite_percentile_3a": 17.3,
+            "seances_depuis_sous_mm200": 58
           },
           "valorisation": {
             "percentile": 99.6,
-            "ratio": 1854.3,
-            "mesures": 251,
+            "ratio": 1853.1,
+            "mesures": 250,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -8127,20 +8167,20 @@
           "symbole": "VU.PA",
           "note": 67,
           "statut": "Étiré",
-          "raison": "cours +24,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)",
+          "raison": "cours +26,7 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)",
           "mesures": {
-            "cours": 160.2,
-            "date": "2026-12-23",
-            "mm200": 128.955,
-            "ecart_mm200_pct": 24.2,
-            "rsi14": 62.0,
-            "volatilite_3m_pct": 47.9,
-            "volatilite_percentile_3a": 52.9,
-            "seances_depuis_sous_mm200": 42
+            "cours": 163.7,
+            "date": "2026-12-24",
+            "mm200": 129.2121,
+            "ecart_mm200_pct": 26.7,
+            "rsi14": 64.6,
+            "volatilite_3m_pct": 48.0,
+            "volatilite_percentile_3a": 52.6,
+            "seances_depuis_sous_mm200": 43
           },
           "valorisation": {
-            "percentile": 20.4,
-            "ratio": 18.7,
+            "percentile": 20.9,
+            "ratio": 19.1,
             "mesures": 206,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -8474,15 +8514,15 @@
           "symbole": "ORBIA.MX",
           "note": 43,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −20,2 % sous sa MM200, valorisation au percentile 21 de ses 5 ans",
+          "raison": "cours −20,3 % sous sa MM200, valorisation au percentile 21 de ses 5 ans",
           "mesures": {
-            "cours": 17.2,
-            "date": "2026-12-23",
-            "mm200": 21.5658,
-            "ecart_mm200_pct": -20.2,
-            "rsi14": 28.4,
-            "volatilite_3m_pct": 36.0,
-            "volatilite_percentile_3a": 53.6,
+            "cours": 17.19,
+            "date": "2026-12-24",
+            "mm200": 21.5611,
+            "ecart_mm200_pct": -20.3,
+            "rsi14": 28.3,
+            "volatilite_3m_pct": 35.9,
+            "volatilite_percentile_3a": 53.0,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
@@ -8571,20 +8611,20 @@
           "symbole": "2010.SR",
           "note": 46,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −5,7 % sous sa MM200, valorisation au percentile 27 de ses 5 ans",
+          "raison": "cours −6,2 % sous sa MM200, valorisation au percentile 25 de ses 5 ans",
           "mesures": {
-            "cours": 48.66,
-            "date": "2026-12-23",
-            "mm200": 51.6076,
-            "ecart_mm200_pct": -5.7,
-            "rsi14": 51.9,
+            "cours": 48.38,
+            "date": "2026-12-24",
+            "mm200": 51.59,
+            "ecart_mm200_pct": -6.2,
+            "rsi14": 49.3,
             "volatilite_3m_pct": 26.6,
-            "volatilite_percentile_3a": 83.3,
+            "volatilite_percentile_3a": 82.7,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 26.9,
-            "ratio": 1.3,
+            "percentile": 25.3,
+            "ratio": 1.2,
             "mesures": 249,
             "methode": "cours / chiffre d'affaires par action (bénéfice négatif)"
           },
@@ -8790,11 +8830,11 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 50600.0,
+            "cours": 50500.0,
             "date": "2026-12-25",
-            "mm200": 66791.5653,
-            "ecart_mm200_pct": -24.2,
-            "rsi14": 30.6,
+            "mm200": 66791.0653,
+            "ecart_mm200_pct": -24.4,
+            "rsi14": 30.1,
             "volatilite_3m_pct": 39.0,
             "volatilite_percentile_3a": 53.5,
             "seances_depuis_sous_mm200": 0
@@ -9210,13 +9250,13 @@
           "raison": "aucun des quatre cas",
           "mesures": {
             "cours": 6321.0,
-            "date": "2026-12-23",
-            "mm200": 6321.2706,
-            "ecart_mm200_pct": -0.0,
+            "date": "2026-12-24",
+            "mm200": 6318.9592,
+            "ecart_mm200_pct": 0.0,
             "rsi14": 40.5,
             "volatilite_3m_pct": 18.5,
-            "volatilite_percentile_3a": 8.7,
-            "seances_depuis_sous_mm200": 0
+            "volatilite_percentile_3a": 8.0,
+            "seances_depuis_sous_mm200": 1
           },
           "valorisation": {
             "percentile": 71.6,
@@ -9230,7 +9270,9 @@
             "texte": "pas de révision à la hausse ni de note en progrès"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "compression"
+          ],
           "signal_fort": false
         },
         "VESTA.MX": {
@@ -9238,20 +9280,20 @@
           "symbole": "VESTA.MX",
           "note": 65,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 65/100, mais cours +16,5 % au-dessus de sa MM200, RSI 67",
+          "raison": "note 65/100, mais cours +17,5 % au-dessus de sa MM200, RSI 69",
           "mesures": {
-            "cours": 71.94,
-            "date": "2026-12-23",
-            "mm200": 61.7257,
-            "ecart_mm200_pct": 16.5,
-            "rsi14": 66.6,
+            "cours": 72.64,
+            "date": "2026-12-24",
+            "mm200": 61.7985,
+            "ecart_mm200_pct": 17.5,
+            "rsi14": 69.1,
             "volatilite_3m_pct": 19.7,
-            "volatilite_percentile_3a": 27.2,
-            "seances_depuis_sous_mm200": 57
+            "volatilite_percentile_3a": 26.5,
+            "seances_depuis_sous_mm200": 58
           },
           "valorisation": {
             "percentile": 100.0,
-            "ratio": 251.6,
+            "ratio": 254.0,
             "mesures": 252,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -9461,13 +9503,13 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 28.08,
-            "date": "2026-12-23",
-            "mm200": 25.539,
-            "ecart_mm200_pct": 9.9,
-            "rsi14": 51.3,
-            "volatilite_3m_pct": 35.8,
-            "volatilite_percentile_3a": 86.9,
+            "cours": 27.95,
+            "date": "2026-12-24",
+            "mm200": 25.565,
+            "ecart_mm200_pct": 9.3,
+            "rsi14": 50.1,
+            "volatilite_3m_pct": 35.6,
+            "volatilite_percentile_3a": 86.4,
             "seances_depuis_sous_mm200": null
           },
           "valorisation": {
@@ -9490,20 +9532,20 @@
           "symbole": "BPT.L",
           "note": 54,
           "statut": "Étiré",
-          "raison": "cours +31,3 % au-dessus de sa MM200 (au-delà de 20 %)",
+          "raison": "cours +30,1 % au-dessus de sa MM200 (au-delà de 20 %)",
           "mesures": {
-            "cours": 414.0,
-            "date": "2026-12-23",
-            "mm200": 315.3504,
-            "ecart_mm200_pct": 31.3,
-            "rsi14": 54.4,
-            "volatilite_3m_pct": 40.4,
-            "volatilite_percentile_3a": 68.4,
-            "seances_depuis_sous_mm200": 125
+            "cours": 411.4,
+            "date": "2026-12-24",
+            "mm200": 316.2719,
+            "ecart_mm200_pct": 30.1,
+            "rsi14": 52.8,
+            "volatilite_3m_pct": 39.0,
+            "volatilite_percentile_3a": 59.2,
+            "seances_depuis_sous_mm200": 126
           },
           "valorisation": {
             "percentile": 99.2,
-            "ratio": 8471.2,
+            "ratio": 8418.0,
             "mesures": 253,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -9655,18 +9697,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 4832.0,
-            "date": "2026-12-23",
-            "mm200": 4790.9901,
-            "ecart_mm200_pct": 0.9,
-            "rsi14": 56.6,
+            "cours": 4874.0,
+            "date": "2026-12-24",
+            "mm200": 4792.3654,
+            "ecart_mm200_pct": 1.7,
+            "rsi14": 59.0,
             "volatilite_3m_pct": 27.9,
-            "volatilite_percentile_3a": 69.1,
-            "seances_depuis_sous_mm200": 4
+            "volatilite_percentile_3a": 68.4,
+            "seances_depuis_sous_mm200": 5
           },
           "valorisation": {
-            "percentile": 93.7,
-            "ratio": 2256.4,
+            "percentile": 94.5,
+            "ratio": 2276.0,
             "mesures": 253,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -9719,16 +9761,16 @@
           "symbole": "RSW.L",
           "note": 71,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 71/100, mais cours +11,4 % au-dessus de sa MM200, RSI 64",
+          "raison": "note 71/100, mais cours +11,2 % au-dessus de sa MM200, RSI 64",
           "mesures": {
             "cours": 5490.0,
-            "date": "2026-12-23",
-            "mm200": 4928.8575,
-            "ecart_mm200_pct": 11.4,
+            "date": "2026-12-24",
+            "mm200": 4936.6098,
+            "ecart_mm200_pct": 11.2,
             "rsi14": 64.4,
-            "volatilite_3m_pct": 46.6,
-            "volatilite_percentile_3a": 90.8,
-            "seances_depuis_sous_mm200": 6
+            "volatilite_3m_pct": 46.5,
+            "volatilite_percentile_3a": 90.1,
+            "seances_depuis_sous_mm200": 7
           },
           "valorisation": {
             "percentile": 87.7,
@@ -9814,19 +9856,19 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 349.0,
-            "date": "2026-12-23",
-            "mm200": 306.3966,
-            "ecart_mm200_pct": 13.9,
-            "rsi14": 56.3,
-            "volatilite_3m_pct": 39.7,
-            "volatilite_percentile_3a": 82.0,
+            "cours": 345.5,
+            "date": "2026-12-25",
+            "mm200": 307.4672,
+            "ecart_mm200_pct": 12.4,
+            "rsi14": 53.9,
+            "volatilite_3m_pct": 39.5,
+            "volatilite_percentile_3a": 79.5,
             "seances_depuis_sous_mm200": null
           },
           "valorisation": {
-            "percentile": 95.2,
-            "ratio": 22.8,
-            "mesures": 251,
+            "percentile": 94.8,
+            "ratio": 22.5,
+            "mesures": 252,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -9876,18 +9918,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 89.26,
-            "date": "2026-12-23",
-            "mm200": 78.1337,
-            "ecart_mm200_pct": 14.2,
-            "rsi14": 66.7,
+            "cours": 89.53,
+            "date": "2026-12-24",
+            "mm200": 78.2131,
+            "ecart_mm200_pct": 14.5,
+            "rsi14": 67.5,
             "volatilite_3m_pct": 24.6,
             "volatilite_percentile_3a": 31.8,
-            "seances_depuis_sous_mm200": 50
+            "seances_depuis_sous_mm200": 51
           },
           "valorisation": {
             "percentile": 100.0,
-            "ratio": 237.3,
+            "ratio": 238.0,
             "mesures": 252,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -9907,18 +9949,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 564.1,
-            "date": "2026-12-23",
-            "mm200": 550.2395,
-            "ecart_mm200_pct": 2.5,
-            "rsi14": 52.8,
+            "cours": 561.7,
+            "date": "2026-12-24",
+            "mm200": 550.4029,
+            "ecart_mm200_pct": 2.1,
+            "rsi14": 51.6,
             "volatilite_3m_pct": 28.4,
-            "volatilite_percentile_3a": 65.8,
-            "seances_depuis_sous_mm200": 3
+            "volatilite_percentile_3a": 66.4,
+            "seances_depuis_sous_mm200": 4
           },
           "valorisation": {
-            "percentile": 92.4,
-            "ratio": 157709.3,
+            "percentile": 88.9,
+            "ratio": 157038.3,
             "mesures": 144,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -10002,19 +10044,19 @@
           "symbole": "PVRINOX.NS",
           "note": 65,
           "statut": "Étiré",
-          "raison": "cours +39,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)",
+          "raison": "cours +34,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)",
           "mesures": {
-            "cours": 1675.6,
-            "date": "2026-12-23",
-            "mm200": 1200.0315,
-            "ecart_mm200_pct": 39.6,
-            "rsi14": 53.0,
-            "volatilite_3m_pct": 36.4,
-            "volatilite_percentile_3a": 82.4,
-            "seances_depuis_sous_mm200": 104
+            "cours": 1617.6,
+            "date": "2026-12-24",
+            "mm200": 1203.0375,
+            "ecart_mm200_pct": 34.5,
+            "rsi14": 45.8,
+            "volatilite_3m_pct": 37.1,
+            "volatilite_percentile_3a": 84.5,
+            "seances_depuis_sous_mm200": 105
           },
           "valorisation": {
-            "percentile": 75.3,
+            "percentile": 68.7,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -10099,7 +10141,7 @@
         "cle": "AAPL.BA",
         "nom": "Apple Inc.",
         "note": 83,
-        "raison": "cours +22,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)"
+        "raison": "cours +22,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)"
       },
       {
         "categorie": "entreprises",
@@ -10120,7 +10162,7 @@
         "cle": "EMAAR.AE",
         "nom": "Emaar Properties PJSC",
         "note": 80,
-        "raison": "cours +21,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)"
+        "raison": "cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)"
       },
       {
         "categorie": "entreprises",
@@ -10155,7 +10197,7 @@
         "cle": "TBCG.L",
         "nom": "TBC Bank Group PLC",
         "note": 79,
-        "raison": "cours +23,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)"
+        "raison": "cours +24,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)"
       },
       {
         "categorie": "entreprises",
@@ -10169,14 +10211,14 @@
         "cle": "VOD.JO",
         "nom": "Vodacom Group Limited",
         "note": 74,
-        "raison": "cours +26,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)"
+        "raison": "cours +26,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)"
       },
       {
         "categorie": "entreprises",
         "cle": "VU.PA",
         "nom": "Vusion S.A.",
         "note": 67,
-        "raison": "cours +24,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)"
+        "raison": "cours +26,7 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)"
       },
       {
         "categorie": "entreprises",
@@ -10190,7 +10232,7 @@
         "cle": "PVRINOX.NS",
         "nom": "PVR INOX Limited",
         "note": 65,
-        "raison": "cours +39,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)"
+        "raison": "cours +34,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)"
       }
     ],
     "validation": {
@@ -10334,7 +10376,7 @@
       },
       "compression": {
         "libelle": "Compression : volatilité au plus bas et franchissement récent de la MM200",
-        "enregistres": 2,
+        "enregistres": 3,
         "horizons": {
           "3": {
             "n": 0,
@@ -10401,7 +10443,7 @@
         }
       },
       "a_surveiller": {
-        "enregistres": 22,
+        "enregistres": 23,
         "horizons": {
           "3": {
             "n": 0,
