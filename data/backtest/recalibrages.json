@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-18T18:20:51Z",
+    "genere_le": "2026-12-25T20:53:49Z",
     "source": "agent backtest (entretien de la méthode)",
     "fictif": false
   },
@@ -29,92 +29,29 @@
       },
       {
         "mois": "2026-12",
-        "jour": "2026-12-18",
+        "jour": "2026-12-25",
         "rapport": "data/backtest/rapport-2026-12.md",
         "verdicts": {
           "entreprises": {
             "mscore+goodwill_actif": "Non confirmée",
-            "goodwill_actif+fcf_yield": "Prometteuse (non significative)",
-            "conversion_cash+goodwill_actif+fcf_yield": "Prometteuse (non significative)"
+            "goodwill_actif+fcf_yield": "Non confirmée",
+            "conversion_cash+goodwill_actif+fcf_yield": "Non confirmée"
           },
           "matieres": {
             "niveau+positionnement": "Prometteuse (non significative)"
           }
         },
-        "changements": [
-          {
-            "classe": "pays",
-            "action": "pondérations",
-            "libelle": "agents/pays/config.json → ponderations",
-            "raison": "hors échantillon, IC -0,061 → -0,060 et écart après frais +0,1 → +0,3 %/an"
-          },
-          {
-            "classe": "entreprises",
-            "action": "pondérations",
-            "libelle": "agents/entreprises/config.json → ponderations",
-            "raison": "hors échantillon, IC +0,011 → +0,016 et écart après frais -1,4 → -0,5 %/an"
-          }
-        ],
-        "texte": "Recalibrage du mois à valider : nouvelles pondérations (agent pays, agent entreprises)",
+        "changements": [],
+        "texte": "Recalibrage du mois : rien à modifier",
         "refus": [
-          "M-score de Beneish + Goodwill / actif « Non confirmée » ce mois-ci, pas le mois précédent : conservée (retrait seulement après deux mois de suite)"
+          "M-score de Beneish + Goodwill / actif « Non confirmée » ce mois-ci, pas le mois précédent : conservée (retrait seulement après deux mois de suite)",
+          "Goodwill / actif + Rendement du FCF « Non confirmée » ce mois-ci, pas le mois précédent : conservée (retrait seulement après deux mois de suite)",
+          "Conversion du bénéfice en cash + Goodwill / actif + Rendement du FCF « Non confirmée » ce mois-ci, pas le mois précédent : conservée (retrait seulement après deux mois de suite)"
         ],
         "effets": {},
-        "modifications": [
-          {
-            "fichier": "agents/pays/config.json",
-            "chemin": [
-              "ponderations"
-            ],
-            "type": "ponderations",
-            "propose": {
-              "croissance_pib": 0.164,
-              "indicateur_avance": 0.123,
-              "inflation": 0.344,
-              "taux_reel": 0.123,
-              "valorisation": 0.123,
-              "momentum": 0.123,
-              "activite_reelle": 0.1
-            }
-          },
-          {
-            "fichier": "agents/entreprises/config.json",
-            "chemin": [
-              "ponderations"
-            ],
-            "type": "ponderations",
-            "propose": {
-              "croissance_ca": 0.049,
-              "croissance_benefice": 0.042,
-              "marge_op": 0.06,
-              "conversion_cash": 0.077,
-              "dette_ebitda": 0.038,
-              "couverture_interets": 0.021,
-              "roic": 0.065,
-              "per_secteur": 0.042,
-              "ev_ebitda_secteur": 0.028,
-              "momentum_12m": 0.07,
-              "fscore": 0.042,
-              "fcf_yield": 0.035,
-              "benefices_normalises": 0.021,
-              "roic_wacc": 0.058,
-              "regularite": 0.066,
-              "rendement_actionnaire": 0.053,
-              "altman_z": 0.049,
-              "mscore": 0.032,
-              "goodwill_actif": 0.017,
-              "current_ratio": 0.014,
-              "marge_brute": 0.05,
-              "cycle_cash": 0.02,
-              "capex_amortissements": 0.007,
-              "intensite_rd": 0.007,
-              "detention_dirigeants": 0.02,
-              "evolution_actions": 0.017
-            }
-          }
-        ],
-        "statut": "à valider",
-        "pull_request": "https://github.com/jcn1996/Plateforme-eco/pull/77",
+        "modifications": [],
+        "statut": "rien à modifier",
+        "pull_request": null,
         "valide_le": null
       }
     ],

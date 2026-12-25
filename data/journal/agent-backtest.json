@@ -5,7 +5,7 @@
       "libelle": "Backtest des règles",
       "ordre": 20,
       "workflow": "backtest.yml",
-      "derniere_execution": "2026-12-18T18:20:43Z",
+      "derniere_execution": "2026-12-25T20:53:49Z",
       "prochaine_prevue": "2027-01-03T04:17:00Z",
       "intervalle_min": 44640,
       "planning": {
@@ -14,77 +14,83 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 9,
-      "sources_ok": 8,
+      "sources_total": 10,
+      "sources_ok": 9,
       "sources": [
         {
           "nom": "FRED (CSV public)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "Yahoo Finance (yfinance)",
-          "etat": "partielle",
-          "detail": "COLO : 'COLO'",
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "OCDE (indicateur avancé)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "OCDE (inflation)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "BRI (taux directeurs)",
-          "etat": "ok",
-          "detail": null,
+          "etat": "échec",
+          "detail": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.AE+AR+AU+BR+CA+CH+CL+CN+CO+EG+GB+ID+IN+JP+KR+MX+PL+SA+SE+SG+TH+TR+TW+US+VN+XM+ZA : HTTP 503",
           "derniere_donnee_valide": "2026-12-18T18:20:43Z"
         },
         {
           "nom": "FMI (croissance du PIB)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "SEC (XBRL companyfacts)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
+        },
+        {
+          "nom": "Yahoo Finance (calendrier des résultats)",
+          "etat": "ok",
+          "detail": null,
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "CFTC (Commitments of Traders)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         },
         {
           "nom": "EIA (fichiers historiques)",
           "etat": "ok",
           "detail": null,
-          "derniere_donnee_valide": "2026-12-18T18:20:43Z"
+          "derniere_donnee_valide": "2026-12-25T20:53:49Z"
         }
       ],
       "degrade": true,
       "raisons": [
-        "Yahoo Finance (yfinance) : partielle"
+        "BRI (taux directeurs) : échec"
       ],
       "raisons_depuis": {
-        "Yahoo Finance (yfinance)": "2026-12-18T18:20:43Z"
+        "BRI (taux directeurs)": "2026-12-25T20:53:49Z"
       }
     },
     "source": "agent-backtest",
     "description": "Backtest mensuel des règles de notation"
   },
   "donnees": [],
-  "derniere_execution": "2026-12-18T18:20:43Z",
+  "derniere_execution": "2026-12-25T20:53:49Z",
   "prochaine_prevue": "2027-01-03T04:17:00Z",
   "intervalle_min": 44640,
   "planning": {
