@@ -1,15 +1,15 @@
 {
   "meta": {
-    "genere_le": "2026-12-26T03:16:01Z",
+    "genere_le": "2026-12-26T03:46:01Z",
     "source": "planificateur",
     "description": "Appels du réveil externe (cron-job.org) et lancements d'agents décidés par le planificateur",
-    "dernier_appel": "2026-12-26T03:16:01Z",
+    "dernier_appel": "2026-12-26T03:46:01Z",
     "sante": {
       "agent": "planificateur",
       "libelle": "Planificateur (réveil externe)",
       "ordre": 0,
       "workflow": "planificateur.yml",
-      "derniere_execution": "2026-12-26T03:16:01Z",
+      "derniere_execution": "2026-12-26T03:46:01Z",
       "appel_externe": true,
       "panne_minutes": 45,
       "prochaine_prevue": null,
@@ -29,16 +29,6 @@
     }
   },
   "donnees": [
-    {
-      "cle": "agent-marches.yml|7 0-6,23 * * 1-5",
-      "workflow": "agent-marches.yml",
-      "parametres": {},
-      "creneau": "2026-12-24T00:07:00Z",
-      "le": "2026-12-24T00:16:00Z",
-      "raison": "créneau dû, pas encore fait",
-      "statut": "lancé",
-      "detail": "https://github.com/jcn1996/Plateforme-eco/actions/runs/51471328278"
-    },
     {
       "cle": "agent-geopolitique.yml|3 0-5,7-23 * * *",
       "workflow": "agent-geopolitique.yml",
@@ -3342,7 +3332,19 @@
       "raison": "créneau dû, pas encore fait",
       "statut": "lancé",
       "detail": "https://github.com/jcn1996/Plateforme-eco/actions/runs/51889132320"
+    },
+    {
+      "cle": "agent-entreprises.yml|10 3 * * 6",
+      "workflow": "agent-entreprises.yml",
+      "parametres": {
+        "mode": "complet"
+      },
+      "creneau": "2026-12-26T03:10:00Z",
+      "le": "2026-12-26T03:46:01Z",
+      "raison": "créneau dû, pas encore fait",
+      "statut": "ignoré",
+      "detail": "une exécution du workflow est déjà en cours ou en attente"
     }
   ],
-  "derniere_execution": "2026-12-26T03:16:01Z"
+  "derniere_execution": "2026-12-26T03:46:01Z"
 }
