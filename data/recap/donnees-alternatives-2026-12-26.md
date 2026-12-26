@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [moyenne] États-Unis : activité réelle en ralentissement marqué (score 24/100)
+- aucun
 
 ## Sources de secours utilisées
 
