@@ -1,9 +1,9 @@
 # Agent entreprises — récapitulatif du 26/12/2026
 
 - Sociétés analysées : 3060
-- Comptes vérifiés avec une source officielle : 1743
-- Écarts entre source officielle et Yahoo : 244
-- Sociétés remplissant tous les critères : 80 ; retenues : 12 pépites (300 M$ à 20 Md$, peu suivies) et 15 en « qualité à prix raisonnable » ; au plus 3 par secteur
+- Comptes vérifiés avec une source officielle : 1724
+- Écarts entre source officielle et Yahoo : 242
+- Sociétés remplissant tous les critères : 81 ; retenues : 12 pépites (300 M$ à 20 Md$, peu suivies) et 15 en « qualité à prix raisonnable » ; au plus 3 par secteur
 
 ## Pépites candidates
 
@@ -37,9 +37,7 @@
 
 ## Signaux du jour
 
-- [moyenne] Legal & General Group Plc : hausse anormale des stocks
-- [faible] Legal & General Group Plc : note de 71 à 59
-- [moyenne] Precision Tsugami (China) Corporation Limited entre dans la liste « Pépites »
+- aucun
 
 ## Sources
 
