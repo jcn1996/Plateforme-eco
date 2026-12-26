@@ -1,13 +1,133 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-26T02:40:08Z",
+    "genere_le": "2026-12-26T23:03:24Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|MX|2026-12-26",
+      "revu_le": "2026-12-26T23:02:15Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "MX",
+        "date": "2026-12-26",
+        "importance": "moyenne",
+        "titre": "Mexique : score de risque géopolitique 31/100, +14 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|alerte_comptable|LGEN.L|2026-12-26",
+      "revu_le": "2026-12-26T23:02:15Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "alerte_comptable",
+        "cle": "LGEN.L",
+        "date": "2026-12-26",
+        "importance": "moyenne",
+        "titre": "Legal & General Group Plc : hausse anormale des stocks"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|1651.HK|2026-12-26",
+      "revu_le": "2026-12-26T23:02:15Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "1651.HK",
+        "date": "2026-12-26",
+        "importance": "moyenne",
+        "titre": "Precision Tsugami (China) Corporation Limited entre dans la liste « Pépites »"
+      },
+      "objection": "Malgré l'absence de charges d'intérêts, le cours affiche une baisse de −7,3 % sur 3 mois et −27,9 % sur 6 mois [F1]. Cette contraction boursière intervient dans une zone Chine marquée par une phase de ralentissement inflationniste [F2].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Precision Tsugami (China) Corporation Limited : cours −7,3 % sur 3 mois, −27,9 % sur 6 mois, +35,0 % sur 12 mois",
+          "source": "agent entreprises (fiche)"
+        },
+        {
+          "id": "F2",
+          "texte": "Zone Chine : phase « Ralentissement inflationniste » (agent macro)",
+          "source": "agent macro (data/macro.json)"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "donnees_alternatives|activite_ralentissement|US|2026-12-26",
+      "revu_le": "2026-12-26T23:02:15Z",
+      "signal": {
+        "agent": "donnees_alternatives",
+        "type": "activite_ralentissement",
+        "cle": "US",
+        "date": "2026-12-26",
+        "importance": "moyenne",
+        "titre": "États-Unis : activité réelle en ralentissement marqué (score 24/100)"
+      },
+      "objection": "L'activité réelle en ralentissement marqué s'accompagne d'une dette publique s'élevant à 127 % du PIB [F1] ainsi que d'un solde courant négatif à −3,9 % du PIB [F2]. De plus, les réserves se limitent à 2,8 mois d'importations [F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|SE|2026-12-26",
       "revu_le": "2026-12-26T01:07:51Z",
@@ -975,41 +1095,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|NL|2026-12-20",
-      "revu_le": "2026-12-22T03:31:56Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "NL",
-        "date": "2026-12-20",
-        "importance": "moyenne",
-        "titre": "Pays-Bas : score de risque géopolitique 23/100, +10 pts sur 7 jours"
-      },
-      "objection": "La réaction des marchés reste très limitée avec une hausse de seulement +0,1 % pour l'ETF EWN (Pays-Bas) depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWN (Pays-Bas) : +0,1 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWN"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "NL": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Pays-Bas (ETF EWN à +0,1 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|theme-evt-ced0cebddc67|2026-12-20",
