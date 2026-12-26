@@ -4,30 +4,25 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 
 ## Verdicts modifiés dans la semaine
 
-- 26/12/2026 : Chine : « Neutre » → « Alléger »
-- 26/12/2026 : Santé — Monde : « Neutre » → « Renforcer »
-- 26/12/2026 : Finance — États-Unis : « Renforcer » → « Neutre »
-- 26/12/2026 : Technologies de l'information — Émergents : « Renforcer » → « Neutre »
-- 26/12/2026 : General Dynamics Corporation : « Renforcer » → « Neutre »
-- 26/12/2026 : Greentown Service Group Co. Ltd. : « Renforcer » → « Neutre »
+- Aucun.
 
 ## Verdicts actuels (positifs)
 
 - Dorian LPG Ltd. : « Renforcer fortement », conviction moyenne, 73/100
 - CF Industries Holdings, Inc. : « Renforcer fortement », conviction moyenne, 72/100
-- Astellas Pharma Inc. : « Renforcer », conviction moyenne, 69/100
 - TBC Bank Group PLC : « Renforcer », conviction moyenne, 69/100
+- Astellas Pharma Inc. : « Renforcer », conviction moyenne, 69/100
 - NetApp, Inc. : « Renforcer », conviction moyenne, 69/100
 - Énergie — États-Unis : « Renforcer », conviction moyenne, 68/100
 - Fuchs SE : « Renforcer », conviction moyenne, 67/100
 - MS&AD Insurance Group Holdings, Inc. : « Renforcer », conviction moyenne, 67/100
-- International Consolidated Airlines Group S.A. : « Renforcer », conviction moyenne, 67/100
 - Emaar Properties PJSC : « Renforcer », conviction moyenne, 67/100
 - Roche Holding AG : « Renforcer », conviction moyenne, 66/100
+- Énergie — Monde : « Renforcer », conviction moyenne, 65/100
 - Adeia Inc. : « Renforcer », conviction moyenne, 65/100
 - Arch Capital Group Ltd. : « Renforcer », conviction moyenne, 65/100
-- Énergie — Monde : « Renforcer », conviction moyenne, 64/100
 - Énergie — Émergents : « Renforcer », conviction moyenne, 64/100
+- Powszechna Kasa Oszczednosci Bank Polski Spólka Akcyjna : « Renforcer », conviction moyenne, 64/100
 
 ## Performance des verdicts
 
