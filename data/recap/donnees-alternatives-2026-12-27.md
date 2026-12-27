@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [faible] The Bank of Nova Scotia : attention du public en forte hausse (+718 %)
+- aucun
 
 ## Sources de secours utilisées
 
@@ -43,6 +43,6 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Sources en échec
 
-- fret_conteneurs : erreur : https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry : HTTP 429
+- aucune
 
 Sources ignorées (clé ou adresse absente) : commandes_export_tw, electricite_ch, electricite_de, electricite_es, electricite_fr, electricite_it, electricite_nl, electricite_pl, electricite_se, exportations_kr_20j.
