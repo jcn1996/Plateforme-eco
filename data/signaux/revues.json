@@ -1,13 +1,70 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-28T02:25:27Z",
+    "genere_le": "2026-12-28T07:32:19Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CN|2026-12-28",
+      "revu_le": "2026-12-28T07:32:09Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CN",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "titre": "Chine : score de risque géopolitique 56/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2026-12-28",
+      "revu_le": "2026-12-28T07:32:09Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 36/100, +21 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|SG|2026-12-28",
+      "revu_le": "2026-12-28T07:32:09Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SG",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "titre": "Singapour : score de risque géopolitique 27/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|hausse_score|MX|2026-12-28",
       "revu_le": "2026-12-28T02:24:20Z",
@@ -186,25 +243,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|SE|2026-12-26",
-      "revu_le": "2026-12-26T01:07:51Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SE",
-        "date": "2026-12-26",
-        "importance": "moyenne",
-        "titre": "Suède : score de risque géopolitique 22/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|ZA|2026-12-25",
       "revu_le": "2026-12-27T23:02:20Z",
       "signal": {
@@ -281,31 +319,48 @@
       "version_regles": 3
     },
     {
-      "id": "anticipation|signal_fort|or|2026-12-25",
-      "revu_le": "2026-12-25T07:31:46Z",
+      "id": "pays|inversion_flux|US|2026-12-24",
+      "revu_le": "2026-12-28T07:32:09Z",
       "signal": {
-        "agent": "anticipation",
-        "type": "signal_fort",
-        "cle": "or",
-        "date": "2026-12-25",
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-24",
         "importance": "moyenne",
-        "titre": "Or : signal fort (or (banques centrales et etf), positionnement des commerciaux)"
+        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
       },
-      "objection": "Les réserves officielles du FMI présentent un décalage de publication d'un à deux mois, ce qui retarde la visibilité sur les achats réels [F1].",
+      "objection": "Ces entrées sur le SPY ne modifient pas la vulnérabilité externe du pays, caractérisée par un solde courant à −3,9 % du PIB [F2]. De plus, la dette publique atteint 127 % du PIB [F1].",
       "faits": [
         {
           "id": "F1",
-          "texte": "Réserves d'or officielles : 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
-          "source": "FMI (via l'agent anticipation)"
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
         }
       ],
-      "ajustement": "maintenir",
+      "ajustement": "signal fragile",
       "specifique": true,
       "methode": "gemini",
-      "confiance": "faible",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
       "version_regles": 3,
       "faits_cites": [
-        "F1"
+        "F1",
+        "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -454,52 +509,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|US|2026-12-23",
-      "revu_le": "2026-12-24T07:32:16Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "US",
-        "date": "2026-12-23",
-        "importance": "moyenne",
-        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
-      },
-      "objection": "Ce retour des flux sur l'ETF SPY intervient alors que la dette publique atteint 127 % du PIB [F1] et que les réserves se limitent à 2,8 mois d'importations [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "entreprises|nouvelle_pepite|NHC|2026-12-23",
