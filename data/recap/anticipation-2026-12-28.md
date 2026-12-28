@@ -12,17 +12,17 @@ Signaux affichés avec un poids de 0 chez le chef d'orchestre tant que le suivi 
 
 - aucun
 
-## À surveiller (42 actifs)
+## À surveiller (38 actifs)
 
-- signal isolé (une seule famille) : 42
+- signal isolé (une seule famille) : 38
 
-## Écartés par les filtres (84)
+## Écartés par les filtres (88)
 
 - revisions_sous_mm200 — révision inférieure à 5 % : 5
+- revisions_sous_mm200 — cours plus de 25 % sous la MM200 (chute, pas retard) : 4
 - revisions_sous_mm200 — note de l'agent entreprises inférieure à 55 : 8
-- revisions_sous_mm200 — cours moins de 5 % sous la MM200 (pas de retard) : 7
-- revisions_sous_mm200 — moins de 5 analystes : 9
-- revisions_sous_mm200 — cours plus de 25 % sous la MM200 (chute, pas retard) : 3
+- revisions_sous_mm200 — cours moins de 5 % sous la MM200 (pas de retard) : 9
+- revisions_sous_mm200 — moins de 5 analystes : 10
 - rachats_importants — rachats supérieurs au cash-flow disponible (financés par la dette ou la trésorerie) : 23
 - rachats_importants — rachats inférieurs à 5 % de la capitalisation : 25
 - rachats_importants — nombre d'actions en baisse de moins de 3 % sur un an (émissions) : 3
@@ -31,26 +31,26 @@ Signaux affichés avec un poids de 0 chez le chef d'orchestre tant que le suivi 
 ## Cas retenus (valorisation basse, fondamentaux en progrès, début de retournement)
 
 - Helmerich & Payne, Inc. (entreprises) : RSI remonté à 54 après un passage à 34 ; valorisation au percentile 23 de ses 5 ans ; BPA attendu +67,6 % sur 90 jours
-- Lyft, Inc. (entreprises) : RSI remonté à 54 après un passage à 31 ; valorisation au percentile 32 de ses 5 ans ; note en hausse (46 → 47)
+- Lyft, Inc. (entreprises) : cours repassé au-dessus de sa MM200 il y a 4 séance(s) (+4,1 %) ; valorisation au percentile 31 de ses 5 ans ; note en hausse (46 → 47)
 - Polaris Inc. (entreprises) : RSI remonté à 53 après un passage à 32 ; valorisation au percentile 37 de ses 5 ans ; BPA attendu +14,2 % sur 90 jours
-- T-Mobile US, Inc. (entreprises) : RSI remonté à 63 après un passage à 34 ; valorisation au percentile 6 de ses 5 ans ; BPA attendu +2,4 % sur 90 jours
+- T-Mobile US, Inc. (entreprises) : RSI remonté à 62 après un passage à 34 ; valorisation au percentile 6 de ses 5 ans ; BPA attendu +2,4 % sur 90 jours
 
 ## Actifs étirés
 
-- Apple Inc. : cours +22,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)
-- Box, Inc. : cours +41,0 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
-- CorVel Corporation : cours +23,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (71/100)
-- Emaar Properties PJSC : cours +22,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)
-- Manhattan Associates, Inc. : cours +24,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- Progyny, Inc. : cours +41,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- Qualys, Inc. : cours +55,0 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100)
-- RingCentral, Inc. : cours +25,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (68/100)
+- Apple Inc. : cours +21,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (83/100)
+- Box, Inc. : cours +38,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
+- CorVel Corporation : cours +22,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (71/100)
+- Emaar Properties PJSC : cours +22,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)
+- Manhattan Associates, Inc. : cours +24,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- Progyny, Inc. : cours +41,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- Qualys, Inc. : cours +55,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (73/100)
+- RingCentral, Inc. : cours +23,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (68/100)
 - TBC Bank Group PLC : cours +24,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (79/100)
-- Tutor Perini Corporation : cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
-- Vodacom Group Limited : cours +26,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)
-- Vusion S.A. : cours +26,7 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
-- BeOne Medicines AG : cours +30,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
-- PVR INOX Limited : cours +31,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
+- Tutor Perini Corporation : cours +22,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
+- Vodacom Group Limited : cours +25,6 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (74/100)
+- Vusion S.A. : cours +25,9 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (67/100)
+- BeOne Medicines AG : cours +32,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)
+- PVR INOX Limited : cours +32,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)
 
 ## Validation des types de signaux
 
