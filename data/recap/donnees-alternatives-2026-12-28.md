@@ -25,9 +25,9 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 - Production de ciment : −6,6 % sur 1 mois. Dernière donnée disponible : décembre 2025 (392 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Production d'électricité : +10,2 % sur 1 mois. Dernière donnée disponible : décembre 2025 (392 jours) ; trop ancienne, exclue du score. (donnée du 01/12/2025)
 - Fret conteneurs (Drewry WCI) : +10,4 % sur 1 mois. (donnée du 17/12/2026)
-- Fret vrac sec (Baltic Dry, approximation) : +57,1 % sur 12 mois, +9,6 % sur 1 mois, écart à la tendance +6,7 %, percentile 66 de l'historique. (donnée du 24/12/2026)
+- Fret vrac sec (Baltic Dry, approximation) : +59,7 % sur 12 mois, +10,4 % sur 1 mois, écart à la tendance +6,8 %, percentile 69 de l'historique. (donnée du 28/12/2026)
 - Tonnage du transport routier : 0,0 % sur 12 mois, +0,5 % sur 1 mois, écart à la tendance −0,7 %, percentile 33 de l'historique. Dernière donnée disponible : septembre 2026 (118 jours) ; trop ancienne, exclue du score. (donnée du 01/09/2026)
-- Passagers contrôlés dans les aéroports : −4,2 % sur 12 mois, −0,4 % sur 1 mois, écart à la tendance −1,2 %, percentile 6 de l'historique. (donnée du 26/12/2026)
+- Passagers contrôlés dans les aéroports : −4,2 % sur 12 mois, −1,4 % sur 1 mois, écart à la tendance −1,0 %, percentile 6 de l'historique. (donnée du 27/12/2026)
 - Mises en chantier de logements : −9,7 % sur 12 mois, −7,1 % sur 1 mois, écart à la tendance −8,2 %, percentile 13 de l'historique. (donnée du 01/11/2026)
 - Expéditions de ciment : +2,9 % sur 12 mois, −2,0 % sur 1 mois. (donnée du 01/08/2026)
 
