@@ -1,13 +1,67 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-28T18:32:17Z",
+    "genere_le": "2026-12-28T19:32:17Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|evt-3580cb98b606|2026-12-28",
+      "revu_le": "2026-12-28T19:31:57Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "evt-3580cb98b606",
+        "date": "2026-12-28",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : Frappes américaines à Cuba et restrictions du trafic aérien"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|PL|2026-12-28",
+      "revu_le": "2026-12-28T19:31:57Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "PL",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "titre": "Pologne : score de risque géopolitique 45/100, +31 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score de risque, l'ETF EPOL ne recule que de −0,2 % depuis la veille du signal [F1]. Cette réaction de marché minime tempère la portée immédiate du changement de phase.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF EPOL (Pologne) : −0,2 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, EPOL"
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "PL": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour Pologne (ETF EPOL à −0,2 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|JP|2026-12-28",
       "revu_le": "2026-12-28T11:32:02Z",
@@ -113,25 +167,6 @@
         "date": "2026-12-28",
         "importance": "moyenne",
         "titre": "Turquie : score de risque géopolitique 43/100, +13 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|PL|2026-12-27",
-      "revu_le": "2026-12-27T01:55:49Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "PL",
-        "date": "2026-12-27",
-        "importance": "moyenne",
-        "titre": "Pologne : score de risque géopolitique 22/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
