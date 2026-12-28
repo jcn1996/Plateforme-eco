@@ -1,21 +1,24 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-25T14:22:01Z",
+    "genere_le": "2026-12-28T07:06:00Z",
     "source": "agent-anticipation",
     "fictif": false,
     "version_agent": "1.1",
-    "mise_a_jour_precedente": "2026-12-25T07:03:07Z",
+    "mise_a_jour_precedente": "2026-12-25T14:22:01Z",
     "etat_des_sources": {
+      "FMI, réserves d'or officielles (API SDMX, jeu IL, mensuel ; Chine : déclarations de la PBoC)": "ok",
+      "World Gold Council, statistiques mensuelles des banques centrales (vérification croisée)": "erreur : https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx : HTTP 403",
       "Émetteurs des ETF or : SSGA (fichier des VL quotidiennes de GLD), iShares (page du fonds IAU)": "ok",
-      "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis": "ok"
+      "Yahoo Finance via yfinance, cours quotidiens sur 6 ans des actifs suivis": "ok",
+      "Yahoo Finance via yfinance, rachats, cash-flow disponible et nombre d'actions trimestriels": "ok"
     }
   },
   "donnees": {
-    "date": "2026-12-25",
-    "mode": "entree",
+    "date": "2026-12-28",
+    "mode": "complet",
     "horizon": "3 à 12 mois",
-    "derniere_execution_complete": "2026-12-21",
+    "derniere_execution_complete": "2026-12-28",
     "version_regles": 2,
     "or": {
       "banques_centrales": {
@@ -236,7 +239,7 @@
       },
       "etf": {
         "mois": "2026-12",
-        "variation_pct": 12.11,
+        "variation_pct": 12.0,
         "mois_decollecte": 3,
         "fenetre_mois": 6,
         "retour": true,
@@ -335,7 +338,7 @@
           ],
           [
             "2026-12",
-            12.11
+            12.0
           ]
         ],
         "etf": [
@@ -348,54 +351,8 @@
       "decalage": "1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois)",
       "wgc": null
     },
-    "signaux_forts": [
-      {
-        "actif": "or",
-        "cle": "or",
-        "categorie": "or",
-        "nom": "Or",
-        "familles": [
-          "Or (banques centrales et ETF)",
-          "Positionnement des commerciaux"
-        ],
-        "types": [
-          "commerciaux_extreme",
-          "or"
-        ],
-        "titres": [
-          "Or : 5 constat(s) favorable(s) sur les achats officiels et les flux",
-          "Or : commerciaux à un extrême (percentile 94 sur 3 ans)"
-        ],
-        "statut_entree": null,
-        "note": 41.9,
-        "valorisation_percentile": 74.6,
-        "ecart_mm200_pct": -14.8,
-        "rang": 1,
-        "raison": "2 familles concordantes : or (banques centrales et etf), positionnement des commerciaux",
-        "cle_signal": "or"
-      }
-    ],
+    "signaux_forts": [],
     "a_surveiller": [
-      {
-        "actif": "ACAD",
-        "cle": "ACAD",
-        "categorie": "entreprise",
-        "nom": "Acadia Pharmaceuticals Inc.",
-        "familles": [
-          "Révisions de bénéfices"
-        ],
-        "types": [
-          "revisions_sous_mm200"
-        ],
-        "titres": [
-          "Acadia Pharmaceuticals Inc. : BPA attendu relevé de +28,7 % en 90 jours, cours −18,6 % sous sa MM200"
-        ],
-        "statut_entree": null,
-        "note": null,
-        "valorisation_percentile": null,
-        "ecart_mm200_pct": null,
-        "raison": "signal isolé (une seule famille)"
-      },
       {
         "actif": "ADBE",
         "cle": "ADBE",
@@ -408,7 +365,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Adobe Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −6,9 % sur un an"
+          "Adobe Inc. : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions −6,9 % sur un an"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 77,
@@ -451,9 +408,49 @@
           "Aluminium : commerciaux à un extrême (percentile 96 sur 3 ans)"
         ],
         "statut_entree": null,
-        "note": 48.5,
+        "note": 47.8,
         "valorisation_percentile": 68.3,
         "ecart_mm200_pct": -19.2,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "ACGL",
+        "cle": "ACGL",
+        "categorie": "entreprise",
+        "nom": "Arch Capital Group Ltd.",
+        "familles": [
+          "Rachats d'actions"
+        ],
+        "types": [
+          "rachats_importants"
+        ],
+        "titres": [
+          "Arch Capital Group Ltd. : rachats de 12,4 % de la capitalisation, payés par le cash-flow, actions −11,1 % sur un an"
+        ],
+        "statut_entree": null,
+        "note": 73,
+        "valorisation_percentile": 46.6,
+        "ecart_mm200_pct": 4.9,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "AGX",
+        "cle": "AGX",
+        "categorie": "entreprise",
+        "nom": "Argan, Inc.",
+        "familles": [
+          "Révisions de bénéfices"
+        ],
+        "types": [
+          "revisions_sous_mm200"
+        ],
+        "titres": [
+          "Argan, Inc. : BPA attendu relevé de +12,2 % en 90 jours, cours −24,4 % sous sa MM200"
+        ],
+        "statut_entree": null,
+        "note": 70,
+        "valorisation_percentile": 69.7,
+        "ecart_mm200_pct": -24.4,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -468,12 +465,12 @@
           "commerciaux_extreme"
         ],
         "titres": [
-          "Argent : commerciaux à un extrême (percentile 99 sur 3 ans)"
+          "Argent : commerciaux à un extrême (percentile 100 sur 3 ans)"
         ],
         "statut_entree": null,
         "note": 45.0,
-        "valorisation_percentile": 75.2,
-        "ecart_mm200_pct": -32.6,
+        "valorisation_percentile": 75.0,
+        "ecart_mm200_pct": -32.7,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -488,7 +485,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Brinker International, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,7 % sur un an"
+          "Brinker International, Inc. : rachats de 5,2 % de la capitalisation, payés par le cash-flow, actions −5,7 % sur un an"
         ],
         "statut_entree": "Bonne thèse, attendre un repli",
         "note": 71,
@@ -508,7 +505,7 @@
           "commerciaux_extreme"
         ],
         "titres": [
-          "Café : commerciaux à un extrême (percentile 98 sur 3 ans)"
+          "Café : commerciaux à un extrême (percentile 93 sur 3 ans)"
         ],
         "statut_entree": null,
         "note": 56.8,
@@ -528,7 +525,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "CarGurus, Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −7,3 % sur un an"
+          "CarGurus, Inc. : rachats de 11,2 % de la capitalisation, payés par le cash-flow, actions −7,3 % sur un an"
         ],
         "statut_entree": null,
         "note": 75,
@@ -548,7 +545,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Chewy, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an"
+          "Chewy, Inc. : rachats de 8,8 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an"
         ],
         "statut_entree": "Étiré",
         "note": 63,
@@ -568,7 +565,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Chord Energy Corporation : rachats de 6,7 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an"
+          "Chord Energy Corporation : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an"
         ],
         "statut_entree": null,
         "note": 54,
@@ -608,7 +605,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "DXC Technology Company : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions −13,4 % sur un an"
+          "DXC Technology Company : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −10,9 % sur un an"
         ],
         "statut_entree": "Étiré",
         "note": 49,
@@ -648,12 +645,12 @@
           "commerciaux_extreme"
         ],
         "titres": [
-          "Gaz naturel américain : commerciaux à un extrême (percentile 95 sur 3 ans)"
+          "Gaz naturel américain : commerciaux à un extrême (percentile 94 sur 3 ans)"
         ],
         "statut_entree": null,
-        "note": 55.1,
-        "valorisation_percentile": 63.8,
-        "ecart_mm200_pct": 13.8,
+        "note": 54.2,
+        "valorisation_percentile": 42.6,
+        "ecart_mm200_pct": -2.7,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -688,7 +685,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Hilton Grand Vacations Inc. : BPA attendu relevé de +35,6 % en 90 jours, cours −14,7 % sous sa MM200"
+          "Hilton Grand Vacations Inc. : BPA attendu relevé de +35,6 % en 90 jours, cours −12,2 % sous sa MM200"
         ],
         "statut_entree": null,
         "note": 55,
@@ -697,10 +694,10 @@
         "raison": "signal isolé (une seule famille)"
       },
       {
-        "actif": "KEX",
-        "cle": "KEX",
+        "actif": "INTU",
+        "cle": "INTU",
         "categorie": "entreprise",
-        "nom": "Kirby Corporation",
+        "nom": "Intuit Inc.",
         "familles": [
           "Rachats d'actions"
         ],
@@ -708,32 +705,12 @@
           "rachats_importants"
         ],
         "titres": [
-          "Kirby Corporation : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −4,5 % sur un an"
+          "Intuit Inc. : rachats de 8,1 % de la capitalisation, payés par le cash-flow, actions −3,6 % sur un an"
         ],
         "statut_entree": "Délaissé à surveiller",
-        "note": 67,
-        "valorisation_percentile": 7.2,
-        "ecart_mm200_pct": -6.8,
-        "raison": "signal isolé (une seule famille)"
-      },
-      {
-        "actif": "0992.HK",
-        "cle": "0992.HK",
-        "categorie": "entreprise",
-        "nom": "Lenovo Group Limited",
-        "familles": [
-          "Révisions de bénéfices"
-        ],
-        "types": [
-          "revisions_sous_mm200"
-        ],
-        "titres": [
-          "Lenovo Group Limited : BPA attendu relevé de +30,0 % en 90 jours, cours −10,0 % sous sa MM200"
-        ],
-        "statut_entree": null,
-        "note": null,
-        "valorisation_percentile": null,
-        "ecart_mm200_pct": null,
+        "note": 77,
+        "valorisation_percentile": 2.4,
+        "ecart_mm200_pct": -13.6,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -748,7 +725,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Lyft, Inc. : rachats de 9,8 % de la capitalisation, payés par le cash-flow, actions −5,5 % sur un an"
+          "Lyft, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −5,5 % sur un an"
         ],
         "statut_entree": "Début de retournement",
         "note": 47,
@@ -768,12 +745,32 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours −8,7 % sous sa MM200"
+          "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours −5,2 % sous sa MM200"
         ],
         "statut_entree": null,
         "note": 69,
         "valorisation_percentile": 73.3,
         "ecart_mm200_pct": -5.2,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "MU",
+        "cle": "MU",
+        "categorie": "entreprise",
+        "nom": "Micron Technology, Inc.",
+        "familles": [
+          "Révisions de bénéfices"
+        ],
+        "types": [
+          "revisions_sous_mm200"
+        ],
+        "titres": [
+          "Micron Technology, Inc. : BPA attendu relevé de +12,6 % en 90 jours, cours −6,1 % sous sa MM200"
+        ],
+        "statut_entree": "Délaissé à surveiller",
+        "note": 77,
+        "valorisation_percentile": 3.7,
+        "ecart_mm200_pct": -6.1,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -788,7 +785,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "Newmont Corporation : rachats de 5,1 % de la capitalisation, payés par le cash-flow, actions −3,9 % sur un an"
+          "Newmont Corporation : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,9 % sur un an"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 75,
@@ -808,12 +805,32 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours −9,2 % sous sa MM200"
+          "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours −8,2 % sous sa MM200"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 61,
         "valorisation_percentile": 7.9,
         "ecart_mm200_pct": -8.2,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "or",
+        "cle": "or",
+        "categorie": "or",
+        "nom": "Or",
+        "familles": [
+          "Or (banques centrales et ETF)"
+        ],
+        "types": [
+          "or"
+        ],
+        "titres": [
+          "Or : 5 constat(s) favorable(s) sur les achats officiels et les flux"
+        ],
+        "statut_entree": null,
+        "note": 42.8,
+        "valorisation_percentile": 74.1,
+        "ecart_mm200_pct": -15.3,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -831,9 +848,9 @@
           "Palladium : commerciaux à un extrême (percentile 94 sur 3 ans)"
         ],
         "statut_entree": "Délaissé à surveiller",
-        "note": 50.7,
-        "valorisation_percentile": 6.4,
-        "ecart_mm200_pct": -26.6,
+        "note": 51.8,
+        "valorisation_percentile": 8.6,
+        "ecart_mm200_pct": -25.5,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -848,7 +865,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Par Pacific Holdings, Inc. : BPA attendu relevé de +22,4 % en 90 jours, cours −6,2 % sous sa MM200"
+          "Par Pacific Holdings, Inc. : BPA attendu relevé de +22,4 % en 90 jours, cours −6,0 % sous sa MM200"
         ],
         "statut_entree": null,
         "note": 67,
@@ -868,7 +885,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Penguin Solutions, Inc. : BPA attendu relevé de +36,0 % en 90 jours, cours −12,1 % sous sa MM200"
+          "Penguin Solutions, Inc. : BPA attendu relevé de +36,0 % en 90 jours, cours −17,5 % sous sa MM200"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 60,
@@ -891,9 +908,9 @@
           "Platine : commerciaux à un extrême (percentile 99 sur 3 ans)"
         ],
         "statut_entree": null,
-        "note": 45.3,
-        "valorisation_percentile": 74.5,
-        "ecart_mm200_pct": -19.9,
+        "note": 46.5,
+        "valorisation_percentile": 74.8,
+        "ecart_mm200_pct": -19.4,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -908,7 +925,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Powell Industries, Inc. : BPA attendu relevé de +12,9 % en 90 jours, cours −20,0 % sous sa MM200"
+          "Powell Industries, Inc. : BPA attendu relevé de +12,9 % en 90 jours, cours −21,1 % sous sa MM200"
         ],
         "statut_entree": null,
         "note": 74,
@@ -928,12 +945,12 @@
           "commerciaux_extreme"
         ],
         "titres": [
-          "Pétrole WTI : commerciaux à un extrême (percentile 100 sur 3 ans)"
+          "Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans)"
         ],
         "statut_entree": null,
-        "note": 60.9,
-        "valorisation_percentile": 60.3,
-        "ecart_mm200_pct": -9.6,
+        "note": 61.1,
+        "valorisation_percentile": 60.8,
+        "ecart_mm200_pct": -9.3,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -948,7 +965,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "RingCentral, Inc. : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −4,7 % sur un an"
+          "RingCentral, Inc. : rachats de 6,2 % de la capitalisation, payés par le cash-flow, actions −4,7 % sur un an"
         ],
         "statut_entree": "Étiré",
         "note": 68,
@@ -968,12 +985,32 @@
           "rachats_importants"
         ],
         "titres": [
-          "Ryder System, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an"
+          "Ryder System, Inc. : rachats de 5,2 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an"
         ],
         "statut_entree": null,
         "note": 61,
         "valorisation_percentile": 97.6,
         "ecart_mm200_pct": 10.3,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "SANM",
+        "cle": "SANM",
+        "categorie": "entreprise",
+        "nom": "Sanmina Corporation",
+        "familles": [
+          "Révisions de bénéfices"
+        ],
+        "types": [
+          "revisions_sous_mm200"
+        ],
+        "titres": [
+          "Sanmina Corporation : BPA attendu relevé de +20,7 % en 90 jours, cours −9,4 % sous sa MM200"
+        ],
+        "statut_entree": null,
+        "note": 71,
+        "valorisation_percentile": 71.7,
+        "ecart_mm200_pct": -9.4,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -988,12 +1025,32 @@
           "rachats_importants"
         ],
         "titres": [
-          "Signet Jewelers Limited : rachats de 6,1 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an"
+          "Signet Jewelers Limited : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an"
         ],
         "statut_entree": null,
         "note": 72,
         "valorisation_percentile": 89.6,
         "ecart_mm200_pct": 2.6,
+        "raison": "signal isolé (une seule famille)"
+      },
+      {
+        "actif": "8729.T",
+        "cle": "8729.T",
+        "categorie": "entreprise",
+        "nom": "Sony Financial Group Inc.",
+        "familles": [
+          "Rachats d'actions"
+        ],
+        "types": [
+          "rachats_importants"
+        ],
+        "titres": [
+          "Sony Financial Group Inc. : rachats de 6,8 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an"
+        ],
+        "statut_entree": null,
+        "note": 52,
+        "valorisation_percentile": 77.3,
+        "ecart_mm200_pct": 4.6,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -1008,7 +1065,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours −16,1 % sous sa MM200"
+          "Super Micro Computer, Inc. : BPA attendu relevé de +51,8 % en 90 jours, cours −12,1 % sous sa MM200"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 58,
@@ -1028,7 +1085,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "T-Mobile US, Inc. : rachats de 6,9 % de la capitalisation, payés par le cash-flow, actions −5,0 % sur un an"
+          "T-Mobile US, Inc. : rachats de 6,6 % de la capitalisation, payés par le cash-flow, actions −5,0 % sur un an"
         ],
         "statut_entree": "Début de retournement",
         "note": 61,
@@ -1048,7 +1105,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "TechnipFMC plc : BPA attendu relevé de +5,7 % en 90 jours, cours −12,3 % sous sa MM200"
+          "TechnipFMC plc : BPA attendu relevé de +5,7 % en 90 jours, cours −10,2 % sous sa MM200"
         ],
         "statut_entree": null,
         "note": 71,
@@ -1068,7 +1125,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "The Gap, Inc. : rachats de 8,5 % de la capitalisation, payés par le cash-flow, actions −5,4 % sur un an"
+          "The Gap, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −5,4 % sur un an"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 61,
@@ -1088,7 +1145,7 @@
           "revisions_sous_mm200"
         ],
         "titres": [
-          "The Trade Desk, Inc. : BPA attendu relevé de +15,1 % en 90 jours, cours −12,2 % sous sa MM200"
+          "The Trade Desk, Inc. : BPA attendu relevé de +14,9 % en 90 jours, cours −11,9 % sous sa MM200"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 70,
@@ -1108,32 +1165,12 @@
           "rachats_importants"
         ],
         "titres": [
-          "Valero Energy Corporation : rachats de 7,3 % de la capitalisation, payés par le cash-flow, actions −8,6 % sur un an"
+          "Valero Energy Corporation : rachats de 7,1 % de la capitalisation, payés par le cash-flow, actions −8,6 % sur un an"
         ],
         "statut_entree": null,
         "note": 58,
         "valorisation_percentile": 96.8,
         "ecart_mm200_pct": 16.8,
-        "raison": "signal isolé (une seule famille)"
-      },
-      {
-        "actif": "WFRD",
-        "cle": "WFRD",
-        "categorie": "entreprise",
-        "nom": "Weatherford International Corp",
-        "familles": [
-          "Révisions de bénéfices"
-        ],
-        "types": [
-          "revisions_sous_mm200"
-        ],
-        "titres": [
-          "Weatherford International Corp : BPA attendu relevé de +13,8 % en 90 jours, cours −8,6 % sous sa MM200"
-        ],
-        "statut_entree": null,
-        "note": 61,
-        "valorisation_percentile": 31.7,
-        "ecart_mm200_pct": -4.8,
         "raison": "signal isolé (une seule famille)"
       },
       {
@@ -1148,7 +1185,7 @@
           "rachats_importants"
         ],
         "titres": [
-          "lululemon athletica inc. : rachats de 12,4 % de la capitalisation, payés par le cash-flow, actions −5,8 % sur un an"
+          "lululemon athletica inc. : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −5,8 % sur un an"
         ],
         "statut_entree": "Délaissé à surveiller",
         "note": 68,
@@ -1158,16 +1195,16 @@
       }
     ],
     "compteurs": {
-      "signaux_individuels": 41,
-      "actifs_signales": 40,
-      "signaux_forts": 1,
-      "a_surveiller": 39,
+      "signaux_individuels": 42,
+      "actifs_signales": 42,
+      "signaux_forts": 0,
+      "a_surveiller": 42,
       "plafond": 10,
       "par_type": {
         "or": 1,
-        "commerciaux_extreme": 8,
+        "commerciaux_extreme": 7,
         "revisions_sous_mm200": 12,
-        "rachats_importants": 19,
+        "rachats_importants": 21,
         "achats_groupes": 0,
         "pays_retournement_cli": 0,
         "compression": 1
@@ -1176,26 +1213,26 @@
     "ecartes": {
       "filtres": {
         "revisions_sous_mm200": {
-          "révision inférieure à 5 %": 6,
-          "cours plus de 25 % sous la MM200 (chute, pas retard)": 4,
-          "moins de 5 analystes": 10,
-          "note de l'agent entreprises inférieure à 55": 9,
-          "cours moins de 5 % sous la MM200 (pas de retard)": 6
+          "révision inférieure à 5 %": 5,
+          "note de l'agent entreprises inférieure à 55": 8,
+          "cours moins de 5 % sous la MM200 (pas de retard)": 7,
+          "moins de 5 analystes": 9,
+          "cours plus de 25 % sous la MM200 (chute, pas retard)": 3
         },
         "rachats_importants": {
-          "rachats inférieurs à 5 % de la capitalisation": 23,
           "rachats supérieurs au cash-flow disponible (financés par la dette ou la trésorerie)": 23,
-          "nombre d'actions en baisse de moins de 3 % sur un an (émissions)": 4
+          "rachats inférieurs à 5 % de la capitalisation": 25,
+          "nombre d'actions en baisse de moins de 3 % sur un an (émissions)": 3
         },
         "achats_groupes": {
           "moins de 3 dirigeants ou 2 super-investisseurs distincts (doublons retirés)": 1
         }
       },
       "convergence": {
-        "signal isolé (une seule famille)": 39
+        "signal isolé (une seule famille)": 42
       },
-      "total_filtres": 86,
-      "total_convergence": 39
+      "total_filtres": 84,
+      "total_convergence": 42
     },
     "signaux_actifs": [
       {
@@ -1205,7 +1242,7 @@
         "categorie": "or",
         "nom": "Or",
         "titre": "Or : 5 constat(s) favorable(s) sur les achats officiels et les flux",
-        "explication": "Banques centrales (monde) : achats nets 7 mois de suite jusqu'à 2026-10 (96,6 t le dernier mois, 433,8 t sur 6 mois) ; Banques centrales (monde) : accélération, 433,8 t achetées sur 6 mois contre 210,4 t sur les 6 mois précédents ; Chine (PBoC) : achats nets 8 mois de suite jusqu'à 2026-10 (25,8 t le dernier mois, 113,8 t sur 6 mois) ; Chine (PBoC) : accélération, 113,8 t achetées sur 6 mois contre 17,1 t sur les 6 mois précédents ; ETF (GLD, IAU) : parts +12,11 % en 2026-12 après 3 mois de décollecte sur les 6 précédents. 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois). Achats non déclarés possibles : une partie des achats d'or officiels n'apparaît dans aucune statistique (le World Gold Council estime régulièrement des achats « non déclarés »).",
+        "explication": "Banques centrales (monde) : achats nets 7 mois de suite jusqu'à 2026-10 (96,6 t le dernier mois, 433,8 t sur 6 mois) ; Banques centrales (monde) : accélération, 433,8 t achetées sur 6 mois contre 210,4 t sur les 6 mois précédents ; Chine (PBoC) : achats nets 8 mois de suite jusqu'à 2026-10 (25,8 t le dernier mois, 113,8 t sur 6 mois) ; Chine (PBoC) : accélération, 113,8 t achetées sur 6 mois contre 17,1 t sur les 6 mois précédents ; ETF (GLD, IAU) : parts +12,00 % en 2026-12 après 3 mois de décollecte sur les 6 précédents. 1 à 2 mois de décalage (publication mensuelle du FMI ; la Chine publie environ un mois après la fin du mois). Achats non déclarés possibles : une partie des achats d'or officiels n'apparaît dans aucune statistique (le World Gold Council estime régulièrement des achats « non déclarés »).",
         "composantes": [
           {
             "cle": "achats_consecutifs",
@@ -1248,9 +1285,9 @@
           {
             "cle": "retour_flux_etf",
             "zone": "etf",
-            "texte": "ETF (GLD, IAU) : parts +12,11 % en 2026-12 après 3 mois de décollecte sur les 6 précédents",
+            "texte": "ETF (GLD, IAU) : parts +12,00 % en 2026-12 après 3 mois de décollecte sur les 6 précédents",
             "mesures": {
-              "variation_pct": 12.11,
+              "variation_pct": 12.0,
               "mois_decollecte": 3
             }
           }
@@ -1264,31 +1301,12 @@
             "retour_flux_etf"
           ]
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
         "libelle_type": "Or : achats des banques centrales (consécutifs, accélération) et flux des ETF, en une seule fiche",
-        "force": "fort",
-        "statut_validation": "en test"
-      },
-      {
-        "type": "commerciaux_extreme",
-        "cle": "or",
-        "actif": "or",
-        "categorie": "matiere",
-        "sens": "haussier",
-        "titre": "Or : commerciaux à un extrême (percentile 94 sur 3 ans)",
-        "explication": "Position nette des commerciaux de −190 375 contrats au 16/12/2026, percentile 94 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
-        "mesures": {
-          "percentile": 93.7,
-          "net": -190375.0
-        },
-        "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
-        "importance": "moyenne",
-        "libelle_type": "Matières premières : commerciaux à un extrême",
-        "force": "fort",
+        "force": "à surveiller",
         "statut_validation": "en test"
       },
       {
@@ -1297,14 +1315,14 @@
         "actif": "argent",
         "categorie": "matiere",
         "sens": "haussier",
-        "titre": "Argent : commerciaux à un extrême (percentile 99 sur 3 ans)",
-        "explication": "Position nette des commerciaux de −23 950 contrats au 16/12/2026, percentile 99 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "titre": "Argent : commerciaux à un extrême (percentile 100 sur 3 ans)",
+        "explication": "Position nette des commerciaux de −23 248 contrats au 21/12/2026, percentile 100 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
-          "percentile": 99.4,
-          "net": -23950.0
+          "percentile": 100.0,
+          "net": -23248.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1317,13 +1335,13 @@
         "categorie": "matiere",
         "sens": "haussier",
         "titre": "Platine : commerciaux à un extrême (percentile 99 sur 3 ans)",
-        "explication": "Position nette des commerciaux de −4 092 contrats au 16/12/2026, percentile 99 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "explication": "Position nette des commerciaux de −3 890 contrats au 21/12/2026, percentile 99 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
           "percentile": 99.4,
-          "net": -4092.0
+          "net": -3890.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1336,13 +1354,13 @@
         "categorie": "matiere",
         "sens": "haussier",
         "titre": "Palladium : commerciaux à un extrême (percentile 94 sur 3 ans)",
-        "explication": "Position nette des commerciaux de +12 089 contrats au 16/12/2026, percentile 94 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "explication": "Position nette des commerciaux de +12 086 contrats au 21/12/2026, percentile 94 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
-          "percentile": 94.3,
-          "net": 12089.0
+          "percentile": 93.7,
+          "net": 12086.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1355,13 +1373,13 @@
         "categorie": "matiere",
         "sens": "haussier",
         "titre": "Aluminium : commerciaux à un extrême (percentile 96 sur 3 ans)",
-        "explication": "Position nette des commerciaux de +2 822 contrats au 16/12/2026, percentile 96 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "explication": "Position nette des commerciaux de +2 924 contrats au 21/12/2026, percentile 96 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
           "percentile": 95.6,
-          "net": 2822.0
+          "net": 2924.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1373,14 +1391,14 @@
         "actif": "wti",
         "categorie": "matiere",
         "sens": "haussier",
-        "titre": "Pétrole WTI : commerciaux à un extrême (percentile 100 sur 3 ans)",
-        "explication": "Position nette des commerciaux de −37 875 contrats au 16/12/2026, percentile 100 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "titre": "Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans)",
+        "explication": "Position nette des commerciaux de −40 838 contrats au 21/12/2026, percentile 99 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
-          "percentile": 100.0,
-          "net": -37875.0
+          "percentile": 98.7,
+          "net": -40838.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1392,14 +1410,14 @@
         "actif": "gaz_us",
         "categorie": "matiere",
         "sens": "haussier",
-        "titre": "Gaz naturel américain : commerciaux à un extrême (percentile 95 sur 3 ans)",
-        "explication": "Position nette des commerciaux de +235 583 contrats au 16/12/2026, percentile 95 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "titre": "Gaz naturel américain : commerciaux à un extrême (percentile 94 sur 3 ans)",
+        "explication": "Position nette des commerciaux de +230 477 contrats au 21/12/2026, percentile 94 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
-          "percentile": 94.9,
-          "net": 235583.0
+          "percentile": 94.3,
+          "net": 230477.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1411,14 +1429,14 @@
         "actif": "cafe",
         "categorie": "matiere",
         "sens": "haussier",
-        "titre": "Café : commerciaux à un extrême (percentile 98 sur 3 ans)",
-        "explication": "Position nette des commerciaux de −5 976 contrats au 16/12/2026, percentile 98 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
+        "titre": "Café : commerciaux à un extrême (percentile 93 sur 3 ans)",
+        "explication": "Position nette des commerciaux de −12 248 contrats au 21/12/2026, percentile 93 sur 3 ans : les commerciaux (producteurs, négociants) n'ont presque jamais été aussi acheteurs : lecture haussière.",
         "mesures": {
-          "percentile": 98.1,
-          "net": -5976.0
+          "percentile": 93.1,
+          "net": -12248.0
         },
         "source": "CFTC, Commitments of Traders (via l'agent matières premières)",
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "libelle_type": "Matières premières : commerciaux à un extrême",
         "force": "à surveiller",
@@ -1433,11 +1451,32 @@
         "titre": "Airbnb, Inc. : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an",
         "explication": "Rachats d'actions sur 12 mois équivalant à 5,0 % de la capitalisation, couverts à 79 % par le cash-flow disponible ; nombre d'actions −3,1 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.04,
+          "rachats_pct_capi": 5.03,
           "couverture_fcf_pct": 78.7,
           "variation_actions_pct": -3.12
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "source": "agent anticipation",
+        "sens": "haussier",
+        "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
+        "force": "à surveiller",
+        "statut_validation": "en test"
+      },
+      {
+        "cle": "ACGL",
+        "actif": "ACGL",
+        "categorie": "entreprise",
+        "nom": "Arch Capital Group Ltd.",
+        "type": "rachats_importants",
+        "titre": "Arch Capital Group Ltd. : rachats de 12,4 % de la capitalisation, payés par le cash-flow, actions −11,1 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 12,4 % de la capitalisation, couverts à 74 % par le cash-flow disponible ; nombre d'actions −11,1 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "mesures": {
+          "rachats_pct_capi": 12.43,
+          "couverture_fcf_pct": 74.3,
+          "variation_actions_pct": -11.14
+        },
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1451,18 +1490,40 @@
         "categorie": "entreprise",
         "nom": "Adobe Inc.",
         "type": "rachats_importants",
-        "titre": "Adobe Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −6,9 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 11,6 % de la capitalisation, couverts à 88 % par le cash-flow disponible ; nombre d'actions −6,9 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/08/2026)).",
+        "titre": "Adobe Inc. : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions −6,9 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 11,4 % de la capitalisation, couverts à 88 % par le cash-flow disponible ; nombre d'actions −6,9 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/08/2026)).",
         "mesures": {
-          "rachats_pct_capi": 11.64,
+          "rachats_pct_capi": 11.41,
           "couverture_fcf_pct": 87.8,
           "variation_actions_pct": -6.9
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
         "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
+        "force": "à surveiller",
+        "statut_validation": "en test"
+      },
+      {
+        "cle": "AGX",
+        "actif": "AGX",
+        "categorie": "entreprise",
+        "nom": "Argan, Inc.",
+        "type": "revisions_sous_mm200",
+        "titre": "Argan, Inc. : BPA attendu relevé de +12,2 % en 90 jours, cours −24,4 % sous sa MM200",
+        "explication": "5 analystes relèvent leur estimation de bénéfice par action de l'exercice (+12,2 % sur 90 jours) alors que le cours reste −24,4 % sous sa moyenne 200 jours, note 70/100 : le marché n'a pas encore suivi.",
+        "mesures": {
+          "revision_90j_pct": 12.24,
+          "ecart_mm200_pct": -24.4,
+          "analystes": 5,
+          "note": 70
+        },
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "source": "agent anticipation",
+        "sens": "haussier",
+        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
         "force": "à surveiller",
         "statut_validation": "en test"
       },
@@ -1472,14 +1533,14 @@
         "categorie": "entreprise",
         "nom": "CarGurus, Inc.",
         "type": "rachats_importants",
-        "titre": "CarGurus, Inc. : rachats de 11,6 % de la capitalisation, payés par le cash-flow, actions −7,3 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 11,6 % de la capitalisation, couverts à 94 % par le cash-flow disponible ; nombre d'actions −7,3 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "CarGurus, Inc. : rachats de 11,2 % de la capitalisation, payés par le cash-flow, actions −7,3 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 11,2 % de la capitalisation, couverts à 94 % par le cash-flow disponible ; nombre d'actions −7,3 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 11.62,
+          "rachats_pct_capi": 11.24,
           "couverture_fcf_pct": 93.7,
           "variation_actions_pct": -7.3
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1493,14 +1554,14 @@
         "categorie": "entreprise",
         "nom": "Chord Energy Corporation",
         "type": "rachats_importants",
-        "titre": "Chord Energy Corporation : rachats de 6,7 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 6,7 % de la capitalisation, couverts à 30 % par le cash-flow disponible ; nombre d'actions −5,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Chord Energy Corporation : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 6,3 % de la capitalisation, couverts à 30 % par le cash-flow disponible ; nombre d'actions −5,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 6.69,
+          "rachats_pct_capi": 6.33,
           "couverture_fcf_pct": 30.2,
           "variation_actions_pct": -5.58
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1514,14 +1575,14 @@
         "categorie": "entreprise",
         "nom": "Chewy, Inc.",
         "type": "rachats_importants",
-        "titre": "Chewy, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 9,0 % de la capitalisation, couverts à 90 % par le cash-flow disponible ; nombre d'actions −3,1 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
+        "titre": "Chewy, Inc. : rachats de 8,8 % de la capitalisation, payés par le cash-flow, actions −3,1 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 8,8 % de la capitalisation, couverts à 90 % par le cash-flow disponible ; nombre d'actions −3,1 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
         "mesures": {
-          "rachats_pct_capi": 8.96,
+          "rachats_pct_capi": 8.77,
           "couverture_fcf_pct": 89.8,
           "variation_actions_pct": -3.15
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1538,11 +1599,11 @@
         "titre": "Columbia Sportswear Company : rachats de 6,8 % de la capitalisation, payés par le cash-flow, actions −6,8 % sur un an",
         "explication": "Rachats d'actions sur 12 mois équivalant à 6,8 % de la capitalisation, couverts à 83 % par le cash-flow disponible ; nombre d'actions −6,8 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 6.78,
+          "rachats_pct_capi": 6.82,
           "couverture_fcf_pct": 83.3,
           "variation_actions_pct": -6.83
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1556,14 +1617,14 @@
         "categorie": "entreprise",
         "nom": "DXC Technology Company",
         "type": "rachats_importants",
-        "titre": "DXC Technology Company : rachats de 11,4 % de la capitalisation, payés par le cash-flow, actions −13,4 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 11,4 % de la capitalisation, couverts à 32 % par le cash-flow disponible ; nombre d'actions −13,4 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "DXC Technology Company : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −10,9 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 11,7 % de la capitalisation, couverts à 32 % par le cash-flow disponible ; nombre d'actions −10,9 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 11.36,
+          "rachats_pct_capi": 11.74,
           "couverture_fcf_pct": 32.4,
-          "variation_actions_pct": -13.45
+          "variation_actions_pct": -10.91
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1577,14 +1638,14 @@
         "categorie": "entreprise",
         "nom": "Brinker International, Inc.",
         "type": "rachats_importants",
-        "titre": "Brinker International, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,7 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 5,4 % de la capitalisation, couverts à 79 % par le cash-flow disponible ; nombre d'actions −5,7 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Brinker International, Inc. : rachats de 5,2 % de la capitalisation, payés par le cash-flow, actions −5,7 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 5,2 % de la capitalisation, couverts à 79 % par le cash-flow disponible ; nombre d'actions −5,7 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.38,
+          "rachats_pct_capi": 5.2,
           "couverture_fcf_pct": 79.0,
           "variation_actions_pct": -5.67
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1598,15 +1659,15 @@
         "categorie": "entreprise",
         "nom": "TechnipFMC plc",
         "type": "revisions_sous_mm200",
-        "titre": "TechnipFMC plc : BPA attendu relevé de +5,7 % en 90 jours, cours −12,3 % sous sa MM200",
-        "explication": "18 analystes relèvent leur estimation de bénéfice par action de l'exercice (+5,7 % sur 90 jours) alors que le cours reste −12,3 % sous sa moyenne 200 jours, note 71/100 : le marché n'a pas encore suivi.",
+        "titre": "TechnipFMC plc : BPA attendu relevé de +5,7 % en 90 jours, cours −10,2 % sous sa MM200",
+        "explication": "18 analystes relèvent leur estimation de bénéfice par action de l'exercice (+5,7 % sur 90 jours) alors que le cours reste −10,2 % sous sa moyenne 200 jours, note 71/100 : le marché n'a pas encore suivi.",
         "mesures": {
-          "revision_90j_pct": 5.7,
-          "ecart_mm200_pct": -12.3,
+          "revision_90j_pct": 5.73,
+          "ecart_mm200_pct": -10.2,
           "analystes": 18,
           "note": 71
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1620,14 +1681,14 @@
         "categorie": "entreprise",
         "nom": "The Gap, Inc.",
         "type": "rachats_importants",
-        "titre": "The Gap, Inc. : rachats de 8,5 % de la capitalisation, payés par le cash-flow, actions −5,4 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 8,5 % de la capitalisation, couverts à 63 % par le cash-flow disponible ; nombre d'actions −5,4 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
+        "titre": "The Gap, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −5,4 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 9,0 % de la capitalisation, couverts à 63 % par le cash-flow disponible ; nombre d'actions −5,4 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
         "mesures": {
-          "rachats_pct_capi": 8.53,
+          "rachats_pct_capi": 8.96,
           "couverture_fcf_pct": 63.1,
           "variation_actions_pct": -5.39
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1636,19 +1697,19 @@
         "statut_validation": "en test"
       },
       {
-        "cle": "KEX",
-        "actif": "KEX",
+        "cle": "INTU",
+        "actif": "INTU",
         "categorie": "entreprise",
-        "nom": "Kirby Corporation",
+        "nom": "Intuit Inc.",
         "type": "rachats_importants",
-        "titre": "Kirby Corporation : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −4,5 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 5,0 % de la capitalisation, couverts à 84 % par le cash-flow disponible ; nombre d'actions −4,5 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Intuit Inc. : rachats de 8,1 % de la capitalisation, payés par le cash-flow, actions −3,6 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 8,1 % de la capitalisation, couverts à 67 % par le cash-flow disponible ; nombre d'actions −3,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/10/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.02,
-          "couverture_fcf_pct": 83.7,
-          "variation_actions_pct": -4.48
+          "rachats_pct_capi": 8.05,
+          "couverture_fcf_pct": 67.0,
+          "variation_actions_pct": -3.64
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1662,14 +1723,14 @@
         "categorie": "entreprise",
         "nom": "lululemon athletica inc.",
         "type": "rachats_importants",
-        "titre": "lululemon athletica inc. : rachats de 12,4 % de la capitalisation, payés par le cash-flow, actions −5,8 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 12,4 % de la capitalisation, couverts à 85 % par le cash-flow disponible ; nombre d'actions −5,8 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
+        "titre": "lululemon athletica inc. : rachats de 11,7 % de la capitalisation, payés par le cash-flow, actions −5,8 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 11,7 % de la capitalisation, couverts à 85 % par le cash-flow disponible ; nombre d'actions −5,8 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
         "mesures": {
-          "rachats_pct_capi": 12.42,
+          "rachats_pct_capi": 11.71,
           "couverture_fcf_pct": 85.5,
           "variation_actions_pct": -5.85
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1683,18 +1744,40 @@
         "categorie": "entreprise",
         "nom": "Lyft, Inc.",
         "type": "rachats_importants",
-        "titre": "Lyft, Inc. : rachats de 9,8 % de la capitalisation, payés par le cash-flow, actions −5,5 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 9,8 % de la capitalisation, couverts à 49 % par le cash-flow disponible ; nombre d'actions −5,5 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Lyft, Inc. : rachats de 9,0 % de la capitalisation, payés par le cash-flow, actions −5,5 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 9,0 % de la capitalisation, couverts à 49 % par le cash-flow disponible ; nombre d'actions −5,5 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 9.75,
+          "rachats_pct_capi": 8.97,
           "couverture_fcf_pct": 48.7,
           "variation_actions_pct": -5.54
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
         "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
+        "force": "à surveiller",
+        "statut_validation": "en test"
+      },
+      {
+        "cle": "MU",
+        "actif": "MU",
+        "categorie": "entreprise",
+        "nom": "Micron Technology, Inc.",
+        "type": "revisions_sous_mm200",
+        "titre": "Micron Technology, Inc. : BPA attendu relevé de +12,6 % en 90 jours, cours −6,1 % sous sa MM200",
+        "explication": "31 analystes relèvent leur estimation de bénéfice par action de l'exercice (+12,6 % sur 90 jours) alors que le cours reste −6,1 % sous sa moyenne 200 jours, note 77/100 : le marché n'a pas encore suivi.",
+        "mesures": {
+          "revision_90j_pct": 12.61,
+          "ecart_mm200_pct": -6.1,
+          "analystes": 31,
+          "note": 77
+        },
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "source": "agent anticipation",
+        "sens": "haussier",
+        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
         "force": "à surveiller",
         "statut_validation": "en test"
       },
@@ -1704,15 +1787,15 @@
         "categorie": "entreprise",
         "nom": "MYR Group Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours −8,7 % sous sa MM200",
-        "explication": "6 analystes relèvent leur estimation de bénéfice par action de l'exercice (+9,4 % sur 90 jours) alors que le cours reste −8,7 % sous sa moyenne 200 jours, note 70/100 : le marché n'a pas encore suivi.",
+        "titre": "MYR Group Inc. : BPA attendu relevé de +9,4 % en 90 jours, cours −5,2 % sous sa MM200",
+        "explication": "6 analystes relèvent leur estimation de bénéfice par action de l'exercice (+9,4 % sur 90 jours) alors que le cours reste −5,2 % sous sa moyenne 200 jours, note 69/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 9.44,
-          "ecart_mm200_pct": -8.7,
+          "ecart_mm200_pct": -5.2,
           "analystes": 6,
-          "note": 70
+          "note": 69
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1726,14 +1809,14 @@
         "categorie": "entreprise",
         "nom": "Newmont Corporation",
         "type": "rachats_importants",
-        "titre": "Newmont Corporation : rachats de 5,1 % de la capitalisation, payés par le cash-flow, actions −3,9 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 5,1 % de la capitalisation, couverts à 56 % par le cash-flow disponible ; nombre d'actions −3,9 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Newmont Corporation : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,9 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 5,0 % de la capitalisation, couverts à 56 % par le cash-flow disponible ; nombre d'actions −3,9 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.14,
+          "rachats_pct_capi": 5.02,
           "couverture_fcf_pct": 56.3,
           "variation_actions_pct": -3.93
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1747,15 +1830,15 @@
         "categorie": "entreprise",
         "nom": "Nutanix, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours −9,2 % sous sa MM200",
-        "explication": "16 analystes relèvent leur estimation de bénéfice par action de l'exercice (+5,1 % sur 90 jours) alors que le cours reste −9,2 % sous sa moyenne 200 jours, note 62/100 : le marché n'a pas encore suivi.",
+        "titre": "Nutanix, Inc. : BPA attendu relevé de +5,1 % en 90 jours, cours −8,2 % sous sa MM200",
+        "explication": "16 analystes relèvent leur estimation de bénéfice par action de l'exercice (+5,1 % sur 90 jours) alors que le cours reste −8,2 % sous sa moyenne 200 jours, note 61/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 5.11,
-          "ecart_mm200_pct": -9.2,
+          "ecart_mm200_pct": -8.2,
           "analystes": 16,
-          "note": 62
+          "note": 61
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1769,15 +1852,15 @@
         "categorie": "entreprise",
         "nom": "Par Pacific Holdings, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Par Pacific Holdings, Inc. : BPA attendu relevé de +22,4 % en 90 jours, cours −6,2 % sous sa MM200",
-        "explication": "8 analystes relèvent leur estimation de bénéfice par action de l'exercice (+22,4 % sur 90 jours) alors que le cours reste −6,2 % sous sa moyenne 200 jours, note 66/100 : le marché n'a pas encore suivi.",
+        "titre": "Par Pacific Holdings, Inc. : BPA attendu relevé de +22,4 % en 90 jours, cours −6,0 % sous sa MM200",
+        "explication": "8 analystes relèvent leur estimation de bénéfice par action de l'exercice (+22,4 % sur 90 jours) alors que le cours reste −6,0 % sous sa moyenne 200 jours, note 67/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 22.42,
-          "ecart_mm200_pct": -6.2,
+          "ecart_mm200_pct": -6.0,
           "analystes": 8,
-          "note": 66
+          "note": 67
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1791,15 +1874,15 @@
         "categorie": "entreprise",
         "nom": "Powell Industries, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Powell Industries, Inc. : BPA attendu relevé de +12,9 % en 90 jours, cours −20,0 % sous sa MM200",
-        "explication": "5 analystes relèvent leur estimation de bénéfice par action de l'exercice (+12,9 % sur 90 jours) alors que le cours reste −20,0 % sous sa moyenne 200 jours, note 74/100 : le marché n'a pas encore suivi.",
+        "titre": "Powell Industries, Inc. : BPA attendu relevé de +12,9 % en 90 jours, cours −21,1 % sous sa MM200",
+        "explication": "5 analystes relèvent leur estimation de bénéfice par action de l'exercice (+12,9 % sur 90 jours) alors que le cours reste −21,1 % sous sa moyenne 200 jours, note 74/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 12.9,
-          "ecart_mm200_pct": -20.0,
+          "ecart_mm200_pct": -21.1,
           "analystes": 5,
           "note": 74
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1813,14 +1896,14 @@
         "categorie": "entreprise",
         "nom": "Ryder System, Inc.",
         "type": "rachats_importants",
-        "titre": "Ryder System, Inc. : rachats de 5,4 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 5,4 % de la capitalisation, couverts à 58 % par le cash-flow disponible ; nombre d'actions −5,3 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Ryder System, Inc. : rachats de 5,2 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 5,2 % de la capitalisation, couverts à 58 % par le cash-flow disponible ; nombre d'actions −5,3 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.36,
+          "rachats_pct_capi": 5.22,
           "couverture_fcf_pct": 57.8,
           "variation_actions_pct": -5.34
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1834,18 +1917,40 @@
         "categorie": "entreprise",
         "nom": "RingCentral, Inc.",
         "type": "rachats_importants",
-        "titre": "RingCentral, Inc. : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −4,7 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 6,3 % de la capitalisation, couverts à 54 % par le cash-flow disponible ; nombre d'actions −4,7 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "RingCentral, Inc. : rachats de 6,2 % de la capitalisation, payés par le cash-flow, actions −4,7 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 6,2 % de la capitalisation, couverts à 54 % par le cash-flow disponible ; nombre d'actions −4,7 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 6.32,
+          "rachats_pct_capi": 6.17,
           "couverture_fcf_pct": 54.4,
           "variation_actions_pct": -4.72
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
         "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
+        "force": "à surveiller",
+        "statut_validation": "en test"
+      },
+      {
+        "cle": "SANM",
+        "actif": "SANM",
+        "categorie": "entreprise",
+        "nom": "Sanmina Corporation",
+        "type": "revisions_sous_mm200",
+        "titre": "Sanmina Corporation : BPA attendu relevé de +20,7 % en 90 jours, cours −9,4 % sous sa MM200",
+        "explication": "5 analystes relèvent leur estimation de bénéfice par action de l'exercice (+20,7 % sur 90 jours) alors que le cours reste −9,4 % sous sa moyenne 200 jours, note 71/100 : le marché n'a pas encore suivi.",
+        "mesures": {
+          "revision_90j_pct": 20.72,
+          "ecart_mm200_pct": -9.4,
+          "analystes": 5,
+          "note": 71
+        },
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "source": "agent anticipation",
+        "sens": "haussier",
+        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
         "force": "à surveiller",
         "statut_validation": "en test"
       },
@@ -1855,14 +1960,14 @@
         "categorie": "entreprise",
         "nom": "Signet Jewelers Limited",
         "type": "rachats_importants",
-        "titre": "Signet Jewelers Limited : rachats de 6,1 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 6,1 % de la capitalisation, couverts à 42 % par le cash-flow disponible ; nombre d'actions −5,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
+        "titre": "Signet Jewelers Limited : rachats de 6,3 % de la capitalisation, payés par le cash-flow, actions −5,6 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 6,3 % de la capitalisation, couverts à 42 % par le cash-flow disponible ; nombre d'actions −5,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 31/07/2026)).",
         "mesures": {
-          "rachats_pct_capi": 6.12,
+          "rachats_pct_capi": 6.28,
           "couverture_fcf_pct": 42.0,
           "variation_actions_pct": -5.61
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1876,14 +1981,14 @@
         "categorie": "entreprise",
         "nom": "T-Mobile US, Inc.",
         "type": "rachats_importants",
-        "titre": "T-Mobile US, Inc. : rachats de 6,9 % de la capitalisation, payés par le cash-flow, actions −5,0 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 6,9 % de la capitalisation, couverts à 68 % par le cash-flow disponible ; nombre d'actions −5,0 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "T-Mobile US, Inc. : rachats de 6,6 % de la capitalisation, payés par le cash-flow, actions −5,0 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 6,6 % de la capitalisation, couverts à 68 % par le cash-flow disponible ; nombre d'actions −5,0 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 6.87,
+          "rachats_pct_capi": 6.56,
           "couverture_fcf_pct": 67.6,
           "variation_actions_pct": -4.98
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1897,15 +2002,15 @@
         "categorie": "entreprise",
         "nom": "The Trade Desk, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "The Trade Desk, Inc. : BPA attendu relevé de +15,1 % en 90 jours, cours −12,2 % sous sa MM200",
-        "explication": "23 analystes relèvent leur estimation de bénéfice par action de l'exercice (+15,1 % sur 90 jours) alors que le cours reste −12,2 % sous sa moyenne 200 jours, note 70/100 : le marché n'a pas encore suivi.",
+        "titre": "The Trade Desk, Inc. : BPA attendu relevé de +14,9 % en 90 jours, cours −11,9 % sous sa MM200",
+        "explication": "23 analystes relèvent leur estimation de bénéfice par action de l'exercice (+14,9 % sur 90 jours) alors que le cours reste −11,9 % sous sa moyenne 200 jours, note 70/100 : le marché n'a pas encore suivi.",
         "mesures": {
-          "revision_90j_pct": 15.12,
-          "ecart_mm200_pct": -12.2,
+          "revision_90j_pct": 14.92,
+          "ecart_mm200_pct": -11.9,
           "analystes": 23,
           "note": 70
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1919,40 +2024,18 @@
         "categorie": "entreprise",
         "nom": "Valero Energy Corporation",
         "type": "rachats_importants",
-        "titre": "Valero Energy Corporation : rachats de 7,3 % de la capitalisation, payés par le cash-flow, actions −8,6 % sur un an",
-        "explication": "Rachats d'actions sur 12 mois équivalant à 7,3 % de la capitalisation, couverts à 48 % par le cash-flow disponible ; nombre d'actions −8,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
+        "titre": "Valero Energy Corporation : rachats de 7,1 % de la capitalisation, payés par le cash-flow, actions −8,6 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 7,1 % de la capitalisation, couverts à 48 % par le cash-flow disponible ; nombre d'actions −8,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 7.29,
+          "rachats_pct_capi": 7.12,
           "couverture_fcf_pct": 48.2,
           "variation_actions_pct": -8.57
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
         "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
-        "force": "à surveiller",
-        "statut_validation": "en test"
-      },
-      {
-        "cle": "WFRD",
-        "actif": "WFRD",
-        "categorie": "entreprise",
-        "nom": "Weatherford International Corp",
-        "type": "revisions_sous_mm200",
-        "titre": "Weatherford International Corp : BPA attendu relevé de +13,8 % en 90 jours, cours −8,6 % sous sa MM200",
-        "explication": "8 analystes relèvent leur estimation de bénéfice par action de l'exercice (+13,8 % sur 90 jours) alors que le cours reste −8,6 % sous sa moyenne 200 jours, note 60/100 : le marché n'a pas encore suivi.",
-        "mesures": {
-          "revision_90j_pct": 13.81,
-          "ecart_mm200_pct": -8.6,
-          "analystes": 8,
-          "note": 60
-        },
-        "date": "2026-12-21",
-        "importance": "moyenne",
-        "source": "agent anticipation",
-        "sens": "haussier",
-        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
         "force": "à surveiller",
         "statut_validation": "en test"
       },
@@ -1962,15 +2045,15 @@
         "categorie": "entreprise",
         "nom": "Super Micro Computer, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Super Micro Computer, Inc. : BPA attendu relevé de +51,3 % en 90 jours, cours −16,1 % sous sa MM200",
-        "explication": "18 analystes relèvent leur estimation de bénéfice par action de l'exercice (+51,3 % sur 90 jours) alors que le cours reste −16,1 % sous sa moyenne 200 jours, note 59/100 : le marché n'a pas encore suivi.",
+        "titre": "Super Micro Computer, Inc. : BPA attendu relevé de +51,8 % en 90 jours, cours −12,1 % sous sa MM200",
+        "explication": "18 analystes relèvent leur estimation de bénéfice par action de l'exercice (+51,8 % sur 90 jours) alors que le cours reste −12,1 % sous sa moyenne 200 jours, note 58/100 : le marché n'a pas encore suivi.",
         "mesures": {
-          "revision_90j_pct": 51.29,
-          "ecart_mm200_pct": -16.1,
+          "revision_90j_pct": 51.75,
+          "ecart_mm200_pct": -12.1,
           "analystes": 18,
-          "note": 59
+          "note": 58
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -1987,11 +2070,11 @@
         "titre": "HF Sinclair Corporation : rachats de 5,8 % de la capitalisation, payés par le cash-flow, actions −7,6 % sur un an",
         "explication": "Rachats d'actions sur 12 mois équivalant à 5,8 % de la capitalisation, couverts à 34 % par le cash-flow disponible ; nombre d'actions −7,6 % sur un an, net des émissions (Yahoo Finance, 4 derniers trimestres (au 30/09/2026)).",
         "mesures": {
-          "rachats_pct_capi": 5.84,
+          "rachats_pct_capi": 5.75,
           "couverture_fcf_pct": 34.4,
           "variation_actions_pct": -7.62
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -2005,15 +2088,15 @@
         "categorie": "entreprise",
         "nom": "Penguin Solutions, Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Penguin Solutions, Inc. : BPA attendu relevé de +36,0 % en 90 jours, cours −12,1 % sous sa MM200",
-        "explication": "8 analystes relèvent leur estimation de bénéfice par action de l'exercice (+36,0 % sur 90 jours) alors que le cours reste −12,1 % sous sa moyenne 200 jours, note 60/100 : le marché n'a pas encore suivi.",
+        "titre": "Penguin Solutions, Inc. : BPA attendu relevé de +36,0 % en 90 jours, cours −17,5 % sous sa MM200",
+        "explication": "8 analystes relèvent leur estimation de bénéfice par action de l'exercice (+36,0 % sur 90 jours) alors que le cours reste −17,5 % sous sa moyenne 200 jours, note 60/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 35.95,
-          "ecart_mm200_pct": -12.1,
+          "ecart_mm200_pct": -17.5,
           "analystes": 8,
           "note": 60
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -2027,15 +2110,15 @@
         "categorie": "entreprise",
         "nom": "Hilton Grand Vacations Inc.",
         "type": "revisions_sous_mm200",
-        "titre": "Hilton Grand Vacations Inc. : BPA attendu relevé de +35,6 % en 90 jours, cours −14,7 % sous sa MM200",
-        "explication": "11 analystes relèvent leur estimation de bénéfice par action de l'exercice (+35,6 % sur 90 jours) alors que le cours reste −14,7 % sous sa moyenne 200 jours, note 55/100 : le marché n'a pas encore suivi.",
+        "titre": "Hilton Grand Vacations Inc. : BPA attendu relevé de +35,6 % en 90 jours, cours −12,2 % sous sa MM200",
+        "explication": "11 analystes relèvent leur estimation de bénéfice par action de l'exercice (+35,6 % sur 90 jours) alors que le cours reste −12,2 % sous sa moyenne 200 jours, note 55/100 : le marché n'a pas encore suivi.",
         "mesures": {
           "revision_90j_pct": 35.59,
-          "ecart_mm200_pct": -14.7,
+          "ecart_mm200_pct": -12.2,
           "analystes": 11,
           "note": 55
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -2044,46 +2127,23 @@
         "statut_validation": "en test"
       },
       {
-        "cle": "0992.HK",
-        "actif": "0992.HK",
+        "cle": "8729.T",
+        "actif": "8729.T",
         "categorie": "entreprise",
-        "nom": "Lenovo Group Limited",
-        "type": "revisions_sous_mm200",
-        "titre": "Lenovo Group Limited : BPA attendu relevé de +30,0 % en 90 jours, cours −10,0 % sous sa MM200",
-        "explication": "9 analystes relèvent leur estimation de bénéfice par action de l'exercice (+30,0 % sur 90 jours) alors que le cours reste −10,0 % sous sa moyenne 200 jours, note 75/100 : le marché n'a pas encore suivi.",
+        "nom": "Sony Financial Group Inc.",
+        "type": "rachats_importants",
+        "titre": "Sony Financial Group Inc. : rachats de 6,8 % de la capitalisation, payés par le cash-flow, actions −5,3 % sur un an",
+        "explication": "Rachats d'actions sur 12 mois équivalant à 6,8 % de la capitalisation, couverts à 17 % par le cash-flow disponible ; nombre d'actions −5,3 % sur un an, net des émissions (comptes annuels de l'agent entreprises).",
         "mesures": {
-          "revision_90j_pct": 30.0,
-          "ecart_mm200_pct": -10.0,
-          "analystes": 9,
-          "note": 75
+          "rachats_pct_capi": 6.84,
+          "couverture_fcf_pct": 16.8,
+          "variation_actions_pct": -5.28
         },
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
-        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
-        "force": "à surveiller",
-        "statut_validation": "en test"
-      },
-      {
-        "cle": "ACAD",
-        "actif": "ACAD",
-        "categorie": "entreprise",
-        "nom": "Acadia Pharmaceuticals Inc.",
-        "type": "revisions_sous_mm200",
-        "titre": "Acadia Pharmaceuticals Inc. : BPA attendu relevé de +28,7 % en 90 jours, cours −18,6 % sous sa MM200",
-        "explication": "13 analystes relèvent leur estimation de bénéfice par action de l'exercice (+28,7 % sur 90 jours) alors que le cours reste −18,6 % sous sa moyenne 200 jours, note 59/100 : le marché n'a pas encore suivi.",
-        "mesures": {
-          "revision_90j_pct": 28.66,
-          "ecart_mm200_pct": -18.6,
-          "analystes": 13,
-          "note": 59
-        },
-        "date": "2026-12-21",
-        "importance": "moyenne",
-        "source": "agent anticipation",
-        "sens": "haussier",
-        "libelle_type": "Entreprises : BPA relevé d'au moins 5 % en 90 jours, cours 5 à 25 % sous la MM200",
+        "libelle_type": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
         "force": "à surveiller",
         "statut_validation": "en test"
       },
@@ -2099,7 +2159,7 @@
           "volatilite_percentile_3a": 8.0,
           "ecart_mm200_pct": 0.0
         },
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "importance": "moyenne",
         "source": "agent anticipation",
         "sens": "haussier",
@@ -2113,7 +2173,7 @@
         "US": {
           "nom": "États-Unis",
           "symbole": "SPY",
-          "note": 51,
+          "note": 50,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2147,7 +2207,7 @@
         "CA": {
           "nom": "Canada",
           "symbole": "EWC",
-          "note": 59,
+          "note": 58,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2181,7 +2241,7 @@
         "MX": {
           "nom": "Mexique",
           "symbole": "EWW",
-          "note": 68,
+          "note": 67,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2249,7 +2309,7 @@
         "AR": {
           "nom": "Argentine",
           "symbole": "ARGT",
-          "note": 38,
+          "note": 37,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2280,7 +2340,7 @@
         "GB": {
           "nom": "Royaume-Uni",
           "symbole": "EWU",
-          "note": 62,
+          "note": 61,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2314,7 +2374,7 @@
         "FR": {
           "nom": "France",
           "symbole": "EWQ",
-          "note": 58,
+          "note": 57,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2484,7 +2544,7 @@
         "IN": {
           "nom": "Inde",
           "symbole": "INDA",
-          "note": 58,
+          "note": 59,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2518,7 +2578,7 @@
         "CN": {
           "nom": "Chine",
           "symbole": "MCHI",
-          "note": 55,
+          "note": 54,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2552,7 +2612,7 @@
         "KR": {
           "nom": "Corée du Sud",
           "symbole": "EWY",
-          "note": 74,
+          "note": 73,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2586,7 +2646,7 @@
         "JP": {
           "nom": "Japon",
           "symbole": "EWJ",
-          "note": 57,
+          "note": 56,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2688,7 +2748,7 @@
         "ES": {
           "nom": "Espagne",
           "symbole": "EWP",
-          "note": 56,
+          "note": 55,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2722,7 +2782,7 @@
         "NL": {
           "nom": "Pays-Bas",
           "symbole": "EWN",
-          "note": 56,
+          "note": 55,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2756,7 +2816,7 @@
         "SE": {
           "nom": "Suède",
           "symbole": "EWD",
-          "note": 66,
+          "note": 65,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2824,7 +2884,7 @@
         "TW": {
           "nom": "Taïwan",
           "symbole": "EWT",
-          "note": 80,
+          "note": 79,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2858,7 +2918,7 @@
         "ID": {
           "nom": "Indonésie",
           "symbole": "EIDO",
-          "note": 62,
+          "note": 61,
           "statut": "Délaissé à surveiller",
           "raison": "cours −16,5 % sous sa MM200, valorisation au percentile 2 de ses 5 ans",
           "mesures": {
@@ -2892,7 +2952,7 @@
         "VN": {
           "nom": "Vietnam",
           "symbole": "VNM",
-          "note": 77,
+          "note": 76,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2926,7 +2986,7 @@
         "SG": {
           "nom": "Singapour",
           "symbole": "EWS",
-          "note": 68,
+          "note": 67,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2960,7 +3020,7 @@
         "TH": {
           "nom": "Thaïlande",
           "symbole": "THD",
-          "note": 67,
+          "note": 66,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -2994,7 +3054,7 @@
         "CL": {
           "nom": "Chili",
           "symbole": "ECH",
-          "note": 62,
+          "note": 61,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -3028,7 +3088,7 @@
         "CO": {
           "nom": "Colombie",
           "symbole": "COLO",
-          "note": 60,
+          "note": 61,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -3129,21 +3189,21 @@
         "or": {
           "nom": "Or",
           "symbole": "GC=F",
-          "note": 41.9,
+          "note": 42.8,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 3646.7,
-            "date": "2026-12-24",
-            "mm200": 4280.6655,
-            "ecart_mm200_pct": -14.8,
-            "rsi14": 42.9,
-            "volatilite_3m_pct": 26.3,
-            "volatilite_percentile_3a": 85.4,
+            "cours": 3619.5,
+            "date": "2026-12-28",
+            "mm200": 4273.134,
+            "ecart_mm200_pct": -15.3,
+            "rsi14": 41.1,
+            "volatilite_3m_pct": 25.4,
+            "volatilite_percentile_3a": 79.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 74.6,
+            "percentile": 74.1,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3158,10 +3218,9 @@
           },
           "retenu": false,
           "signaux": [
-            "commerciaux_extreme",
             "or"
           ],
-          "signal_fort": true
+          "signal_fort": false
         },
         "argent": {
           "nom": "Argent",
@@ -3170,17 +3229,17 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 42.424,
-            "date": "2026-12-24",
-            "mm200": 62.9134,
-            "ecart_mm200_pct": -32.6,
-            "rsi14": 43.4,
-            "volatilite_3m_pct": 47.6,
-            "volatilite_percentile_3a": 79.5,
+            "cours": 42.21,
+            "date": "2026-12-28",
+            "mm200": 62.7011,
+            "ecart_mm200_pct": -32.7,
+            "rsi14": 42.8,
+            "volatilite_3m_pct": 46.8,
+            "volatilite_percentile_3a": 78.1,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 75.2,
+            "percentile": 75.0,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3202,21 +3261,21 @@
         "platine": {
           "nom": "Platine",
           "symbole": "PL=F",
-          "note": 45.3,
+          "note": 46.5,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 1378.9,
-            "date": "2026-12-24",
-            "mm200": 1722.038,
-            "ecart_mm200_pct": -19.9,
-            "rsi14": 53.8,
-            "volatilite_3m_pct": 37.9,
-            "volatilite_percentile_3a": 68.2,
+            "cours": 1384.4,
+            "date": "2026-12-28",
+            "mm200": 1718.16,
+            "ecart_mm200_pct": -19.4,
+            "rsi14": 54.5,
+            "volatilite_3m_pct": 37.6,
+            "volatilite_percentile_3a": 64.9,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 74.5,
+            "percentile": 74.8,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3238,21 +3297,21 @@
         "palladium": {
           "nom": "Palladium",
           "symbole": "PA=F",
-          "note": 50.7,
+          "note": 51.8,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −26,6 % sous sa MM200, valorisation au percentile 6 de ses 5 ans",
+          "raison": "cours −25,5 % sous sa MM200, valorisation au percentile 9 de ses 5 ans",
           "mesures": {
-            "cours": 920.6,
-            "date": "2026-12-24",
-            "mm200": 1254.497,
-            "ecart_mm200_pct": -26.6,
-            "rsi14": 49.4,
-            "volatilite_3m_pct": 44.3,
-            "volatilite_percentile_3a": 60.9,
+            "cours": 932.5,
+            "date": "2026-12-28",
+            "mm200": 1251.05,
+            "ecart_mm200_pct": -25.5,
+            "rsi14": 51.6,
+            "volatilite_3m_pct": 43.8,
+            "volatilite_percentile_3a": 55.0,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 6.4,
+            "percentile": 8.6,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3274,21 +3333,21 @@
         "cuivre": {
           "nom": "Cuivre",
           "symbole": "HG=F",
-          "note": 39.5,
+          "note": 39.8,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 5.455,
-            "date": "2026-12-24",
-            "mm200": 6.1776,
-            "ecart_mm200_pct": -11.7,
-            "rsi14": 44.3,
-            "volatilite_3m_pct": 26.8,
-            "volatilite_percentile_3a": 55.6,
+            "cours": 5.4955,
+            "date": "2026-12-28",
+            "mm200": 6.1759,
+            "ecart_mm200_pct": -11.0,
+            "rsi14": 46.6,
+            "volatilite_3m_pct": 26.7,
+            "volatilite_percentile_3a": 53.6,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 80.0,
+            "percentile": 80.7,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3308,7 +3367,7 @@
         "aluminium": {
           "nom": "Aluminium",
           "symbole": "ALI=F",
-          "note": 48.5,
+          "note": 47.8,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -3375,21 +3434,21 @@
         "wti": {
           "nom": "Pétrole WTI",
           "symbole": "CL=F",
-          "note": 60.9,
+          "note": 61.1,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 80.93,
-            "date": "2026-12-24",
-            "mm200": 89.5458,
-            "ecart_mm200_pct": -9.6,
-            "rsi14": 45.2,
+            "cours": 81.11,
+            "date": "2026-12-28",
+            "mm200": 89.4727,
+            "ecart_mm200_pct": -9.3,
+            "rsi14": 45.6,
             "volatilite_3m_pct": 44.3,
             "volatilite_percentile_3a": 73.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 60.3,
+            "percentile": 60.8,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3411,21 +3470,21 @@
         "brent": {
           "nom": "Pétrole Brent",
           "symbole": "BZ=F",
-          "note": 56.7,
+          "note": 56.8,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 90.8,
-            "date": "2026-12-24",
-            "mm200": 96.3022,
-            "ecart_mm200_pct": -5.7,
-            "rsi14": 47.9,
-            "volatilite_3m_pct": 46.0,
-            "volatilite_percentile_3a": 75.5,
+            "cours": 88.37,
+            "date": "2026-12-28",
+            "mm200": 96.2418,
+            "ecart_mm200_pct": -8.2,
+            "rsi14": 43.5,
+            "volatilite_3m_pct": 46.2,
+            "volatilite_percentile_3a": 74.8,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 72.3,
+            "percentile": 67.1,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3445,21 +3504,21 @@
         "gaz_us": {
           "nom": "Gaz naturel américain",
           "symbole": "NG=F",
-          "note": 55.1,
+          "note": 54.2,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 3.444,
-            "date": "2026-12-24",
-            "mm200": 3.0269,
-            "ecart_mm200_pct": 13.8,
-            "rsi14": 46.8,
-            "volatilite_3m_pct": 55.1,
-            "volatilite_percentile_3a": 25.8,
-            "seances_depuis_sous_mm200": 33
+            "cours": 2.943,
+            "date": "2026-12-28",
+            "mm200": 3.0254,
+            "ecart_mm200_pct": -2.7,
+            "rsi14": 33.6,
+            "volatilite_3m_pct": 62.3,
+            "volatilite_percentile_3a": 33.8,
+            "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 63.8,
+            "percentile": 42.6,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3481,7 +3540,7 @@
         "gaz_europe": {
           "nom": "Gaz européen (TTF)",
           "symbole": "TTF=F",
-          "note": 52.8,
+          "note": 53.5,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
@@ -3512,21 +3571,21 @@
         "ble": {
           "nom": "Blé",
           "symbole": "ZW=F",
-          "note": 50.0,
+          "note": 50.5,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −12,4 % sous sa MM200, valorisation au percentile 28 de ses 5 ans",
+          "raison": "cours −14,0 % sous sa MM200, valorisation au percentile 20 de ses 5 ans",
           "mesures": {
-            "cours": 550.25,
-            "date": "2026-12-24",
-            "mm200": 628.1013,
-            "ecart_mm200_pct": -12.4,
-            "rsi14": 43.7,
-            "volatilite_3m_pct": 24.4,
-            "volatilite_percentile_3a": 35.1,
+            "cours": 540.0,
+            "date": "2026-12-28",
+            "mm200": 627.84,
+            "ecart_mm200_pct": -14.0,
+            "rsi14": 39.5,
+            "volatilite_3m_pct": 24.3,
+            "volatilite_percentile_3a": 35.8,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 27.7,
+            "percentile": 20.5,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3546,21 +3605,21 @@
         "mais": {
           "nom": "Maïs",
           "symbole": "ZC=F",
-          "note": 52.6,
-          "statut": "Début de retournement",
-          "raison": "RSI remonté à 52 après un passage à 33 ; valorisation au percentile 38 de ses 5 ans",
+          "note": 54.0,
+          "statut": null,
+          "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 445.75,
-            "date": "2026-12-24",
-            "mm200": 458.815,
-            "ecart_mm200_pct": -2.8,
-            "rsi14": 51.9,
-            "volatilite_3m_pct": 21.1,
-            "volatilite_percentile_3a": 58.3,
+            "cours": 439.75,
+            "date": "2026-12-28",
+            "mm200": 458.7725,
+            "ecart_mm200_pct": -4.1,
+            "rsi14": 47.2,
+            "volatilite_3m_pct": 21.2,
+            "volatilite_percentile_3a": 60.3,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 37.7,
+            "percentile": 32.0,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3573,28 +3632,28 @@
             "ameliorent": true,
             "texte": "stocks favorables (60/100)"
           },
-          "retenu": true,
+          "retenu": false,
           "signaux": [],
           "signal_fort": false
         },
         "soja": {
           "nom": "Soja",
           "symbole": "ZS=F",
-          "note": 44.9,
+          "note": 44.7,
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 1279.0,
-            "date": "2026-12-24",
-            "mm200": 1211.8712,
-            "ecart_mm200_pct": 5.5,
-            "rsi14": 56.8,
-            "volatilite_3m_pct": 15.7,
-            "volatilite_percentile_3a": 21.9,
-            "seances_depuis_sous_mm200": 32
+            "cours": 1248.25,
+            "date": "2026-12-28",
+            "mm200": 1212.0475,
+            "ecart_mm200_pct": 3.0,
+            "rsi14": 47.0,
+            "volatilite_3m_pct": 15.8,
+            "volatilite_percentile_3a": 23.8,
+            "seances_depuis_sous_mm200": 33
           },
           "valorisation": {
-            "percentile": 57.9,
+            "percentile": 54.9,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -3742,16 +3801,16 @@
           "symbole": "000333.SZ",
           "note": 70,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 70/100, mais cours +16,9 % au-dessus de sa MM200, RSI 62",
+          "raison": "note 70/100, mais cours +16,3 % au-dessus de sa MM200, RSI 61",
           "mesures": {
-            "cours": 95.7,
-            "date": "2026-12-25",
-            "mm200": 81.8496,
-            "ecart_mm200_pct": 16.9,
-            "rsi14": 62.4,
-            "volatilite_3m_pct": 20.2,
-            "volatilite_percentile_3a": 37.7,
-            "seances_depuis_sous_mm200": 125
+            "cours": 95.35,
+            "date": "2026-12-28",
+            "mm200": 81.9642,
+            "ecart_mm200_pct": 16.3,
+            "rsi14": 60.6,
+            "volatilite_3m_pct": 19.9,
+            "volatilite_percentile_3a": 34.5,
+            "seances_depuis_sous_mm200": 126
           },
           "valorisation": {
             "percentile": 100.0,
@@ -3773,20 +3832,20 @@
           "symbole": "0700.HK",
           "note": 71,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −18,2 % sous sa MM200, valorisation au percentile 12 de ses 5 ans",
+          "raison": "cours −19,7 % sous sa MM200, valorisation au percentile 8 de ses 5 ans",
           "mesures": {
-            "cours": 358.8,
-            "date": "2026-12-24",
-            "mm200": 438.4042,
-            "ecart_mm200_pct": -18.2,
-            "rsi14": 52.2,
-            "volatilite_3m_pct": 34.2,
-            "volatilite_percentile_3a": 57.4,
+            "cours": 351.6,
+            "date": "2026-12-28",
+            "mm200": 437.612,
+            "ecart_mm200_pct": -19.7,
+            "rsi14": 47.6,
+            "volatilite_3m_pct": 34.4,
+            "volatilite_percentile_3a": 59.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 12.2,
-            "ratio": 14.4,
+            "percentile": 8.5,
+            "ratio": 14.1,
             "mesures": 246,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -3799,25 +3858,56 @@
           "signaux": [],
           "signal_fort": false
         },
+        "1651.HK": {
+          "nom": "Precision Tsugami (China) Corporation Limited",
+          "symbole": "1651.HK",
+          "note": 79,
+          "statut": null,
+          "raison": "aucun des quatre cas",
+          "mesures": {
+            "cours": 41.02,
+            "date": "2026-12-28",
+            "mm200": 46.1037,
+            "ecart_mm200_pct": -11.0,
+            "rsi14": 65.8,
+            "volatilite_3m_pct": 63.5,
+            "volatilite_percentile_3a": 67.6,
+            "seances_depuis_sous_mm200": 0
+          },
+          "valorisation": {
+            "percentile": 74.8,
+            "ratio": 13.8,
+            "mesures": 246,
+            "methode": "PER (cours / bénéfice par action du dernier exercice)"
+          },
+          "positionnement": null,
+          "fondamentaux": {
+            "ameliorent": false,
+            "texte": "pas de révision à la hausse ni de note en progrès"
+          },
+          "retenu": false,
+          "signaux": [],
+          "signal_fort": false
+        },
         "1681.HK": {
           "nom": "Consun Pharmaceutical Group Limited",
           "symbole": "1681.HK",
           "note": 79,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 79/100, mais cours +11,3 % au-dessus de sa MM200, RSI 55",
+          "raison": "note 79/100, mais cours +10,1 % au-dessus de sa MM200, RSI 51",
           "mesures": {
-            "cours": 16.13,
-            "date": "2026-12-24",
-            "mm200": 14.4974,
-            "ecart_mm200_pct": 11.3,
-            "rsi14": 54.9,
+            "cours": 15.96,
+            "date": "2026-12-28",
+            "mm200": 14.497,
+            "ecart_mm200_pct": 10.1,
+            "rsi14": 51.0,
             "volatilite_3m_pct": 22.5,
             "volatilite_percentile_3a": 0.7,
-            "seances_depuis_sous_mm200": 57
+            "seances_depuis_sous_mm200": 58
           },
           "valorisation": {
-            "percentile": 88.2,
-            "ratio": 12.6,
+            "percentile": 87.8,
+            "ratio": 12.4,
             "mesures": 246,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -3835,21 +3925,21 @@
           "symbole": "1951.T",
           "note": 65,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 65/100, mais cours +3,5 % au-dessus de sa MM200, RSI 71",
+          "raison": "note 65/100, mais cours +4,4 % au-dessus de sa MM200, RSI 72",
           "mesures": {
-            "cours": 2724.5,
-            "date": "2026-12-25",
-            "mm200": 2631.3727,
-            "ecart_mm200_pct": 3.5,
-            "rsi14": 70.7,
+            "cours": 2746.0,
+            "date": "2026-12-28",
+            "mm200": 2631.4664,
+            "ecart_mm200_pct": 4.4,
+            "rsi14": 72.4,
             "volatilite_3m_pct": 26.1,
-            "volatilite_percentile_3a": 72.1,
-            "seances_depuis_sous_mm200": 5
+            "volatilite_percentile_3a": 74.7,
+            "seances_depuis_sous_mm200": 6
           },
           "valorisation": {
-            "percentile": 86.9,
-            "ratio": 17.9,
-            "mesures": 245,
+            "percentile": 87.7,
+            "ratio": 18.1,
+            "mesures": 244,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -3866,19 +3956,19 @@
           "symbole": "2096.HK",
           "note": 68,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −16,1 % sous sa MM200, valorisation au percentile 13 de ses 5 ans",
+          "raison": "cours −16,2 % sous sa MM200, valorisation au percentile 13 de ses 5 ans",
           "mesures": {
-            "cours": 9.43,
-            "date": "2026-12-24",
-            "mm200": 11.2444,
-            "ecart_mm200_pct": -16.1,
-            "rsi14": 33.9,
-            "volatilite_3m_pct": 39.1,
-            "volatilite_percentile_3a": 36.5,
+            "cours": 9.41,
+            "date": "2026-12-28",
+            "mm200": 11.2344,
+            "ecart_mm200_pct": -16.2,
+            "rsi14": 33.6,
+            "volatilite_3m_pct": 39.0,
+            "volatilite_percentile_3a": 35.8,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 13.0,
+            "percentile": 12.6,
             "ratio": 18.2,
             "mesures": 246,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -3899,19 +3989,19 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 6143.0,
-            "date": "2026-12-25",
-            "mm200": 6297.6379,
-            "ecart_mm200_pct": -2.5,
-            "rsi14": 52.2,
-            "volatilite_3m_pct": 68.0,
+            "cours": 6130.0,
+            "date": "2026-12-28",
+            "mm200": 6300.5583,
+            "ecart_mm200_pct": -2.7,
+            "rsi14": 51.7,
+            "volatilite_3m_pct": 67.9,
             "volatilite_percentile_3a": 100.0,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 73.5,
-            "ratio": 21.4,
-            "mesures": 245,
+            "percentile": 72.1,
+            "ratio": 21.3,
+            "mesures": 244,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -3928,21 +4018,21 @@
           "symbole": "8725.T",
           "note": 77,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 77/100, mais cours +13,2 % au-dessus de sa MM200, RSI 53",
+          "raison": "note 77/100, mais cours +13,5 % au-dessus de sa MM200, RSI 54",
           "mesures": {
-            "cours": 5250.0,
-            "date": "2026-12-25",
-            "mm200": 4638.2275,
-            "ecart_mm200_pct": 13.2,
-            "rsi14": 53.1,
-            "volatilite_3m_pct": 28.0,
-            "volatilite_percentile_3a": 44.9,
+            "cours": 5270.0,
+            "date": "2026-12-28",
+            "mm200": 4645.1777,
+            "ecart_mm200_pct": 13.5,
+            "rsi14": 54.2,
+            "volatilite_3m_pct": 27.9,
+            "volatilite_percentile_3a": 45.2,
             "seances_depuis_sous_mm200": null
           },
           "valorisation": {
-            "percentile": 56.3,
+            "percentile": 57.0,
             "ratio": 9.7,
-            "mesures": 245,
+            "mesures": 244,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -3959,27 +4049,27 @@
           "symbole": "9633.HK",
           "note": 78,
           "statut": "Bonne thèse, attendre un repli",
-          "raison": "note 78/100, mais cours +11,8 % au-dessus de sa MM200, RSI 60",
+          "raison": "note 78/100, mais cours +11,1 % au-dessus de sa MM200, RSI 57",
           "mesures": {
-            "cours": 48.48,
-            "date": "2026-12-24",
-            "mm200": 43.3527,
-            "ecart_mm200_pct": 11.8,
-            "rsi14": 60.5,
-            "volatilite_3m_pct": 24.8,
+            "cours": 48.18,
+            "date": "2026-12-28",
+            "mm200": 43.3763,
+            "ecart_mm200_pct": 11.1,
+            "rsi14": 57.4,
+            "volatilite_3m_pct": 24.5,
             "volatilite_percentile_3a": 10.8,
-            "seances_depuis_sous_mm200": 39
+            "seances_depuis_sous_mm200": 40
           },
           "valorisation": {
-            "percentile": 34.6,
-            "ratio": 34.4,
+            "percentile": 33.7,
+            "ratio": 34.2,
             "mesures": 246,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
           "fondamentaux": {
             "ameliorent": true,
-            "texte": "BPA attendu +0,1 % sur 90 jours"
+            "texte": "BPA attendu +0,2 % sur 90 jours"
           },
           "retenu": false,
           "signaux": [],
@@ -4147,7 +4237,9 @@
             "texte": "BPA attendu +9,2 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "rachats_importants"
+          ],
           "signal_fort": false
         },
         "ACI": {
@@ -4316,7 +4408,9 @@
             "texte": "BPA attendu +12,2 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "revisions_sous_mm200"
+          ],
           "signal_fort": false
         },
         "ALKS": {
@@ -5209,7 +5303,7 @@
           "positionnement": null,
           "fondamentaux": {
             "ameliorent": true,
-            "texte": "BPA attendu +40,9 % sur 90 jours"
+            "texte": "BPA attendu +40,0 % sur 90 jours"
           },
           "retenu": false,
           "signaux": [],
@@ -5348,19 +5442,19 @@
           "symbole": "EMAAR.AE",
           "note": 80,
           "statut": "Étiré",
-          "raison": "cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)",
+          "raison": "cours +22,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)",
           "mesures": {
-            "cours": 14.46,
-            "date": "2026-12-25",
-            "mm200": 11.9278,
-            "ecart_mm200_pct": 21.2,
-            "rsi14": 68.0,
-            "volatilite_3m_pct": 30.4,
-            "volatilite_percentile_3a": 54.0,
+            "cours": 14.56,
+            "date": "2026-12-28",
+            "mm200": 11.9283,
+            "ecart_mm200_pct": 22.1,
+            "rsi14": 71.1,
+            "volatilite_3m_pct": 30.3,
+            "volatilite_percentile_3a": 54.5,
             "seances_depuis_sous_mm200": 31
           },
           "valorisation": {
-            "percentile": 72.1,
+            "percentile": 73.1,
             "ratio": 7.3,
             "mesures": 208,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -5946,7 +6040,7 @@
           "positionnement": null,
           "fondamentaux": {
             "ameliorent": true,
-            "texte": "BPA attendu +6,5 % sur 90 jours"
+            "texte": "BPA attendu +5,5 % sur 90 jours"
           },
           "retenu": false,
           "signaux": [],
@@ -5980,7 +6074,9 @@
             "texte": "note en hausse (76 → 77)"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "rachats_importants"
+          ],
           "signal_fort": false
         },
         "IRDM": {
@@ -6090,9 +6186,7 @@
             "texte": "BPA attendu +1,9 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [
-            "rachats_importants"
-          ],
+          "signaux": [],
           "signal_fort": false
         },
         "KMX": {
@@ -6380,8 +6474,8 @@
             "methode": "cours / chiffre d'affaires par action (bénéfice négatif)"
           },
           "positionnement": {
-            "texte": "4 achats sur le marché en 60 jours (801 k$) ; 2 acheteurs distincts en 30 jours (achats groupés) ; fonctions : PDG ou directeur financier, administrateur ; jusqu'à 999 % de ce que le dirigeant détenait déjà.",
-            "achats_initiés": 74,
+            "texte": "4 achats sur le marché en 60 jours (801 k$) ; fonctions : PDG ou directeur financier, administrateur ; jusqu'à 999 % de ce que le dirigeant détenait déjà.",
+            "achats_initiés": 64,
             "super_investisseurs": null
           },
           "fondamentaux": {
@@ -6706,10 +6800,12 @@
           },
           "fondamentaux": {
             "ameliorent": true,
-            "texte": "BPA attendu +12,9 % sur 90 jours"
+            "texte": "BPA attendu +12,6 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "revisions_sous_mm200"
+          ],
           "signal_fort": false
         },
         "MUSA": {
@@ -7171,7 +7267,7 @@
             "ecart_mm200_pct": -6.7,
             "rsi14": 37.1,
             "volatilite_3m_pct": 37.6,
-            "volatilite_percentile_3a": 85.4,
+            "volatilite_percentile_3a": 86.1,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
@@ -7599,7 +7695,9 @@
             "texte": "BPA attendu +20,7 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "revisions_sous_mm200"
+          ],
           "signal_fort": false
         },
         "SBUX": {
@@ -8113,9 +8211,9 @@
             "seances_depuis_sous_mm200": 58
           },
           "valorisation": {
-            "percentile": 99.6,
+            "percentile": 98.8,
             "ratio": 1853.1,
-            "mesures": 250,
+            "mesures": 251,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -8252,9 +8350,7 @@
             "texte": "BPA attendu +13,8 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [
-            "revisions_sous_mm200"
-          ],
+          "signaux": [],
           "signal_fort": false
         },
         "WST": {
@@ -8582,17 +8678,17 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 29500.0,
-            "date": "2026-12-24",
-            "mm200": 27425.9378,
-            "ecart_mm200_pct": 7.6,
-            "rsi14": 44.2,
+            "cours": 29450.0,
+            "date": "2026-12-28",
+            "mm200": 27454.3192,
+            "ecart_mm200_pct": 7.3,
+            "rsi14": 43.9,
             "volatilite_3m_pct": 51.8,
-            "volatilite_percentile_3a": 82.2,
-            "seances_depuis_sous_mm200": 42
+            "volatilite_percentile_3a": 84.2,
+            "seances_depuis_sous_mm200": 43
           },
           "valorisation": {
-            "percentile": 95.1,
+            "percentile": 95.5,
             "ratio": 13.9,
             "mesures": 245,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -8611,7 +8707,7 @@
           "symbole": "2010.SR",
           "note": 46,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −6,2 % sous sa MM200, valorisation au percentile 25 de ses 5 ans",
+          "raison": "cours −6,2 % sous sa MM200, valorisation au percentile 28 de ses 5 ans",
           "mesures": {
             "cours": 48.38,
             "date": "2026-12-24",
@@ -8623,9 +8719,9 @@
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 25.3,
+            "percentile": 27.6,
             "ratio": 1.2,
-            "mesures": 249,
+            "mesures": 250,
             "methode": "cours / chiffre d'affaires par action (bénéfice négatif)"
           },
           "positionnement": null,
@@ -8699,37 +8795,6 @@
           "signaux": [],
           "signal_fort": false
         },
-        "8985.T": {
-          "nom": "Japan Hotel REIT Investment Corporation",
-          "symbole": "8985.T",
-          "note": 58,
-          "statut": null,
-          "raison": "aucun des quatre cas",
-          "mesures": {
-            "cours": 85600.0,
-            "date": "2026-12-25",
-            "mm200": 80628.0,
-            "ecart_mm200_pct": 6.2,
-            "rsi14": 55.4,
-            "volatilite_3m_pct": 17.7,
-            "volatilite_percentile_3a": 43.5,
-            "seances_depuis_sous_mm200": 52
-          },
-          "valorisation": {
-            "percentile": 15.5,
-            "ratio": 16.1,
-            "mesures": 245,
-            "methode": "PER (cours / bénéfice par action du dernier exercice)"
-          },
-          "positionnement": null,
-          "fondamentaux": {
-            "ameliorent": true,
-            "texte": "BPA attendu +86,5 % sur 90 jours"
-          },
-          "retenu": false,
-          "signaux": [],
-          "signal_fort": false
-        },
         "INSW": {
           "nom": "International Seaways, Inc.",
           "symbole": "INSW",
@@ -8768,18 +8833,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 23900.0,
-            "date": "2026-12-24",
-            "mm200": 21134.3,
-            "ecart_mm200_pct": 13.1,
-            "rsi14": 56.7,
-            "volatilite_3m_pct": 40.1,
-            "volatilite_percentile_3a": 51.4,
-            "seances_depuis_sous_mm200": 30
+            "cours": 23650.0,
+            "date": "2026-12-28",
+            "mm200": 21146.8,
+            "ecart_mm200_pct": 11.8,
+            "rsi14": 54.3,
+            "volatilite_3m_pct": 40.0,
+            "volatilite_percentile_3a": 50.0,
+            "seances_depuis_sous_mm200": 31
           },
           "valorisation": {
-            "percentile": 90.2,
-            "ratio": 12.0,
+            "percentile": 89.0,
+            "ratio": 11.9,
             "mesures": 245,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -8830,17 +8895,17 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 50500.0,
-            "date": "2026-12-25",
-            "mm200": 66791.0653,
-            "ecart_mm200_pct": -24.4,
-            "rsi14": 30.1,
-            "volatilite_3m_pct": 39.0,
+            "cours": 50600.0,
+            "date": "2026-12-28",
+            "mm200": 66805.6393,
+            "ecart_mm200_pct": -24.3,
+            "rsi14": 30.8,
+            "volatilite_3m_pct": 38.9,
             "volatilite_percentile_3a": 53.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 65.5,
+            "percentile": 66.3,
             "ratio": 9.9,
             "mesures": 261,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -8892,17 +8957,17 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 2110.0,
-            "date": "2026-12-23",
-            "mm200": 2564.4182,
-            "ecart_mm200_pct": -17.7,
-            "rsi14": 38.0,
-            "volatilite_3m_pct": 41.7,
-            "volatilite_percentile_3a": 78.0,
+            "cours": 2120.0,
+            "date": "2026-12-24",
+            "mm200": 2564.1528,
+            "ecart_mm200_pct": -17.3,
+            "rsi14": 38.9,
+            "volatilite_3m_pct": 41.6,
+            "volatilite_percentile_3a": 76.7,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 84.6,
+            "percentile": 85.0,
             "ratio": 8.3,
             "mesures": 254,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
@@ -8923,13 +8988,13 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 92300.0,
-            "date": "2026-12-24",
-            "mm200": 119453.5,
-            "ecart_mm200_pct": -22.7,
-            "rsi14": 38.3,
-            "volatilite_3m_pct": 64.6,
-            "volatilite_percentile_3a": 72.6,
+            "cours": 91900.0,
+            "date": "2026-12-28",
+            "mm200": 119288.5,
+            "ecart_mm200_pct": -23.0,
+            "rsi14": 37.8,
+            "volatilite_3m_pct": 63.3,
+            "volatilite_percentile_3a": 71.2,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
@@ -9084,18 +9149,18 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 76.6,
-            "date": "2026-12-24",
-            "mm200": 71.5197,
-            "ecart_mm200_pct": 7.1,
-            "rsi14": 43.6,
-            "volatilite_3m_pct": 68.7,
-            "volatilite_percentile_3a": 97.3,
-            "seances_depuis_sous_mm200": 6
+            "cours": 73.3,
+            "date": "2026-12-28",
+            "mm200": 71.5528,
+            "ecart_mm200_pct": 2.4,
+            "rsi14": 39.4,
+            "volatilite_3m_pct": 69.2,
+            "volatilite_percentile_3a": 98.6,
+            "seances_depuis_sous_mm200": 7
           },
           "valorisation": {
-            "percentile": 88.5,
-            "ratio": 73.9,
+            "percentile": 87.2,
+            "ratio": 70.7,
             "mesures": 243,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
@@ -9139,6 +9204,37 @@
           "signaux": [],
           "signal_fort": false
         },
+        "CDNA": {
+          "nom": "CareDx, Inc.",
+          "symbole": "CDNA",
+          "note": 54,
+          "statut": "Étiré",
+          "raison": "cours +82,0 % au-dessus de sa MM200 (au-delà de 20 %)",
+          "mesures": {
+            "cours": 82.63,
+            "date": "2026-12-24",
+            "mm200": 45.4002,
+            "ecart_mm200_pct": 82.0,
+            "rsi14": 50.4,
+            "volatilite_3m_pct": 73.0,
+            "volatilite_percentile_3a": 53.6,
+            "seances_depuis_sous_mm200": 179
+          },
+          "valorisation": {
+            "percentile": 98.8,
+            "ratio": 11.1,
+            "mesures": 251,
+            "methode": "cours / chiffre d'affaires par action (bénéfice négatif)"
+          },
+          "positionnement": null,
+          "fondamentaux": {
+            "ameliorent": true,
+            "texte": "BPA attendu +47,8 % sur 90 jours"
+          },
+          "retenu": false,
+          "signaux": [],
+          "signal_fort": false
+        },
         "6060.HK": {
           "nom": "ZhongAn Online P & C Insurance Co., Ltd.",
           "symbole": "6060.HK",
@@ -9146,19 +9242,19 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 8.045,
-            "date": "2026-12-24",
-            "mm200": 10.5838,
-            "ecart_mm200_pct": -24.0,
-            "rsi14": 41.1,
-            "volatilite_3m_pct": 32.2,
-            "volatilite_percentile_3a": 14.2,
+            "cours": 7.975,
+            "date": "2026-12-28",
+            "mm200": 10.5534,
+            "ecart_mm200_pct": -24.4,
+            "rsi14": 39.7,
+            "volatilite_3m_pct": 31.8,
+            "volatilite_percentile_3a": 13.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 37.4,
-            "ratio": 12.3,
-            "mesures": 139,
+            "percentile": 36.4,
+            "ratio": 12.2,
+            "mesures": 140,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -9406,17 +9502,17 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 667000.0,
-            "date": "2026-12-24",
-            "mm200": 1196188.4231,
-            "ecart_mm200_pct": -44.2,
-            "rsi14": 50.6,
-            "volatilite_3m_pct": 110.2,
-            "volatilite_percentile_3a": 95.2,
+            "cours": 657000.0,
+            "date": "2026-12-28",
+            "mm200": 1194259.3906,
+            "ecart_mm200_pct": -45.0,
+            "rsi14": 49.3,
+            "volatilite_3m_pct": 109.9,
+            "volatilite_percentile_3a": 94.5,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 78.4,
+            "percentile": 77.9,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -9485,7 +9581,7 @@
           },
           "positionnement": {
             "texte": "9 achats sur le marché en 60 jours (813 k$) ; fonctions : PDG ou directeur financier, administrateur, dirigeant ; jusqu'à 50 % de ce que le dirigeant détenait déjà.",
-            "achats_initiés": 64,
+            "achats_initiés": 60,
             "super_investisseurs": null
           },
           "fondamentaux": {
@@ -9527,10 +9623,41 @@
           "signaux": [],
           "signal_fort": false
         },
+        "FIBRAPL14.MX": {
+          "nom": "FIBRA Prologis",
+          "symbole": "FIBRAPL14.MX",
+          "note": 61,
+          "statut": null,
+          "raison": "aucun des quatre cas",
+          "mesures": {
+            "cours": 89.53,
+            "date": "2026-12-24",
+            "mm200": 78.2131,
+            "ecart_mm200_pct": 14.5,
+            "rsi14": 67.5,
+            "volatilite_3m_pct": 24.6,
+            "volatilite_percentile_3a": 31.8,
+            "seances_depuis_sous_mm200": 51
+          },
+          "valorisation": {
+            "percentile": 100.0,
+            "ratio": 238.0,
+            "mesures": 252,
+            "methode": "PER (cours / bénéfice par action du dernier exercice)"
+          },
+          "positionnement": null,
+          "fondamentaux": {
+            "ameliorent": true,
+            "texte": "BPA attendu +37,1 % sur 90 jours"
+          },
+          "retenu": false,
+          "signaux": [],
+          "signal_fort": false
+        },
         "BPT.L": {
           "nom": "Bridgepoint Group plc",
           "symbole": "BPT.L",
-          "note": 54,
+          "note": 53,
           "statut": "Étiré",
           "raison": "cours +30,1 % au-dessus de sa MM200 (au-delà de 20 %)",
           "mesures": {
@@ -9563,19 +9690,19 @@
           "symbole": "6160.HK",
           "note": 66,
           "statut": "Étiré",
-          "raison": "cours +32,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)",
+          "raison": "cours +30,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)",
           "mesures": {
-            "cours": 273.0,
-            "date": "2026-12-24",
-            "mm200": 205.5265,
-            "ecart_mm200_pct": 32.8,
-            "rsi14": 66.8,
-            "volatilite_3m_pct": 39.4,
-            "volatilite_percentile_3a": 18.2,
-            "seances_depuis_sous_mm200": 112
+            "cours": 268.4,
+            "date": "2026-12-28",
+            "mm200": 205.974,
+            "ecart_mm200_pct": 30.3,
+            "rsi14": 59.1,
+            "volatilite_3m_pct": 39.7,
+            "volatilite_percentile_3a": 19.6,
+            "seances_depuis_sous_mm200": 113
           },
           "valorisation": {
-            "percentile": 99.9,
+            "percentile": 99.5,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -9823,20 +9950,20 @@
           "symbole": "MDKA.JK",
           "note": 34,
           "statut": "Délaissé à surveiller",
-          "raison": "cours −32,4 % sous sa MM200, valorisation au percentile 11 de ses 5 ans",
+          "raison": "cours −32,6 % sous sa MM200, valorisation au percentile 10 de ses 5 ans",
           "mesures": {
-            "cours": 1825.0,
-            "date": "2026-12-23",
-            "mm200": 2701.037,
-            "ecart_mm200_pct": -32.4,
-            "rsi14": 40.0,
-            "volatilite_3m_pct": 68.6,
-            "volatilite_percentile_3a": 71.3,
+            "cours": 1815.0,
+            "date": "2026-12-28",
+            "mm200": 2692.0,
+            "ecart_mm200_pct": -32.6,
+            "rsi14": 39.3,
+            "volatilite_3m_pct": 68.1,
+            "volatilite_percentile_3a": 70.6,
             "seances_depuis_sous_mm200": 0
           },
           "valorisation": {
-            "percentile": 10.8,
-            "ratio": 23517.9,
+            "percentile": 10.4,
+            "ratio": 23389.0,
             "mesures": 240,
             "methode": "cours / chiffre d'affaires par action (bénéfice négatif)"
           },
@@ -9856,19 +9983,19 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 345.5,
+            "cours": 345.25,
             "date": "2026-12-25",
-            "mm200": 307.4672,
-            "ecart_mm200_pct": 12.4,
-            "rsi14": 53.9,
+            "mm200": 307.466,
+            "ecart_mm200_pct": 12.3,
+            "rsi14": 53.8,
             "volatilite_3m_pct": 39.5,
             "volatilite_percentile_3a": 79.5,
             "seances_depuis_sous_mm200": null
           },
           "valorisation": {
-            "percentile": 94.8,
+            "percentile": 95.2,
             "ratio": 22.5,
-            "mesures": 252,
+            "mesures": 251,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -9888,16 +10015,16 @@
           "raison": "aucun des quatre cas",
           "mesures": {
             "cours": 152.3,
-            "date": "2026-12-25",
-            "mm200": 145.4986,
-            "ecart_mm200_pct": 4.7,
+            "date": "2026-12-28",
+            "mm200": 145.5521,
+            "ecart_mm200_pct": 4.6,
             "rsi14": 63.3,
-            "volatilite_3m_pct": 24.7,
+            "volatilite_3m_pct": 24.4,
             "volatilite_percentile_3a": null,
-            "seances_depuis_sous_mm200": 3
+            "seances_depuis_sous_mm200": 4
           },
           "valorisation": {
-            "percentile": 77.2,
+            "percentile": 77.3,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
@@ -9908,38 +10035,9 @@
             "texte": "BPA attendu +32,2 % sur 90 jours"
           },
           "retenu": false,
-          "signaux": [],
-          "signal_fort": false
-        },
-        "FIBRAPL14.MX": {
-          "nom": "FIBRA Prologis",
-          "symbole": "FIBRAPL14.MX",
-          "note": 60,
-          "statut": null,
-          "raison": "aucun des quatre cas",
-          "mesures": {
-            "cours": 89.53,
-            "date": "2026-12-24",
-            "mm200": 78.2131,
-            "ecart_mm200_pct": 14.5,
-            "rsi14": 67.5,
-            "volatilite_3m_pct": 24.6,
-            "volatilite_percentile_3a": 31.8,
-            "seances_depuis_sous_mm200": 51
-          },
-          "valorisation": {
-            "percentile": 100.0,
-            "ratio": 238.0,
-            "mesures": 252,
-            "methode": "PER (cours / bénéfice par action du dernier exercice)"
-          },
-          "positionnement": null,
-          "fondamentaux": {
-            "ameliorent": true,
-            "texte": "BPA attendu +31,4 % sur 90 jours"
-          },
-          "retenu": false,
-          "signaux": [],
+          "signaux": [
+            "rachats_importants"
+          ],
           "signal_fort": false
         },
         "BP.L": {
@@ -9980,19 +10078,19 @@
           "statut": null,
           "raison": "aucun des quatre cas",
           "mesures": {
-            "cours": 22.04,
-            "date": "2026-12-24",
-            "mm200": 20.698,
-            "ecart_mm200_pct": 6.5,
-            "rsi14": 45.9,
-            "volatilite_3m_pct": 42.9,
-            "volatilite_percentile_3a": 29.7,
-            "seances_depuis_sous_mm200": 20
+            "cours": 21.7,
+            "date": "2026-12-28",
+            "mm200": 20.6959,
+            "ecart_mm200_pct": 4.9,
+            "rsi14": 42.9,
+            "volatilite_3m_pct": 43.0,
+            "volatilite_percentile_3a": 28.4,
+            "seances_depuis_sous_mm200": 21
           },
           "valorisation": {
-            "percentile": 19.4,
-            "ratio": 41.5,
-            "mesures": 139,
+            "percentile": 17.1,
+            "ratio": 40.8,
+            "mesures": 140,
             "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
@@ -10044,53 +10142,22 @@
           "symbole": "PVRINOX.NS",
           "note": 65,
           "statut": "Étiré",
-          "raison": "cours +34,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)",
+          "raison": "cours +31,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)",
           "mesures": {
-            "cours": 1617.6,
-            "date": "2026-12-24",
-            "mm200": 1203.0375,
-            "ecart_mm200_pct": 34.5,
-            "rsi14": 45.8,
-            "volatilite_3m_pct": 37.1,
+            "cours": 1584.7,
+            "date": "2026-12-28",
+            "mm200": 1205.9115,
+            "ecart_mm200_pct": 31.4,
+            "rsi14": 42.3,
+            "volatilite_3m_pct": 37.3,
             "volatilite_percentile_3a": 84.5,
-            "seances_depuis_sous_mm200": 105
+            "seances_depuis_sous_mm200": 106
           },
           "valorisation": {
-            "percentile": 68.7,
+            "percentile": 65.4,
             "ratio": null,
             "mesures": null,
             "methode": "percentile du cours sur 5 ans (approximation : pas d'historique gratuit du ratio de valorisation)"
-          },
-          "positionnement": null,
-          "fondamentaux": {
-            "ameliorent": true,
-            "texte": "BPA attendu +31,0 % sur 90 jours"
-          },
-          "retenu": false,
-          "signaux": [],
-          "signal_fort": false
-        },
-        "AMMN.JK": {
-          "nom": "PT Amman Mineral Internasional Tbk",
-          "symbole": "AMMN.JK",
-          "note": 37,
-          "statut": null,
-          "raison": "aucun des quatre cas",
-          "mesures": {
-            "cours": 3560.0,
-            "date": "2026-12-23",
-            "mm200": 4242.45,
-            "ecart_mm200_pct": -16.1,
-            "rsi14": 47.1,
-            "volatilite_3m_pct": 62.9,
-            "volatilite_percentile_3a": 62.9,
-            "seances_depuis_sous_mm200": 0
-          },
-          "valorisation": {
-            "percentile": 52.1,
-            "ratio": 1035381.3,
-            "mesures": 167,
-            "methode": "PER (cours / bénéfice par action du dernier exercice)"
           },
           "positionnement": null,
           "fondamentaux": {
@@ -10104,12 +10171,6 @@
       }
     },
     "retenus": [
-      {
-        "categorie": "matieres",
-        "cle": "mais",
-        "nom": "Maïs",
-        "raison": "RSI remonté à 52 après un passage à 33 ; valorisation au percentile 38 de ses 5 ans ; stocks favorables (60/100)"
-      },
       {
         "categorie": "entreprises",
         "cle": "HP",
@@ -10162,7 +10223,7 @@
         "cle": "EMAAR.AE",
         "nom": "Emaar Properties PJSC",
         "note": 80,
-        "raison": "cours +21,2 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)"
+        "raison": "cours +22,1 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (80/100)"
       },
       {
         "categorie": "entreprises",
@@ -10225,14 +10286,14 @@
         "cle": "6160.HK",
         "nom": "BeOne Medicines AG",
         "note": 66,
-        "raison": "cours +32,8 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)"
+        "raison": "cours +30,3 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (66/100)"
       },
       {
         "categorie": "entreprises",
         "cle": "PVRINOX.NS",
         "nom": "PVR INOX Limited",
         "note": 65,
-        "raison": "cours +34,5 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)"
+        "raison": "cours +31,4 % au-dessus de sa MM200 (au-delà de 20 %) malgré une note haute (65/100)"
       }
     ],
     "validation": {
@@ -10307,7 +10368,7 @@
       },
       "rachats_importants": {
         "libelle": "Entreprises : rachats d'actions d'au moins 5 % de la capitalisation par an, payés par le cash-flow, actions en baisse",
-        "enregistres": 72,
+        "enregistres": 73,
         "horizons": {
           "3": {
             "n": 0,
@@ -10443,7 +10504,7 @@
         }
       },
       "a_surveiller": {
-        "enregistres": 23,
+        "enregistres": 24,
         "horizons": {
           "3": {
             "n": 0,
