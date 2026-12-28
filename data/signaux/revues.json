@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-27T23:03:14Z",
+    "genere_le": "2026-12-28T02:25:27Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -9,15 +9,15 @@
   },
   "donnees": [
     {
-      "id": "geopolitique|hausse_score|MX|2026-12-27",
-      "revu_le": "2026-12-27T01:55:49Z",
+      "id": "geopolitique|hausse_score|MX|2026-12-28",
+      "revu_le": "2026-12-28T02:24:20Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
         "cle": "MX",
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "importance": "moyenne",
-        "titre": "Mexique : score de risque géopolitique 32/100, +10 pts sur 7 jours"
+        "titre": "Mexique : score de risque géopolitique 33/100, +11 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -28,39 +28,23 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|SA|2026-12-27",
-      "revu_le": "2026-12-27T01:55:49Z",
+      "id": "geopolitique|hausse_score|TR|2026-12-28",
+      "revu_le": "2026-12-28T02:24:20Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
-        "cle": "SA",
-        "date": "2026-12-27",
+        "cle": "TR",
+        "date": "2026-12-28",
         "importance": "moyenne",
-        "titre": "Arabie saoudite : score de risque géopolitique 57/100, +10 pts sur 7 jours"
+        "titre": "Turquie : score de risque géopolitique 43/100, +13 pts sur 7 jours"
       },
-      "objection": "Malgré la hausse du score géopolitique, le pays dispose de réserves de 15,6 mois et d'une dette de 35 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
       "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
     },
     {
       "id": "geopolitique|hausse_score|PL|2026-12-27",
@@ -82,25 +66,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|TR|2026-12-27",
-      "revu_le": "2026-12-27T01:55:49Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TR",
-        "date": "2026-12-27",
-        "importance": "moyenne",
-        "titre": "Turquie : score de risque géopolitique 43/100, +13 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|EG|2026-12-27",
       "revu_le": "2026-12-27T01:55:49Z",
       "signal": {
@@ -110,25 +75,6 @@
         "date": "2026-12-27",
         "importance": "moyenne",
         "titre": "Égypte : score de risque géopolitique 21/100, +10 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|SG|2026-12-26",
-      "revu_le": "2026-12-27T23:02:20Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SG",
-        "date": "2026-12-26",
-        "importance": "moyenne",
-        "titre": "Singapour : score de risque géopolitique 26/100, +12 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -1147,70 +1093,6 @@
         "date": "2026-12-22",
         "importance": "haute",
         "titre": "Événement de gravité 4 : Cuba met en garde les États-Unis contre tout projet d'invasion militaire"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "pays|entrees_inhabituelles|US|2026-12-21",
-      "revu_le": "2026-12-22T07:31:54Z",
-      "signal": {
-        "agent": "pays",
-        "type": "entrees_inhabituelles",
-        "cle": "US",
-        "date": "2026-12-21",
-        "importance": "forte",
-        "titre": "États-Unis : entrées inhabituelles sur l'ETF SPY"
-      },
-      "objection": "Cet afflux massif de 29559,1 M$ signale une position encombrée, fragile face à des fondamentaux caractérisés par des réserves de seulement 2,8 mois d'importations [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|evenement_grave|theme-evt-2cc4667c0bed|2026-12-21",
-      "revu_le": "2026-12-21T19:32:01Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "evenement_grave",
-        "cle": "theme-evt-2cc4667c0bed",
-        "date": "2026-12-21",
-        "importance": "haute",
-        "titre": "Événement de gravité 4 : Poursuite des opérations militaires israéliennes dans la région"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
