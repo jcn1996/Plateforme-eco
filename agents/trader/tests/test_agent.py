@@ -361,6 +361,26 @@ class TestPoches(BaseTrader):
         self.assertAlmostEqual(r["msci_world"], 2.0, places=2)
         self.assertAlmostEqual(r["ecart_points"], 4.05, places=2)
 
+    def test_poche_ouverte_et_videe_le_meme_jour(self):
+        """Cas réel du 20/11/2026 (poche « pays ») : l'indice tombait à 0 pour toujours, puis la performance sur 1 mois
+        divisait par zéro dès le 20/12/2026 et arrêtait l'agent avant l'écriture du journal."""
+        v = {"2026-11-19": 0.0, "2026-11-20": 0.0, "2026-11-23": 0.0, "2026-12-01": 990.0, "2026-12-10": 1089.0,
+             "2026-12-11": 0.0, "2026-12-14": 0.0, "2026-12-15": 0.0, "2026-12-21": 500.0, "2026-12-22": 550.0}
+        h = {d: {"poches": {"pays": x}, "msci_world": 100.0} for d, x in v.items()}
+        flux = {"2026-11-20": {"pays": 23.69}, "2026-12-01": {"pays": 1000.0}, "2026-12-11": {"pays": -1089.0},
+                "2026-12-14": {"pays": 12.0}, "2026-12-21": {"pays": 500.0}}
+        pts = F.indice_poche(h, flux, "pays")
+        self.assertEqual(pts[0], ("2026-12-01", 99.0))
+        for d, attendu in (("2026-12-11", 108.9), ("2026-12-15", 108.9), ("2026-12-22", 119.79)):   # aller-retour du 14/12 : neutre
+            self.assertAlmostEqual(dict(pts)[d], attendu, places=6, msg=d)
+        r = F.performance_poches({"historique": h, "flux_poches": flux}, "2026-11-16")["pays"]
+        self.assertEqual((r["depuis"], r["performance"], r["un_mois"]), ("2026-12-01", 19.79, None))
+        vide = {d: x for d, x in h.items() if d < "2026-12-01"}
+        self.assertEqual(F.performance_poches({"historique": vide, "flux_poches": flux}, "2026-11-16")["pays"], {"jours": 0})
+
+    def test_performance_sur_une_base_nulle(self):
+        self.assertIsNone(F.perf_periode([("2026-11-20", 0.0), ("2026-12-21", 0.0)], 30))
+
     def test_suivi_separe_contre_le_msci_world(self):
         self.investir()
         for j in (1, 2, 3):

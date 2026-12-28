@@ -13,7 +13,7 @@ from pathlib import Path
 from agents.commun.sortie import lire_json
 from agents.pays import flux_etf, notation, textes
 from agents.pays.agent import main
-from agents.pays.sources_flux import lire_globalx, lire_ishares, lire_ssga, lire_vaneck
+from agents.pays.sources_flux import _montant, lire_globalx, lire_ishares, lire_ssga, lire_vaneck
 
 ICI = Path(__file__).resolve().parent
 DONNEES = ICI / "donnees"
@@ -42,6 +42,24 @@ class TestLecture(unittest.TestCase):
         self.assertEqual(r["parts"], 254_250_000)
         self.assertAlmostEqual(r["vl"], 88.430198)
         self.assertAlmostEqual(r["parts"] * r["vl"] / r["encours"], 1, places=3)   # cohérent avec l'actif net publié
+
+    def test_montants_abreges(self):
+        for texte, attendu in (("721 M", 721e6), ("1381 M", 1381e6), ("1,381 M", 1381e6), ("$467M", 467e6), ("721,5 M", 721.5e6),
+                               ("1.4B", 1.4e9), ("22,48 b", 22.48e9), ("950 K", 950e3), ("1,381\u00a0M", 1381e6), ("1 381\u202fM", 1381e6),
+                               ("22,483,377,931", 22_483_377_931), ("566.04", 566.04)):
+            self.assertAlmostEqual(_montant(texte), attendu, places=2, msg=texte)
+        self.assertAlmostEqual(_montant("566.04", "million"), 566.04e6)
+        for texte in ("", "-", "N/A", "721 X", None):
+            with self.assertRaises(ValueError, msg=texte):
+                _montant(texte)
+
+    def test_ishares_actif_net_abrege(self):
+        page = (PAGES / "ishares_EWJ.html").read_text(encoding="utf-8")
+        self.assertIn("22,483,377,931", page)
+        r = lire_ishares(page.replace("22,483,377,931", "22,483 M"))                 # format servi depuis mi-décembre 2026
+        self.assertEqual((r["parts"], r["encours"]), (254_250_000, 22_483e6))
+        with self.assertRaises(ValueError):                                          # parts arrondies : refusées (faux flux)
+            lire_ishares(page.replace("254,250,000", "254 M"))
 
     def test_globalx(self):
         r = lire_globalx((PAGES / "globalx_ARGT.html").read_text(encoding="utf-8"))

@@ -48,6 +48,23 @@ def _nombre(texte) -> float:
     return float(str(texte).replace(",", "").replace("$", "").strip())
 
 
+UNITES = {"": 1, "k": 1e3, "thousand": 1e3, "m": 1e6, "mm": 1e6, "mn": 1e6, "million": 1e6,
+          "b": 1e9, "bn": 1e9, "billion": 1e9, "t": 1e12, "trillion": 1e12}
+
+
+def _montant(texte, unite: str | None = None) -> float:
+    """Montant éventuellement abrégé : « 22,483,377,931 », « $721 M », « 1,381 M », « 1.4B », « 721,5 M ». L'unité est lue
+    dans le texte ou donnée à part. Une virgule suivie d'un ou deux chiffres en fin de nombre est une virgule décimale."""
+    m = re.fullmatch(r"\$?(-?[\d.,]+)([a-z]*)", re.sub(r"\s+", "", str(texte)).lower())
+    u = (m.group(2) or (unite or "").strip().lower()) if m else None
+    if u not in UNITES:
+        raise ValueError(f"montant illisible : {texte!r}")
+    n = m.group(1)
+    if re.fullmatch(r"-?\d+,\d{1,2}", n):
+        n = n.replace(",", ".")
+    return round(_nombre(n) * UNITES[u], 2)
+
+
 def _date_us(texte: str) -> str:
     """« Nov 05, 2026 », « Nov 5, 2026 », « 05-Nov-2026 », « 11/05/2026 », « November 05, 2026 » → « 2026-11-05 »."""
     t = re.sub(r"\s+", " ", str(texte).strip().replace(",", ""))
@@ -99,8 +116,10 @@ def lire_ishares(page: str) -> dict:
     date_parts = _date_us(parts["formattedAsOfDate"])
     if date_parts != date_vl:
         raise ValueError(f"iShares : dates différentes pour les parts ({date_parts}) et la VL ({date_vl})")
+    # Actif net : souvent abrégé depuis mi-décembre 2026 (« 721 M »). Parts : jamais d'abréviation acceptée, car un nombre
+    # de parts arrondi au million créerait de faux flux (Δparts × VL) ; mieux vaut une erreur visible.
     r = {"date": date_vl, "parts": _nombre(parts["formattedValue"]), "vl": float(vl["value"]),
-         "encours": _nombre(actif["formattedValue"]) if actif and actif.get("formattedValue") else None}
+         "encours": _montant(actif["formattedValue"]) if actif and actif.get("formattedValue") else None}
     return _verifier(r, "iShares")
 
 
@@ -110,10 +129,6 @@ def _texte_visible(page: str) -> str:
     t = re.sub(r"<script\b.*?</script>", " ", page, flags=re.S | re.I)
     t = re.sub(r"<[^>]+>", " ", html.unescape(t))
     return re.sub(r"\s+", " ", t)
-
-
-def _montant(texte: str, unite: str | None) -> float:
-    return _nombre(texte) * {"million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}.get((unite or "").lower(), 1)
 
 
 def lire_globalx(page: str) -> dict:

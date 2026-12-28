@@ -33,7 +33,7 @@ def perf_periode(points: list[tuple[str, float]], jours: int | None) -> float | 
         return (fin_v / points[0][1] - 1) * 100
     limite = (date.fromisoformat(fin_d) - timedelta(days=jours)).isoformat()
     avant = [p for p in points if p[0] <= limite]
-    if not avant:
+    if not avant or not avant[-1][1]:
         return None
     return (fin_v / avant[-1][1] - 1) * 100
 
@@ -91,7 +91,10 @@ def attribution(etat: dict, capital: float) -> dict:
 
 def indice_poche(historique: dict, flux: dict, poche: str) -> list[tuple[str, float]]:
     """Indice (base 100) d'une poche, jour par jour, net des achats et des ventes du jour (méthode de Dietz simplifiée :
-    achats comptés en début de journée, ventes en fin de journée). Commence au premier jour où la poche existe."""
+    achats comptés en début de journée, ventes en fin de journée). Commence au premier jour où la poche est détenue en clôture.
+    Poche ouverte et vidée le même jour (ex. « pays » le 20/11/2026) : seul le solde net des flux est connu, pas le montant
+    investi ; le rendement du jour n'est pas mesurable et l'indice reste inchangé (le compter le ferait tomber à zéro, pour
+    toujours). Le gain ou la perte de l'aller-retour reste compté dans la valeur du portefeuille et l'attribution."""
     res, idx, prec = [], None, None
     for d in sorted(historique):
         v = ((historique[d].get("poches") or {}).get(poche))
@@ -99,13 +102,13 @@ def indice_poche(historique: dict, flux: dict, poche: str) -> list[tuple[str, fl
             continue
         f = (flux.get(d) or {}).get(poche, 0.0)
         if idx is None:
+            if v <= 0:
+                continue
             if f > 0:
                 idx = 100.0 * v / f  # premier jour : rendement des achats du jour
-            elif v > 0:
-                idx = 100.0
             else:
-                continue
-        else:
+                idx = 100.0
+        elif v > 0 or (prec or 0.0) > 0:
             base = (prec or 0.0) + max(f, 0.0)
             if base > 0:
                 idx *= 1 + (v - (prec or 0.0) - f) / base
