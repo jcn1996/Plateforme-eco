@@ -1,13 +1,48 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-29T01:49:31Z",
+    "genere_le": "2026-12-29T04:26:59Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|CH|2026-12-29",
+      "revu_le": "2026-12-29T04:25:21Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CH",
+        "date": "2026-12-29",
+        "importance": "moyenne",
+        "titre": "Suisse : score de risque géopolitique 22/100, +11 pts sur 7 jours"
+      },
+      "objection": "Malgré la hausse du score géopolitique, la Suisse dispose de réserves de 12,9 mois et d'une dette de 38 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Suisse : réserves de 12,9 mois, dette de 38 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "CH": {
+          "objection": "Objections spécifiques : Suisse dispose d'amortisseurs (réserves de 12,9 mois d'importations, dette publique de 38 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|MX|2026-12-29",
       "revu_le": "2026-12-29T01:49:22Z",
