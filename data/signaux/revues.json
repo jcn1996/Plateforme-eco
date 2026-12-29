@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-29T08:32:23Z",
+    "genere_le": "2026-12-29T09:33:18Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -196,25 +196,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|PL|2026-12-29",
-      "revu_le": "2026-12-29T01:49:22Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "PL",
-        "date": "2026-12-29",
-        "importance": "moyenne",
-        "titre": "Pologne : score de risque géopolitique 41/100, +21 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|TW|2026-12-29",
       "revu_le": "2026-12-29T01:49:22Z",
       "signal": {
@@ -284,6 +265,53 @@
       "version_regles": 3,
       "faits_cites": [
         "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pays|inversion_flux|US|2026-12-28",
+      "revu_le": "2026-12-29T09:32:12Z",
+      "signal": {
+        "agent": "pays",
+        "type": "inversion_flux",
+        "cle": "US",
+        "date": "2026-12-28",
+        "importance": "moyenne",
+        "titre": "États-Unis : les flux de l'ETF SPY passent des entrées aux sorties"
+      },
+      "objection": "Ces flux hebdomadaires contrastent avec la vulnérabilité externe du pays, caractérisée par un solde courant de −3,9 % du PIB [F2]. De plus, les réserves officielles se limitent à 2,8 mois d'importations [F3], tandis que la dette publique atteint 127 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "États-Unis : dette publique de 127 % du PIB",
+          "source": "FMI (GGXWDG_NGDP)"
+        },
+        {
+          "id": "F2",
+          "texte": "États-Unis : solde courant de −3,9 % du PIB",
+          "source": "FMI (BCA_NGDPD)"
+        },
+        {
+          "id": "F3",
+          "texte": "États-Unis : réserves de 2,8 mois d'importations",
+          "source": "Banque mondiale (FI.RES.TOTL.MO)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
+          "ajustement": "signal fragile"
+        }
+      },
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
       ],
       "modele": "gemini-3.5-flash-lite"
     },
@@ -558,52 +586,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "pays|inversion_flux|US|2026-12-24",
-      "revu_le": "2026-12-28T07:32:09Z",
-      "signal": {
-        "agent": "pays",
-        "type": "inversion_flux",
-        "cle": "US",
-        "date": "2026-12-24",
-        "importance": "moyenne",
-        "titre": "États-Unis : les flux de l'ETF SPY passent des sorties aux entrées"
-      },
-      "objection": "Ces entrées sur le SPY ne modifient pas la vulnérabilité externe du pays, caractérisée par un solde courant à −3,9 % du PIB [F2]. De plus, la dette publique atteint 127 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "inities|achats_groupes|LOVE|2026-12-24",
