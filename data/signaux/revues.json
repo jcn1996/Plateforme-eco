@@ -1,13 +1,55 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-30T13:32:11Z",
+    "genere_le": "2026-12-30T14:32:19Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|evenement_grave|theme-evt-95f57e7f258d|2026-12-30",
+      "revu_le": "2026-12-30T14:32:02Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "evenement_grave",
+        "cle": "theme-evt-95f57e7f258d",
+        "date": "2026-12-30",
+        "importance": "haute",
+        "titre": "Événement de gravité 4 : L'Ukraine et la Russie conviennent d'un cessez-le-feu temporaire pour les fêtes"
+      },
+      "objection": "Le cessez-le-feu temporaire n'a généré qu'une variation négligeable de +0,1 % sur l'ETF SPY [F1], confirmant l'absence de robustesse de ce changement de phase.",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "ETF SPY (États-Unis) : +0,1 % depuis la veille du signal",
+          "source": "Yahoo Finance via yfinance, SPY"
+        },
+        {
+          "id": "F2",
+          "texte": "VIX : +0,0 pts depuis la veille du signal (29/12/2026)",
+          "source": "Yahoo Finance via yfinance, ^VIX",
+          "contexte": true
+        }
+      ],
+      "ajustement": "abaisser",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "US": {
+          "objection": "Objections spécifiques : le marché ne confirme pas pour États-Unis (ETF SPY à +0,1 % depuis la veille du signal) [F1].",
+          "ajustement": "abaisser"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|SG|2026-12-30",
       "revu_le": "2026-12-30T10:32:22Z",
