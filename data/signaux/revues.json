@@ -1,13 +1,54 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-30T03:02:28Z",
+    "genere_le": "2026-12-30T07:32:16Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "macro|changement_de_phase|japon|2026-12-30",
+      "revu_le": "2026-12-30T07:31:53Z",
+      "signal": {
+        "agent": "macro",
+        "type": "changement_de_phase",
+        "cle": "japon",
+        "date": "2026-12-30",
+        "importance": "moyenne",
+        "titre": "Japon : passage de « Surchauffe » à « Ralentissement inflationniste »"
+      },
+      "objection": "Le passage à un ralentissement inflationniste s'appuie sur une croissance prévue à 0,7 % en 2026 contre 1,2 % en 2025 et une inflation à 2,0 % contre 3,2 % [F1], indiquant une instabilité structurelle de la phase avec seulement 2 votes concordants sur 3 pour la croissance et l'inflation [F2, F3].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Japon : phases sur 6 mois : Reprise → Surchauffe → Ralentissement inflationniste (2 changements)",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "Japon : croissance, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Japon : inflation, 2 vote(s) concordant(s) sur 3",
+          "source": "agent macro (data/macro.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
     {
       "id": "geopolitique|hausse_score|MX|2026-12-30",
       "revu_le": "2026-12-30T03:01:43Z",
@@ -498,6 +539,25 @@
         "F2"
       ],
       "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|SE|2026-12-26",
+      "revu_le": "2026-12-30T07:31:53Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "SE",
+        "date": "2026-12-26",
+        "importance": "moyenne",
+        "titre": "Suède : score de risque géopolitique 22/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
     },
     {
       "id": "entreprises|alerte_comptable|LGEN.L|2026-12-26",
