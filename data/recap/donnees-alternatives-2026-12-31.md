@@ -33,7 +33,7 @@ Indicateurs avancés de l'activité réelle. Aucune conclusion n'est tirée d'un
 
 ## Signaux détectés aujourd'hui
 
-- [faible] Mueller Industries, Inc. : attention du public en forte hausse (+160 %)
+- [faible] The Bank of Nova Scotia : attention du public en forte hausse (+305 %)
 
 ## Sources de secours utilisées
 
