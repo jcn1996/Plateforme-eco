@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2026-12-31T09:02:26Z",
+    "genere_le": "2026-12-31T10:02:28Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,8 +9,8 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2026-12-31T09:02:26Z",
-      "prochaine_prevue": "2026-12-31T09:50:00Z",
+      "derniere_execution": "2026-12-31T10:02:28Z",
+      "prochaine_prevue": "2026-12-31T10:50:00Z",
       "intervalle_min": 60,
       "planning": {
         "crons": [
@@ -20,175 +20,105 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 14,
+      "sources_ok": 13,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "partielle",
+          "detail": "32/33 ETF sectoriels",
+          "derniere_donnee_valide": "2026-12-31T10:02:28Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 0, yahoo_parts : 8",
+          "derniere_donnee_valide": "2026-12-31T10:02:28Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (3 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (4 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-31T06:19:29Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "dégradé (2 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (3 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-31T06:47:27Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-31T08:46:45Z"
+          "derniere_donnee_valide": "2026-12-31T09:46:40Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-31T08:32:08Z"
+          "derniere_donnee_valide": "2026-12-31T09:31:54Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
           "detail": "à jour (1 h)",
-          "derniere_donnee_valide": "2026-12-31T08:17:00Z"
+          "derniere_donnee_valide": "2026-12-31T09:17:22Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "dégradé (6 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (7 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2026-12-31T02:47:04Z"
         },
         {
           "nom": "Agent entreprises (data/entreprises.json)",
           "etat": "ok",
-          "detail": "à jour (6 h)",
+          "detail": "à jour (7 h)",
           "derniere_donnee_valide": "2026-12-31T03:14:10Z"
         },
         {
           "nom": "Agent entreprises (pépites) (data/pepites.json)",
           "etat": "ok",
-          "detail": "à jour (6 h)",
+          "detail": "à jour (7 h)",
           "derniere_donnee_valide": "2026-12-31T03:14:10Z"
         },
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "à jour (2 h)",
+          "detail": "à jour (3 h)",
           "derniere_donnee_valide": "2026-12-31T06:49:11Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (1 387 h)",
+          "detail": "à jour (1 388 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2026-12-31T08:32:19Z"
+          "derniere_donnee_valide": "2026-12-31T09:32:06Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
           "detail": "briefing rédigé par gemini-3.5-flash-lite",
-          "derniere_donnee_valide": "2026-12-31T09:02:26Z"
+          "derniere_donnee_valide": "2026-12-31T10:02:28Z"
         }
       ],
-      "degrade": false,
-      "raisons": [],
-      "raisons_depuis": {},
+      "degrade": true,
+      "raisons": [
+        "Yahoo Finance (cours des ETF sectoriels) : partielle"
+      ],
+      "raisons_depuis": {
+        "Yahoo Finance (cours des ETF sectoriels)": "2026-12-31T10:02:28Z"
+      },
       "palier": "Vigilance"
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-12-17T20:01:52Z",
-      "mode": "leger",
-      "recalcul": true,
-      "declencheurs": [
-        "choc de marché : S&P 500 +3,0 %"
-      ],
-      "palier": "Vigilance",
-      "opportunites": 157,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Peloton Interactive, Inc. : volatilité au plus bas et cours qui franchit tout juste sa MM2 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : 4 constat(s) favorable(s) sur les achats officiels et les flux : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : commerciaux à un extrême (percentile 96 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Argent : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Platine : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Aluminium : commerciaux à un extrême (percentile 92 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Pétrole WTI : commerciaux à un extrême (percentile 99 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Pétrole Brent : commerciaux à un extrême (percentile 93 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Gaz naturel américain : commerciaux à un extrême (percentile 98 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Café : commerciaux à un extrême (percentile 100 sur 3 ans) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Airbnb, Inc. : rachats de 5,0 % de la capitalisation, payés par le cash-flow, actions −3,1 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)"
-      ],
-      "exclues": [
-        "Azimut Holding S.p.A.",
-        "Bajaj Finserv Ltd.",
-        "China International Capital Corporation Limited",
-        "Equitable Holdings, Inc.",
-        "Georgia Capital PLC",
-        "Hilltop Holdings Inc.",
-        "Investor AB (publ)",
-        "ORIX Corporation",
-        "Partners Group Holding AG",
-        "Patria Investments Limited",
-        "SEI Investments Company",
-        "Victory Capital Holdings, Inc.",
-        "Vinci Compass Investments Ltd.",
-        "Virtus Investment Partners, Inc.",
-        "Vontobel Holding AG",
-        "Voya Financial, Inc.",
-        "Vylor Inc.",
-        "Wendel",
-        "Yuanta Financial Holding Co., Ltd."
-      ],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": null,
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 0,
-        "reussites": 0,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": []
-      },
-      "suivi": {
-        "ajoutes": null,
-        "mesures": null,
-        "en_attente": null,
-        "total": 385,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "à jour",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-12-17T21:02:38Z",
       "mode": "leger",
@@ -12625,10 +12555,102 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2026-12-31T10:02:28Z",
+      "mode": "leger",
+      "recalcul": true,
+      "declencheurs": [
+        "événement géopolitique : Événement de gravité 4 : Afghanistan: au moins une dizaine de morts dans des frappes pakistanaises"
+      ],
+      "palier": "Vigilance",
+      "opportunites": 156,
+      "changements": [
+        "Technologies de l'information — Émergents : « Neutre » → « Renforcer »",
+        "China Life Insurance Company Limited : « Neutre » → « Renforcer »",
+        "General Dynamics Corporation : « Neutre » → « Renforcer »"
+      ],
+      "alertes": 3,
+      "alertes_ecartees": [
+        "anticipation · Peloton Interactive, Inc. : volatilité au plus bas et cours qui franchit tout juste sa MM2 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "entreprises · China International Capital Corporation Limited : estimations de BPA −10,4 % sur 30 jours : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · Amster Howard déclare 6,2 % de MFA FINANCIAL, INC. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · Fried Robert N déclare 6,1 % de Niagen Bioscience, Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · GAMCO INVESTORS, INC. ET AL déclare 4,5 % de JOHNSON OUTDOORS INC (13D, intention d'influe : société hors de l'univers analysé ou sans note",
+        "inities · HOETZINGER PETER déclare 4,9 % de CENTURY CASINOS INC /CO/ (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · Winograd Jerold déclare 10,0 % de Eos SENOLYTIX, Inc. (f/k/a Pulmatrix, Inc.) (13D, intent : société hors de l'univers analysé ou sans note",
+        "inities · Kaufman Daniel Louis déclare 7,5 % de ABEONA THERAPEUTICS INC. (13D, intention d'influence : société hors de l'univers analysé ou sans note",
+        "inities · Plancton déclare 10,5 % de Pasqal Holding SA (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · TCW Private Asset Income Fund : 3 dirigeants achètent sur le marché en 30 jours (score 72/ : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · Calidi Biotherapeutics, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/1 : société hors de l'univers analysé ou sans note",
+        "inities · Dole plc : 3 dirigeants achètent sur le marché en 30 jours (score 70/100) : société hors de l'univers analysé ou sans note",
+        "inities · LEE MAN CHING déclare 6,2 % de UMeWorld Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · RA CAPITAL MANAGEMENT, L.P. déclare 27,0 % de Oak Hill Bio Inc. (13D, intention d'influenc : société hors de l'univers analysé ou sans note",
+        "inities · CIM GROUP, INC. déclare 13,7 % de Creative Media &amp; Community Trust Corp (13D, intentio : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · Saba Capital Management, L.P. déclare 5,0 % de Liberty All-Star Equity Fund (13D, intentio : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · Terra Capital Partners, LLC déclare 9,6 % de KKR Real Estate Finance Trust Inc. (13D, inte : fonds, véhicule de crédit, holding ou SPAC"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "Kinnevik AB",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": null,
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 0,
+        "reussites": 0,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": null,
+        "mesures": null,
+        "en_attente": null,
+        "total": 438,
+        "erreur": null
+      },
+      "signaux_forts": null,
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "dégradé (dégradé)",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "dégradé (dégradé)",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "à jour",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2026-12-31T09:02:26Z",
-  "prochaine_prevue": "2026-12-31T09:50:00Z",
+  "derniere_execution": "2026-12-31T10:02:28Z",
+  "prochaine_prevue": "2026-12-31T10:50:00Z",
   "intervalle_min": 60,
   "planning": {
     "crons": [
