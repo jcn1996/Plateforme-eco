@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-01T06:20:06Z",
+    "genere_le": "2027-01-01T14:53:58Z",
     "source": "agent-pays",
     "fictif": false,
-    "mise_a_jour_precedente": "2026-12-31T14:23:03Z",
+    "mise_a_jour_precedente": "2027-01-01T06:20:06Z",
     "version_agent": "1.2",
     "sources": {
       "source nationale officielle": [
@@ -52,6 +52,11 @@
       "bce_change": "ok",
       "yahoo_cours": "ok",
       "yahoo_per": "ok",
+      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
+      "flux_ishares": "erreur : ECH : could not convert string to float: '715 M' ; EIDO : could not convert string to float: '464 M' ; EPOL : could not convert string to float: '1383 M'",
+      "flux_ssga": "ok",
+      "flux_vaneck": "ok",
+      "flux_yahoo_parts": "partiel (11/30)",
       "bm_croissance": "ok",
       "bm_inflation": "ok",
       "bm_solde_courant": "ok",
@@ -66,12 +71,7 @@
       "national_dbnomics_INSEE_IPC-2025_M.IPC.SO.00.00.GLISSEMENT_ANNUEL.ENSEMBLE.FE.POURCENT.BRUT.2025.FALSE": "ok",
       "national_dbnomics_DESTATIS_61111BM001_DG.PREIS1": "ok",
       "national_dbnomics_STATJP_CPIm_001": "ok",
-      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)",
-      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
-      "flux_ishares": "erreur : ECH : could not convert string to float: '715 M' ; EIDO : could not convert string to float: '464 M' ; EPOL : could not convert string to float: '1383 M'",
-      "flux_ssga": "ok",
-      "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (21/30)"
+      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -94,7 +94,7 @@
       "AE",
       "EG"
     ],
-    "flux_etf_mis_a_jour_le": "2027-01-01T09:40:08Z"
+    "flux_etf_mis_a_jour_le": "2027-01-01T14:53:58Z"
   },
   "donnees": [
     {
@@ -295,7 +295,7 @@
           "libelle": "Taux réel",
           "valeur": 0.52,
           "unite": "%",
-          "date": "2026-12",
+          "date": "2027-01",
           "source": "Réserve fédérale via FRED, borne haute de l'objectif (clé FRED_API_KEY) ; inflation : voir ci-dessus",
           "source_courte": "la source nationale",
           "niveau_source": "nationale",
@@ -306,7 +306,7 @@
               "nom": "Réserve fédérale via FRED, borne haute de l'objectif (clé FRED_API_KEY)",
               "niveau": "nationale",
               "valeur": 4.25,
-              "date": "2026-12",
+              "date": "2027-01",
               "statut": "retenue"
             },
             {
@@ -329,8 +329,8 @@
           "note": 76,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.27,
-            "note": 73,
+            "valeur": 0.52,
+            "note": 76,
             "date": "2026-12"
           }
         },
@@ -1245,10 +1245,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWC",
-              "valeur": 94.8,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWC"
             }
           ],
           "verification": "ancienne",
@@ -2256,14 +2254,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours BRL=X",
               "niveau": "marche",
-              "valeur": -9.4,
-              "date": "2026-12-31",
+              "valeur": -8.46,
+              "date": "2027-01-01",
               "statut": "concorde",
-              "ecart": 0.15
+              "ecart": 0.79
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.15,
+          "ecart_max": 0.79,
           "devise": "BRL",
           "note": 18,
           "confiance": "élevé",
@@ -3237,10 +3235,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWU",
-              "valeur": 67.8,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWU"
             }
           ],
           "verification": "ancienne",
@@ -3812,10 +3808,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWQ",
-              "valeur": 28.8,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWQ"
             }
           ],
           "verification": "ancienne",
@@ -6168,7 +6162,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,0 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,1 et en hausse) ; inflation à 6,1 % pour une cible de 4,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,8 pt (banque centrale aux taux stables) ; devise à +3,0 % contre le dollar sur 3 mois ; solde courant de −1,5 % du PIB.",
-        "marches": "Nifty 50 à −3,3 % sur 12 mois en monnaie locale (+3,1 % en euros) ; PER supérieur de 73 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Nifty 50 à −3,3 % sur 12 mois en monnaie locale (+3,3 % en euros) ; PER supérieur de 73 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6372,7 +6366,7 @@
         },
         "momentum": {
           "libelle": "Momentum boursier 12 mois",
-          "valeur": -3.34,
+          "valeur": -3.33,
           "unite": "%",
           "date": "2027-01-01",
           "source": "Yahoo Finance via yfinance, clôtures de l'indice Nifty 50 (^NSEI), en monnaie locale (INR)",
@@ -6384,7 +6378,7 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, clôtures de l'indice Nifty 50 (^NSEI), en monnaie locale (INR)",
               "niveau": "marche",
-              "valeur": -3.34,
+              "valeur": -3.33,
               "date": "2027-01-01",
               "statut": "retenue"
             }
@@ -6395,15 +6389,15 @@
           "base": "indice",
           "indice": "Nifty 50",
           "monnaie": "INR",
-          "performance_eur": 3.12,
-          "effet_change": 6.46,
+          "performance_eur": 3.26,
+          "effet_change": 6.59,
           "source_change": "Yahoo Finance via yfinance, cours EURINR=X (conversion en euros)",
           "note": 46,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -3.14,
+            "valeur": -3.34,
             "note": 46,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         }
       },
@@ -6430,14 +6424,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours INR=X",
               "niveau": "marche",
-              "valeur": 2.74,
+              "valeur": 2.85,
               "date": "2027-01-01",
               "statut": "concorde",
-              "ecart": 0.25
+              "ecart": 0.14
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.25,
+          "ecart_max": 0.14,
           "devise": "INR",
           "note": 67,
           "confiance": "élevé",
@@ -7601,10 +7595,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWY",
-              "valeur": 75.6,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWY"
             }
           ],
           "verification": "ancienne",
@@ -8148,10 +8140,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWJ",
-              "valeur": 227.85,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWJ"
             }
           ],
           "verification": "ancienne",
@@ -8621,11 +8611,11 @@
               "valeur": -6.51,
               "date": "2027-01-01",
               "statut": "concorde",
-              "ecart": 0.24
+              "ecart": 0.23
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.24,
+          "ecart_max": 0.23,
           "devise": "AUD",
           "note": 28,
           "confiance": "élevé",
@@ -8694,10 +8684,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWA",
-              "valeur": 63.6,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWA"
             }
           ],
           "verification": "ancienne",
@@ -9253,10 +9241,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWI",
-              "valeur": 8.55,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWI"
             }
           ],
           "verification": "ancienne",
@@ -9854,9 +9840,9 @@
           },
           "releves": 30,
           "premier_releve": "2026-11-05",
-          "encours_musd": 2063.5,
+          "encours_musd": 2047.4,
           "parts": 37350000.0,
-          "vl": 55.2472,
+          "vl": 54.8171,
           "serie_consecutive": {
             "sens": "entrées",
             "jours": 1,
@@ -10913,10 +10899,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWD",
-              "valeur": 7.65,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWD"
             }
           ],
           "verification": "ancienne",
@@ -11905,10 +11889,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWT",
-              "valeur": 85.0,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWT"
             }
           ],
           "verification": "ancienne",
@@ -13589,10 +13571,8 @@
             {
               "source": "yahoo_parts",
               "nom": "Yahoo Finance via yfinance, parts en circulation et VL de EWS",
-              "valeur": 24.7,
-              "date": "2026-12-31",
-              "statut": "rejetée",
-              "raison": "incohérent : parts × VL éloigné de l'actif net publié"
+              "statut": "échec",
+              "raison": "aucune donnée pour EWS"
             }
           ],
           "verification": "ancienne",
@@ -14310,7 +14290,7 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,6 % en 2027 selon le FMI ; inflation à 3,5 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −4,9 % contre le dollar sur 3 mois ; solde courant de −0,3 % du PIB.",
+        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −4,0 % contre le dollar sur 3 mois ; solde courant de −0,3 % du PIB.",
         "marches": "Marché à −13,8 % sur 12 mois (ETF en dollars) ; PER inférieur de 14 % à la médiane des pays suivis ; sorties nettes sur l'ETF ECH de 7,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
@@ -14523,9 +14503,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -4.86,
+          "valeur": -4.04,
           "unite": "%",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "source": "Yahoo Finance via yfinance, cours CLP=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14535,19 +14515,19 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CLP=X",
               "niveau": "marche",
-              "valeur": -4.86,
-              "date": "2026-12-31",
+              "valeur": -4.04,
+              "date": "2027-01-01",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "devise": "CLP",
-          "note": 36,
+          "note": 39,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -4.88,
-            "note": 35,
+            "valeur": -4.86,
+            "note": 36,
             "date": "2026-12-31"
           }
         },
