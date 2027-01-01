@@ -5,8 +5,8 @@
      · bulles = sphères lisses translucides (shader : intérieur presque transparent,
        contour plus intense sur les bords par effet Fresnel, léger noyau brillant) ;
        on voit les liens et les autres bulles à travers (tout est additif) ;
-     · bulle centrale (chef d'orchestre) plus grande : noyau d'énergie qui « respire »
-       et deux anneaux fins en rotation lente ;
+     · au centre, Jarvis : buste en particules et lignes (js/jarvis-buste.js), bleu en veille, orange
+       quand il parle, et deux anneaux fins en rotation lente ;
      · chaque bulle flotte (dérive douce, désynchronisée) et réagit au toucher (onde
        lumineuse, léger grossissement avec rebond amorti) ;
      · liens courbes (shader : dégradé de lumière de l'agent vers le centre, épais =
@@ -29,6 +29,7 @@
    ========================================================================== */
 
 import { disposition, separerEtiquettes, texteAccessible, ETATS_RESEAU } from './reseau.js';
+import { creerBuste, traitsBuste } from './jarvis-buste.js';
 
 const COULEURS = { ok: 0x00e5ff, degrade: 0xffb547, panne: 0xff4d6a, centre: 0x00e5ff };
 /** Teinte propre d'un nœud (config/reseau_agents.json, « couleur ») : bulle, lien et impulsions. Cyan par défaut.
@@ -44,11 +45,12 @@ const RAPPEL = 0.0035;       // force de retour à la position de face
 const AMORTI = 0.9;          // inertie (par image à 60 images/s)
 const ZOOM_MIN = 0.75, ZOOM_MAX = 2.2;
 const DISTANCE = 10, CHAMP = 40; // caméra : distance au centre, champ vertical (degrés)
-const RAYON_AGENT = 0.3, RAYON_CENTRE = 0.7;
+const RAYON_AGENT = 0.3;
+const RAYON_CENTRE_PX = [44, 78]; // buste : rayon minimal et maximal à l'écran (px)
 const SEGMENTS = [64, 48]; // sphères lisses (64 segments au moins)
 const DPR_MAX = 3;         // netteté : jusqu'à 3 pixels physiques par pixel CSS // rayons des sphères (unités de la scène)
 const TACTILE = 44; // zone tactile minimale (px)
-const MARGE_X = 50, MARGE_HAUT = 30, MARGE_BAS = 62; // place réservée aux libellés autour de l'ellipse (px)
+const MARGE_X = 50, MARGE_HAUT = 30, MARGE_BAS = 62, MARGE_BAS_BRIEFING = 46; // place réservée aux libellés autour de l'ellipse (px)
 const PULSATION_CAMERA = 11;  // ressort critique de la caméra (rad/s) : ~95 % du trajet en 400 ms, départ et arrivée doux
 const RESSORT = { raideur: 170, amorti: 11 }; // rebond amorti d'une bulle touchée
 const PARTICULES = 220;
@@ -149,23 +151,6 @@ const FS_ANNEAU = /* glsl */`
     float w = fwidth(r);
     float a = (1.0 - smoothstep(0.055 - w, 0.055 + w, abs(r - 1.24))) * uOpacite;
     gl_FragColor = vec4(uCouleur * a, a);
-    #include <colorspace_fragment>
-  }`;
-
-/** Noyau d'énergie du centre : bandes lumineuses qui tournent doucement, plus clair au cœur. */
-const FS_ENERGIE = /* glsl */`
-  uniform vec3 uCouleur;
-  uniform float uTemps;
-  uniform float uSouffle;
-  varying vec3 vNormale;
-  varying vec3 vVue;
-  void main() {
-    vec3 n = normalize(vNormale);
-    float nv = clamp(dot(n, normalize(vVue)), 0.0, 1.0);
-    float bandes = 0.5 + 0.5 * sin(n.y * 9.0 + sin(n.x * 4.0 + uTemps * 0.7) * 1.6 - uTemps * 0.9);
-    float coeur = pow(nv, 2.2);
-    vec3 c = mix(uCouleur, vec3(1.0), 0.45 * coeur) * (0.25 + 0.75 * coeur) * (0.55 + 0.45 * bandes);
-    gl_FragColor = vec4(c * uSouffle, 1.0);
     #include <colorspace_fragment>
   }`;
 
@@ -342,10 +327,9 @@ export class SceneReseau {
   /**
    * @param {HTMLElement} conteneur  zone de la scène (taille fixée par la feuille de style)
    * @param {object} options  { reseau: { centre, agents }, mode: '3d' | '2d', surChoix(cle), surCentre(),
-   *   focus: hauteur visée pour la bulle choisie (fraction de la scène depuis le haut, ou fonction qui la renvoie),
-   *   pastille: { texte, surClic() } : bouton placé sous le libellé de la bulle centrale (ex. « Signaux d'achat forts ») }
+   *   focus: hauteur visée pour la bulle choisie (fraction de la scène depuis le haut, ou fonction qui la renvoie) }
    */
-  constructor(conteneur, { reseau, mode = '3d', surChoix = () => {}, surCentre = () => {}, focus = 0.3, pastille = null }) {
+  constructor(conteneur, { reseau, mode = '3d', surChoix = () => {}, surCentre = () => {}, focus = 0.3 }) {
     this.conteneur = conteneur;
     this.surChoix = surChoix;
     this.surCentre = surCentre;
@@ -373,7 +357,6 @@ export class SceneReseau {
     this.calque.setAttribute('aria-label', 'Réseau des agents : chaque bulle ouvre la synthèse de l’agent');
     conteneur.replaceChildren(this.fond, this.calque);
     this.#creerBoutons();
-    this.definirPastille(pastille);
     this.#brancherGestes();
     this.observateur = new ResizeObserver(() => this.redimensionner());
     this.observateur.observe(conteneur);
@@ -421,33 +404,6 @@ export class SceneReseau {
     this.#majBoutons();
   }
 
-  /** Pastille sous la bulle centrale (null : retirée). Un vrai bouton, séparé des libellés comme eux. */
-  definirPastille(p) {
-    if (!p?.texte) {
-      this.pastille?.bouton.remove();
-      this.pastille = null;
-      this.signature = '';
-      return;
-    }
-    if (!this.pastille) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'reseau-signaux';
-      const lib = document.createElement('span');
-      lib.className = 'reseau-signaux-texte';
-      b.append(lib);
-      b.addEventListener('click', () => this.pastille?.surClic?.());
-      this.calque.append(b);
-      this.pastille = { bouton: b, texte: lib, l: 0, h: 0, x: 0, y: 0, cle: '__pastille' };
-    }
-    this.pastille.surClic = p.surClic;
-    this.pastille.texte.textContent = p.texte;
-    this.pastille.bouton.setAttribute('aria-label', p.aria ?? p.texte);
-    this.pastille.l = 0; // à mesurer
-    this.signature = '';
-    this.#demander?.();
-  }
-
   #majBoutons() {
     for (const n of this.#noeuds()) {
       const e = this.boutons.get(n.cle);
@@ -481,10 +437,6 @@ export class SceneReseau {
       e.l = Math.ceil(e.libelle.offsetWidth);
       e.h = Math.ceil(e.libelle.offsetHeight);
     }
-    if (this.pastille && !this.pastille.l) {
-      this.pastille.l = Math.ceil(this.pastille.bouton.offsetWidth);
-      this.pastille.h = Math.ceil(this.pastille.bouton.offsetHeight);
-    }
   }
 
   /** Place libellés et boutons d'après les positions des bulles à l'écran. */
@@ -495,23 +447,11 @@ export class SceneReseau {
     for (const p of projections) {
       const e = this.boutons.get(p.cle);
       obstacles.push({ cle: p.cle, proprietaire: p.cle, x: p.x - p.r, y: p.y - p.r, l: 2 * p.r, h: 2 * p.r });
-      etiquettes.push(Object.assign(e, { x: p.x - e.l / 2, y: p.y + p.r + 3 }));
-    }
-    // Pastille de la bulle centrale : juste sous son libellé, séparée des autres libellés comme eux
-    const pc = this.pastille && projections.find((p) => p.cle === this.reseau.centre.cle);
-    if (pc) {
-      const ec = this.boutons.get(pc.cle);
-      etiquettes.push(Object.assign(this.pastille, { x: pc.x - this.pastille.l / 2, y: pc.y + pc.r + 3 + ec.h + 2 }));
+      Object.assign(e, { x: p.x - e.l / 2, y: p.y + p.r + 3 });
+      // Briefing : seul le libellé de l'agent cité est affiché, il n'a pas à éviter les autres
+      if (!this.briefing || p.cle === this.citee) etiquettes.push(e);
     }
     separerEtiquettes(etiquettes, obstacles, borner ? { l: this.largeur, h: this.hauteur } : null);
-    if (pc) {
-      const e = this.pastille;
-      const cle = `${Math.round(e.x)},${Math.round(e.y)}`;
-      if (e.place !== cle) {
-        e.place = cle;
-        e.bouton.style.transform = `translate(${Math.round(e.x)}px, ${Math.round(e.y)}px)`;
-      }
-    }
     for (const p of projections) {
       const e = this.boutons.get(p.cle);
       e.x = Math.round(e.x); e.y = Math.round(e.y); // au pixel près : texte net
@@ -535,8 +475,14 @@ export class SceneReseau {
   /** Rayons de l'ellipse (px) et centre de la scène, d'après la taille de la zone. */
   #cadre() {
     const rx = Math.max(60, this.largeur / 2 - MARGE_X);
-    const ry = Math.max(60, (this.hauteur - MARGE_HAUT - MARGE_BAS) / 2);
+    const ry = Math.max(60, (this.hauteur - MARGE_HAUT - (this.briefing ? MARGE_BAS_BRIEFING : MARGE_BAS)) / 2);
     return { rx, ry, cx: this.largeur / 2, cy: MARGE_HAUT + ry };
+  }
+
+  /** Rayon du buste à l'écran (px) : aussi grand que la scène le permet sans toucher les agents. */
+  #rayonCentre() {
+    const { rx, ry } = this.#cadre();
+    return Math.min(RAYON_CENTRE_PX[1], Math.max(RAYON_CENTRE_PX[0], Math.min(rx * 0.5, ry * (this.briefing ? 0.66 : 0.5))));
   }
 
   redimensionner() {
@@ -569,24 +515,31 @@ export class SceneReseau {
     for (const n of this.#noeuds()) defs.append(grad(`reseau-g-${n.cle}`, css(teinte(n))));
     const liens = mk('g', { class: 'reseau-liens' });
     const bulles = mk('g', {});
-    const projections = [{ cle: this.reseau.centre.cle, x: cx, y: cy, r: 26 }];
+    const rc = this.#rayonCentre();
+    const projections = [{ cle: this.reseau.centre.cle, x: cx, y: cy, r: rc }];
     this.reseau.agents.forEach((n, i) => {
       const x = cx + pos[i].x * rx, y = cy - pos[i].y * ry;
       const panne = n.etat === 'panne';
       liens.append(mk('line', {
         x1: x, y1: y, x2: cx, y2: cy, stroke: css(panne ? COULEURS.panne : teinte(n)),
         'stroke-width': n.poids === 'decision' ? 3 : 1.6, 'stroke-dasharray': n.poids === 'decision' ? (panne ? '10 4' : 'none') : '4 5',
+        opacity: this.briefing && n.cle !== this.citee ? 0.3 : 1,
         'stroke-opacity': panne ? 0.55 : n.poids === 'decision' ? 0.8 : 0.6, 'stroke-linecap': 'round',
       }));
       // Teinte de l'agent ; l'état se lit à l'anneau (orange : dégradé, rouge : en panne, bulle éteinte)
-      bulles.append(mk('circle', { cx: x, cy: y, r: 14, fill: `url(#reseau-g-${n.cle})`, stroke: css(teinte(n)), 'stroke-width': 1.2, opacity: panne ? 0.34 : 1 }));
+      const citee = n.cle === this.citee;
+      bulles.append(mk('circle', { cx: x, cy: y, r: citee ? 20 : 14, fill: `url(#reseau-g-${n.cle})`, stroke: citee ? '#ffffff' : css(teinte(n)), 'stroke-width': citee ? 2.4 : 1.2, opacity: this.briefing && !citee ? 0.35 : panne ? 0.34 : 1 }));
       const etat = couleurEtat(n.etat);
       if (etat != null) bulles.append(mk('circle', { cx: x, cy: y, r: 18, fill: 'none', stroke: css(etat), 'stroke-width': 1.8 }));
       projections.push({ cle: n.cle, x, y, r: 14 });
     });
+    // Jarvis à plat : fond sombre (cache les liens) et lignes de niveau du buste
     const etatCentre = couleurEtat(this.reseau.centre.etat);
-    if (etatCentre != null) bulles.prepend(mk('circle', { cx, cy, r: 31, fill: 'none', stroke: css(etatCentre), 'stroke-width': 2 }));
-    bulles.prepend(mk('circle', { cx, cy, r: 26, fill: `url(#reseau-g-${this.reseau.centre.cle})`, stroke: '#eaffff', 'stroke-width': 1.5 }));
+    const jarvis = mk('g', { class: 'jarvis-plat', transform: `translate(${cx} ${cy}) scale(${rc})` });
+    jarvis.append(mk('circle', { r: 1, class: 'jarvis-plat-fond' }));
+    for (const d of (this.traits ??= traitsBuste())) jarvis.append(mk('path', { d, 'vector-effect': 'non-scaling-stroke' }));
+    if (etatCentre != null) jarvis.append(mk('circle', { r: 1.05, fill: 'none', stroke: css(etatCentre), 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+    bulles.append(jarvis);
     this.svg.replaceChildren(defs, liens, bulles);
     if (!this.svg.isConnected) this.fond.replaceChildren(this.svg);
     this.projections2D = projections;
@@ -651,23 +604,19 @@ export class SceneReseau {
       return o;
     };
 
-    // Bulle centrale : verre, noyau d'énergie qui respire, deux anneaux fins
-    const centre = noeud(this.reseau.centre.cle, RAYON_CENTRE, teinte(this.reseau.centre), 1, 0.1, 0);
+    // Centre : Jarvis (buste dans une bulle à peine visible), deux anneaux fins
+    const centre = noeud(this.reseau.centre.cle, 1, teinte(this.reseau.centre), 0.45, 0, 0);
     centre.amplitude = 0.025;
-    const energie = new THREE.Mesh(geoBulle, additif(THREE, new THREE.ShaderMaterial({
-      vertexShader: VS_BULLE, fragmentShader: FS_ENERGIE,
-      uniforms: { uCouleur: { value: new THREE.Color(0x38e8ff) }, uTemps: temps, uSouffle: { value: 1 } },
-    })));
-    energie.scale.setScalar(0.42);
-    energie.layers.enable(COUCHE_LUMIERE); // le noyau reçoit le bloom, pas la coque
-    const anneaux = [[1.32, 0.011, [1.15, 0.2, 0]], [1.5, 0.007, [-0.5, 0.9, 0.3]]].map(([r, e, rot]) => {
-      const a = new THREE.Mesh(new THREE.TorusGeometry(r, e, 6, 128), additif(THREE, new THREE.MeshBasicMaterial({ color: 0x7ff3ff, opacity: 0.55 })));
+    const buste = creerBuste(THREE, { additif, transparent });
+    buste.definirEtat(this.etatJarvis ?? 'veille');
+    const anneaux = [[1.12, 0.008, [1.25, 0.2, 0]], [1.2, 0.006, [-0.6, 0.9, 0.3]]].map(([r, e, rot]) => {
+      const a = new THREE.Mesh(new THREE.TorusGeometry(r, e, 6, 128), additif(THREE, new THREE.MeshBasicMaterial({ color: 0x7ff3ff, opacity: 0.35 })));
       a.rotation.set(...rot);
       centre.racine.add(a);
       return a;
     });
-    centre.racine.add(energie);
-    Object.assign(t, { centre, energie, anneaux });
+    centre.racine.add(buste.objet);
+    Object.assign(t, { centre, buste, anneaux });
 
     // Agents, liens courbes, têtes d'impulsion
     const N = 40;
@@ -754,6 +703,7 @@ export class SceneReseau {
     const reduction = DISTANCE / (DISTANCE + 0.55 * profondeur); // les bulles proches paraissent plus écartées
     t.groupe.position.y = (this.hauteur / 2 - cy) / pxParUnite;
     t.pxParUnite = pxParUnite;
+    t.centre.rayon = this.#rayonCentre() / pxParUnite;
     const pos = disposition(this.reseau.agents.length);
     this.reseau.agents.forEach((n, i) => {
       const o = t.noeuds.get(n.cle);
@@ -792,7 +742,8 @@ export class SceneReseau {
       u.uCouleur.value.setHex(panne ? COULEURS.panne : c);
       u.uCouleurCentre.value.setHex(panne ? COULEURS.panne : c).lerp(blanc, panne ? 0 : 0.35);
       u.uLargeur.value = (dec ? 3 : 1.7) + 2; // + 2 px de fondu (anticrénelage)
-      u.uOpacite.value = panne ? 0.32 : dec ? 0.85 : 0.6;
+      lien.opacite = panne ? 0.32 : dec ? 0.85 : 0.6;
+      u.uOpacite.value = lien.opacite;
       u.uTirets.value = panne ? 9 : dec ? 0 : 26;
       u.uRemplissage.value = panne ? 0.72 : 0.5;
       u.uActif.value = panne ? 0 : 1;
@@ -833,6 +784,7 @@ export class SceneReseau {
     t.post.l4 = l4; t.post.h4 = h4;
     t.resolution.value.set(this.largeur, this.hauteur);
     t.particules.material.uniforms.uEchelle.value = 9 * ratio;
+    t.buste.definirRatio(ratio);
     this.#positions3D();
   }
 
@@ -849,9 +801,12 @@ export class SceneReseau {
       o.racine.position.copy(o.pos);
       o.racine.scale.setScalar(o.rayon * o.echelle);
     }
-    const c = t.centre.pos;
+    const arrivee = (t.arrivee ??= new t.THREE.Vector3());
     for (const lien of t.liens) {
       const a = t.noeuds.get(lien.cle).pos;
+      // Le lien s'arrête au bord du buste : rien ne traverse le visage
+      const c = arrivee.subVectors(a, t.centre.pos);
+      c.multiplyScalar(Math.min(0.8, (t.centre.rayon * 0.95) / Math.max(0.01, Math.hypot(c.x, c.y)))).add(t.centre.pos);
       // Point de contrôle : milieu décalé perpendiculairement (tous dans le même sens) et un peu vers l'avant
       const dx = c.x - a.x, dy = c.y - a.y;
       lien.controle.set((a.x + c.x) / 2 - dy * 0.2, (a.y + c.y) / 2 + dx * 0.2, (a.z + c.z) / 2 + 0.25);
@@ -889,7 +844,7 @@ export class SceneReseau {
   #appuyer(cle, appui) {
     const o = this.trois?.noeuds.get(cle);
     if (!o) return;
-    o.cibleEchelle = appui ? 1.14 : 1;
+    o.cibleEchelle = (cle === this.citee ? 1.45 : 1) * (appui ? 1.14 : 1);
     this.#demander(true);
   }
 
@@ -897,7 +852,7 @@ export class SceneReseau {
     const o = this.trois?.noeuds.get(cle);
     if (!o) return;
     o.onde = performance.now();
-    o.cibleEchelle = 1;
+    o.cibleEchelle = cle === this.citee ? 1.45 : 1;
     o.vEchelle += 2.2; // petite impulsion : la bulle gonfle puis revient en rebondissant
     this.#demander(true);
   }
@@ -911,6 +866,42 @@ export class SceneReseau {
     this.calque.classList.toggle('a-un-focus', Boolean(this.focusCle));
     if (this.svg) return;
     if (this.focusCle) this.zoomCible = 1;
+    this.#demander(true);
+  }
+
+  /* ============================== Jarvis ============================== */
+
+  /** État du visage : 'veille', 'ecoute', 'reflexion' ou 'parole'. */
+  definirEtatJarvis(etat) {
+    this.etatJarvis = etat;
+    this.conteneur.dataset.jarvis = etat;
+    this.trois?.buste.definirEtat(etat);
+    this.#demander();
+  }
+
+  /** Jarvis commence une phrase : bref éclat du visage. */
+  accentuer() { this.trois?.buste.phrase(); }
+
+  /** Briefing en cours : la bulle de l'agent cité s'illumine, les autres s'effacent (null : aucune citée). */
+  citer(cle) {
+    this.briefing = true;
+    this.citee = cle && cle !== this.reseau.centre.cle && this.boutons.has(cle) ? cle : null;
+    this.#majCitation();
+    if (this.citee) this.#reagir(this.citee);
+  }
+
+  /** Fin du briefing : retour à la vue normale. */
+  finBriefing() {
+    this.briefing = false;
+    this.citee = null;
+    this.#majCitation();
+  }
+
+  #majCitation() {
+    this.calque.classList.toggle('en-briefing', this.briefing);
+    for (const [c, e] of this.boutons) { e.bouton.classList.toggle('est-citee', c === this.citee); e.place = ''; e.l = 0; }
+    for (const o of this.trois?.noeuds.values() ?? []) o.cibleEchelle = o.cle === this.citee ? 1.45 : 1;
+    if (this.svg) this.#construire2D();
     this.#demander(true);
   }
 
@@ -1107,7 +1098,8 @@ export class SceneReseau {
       const onde = o.onde > 0 ? (maintenant - o.onde) / 750 : 2;
       u.uOnde.value = onde > 0 && onde < 1 ? Math.max(0.001, onde) : 0;
       if (onde >= 1) o.onde = -1;
-      o.lumiereCible = this.focusCle && this.focusCle !== o.cle ? 0.3 : 1;
+      o.lumiereCible = this.briefing && o !== t.centre ? (o.cle === this.citee ? 2.2 : 0.35)
+        : this.focusCle && this.focusCle !== o.cle ? 0.3 : 1;
       o.lumiere += (o.lumiereCible - o.lumiere) * fondu;
       u.uLumiere.value = o.lumiere * o.profondeur * (o.panne ? PANNE_LUMIERE : 1);
       if (o.anneau.visible) {
@@ -1115,10 +1107,13 @@ export class SceneReseau {
         o.anneau.material.uniforms.uOpacite.value = 0.95 * Math.max(0.5, o.lumiere);
       }
     }
-    // Centre : noyau d'énergie qui respire (cycle de 4,5 s), anneaux en rotation lente
-    const souffle = 0.5 + 0.5 * Math.sin((s * 2 * Math.PI) / 4.5);
-    t.energie.scale.setScalar(0.38 + 0.07 * souffle);
-    t.energie.material.uniforms.uSouffle.value = 0.7 + 0.4 * souffle;
+    // Centre : Jarvis selon son état, anneaux en rotation lente ; liens atténués pendant le briefing
+    t.buste.animer(s, secondes, t.centre.lumiere);
+    for (const lien of t.liens) {
+      const u = lien.materiau.uniforms.uOpacite;
+      u.value += (lien.opacite * (this.briefing ? (lien.cle === this.citee ? 1.3 : 0.25) : 1) - u.value) * fondu;
+      if (lien.actif) for (const tete of lien.tetes) tete.visible = !this.briefing || lien.cle === this.citee;
+    }
     t.anneaux[0].rotation.z += 0.16 * secondes;
     t.anneaux[1].rotation.z -= 0.1 * secondes;
     t.anneaux[1].rotation.x += 0.035 * secondes;

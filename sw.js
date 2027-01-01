@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v65';
+const VERSION = 'salle-controle-v66';
 
 const FICHIERS_APPLI = [
   './',
@@ -38,6 +38,9 @@ const FICHIERS_APPLI = [
   'js/accueil.js',
   'js/reseau.js',
   'js/reseau-scene.js',
+  'js/jarvis.js',
+  'js/jarvis-logique.js',
+  'js/jarvis-buste.js',
   'config/reseau_agents.json',
   'js/donnees.js',
   'js/globe.js',
@@ -87,6 +90,7 @@ const FICHIERS_APPLI = [
   'data/secteurs.json',
   'data/entreprises.json',
   'data/alertes.json',
+  'data/jarvis.json',
   'data/portefeuille.json',
   'data/marches.json',
   'data/macro.json',

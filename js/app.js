@@ -251,8 +251,9 @@ async function demarrer() {
     naviguer,
     fermer: () => allerVers({ type: 'accueil' }),
     leger,
-    // Pastille sous la bulle centrale : écran « Signaux d'achat forts »
-    pastilleCentre: () => chargerSignauxForts().then((sf) => (sf ? { texte: textePastille(sf), route: { type: 'signaux-forts' } } : null)),
+    publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }),
+    // Raccourci sous la scène : écran « Signaux d'achat forts »
+    signauxForts: () => chargerSignauxForts().then((sf) => (sf ? { texte: textePastille(sf), route: { type: 'signaux-forts' } } : null)),
   });
   appliquerModeLeger(leger);
   dom.btnLeger.addEventListener('click', () => {
