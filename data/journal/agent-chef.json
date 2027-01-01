@@ -1,6 +1,6 @@
 {
   "meta": {
-    "genere_le": "2027-01-01T15:01:54Z",
+    "genere_le": "2027-01-01T15:47:14Z",
     "source": "agent-chef",
     "version_agent": "1.0",
     "description": "Entrées, recalcul, changements de verdict, alertes et briefing, à chaque exécution",
@@ -9,7 +9,7 @@
       "libelle": "Chef d'orchestre",
       "ordre": 10,
       "workflow": "agent-chef.yml",
-      "derniere_execution": "2027-01-01T15:01:54Z",
+      "derniere_execution": "2027-01-01T15:47:14Z",
       "prochaine_prevue": "2027-01-01T15:50:00Z",
       "intervalle_min": 60,
       "planning": {
@@ -20,43 +20,55 @@
         ],
         "fuseau": "UTC"
       },
-      "sources_total": 12,
-      "sources_ok": 12,
+      "sources_total": 15,
+      "sources_ok": 15,
       "sources": [
+        {
+          "nom": "Yahoo Finance (cours des ETF sectoriels)",
+          "etat": "ok",
+          "detail": "33/33 ETF sectoriels",
+          "derniere_donnee_valide": "2027-01-01T15:47:14Z"
+        },
+        {
+          "nom": "Émetteurs et Yahoo Finance (flux des ETF sectoriels : SSGA, iShares)",
+          "etat": "ok",
+          "detail": "ssga : 11, ishares : 0, yahoo_parts : 8",
+          "derniere_donnee_valide": "2027-01-01T15:47:14Z"
+        },
         {
           "nom": "Agent pays (data/pays.json)",
           "etat": "ok",
-          "detail": "dégradé (0 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (1 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2027-01-01T14:53:58Z"
         },
         {
           "nom": "Agent macro (data/macro.json)",
           "etat": "ok",
-          "detail": "dégradé (8 h) ; agent dégradé : pèse moins",
-          "derniere_donnee_valide": "2027-01-01T06:47:10Z"
+          "detail": "dégradé (0 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2027-01-01T15:20:05Z"
         },
         {
           "nom": "Agent marchés (data/marches.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2027-01-01T14:46:27Z"
+          "derniere_donnee_valide": "2027-01-01T15:44:19Z"
         },
         {
           "nom": "Agent risque (data/risque.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2027-01-01T14:31:35Z"
+          "derniere_donnee_valide": "2027-01-01T15:31:38Z"
         },
         {
           "nom": "Agent géopolitique (data/geopolitique.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2027-01-01T14:50:30Z"
+          "derniere_donnee_valide": "2027-01-01T15:16:40Z"
         },
         {
           "nom": "Agent matières premières (data/matieres_premieres.json)",
           "etat": "ok",
-          "detail": "dégradé (12 h) ; agent dégradé : pèse moins",
+          "detail": "dégradé (13 h) ; agent dégradé : pèse moins",
           "derniere_donnee_valide": "2027-01-01T02:45:54Z"
         },
         {
@@ -74,26 +86,38 @@
         {
           "nom": "Agent initiés (data/inities.json)",
           "etat": "ok",
-          "detail": "dégradé (8 h) ; agent dégradé : pèse moins",
-          "derniere_donnee_valide": "2027-01-01T06:48:03Z"
+          "detail": "dégradé (0 h) ; agent dégradé : pèse moins",
+          "derniere_donnee_valide": "2027-01-01T15:18:51Z"
         },
         {
           "nom": "Analyses à la demande (data/analyses/index.json)",
           "etat": "ok",
-          "detail": "à jour (1 417 h)",
+          "detail": "à jour (1 418 h)",
           "derniere_donnee_valide": "2026-11-03T13:35:53Z"
         },
         {
           "nom": "Contradicteur (agent risque) (data/signaux/revues.json)",
           "etat": "ok",
           "detail": "à jour (0 h)",
-          "derniere_donnee_valide": "2027-01-01T14:31:52Z"
+          "derniere_donnee_valide": "2027-01-01T15:31:51Z"
         },
         {
           "nom": "Gemini (rédaction du briefing)",
           "etat": "ok",
-          "detail": "briefing rédigé par gemini-flash-latest (nouvelle tentative réussie à 09:02 UTC)",
-          "derniere_donnee_valide": "2027-01-01T15:01:54Z"
+          "detail": "briefing rédigé par gemini-flash-latest ; 7/16 appels aujourd'hui (budget propre au chef d'orchestre)",
+          "derniere_donnee_valide": "2027-01-01T15:47:14Z"
+        },
+        {
+          "nom": "Google Drive (dépôt du briefing, facultatif)",
+          "etat": "non configurée",
+          "detail": "secrets GOOGLE_SERVICE_ACCOUNT_JSON et DRIVE_FOLDER_ID absents : dépôt ignoré",
+          "derniere_donnee_valide": null
+        },
+        {
+          "nom": "Yahoo Finance (suivi de performance des verdicts)",
+          "etat": "ok",
+          "detail": "0 mesure(s) ; 1 verdict(s) arrivé(s) à échéance",
+          "derniere_donnee_valide": "2027-01-01T15:47:14Z"
         }
       ],
       "degrade": false,
@@ -103,92 +127,6 @@
     }
   },
   "donnees": [
-    {
-      "genere_le": "2026-12-19T13:12:22Z",
-      "mode": "complet",
-      "recalcul": true,
-      "declencheurs": [],
-      "palier": "Vigilance",
-      "opportunites": 166,
-      "changements": [],
-      "alertes": 4,
-      "alertes_ecartees": [
-        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · TechnipFMC plc : signal fort (rachats d'actions, révisions de bénéfices) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Solaris Energy Infrastructure, Inc. : signal fort (achats d'initiés, révisions de bénéfice : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Or : signal fort (or (banques centrales et etf), positionnement des commerciaux) : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "anticipation · Peloton Interactive, Inc. : volatilité au plus bas et cours qui franchit tout juste sa MM2 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
-        "inities · Clean Energy Fuels Corp. : 3 dirigeants achètent sur le marché en 30 jours (score 78/100) : société hors de l'univers analysé ou sans note",
-        "inities · ELUTIA INC. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · Borr Drilling Ltd : 4 dirigeants achètent sur le marché en 30 jours (score 95/100) : société hors de l'univers analysé ou sans note",
-        "inities · OPAL Fuels Inc. : 5 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · Suncrete, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · Consilium Investment Management, LLC déclare 36,5 % de FUSEMACHINES INC. (13D, intention d : société hors de l'univers analysé ou sans note",
-        "inities · Fairmount Funds Management LLC déclare 20,0 % de Avere Therapeutics, Inc. (13D, intention  : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · HANSOH PHARMA INTERNATIONAL Ltd déclare 29,8 % de Avere Therapeutics, Inc. (13D, intention : société hors de l'univers analysé ou sans note",
-        "inities · Venrock Healthcare Capital Partners III, L.P. déclare 9,6 % de Avere Therapeutics, Inc. (1 : fonds, véhicule de crédit, holding ou SPAC",
-        "inities · Infinite Acquisitions Partners LLC déclare 42,9 % de Falcon's Beyond Global, Inc. (13D, in : société hors de l'univers analysé ou sans note",
-        "inities · Quantinum Investment Co., Ltd. déclare 7,7 % de Liminatus Pharma, Inc. (13D, intention d'i : société hors de l'univers analysé ou sans note",
-        "inities · URSB Bancorp, Inc. : 3 dirigeants achètent sur le marché en 30 jours (score 82/100) : société hors de l'univers analysé ou sans note",
-        "inities · EASTERN CO : 4 dirigeants achètent sur le marché en 30 jours (score 60/100) : société hors de l'univers analysé ou sans note"
-      ],
-      "exclues": [
-        "Azimut Holding S.p.A.",
-        "Bajaj Finserv Ltd.",
-        "China International Capital Corporation Limited",
-        "Equitable Holdings, Inc.",
-        "Georgia Capital PLC",
-        "Hilltop Holdings Inc.",
-        "Investor AB (publ)",
-        "ORIX Corporation",
-        "Partners Group Holding AG",
-        "Patria Investments Limited",
-        "SEI Investments Company",
-        "Victory Capital Holdings, Inc.",
-        "Vinci Compass Investments Ltd.",
-        "Virtus Investment Partners, Inc.",
-        "Vontobel Holding AG",
-        "Voya Financial, Inc.",
-        "Vylor Inc.",
-        "Wendel",
-        "Yuanta Financial Holding Co., Ltd."
-      ],
-      "coherence_retrogradees": [],
-      "raison_briefing_regles": null,
-      "briefing": "gemini",
-      "reprise_redaction": null,
-      "gemini": {
-        "appels": 3,
-        "reussites": 1,
-        "quota_atteint": false,
-        "rejets": [],
-        "erreurs": [
-          "gemini-flash-latest : réseau : ReadTimeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=90) (après 2 essais)"
-        ]
-      },
-      "suivi": {
-        "ajoutes": 0,
-        "mesures": 0,
-        "en_attente": 0,
-        "total": 400,
-        "erreur": null
-      },
-      "entrees": {
-        "pays": "dégradé (dégradé)",
-        "macro": "à jour",
-        "marches": "à jour",
-        "risque": "à jour",
-        "geopolitique": "à jour",
-        "matieres_premieres": "dégradé (dégradé)",
-        "entreprises": "à jour",
-        "pepites": "à jour",
-        "inities": "à jour",
-        "analyses": "à jour",
-        "revues": "à jour"
-      }
-    },
     {
       "genere_le": "2026-12-19T13:35:57Z",
       "mode": "redaction",
@@ -12619,9 +12557,94 @@
         "analyses": "à jour",
         "revues": "à jour"
       }
+    },
+    {
+      "genere_le": "2027-01-01T15:47:14Z",
+      "mode": "complet",
+      "recalcul": true,
+      "declencheurs": [],
+      "palier": "Vigilance",
+      "opportunites": 158,
+      "changements": [],
+      "alertes": 5,
+      "alertes_ecartees": [
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Peloton Interactive, Inc. : volatilité au plus bas et cours qui franchit tout juste sa MM2 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "anticipation · Empresas Copec S.A. : volatilité au plus bas et cours qui franchit tout juste sa MM200 : signal d'anticipation en test (affiché sur les fiches, poids 0, hors alertes)",
+        "entreprises · China International Capital Corporation Limited : estimations de BPA −10,4 % sur 30 jours : fonds, véhicule de crédit, holding ou SPAC",
+        "inities · Amster Howard déclare 6,2 % de MFA FINANCIAL, INC. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · Fried Robert N déclare 6,1 % de Niagen Bioscience, Inc. (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · GAMCO INVESTORS, INC. ET AL déclare 4,5 % de JOHNSON OUTDOORS INC (13D, intention d'influe : société hors de l'univers analysé ou sans note",
+        "inities · HOETZINGER PETER déclare 4,9 % de CENTURY CASINOS INC /CO/ (13D, intention d'influencer) : société hors de l'univers analysé ou sans note",
+        "inities · Winograd Jerold déclare 10,0 % de Eos SENOLYTIX, Inc. (f/k/a Pulmatrix, Inc.) (13D, intent : société hors de l'univers analysé ou sans note",
+        "inities · Kaufman Daniel Louis déclare 7,5 % de ABEONA THERAPEUTICS INC. (13D, intention d'influence : société hors de l'univers analysé ou sans note",
+        "inities · Plancton déclare 10,5 % de Pasqal Holding SA (13D, intention d'influencer) : société hors de l'univers analysé ou sans note"
+      ],
+      "exclues": [
+        "Azimut Holding S.p.A.",
+        "Bajaj Finserv Ltd.",
+        "China International Capital Corporation Limited",
+        "Equitable Holdings, Inc.",
+        "Georgia Capital PLC",
+        "Hilltop Holdings Inc.",
+        "Investor AB (publ)",
+        "Kinnevik AB",
+        "ORIX Corporation",
+        "Partners Group Holding AG",
+        "Patria Investments Limited",
+        "SEI Investments Company",
+        "Victory Capital Holdings, Inc.",
+        "Vinci Compass Investments Ltd.",
+        "Virtus Investment Partners, Inc.",
+        "Vontobel Holding AG",
+        "Voya Financial, Inc.",
+        "Vylor Inc.",
+        "Wendel",
+        "Yuanta Financial Holding Co., Ltd."
+      ],
+      "coherence_retrogradees": [],
+      "raison_briefing_regles": null,
+      "briefing": "gemini",
+      "reprise_redaction": null,
+      "gemini": {
+        "appels": 2,
+        "reussites": 1,
+        "quota_atteint": false,
+        "rejets": [],
+        "erreurs": []
+      },
+      "suivi": {
+        "ajoutes": 0,
+        "mesures": 0,
+        "en_attente": 1,
+        "total": 441,
+        "erreur": null
+      },
+      "signaux_forts": {
+        "actifs": 5,
+        "suivi": {
+          "ajoutes": 0,
+          "mesures": 0,
+          "erreur": null
+        }
+      },
+      "entrees": {
+        "pays": "dégradé (dégradé)",
+        "macro": "dégradé (dégradé)",
+        "marches": "à jour",
+        "risque": "à jour",
+        "geopolitique": "à jour",
+        "matieres_premieres": "dégradé (dégradé)",
+        "entreprises": "à jour",
+        "pepites": "à jour",
+        "inities": "dégradé (dégradé)",
+        "analyses": "à jour",
+        "revues": "à jour"
+      }
     }
   ],
-  "derniere_execution": "2027-01-01T15:01:54Z",
+  "derniere_execution": "2027-01-01T15:47:14Z",
   "prochaine_prevue": "2027-01-01T15:50:00Z",
   "intervalle_min": 60,
   "planning": {
