@@ -1,13 +1,32 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-01T08:32:05Z",
+    "genere_le": "2027-01-01T09:31:56Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
     "description": "Objections de l'agent risque (contradicteur) aux signaux des autres agents, avec ajustement de confiance proposé"
   },
   "donnees": [
+    {
+      "id": "geopolitique|hausse_score|TR|2027-01-01",
+      "revu_le": "2027-01-01T09:31:45Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TR",
+        "date": "2027-01-01",
+        "importance": "moyenne",
+        "titre": "Turquie : score de risque géopolitique 44/100, +10 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
     {
       "id": "geopolitique|evenement_grave|evt-e782f6e9338b|2027-01-01",
       "revu_le": "2027-01-01T07:32:01Z",
@@ -783,41 +802,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TR|2026-12-28",
-      "revu_le": "2026-12-31T11:31:54Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TR",
-        "date": "2026-12-28",
-        "importance": "moyenne",
-        "titre": "Turquie : score de risque géopolitique 43/100, +13 pts sur 7 jours"
-      },
-      "objection": "La hausse du risque géopolitique est contredite par la progression de l'ETF TUR de 3,0 % depuis la veille du signal [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF TUR (Turquie) : +3,0 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, TUR"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "TR": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Turquie (ETF TUR à +3,0 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "pays|inversion_flux|US|2026-12-28",
