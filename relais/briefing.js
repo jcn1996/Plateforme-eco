@@ -32,7 +32,8 @@ export function sujetsValides(liste) {
 /** { textes: { id: texte }, modele, cout, depense } ou { textes: null, signal: 'plafond' | 'panne', depense }. */
 export async function redigerBriefing(env, { sujets, memoire, jour, plafond }, fabrique = (o) => new Anthropic(o)) {
   const garde = await memoire.lire('briefing');
-  if (garde?.jour === jour) { // déjà écrit aujourd'hui : seulement les textes dont les faits n'ont pas changé
+  // Aucune partie en commun (brief d'un autre format, ou essai du bilan un jour de semaine) : ce n'est pas le même brief, il est rédigé
+  if (garde?.jour === jour && sujets.some((s) => garde.textes[s.id])) { // déjà écrit aujourd'hui : seulement les textes dont les faits n'ont pas changé
     const memes = sujets.filter((s) => garde.textes[s.id] && garde.faits[s.id] === JSON.stringify(s.faits));
     return { textes: Object.fromEntries(memes.map((s) => [s.id, garde.textes[s.id]])), modele: garde.modele, cout: garde.cout, depense: await memoire.depense(jour), garde: true };
   }

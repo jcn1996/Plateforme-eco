@@ -316,6 +316,10 @@ test('briefing du matin : une rédaction par jour, dans le plafond, sans fiche d
   // Redemandé : rien de plus à payer ; un sujet dont les faits ont changé n'est pas rendu
   const y = await (await a.demander({ sujets: [sujets[0], { ...sujets[1], faits: ['Nom : Brésil'] }] })).json();
   assert.deepEqual([y.textes, y.depense, appels.length], [{ matin: 'Un.' }, 0.00035, 1]);
+  const autre = neuf();
+  autre.m.set('briefing', { jour: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()), textes: { verdict: 'Ancien.' }, faits: {} });
+  assert.deepEqual([(await (await autre.demander({ sujets })).json()).textes?.matin, appels.length], ['Un.', 2]); // autre brief : rédigé
+  appels.pop();
   // Plafond atteint : aucun appel
   const avant = appels.length, z = await (await neuf('0.000001').demander({ sujets })).json();
   assert.deepEqual([z.textes, z.signal, appels.length], [null, 'plafond', avant]);
