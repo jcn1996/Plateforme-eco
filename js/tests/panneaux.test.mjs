@@ -1,6 +1,7 @@
 /* Panneaux des agents : fiches, données absentes ou anciennes, courbe, arc (node --test). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { fichesPanneaux, courbe, arc, AGENTS_PANNEAUX } from '../panneaux-logique.js';
 
 const agents = [{ cle: 'risque', nom: 'Risque', couleur: '#ff3fd2', etat: 'ok' }, { cle: 'marches', nom: 'Marchés', couleur: '#1fe0b8', etat: 'ok' }, { cle: 'macro', nom: 'Macro' }];
@@ -16,8 +17,8 @@ const sources = () => ({
 const fiches = (s, jour = '2027-01-02') => Object.fromEntries(fichesPanneaux(agents, s, jour).map((f) => [f.cle, f]));
 
 test('fiches : seulement les agents prévus, chiffre, phrase et date', () => {
-  const { marches, risque, macro } = fiches(sources());
-  assert.equal(macro, undefined);
+  const { marches, risque, trader } = fiches(sources());
+  assert.equal(trader, undefined); // pas dans la liste des agents
   assert.equal(marches.chiffre, '−12,7 %'); // le même que celui que dit Jarvis
   assert.match(marches.legende, /sommet historique/);
   assert.match(marches.phrase, /−1,1 % sur la séance et \+8,0 % sur un an/);
@@ -41,7 +42,7 @@ test('données absentes ou anciennes : signalées, jamais inventées', () => {
     for (const f of Object.values(fiches(s))) {
       assert.equal(f.disponible, false);
       assert.equal(f.chiffre, null);
-      assert.match(f.phrase, /indisponible/);
+      assert.match(f.phrase, /indisponible|Lecture des données/);
       assert.equal(f.date, null);
     }
   }
@@ -56,17 +57,33 @@ test('courbe : axe en dates, repère dans le cadre, série trop courte refusée'
   assert.ok(courbe([['2026-01-01', 5], ['2026-01-02', 5]]).points.every((p) => p[1] === 50));
 });
 
-test('arc : de 2 à 12 panneaux, sans chevauchement, dans l’écran, visage dégagé', () => {
-  for (const [largeur, hauteur] of [[1440, 820], [1024, 660], [1920, 980]]) {
-    for (let n = Object.keys(AGENTS_PANNEAUX).length; n <= 12; n++) {
-      const l = Math.min(300, Math.max(220, largeur * 0.21)), h = 210;
-      const p = arc(n, { largeur, hauteur, l, h });
+test('arc : deux colonnes courbes, sans chevauchement, dans l’écran, visage dégagé', () => {
+  for (const [largeur, hauteur] of [[1440, 820], [1000, 590], [1920, 980], [1280, 610]]) {
+    for (let n = 2; n <= 12; n++) {
+      const l = Math.max(190, Math.min(330, largeur * 0.19));
+      const p = arc(n, { largeur, hauteur, l, creux: Math.min(150, largeur * 0.07) });
       p.forEach((a, i) => {
-        const [dl, dh] = [(l * a.echelle) / 2, (h * a.echelle) / 2];
-        assert.ok(a.x - dl >= 0 && a.x + dl <= largeur && a.y - dh >= 0 && a.y + dh <= hauteur, `hors écran ${n} ${i}`);
-        assert.ok(Math.abs(a.x - largeur / 2) - dl > 90, 'visage couvert');
-        p.slice(i + 1).filter((b) => (b.x > largeur / 2) === (a.x > largeur / 2)).forEach((b) => assert.ok(Math.abs(a.y - b.y) >= h * a.echelle, `chevauchement ${n}`));
+        assert.ok(a.x >= 0 && a.x + l <= largeur && a.y >= 0 && a.y + a.h <= hauteur && a.h >= 44, `hors écran ${n} ${i}`);
+        assert.ok(Math.abs(a.x + l / 2 - largeur / 2) - l / 2 > 190, 'visage couvert');
+        assert.equal(a.angle > 0, a.x < largeur / 2); // tourné vers Jarvis
+        p.slice(i + 1).filter((b) => b.angle === a.angle).forEach((b) => assert.ok(b.y - a.y >= a.h + 8, `chevauchement ${n}`));
       });
     }
   }
+});
+
+test('12 agents : un panneau chacun, en attente puis indisponible, jamais de valeur inventée', () => {
+  const config = JSON.parse(readFileSync(new URL('../../config/reseau_agents.json', import.meta.url)));
+  assert.deepEqual(Object.keys(AGENTS_PANNEAUX).sort(), config.agents.map((a) => a.cle).sort());
+  const vide = Object.fromEntries(Object.values(AGENTS_PANNEAUX).flatMap((a) => a.fichiers).map((f) => [f, null]));
+  for (const f of fichesPanneaux(config.agents, {}, '2027-01-02')) assert.ok(f.attente && f.chiffre === null, f.cle);
+  for (const f of fichesPanneaux(config.agents, vide, '2027-01-02')) assert.ok(!f.attente && !f.disponible && f.chiffre === null, f.cle);
+});
+
+test('trader : jours sans valeur signalés', () => {
+  const s = { 'data/portefeuille.json': { valeur_actuelle: 98, historique: [{ date: '2026-12-17', portefeuille: 97 }, { date: '2026-12-18', portefeuille: 98 }], statistiques: { performance: { depuis_debut: -1.7 } } } };
+  const [f] = fichesPanneaux([{ cle: 'trader', nom: 'Trader démo', etat: 'panne' }], s, '2027-01-02');
+  assert.equal(f.chiffre, '−1,7 %');
+  assert.equal(f.ancienne, true);
+  assert.match(f.details.at(-1).texte, /8 jours de bourse/);
 });

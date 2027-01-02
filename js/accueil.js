@@ -1,25 +1,26 @@
 /* ==========================================================================
-   Accueil : réseau des agents (premier écran)
+   Accueil : Jarvis et les agents (premier écran)
    --------------------------------------------------------------------------
    Sous l'en-tête et le bandeau des marchés (inchangés) :
-   - la scène du réseau (js/reseau-scene.js) : Jarvis au centre (toucher = briefing, js/jarvis.js),
-     12 agents autour, une information par bulle (config/reseau_agents.json) ;
-   - juste dessous, les raccourcis « Où investir » et « Signaux d'achat forts » ;
-   - une légende discrète des liens ;
-   - la carte repliable « À retenir aujourd'hui » (liste unique du chef d'orchestre, révisée chaque mois) ;
-   - le panneau de synthèse d'un agent, ouvert en touchant sa bulle (#/accueil/<agent>).
-   Le globe reste accessible par la bulle « Pays » et par le Menu.
+   - le visage de Jarvis (js/jarvis-scene.js ; toucher = briefing, js/jarvis.js) ;
+   - les 12 agents en mini-panneaux (js/panneaux.js) : grille sous le visage sur téléphone,
+     deux colonnes courbes de chaque côté sur grand écran ; toucher = panneau complet (#/accueil/<agent>) ;
+   - les raccourcis (« Parler à Jarvis », « Où investir », « Signaux d'achat forts »…) et une légende discrète ;
+   - la carte repliable « À retenir aujourd'hui » (liste unique du chef d'orchestre, révisée chaque mois).
+   Le globe reste accessible par le panneau « Pays » et par le Menu.
    ========================================================================== */
 
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { statutAgent } from './sante.js';
-import { CONFIG_RESEAU, ETATS_RESEAU, calculerReseau, fichiersReseau, aRetenir } from './reseau.js';
-import { SceneReseau } from './reseau-scene.js';
+import { CONFIG_RESEAU, calculerReseau, fichiersReseau, aRetenir } from './reseau.js';
+import { SceneJarvis } from './jarvis-scene.js';
+import { creerPanneaux } from './panneaux.js';
 import { creerJarvis } from './jarvis.js';
 import { fichesPanneaux, fichiersPanneaux } from './panneaux-logique.js';
 
 const CLE_CARTE = 'salle-controle:a-retenir';
+const ATTENTE_VISAGE_MS = 700; // au-delà, les panneaux arrivent sans attendre le visage
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
 
 async function chargerConfig() {
@@ -66,24 +67,27 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   let demarrage = null;
 
   // Structure de l'écran
-  const zone = el('div', { class: 'reseau-zone', id: 'reseau-zone' });
-  const legende = el('ul', { class: 'reseau-legende', 'aria-label': 'Légende des liens du réseau' },
-    el('li', {}, trait('decision'), 'pèse dans la décision'),
-    el('li', {}, trait('contexte'), 'contexte'),
-    el('li', {}, trait('decision', 'panne'), 'anneau et lien rouges, bulle éteinte, sans impulsion : en panne (✕)'),
-    el('li', {}, el('span', { class: 'reseau-etat reseau-pastille-degrade', 'aria-hidden': 'true' }, '●'), ' sous le nom et anneau orange : dégradé, une source secondaire manque'),
-  );
+  const zone = el('div', { class: 'visage-zone', id: 'visage-zone' });
+  const grille = el('div', { class: 'accueil-agents' });
+  const legende = el('ul', { class: 'pn-aide', 'aria-label': 'Légende' },
+    ...[['ok', 'à jour'], ['degrade', 'une source manque'], ['panne', 'en panne']].map(([e, t]) => el('li', {}, el('i', { class: `pn-pastille pn-pastille--${e}`, 'aria-hidden': 'true' }), t)),
+    el('li', {}, el('b', { class: 'est-ancienne' }, '12'), 'donnée de plus de 7 jours'));
   const raccourcis = el('div', { class: 'reseau-raccourcis' },
     el('button', { class: 'bouton bouton--accent', type: 'button', onclick: () => naviguer({ type: 'investir' }) }, 'Où investir'));
   const etatScene = el('p', { class: 'reseau-mode', 'aria-live': 'polite' });
   const carte = el('section', { class: 'carte a-retenir', 'aria-labelledby': 'a-retenir-titre' });
   const defilement = el('div', { class: 'accueil-defilement' },
-    el('h2', { class: 'visuellement-cache' }, 'Réseau des agents'), zone, raccourcis, legende, etatScene, carte);
-  const panneau = el('aside', { class: 'synthese-agent', id: 'synthese-agent', hidden: true, 'aria-labelledby': 'synthese-agent-titre' });
-  section.replaceChildren(defilement, panneau);
+    el('h2', { class: 'visuellement-cache' }, 'Jarvis et ses agents'), zone, grille, raccourcis, legende, etatScene, carte);
+  section.replaceChildren(defilement);
+  const panneaux = creerPanneaux({
+    hote: section, visage: () => zone.querySelector('.visage-bouton')?.getBoundingClientRect() ?? null, naviguer,
+    surChoix: (cle) => naviguer({ type: 'accueil', id: cle }), surFermer: fermer,
+  });
+  const rendrePanneaux = (pendantBriefing) => panneaux.poser(panneaux.grandEcran() ? section : grille, pendantBriefing);
+  rendrePanneaux(false);
   const jarvis = creerJarvis({
-    section, scene: () => scene, publics, naviguer, quitter: fermer,
-    avantDebut: () => { if (agentOuvert) fermer(); defilement.scrollTo?.({ top: 0 }); },
+    section, scene: () => scene, panneaux, rendrePanneaux, publics, naviguer,
+    avantDebut: () => { if (agentOuvert) { fermerPanneau({ doux: false }); fermer(); } defilement.scrollTo?.({ top: 0 }); },
   });
 
   /* ---------------------------------------------------------------- données */
@@ -91,9 +95,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   function reconstruire() {
     if (!config) return;
     reseau = calculerReseau(config, { sources: donnees, sante, entrees: donnees['data/chef.json']?.entrees ?? contexte().chef?.entrees ?? [] });
-    scene?.maj(reseau);
-    jarvis.majPanneaux(fichesPanneaux(reseau.agents, donnees, new Date().toLocaleDateString('sv-SE')));
-    if (agentOuvert) remplirPanneau(agentOuvert);
+    panneaux.maj(fichesPanneaux(reseau.agents, donnees, new Date().toLocaleDateString('sv-SE')));
   }
 
   /** Fichiers que l'appli n'a pas encore lus : chargés après le premier affichage. */
@@ -108,12 +110,14 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   async function demarrer() {
     config = await chargerConfig();
     if (!config) {
-      zone.replaceChildren(el('p', { class: 'reseau-erreur' }, 'Réseau des agents indisponible (configuration illisible). Le globe et tous les écrans restent accessibles par le Menu.'));
+      zone.replaceChildren(el('p', { class: 'reseau-erreur' }, 'Agents indisponibles (configuration illisible). Le globe et tous les écrans restent accessibles par le Menu.'));
       return;
     }
     reconstruire();
     jarvis.preparer();
-    await lancerScene();
+    // Arrivée : le visage seul, puis les panneaux en cascade
+    await Promise.race([lancerScene(), new Promise((r) => { setTimeout(r, ATTENTE_VISAGE_MS); })]);
+    panneaux.deployer();
     ajouterRaccourcis();
     remplirCarte();
     chargerManquants();
@@ -123,18 +127,11 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
 
   async function lancerScene() {
     scene?.detruire();
-    scene = new SceneReseau(zone, {
-      reseau, mode: modeVoulu(),
-      // Téléphone : la bulle au-dessus du panneau de synthèse (en bas) ; grand écran : panneau à droite
-      focus: () => (matchMedia('(min-width: 960px)').matches ? 0.42 : 0.3),
-      surChoix: (cle) => { if (!jarvis.enConsultation()) jarvis.arreter(); naviguer({ type: 'accueil', id: cle }); },
-      surCentre: () => jarvis.lancer(),
-    });
+    scene = new SceneJarvis(zone, { mode: modeVoulu(), surCentre: () => jarvis.lancer() });
     const mode = await scene.demarrer();
     etatScene.textContent = mode === '2d'
-      ? (modeLeger ? 'Touchez Jarvis pour le briefing. Version à plat (mode léger), sans impulsions.' : mouvementReduit.matches ? 'Touchez Jarvis pour le briefing. Version à plat : l’appareil demande de réduire les animations.' : 'Touchez Jarvis pour le briefing. Version à plat : la 3D n’est pas disponible sur cet appareil.')
-      : 'Touchez Jarvis pour le briefing, une bulle pour sa synthèse. Pas de son ? Désactivez le mode silencieux.';
-    scene.focaliser(agentOuvert);
+      ? (modeLeger ? 'Visage à plat : mode léger.' : mouvementReduit.matches ? 'Visage à plat : l’appareil demande de réduire les animations.' : 'Visage à plat : la 3D n’est pas disponible sur cet appareil.')
+      : 'Touchez Jarvis pour le briefing, un panneau pour le détail. Pas de son ? Désactivez le mode silencieux.';
     scene.definirActif(actif);
   }
 
@@ -190,102 +187,28 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     carte.replaceChildren(bascule, chef ? corps : el('p', { class: 'a-retenir-vide' }, 'Sélections du chef d’orchestre indisponibles.'));
   }
 
-  /* ---------------------------------------------------------------- panneau de synthèse d'un agent */
-
-  function detailsAgent(cle) {
-    const chef = donnees['data/chef.json'] ?? contexte().chef;
-    const r = aRetenir(chef, contexte().alertes, { max: 4 });
-    const noms = (bloc) => (bloc.lignes.length ? `${bloc.lignes.map((x) => x.nom).join(', ')}${bloc.total > bloc.lignes.length ? '…' : ''}` : null);
-    switch (cle) {
-      case 'entreprises': return noms(r.entreprises) && `Meilleures retenues : ${noms(r.entreprises)}`;
-      case 'matieres': return noms(r.matieres) && `Retenues : ${noms(r.matieres)}`;
-      case 'pays': return noms(r.paris) && `Paris pays : ${noms(r.paris)}${r.aRevendre.total ? ` ; sorties du mois : ${noms(r.aRevendre)}` : ''}`;
-      case 'risque': {
-        const m = donnees['data/risque.json']?.mondial;
-        return m ? `Stress financier ${Math.round(m.score)}/100, palier « ${m.palier} » depuis le ${String(m.depuis ?? '').split('-').reverse().join('/')}.` : null;
-      }
-      case 'macro': return donnees['data/macro.json']?.recession?.synthese ? `Signaux de récession : ${donnees['data/macro.json'].recession.synthese}` : null;
-      case 'marches': {
-        const m = donnees['data/marches.json'];
-        return Array.isArray(m) && m.length ? m.slice(0, 8).map((x) => `${x.nom} ${x.variation > 0 ? '+' : x.variation < 0 ? '−' : ''}${Math.abs(x.variation ?? 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %`).join(' · ') : null;
-      }
-      case 'trader': {
-        const p = donnees['data/portefeuille.json'];
-        return p?.valeur_actuelle != null ? `Valeur : ${Math.round(p.valeur_actuelle).toLocaleString('fr-FR')} € (départ ${Number(p.capital_initial ?? 100000).toLocaleString('fr-FR')} € le ${String(p.date_debut ?? '').split('-').reverse().join('/')}). Fictif, aucun ordre réel.` : null;
-      }
-      case 'backtest': {
-        const v = donnees['data/backtest/resultats.json']?.verdicts;
-        return v ? Object.entries(v).map(([k, n]) => `${k} : ${n}`).join(' · ') : null;
-      }
-      default: return null;
-    }
-  }
-
-  function remplirPanneau(cle) {
-    const n = reseau?.agents.find((a) => a.cle === cle);
-    if (!n) return;
-    const entrees = (config.agents.find((a) => a.cle === cle)?.entrees ?? [])
-      .map((c) => (donnees['data/chef.json']?.entrees ?? []).find((e) => e.cle === c)).filter(Boolean);
-    const coef = entrees.length ? Math.min(...entrees.map((e) => e.coef ?? 1)) : null;
-    const detail = detailsAgent(cle);
-    panneau.replaceChildren(...[
-      el('div', { class: 'synthese-agent-tete' },
-        el('div', {},
-          el('p', { class: 'synthese-agent-sur' }, 'Synthèse de l’agent'),
-          el('h2', { id: 'synthese-agent-titre', tabindex: '-1' }, n.nom)),
-        el('button', { class: 'bouton bouton--icone', type: 'button', title: 'Fermer la synthèse', onclick: fermer },
-          el('span', { 'aria-hidden': 'true' }, '✕'), el('span', { class: 'visuellement-cache' }, 'Fermer la synthèse'))),
-      el('p', { class: 'synthese-agent-info mono' }, n.info),
-      el('p', { class: `synthese-agent-etat synthese-agent-etat--${n.etat}` },
-        el('strong', {}, `État : ${ETATS_RESEAU[n.etat]?.libelle ?? n.etat}`),
-        n.derniere ? ` · dernière exécution le ${n.derniere}` : null),
-      n.raisons.length ? el('ul', { class: 'synthese-agent-raisons' }, n.raisons.slice(0, 4).map((x) => el('li', {}, x))) : null,
-      el('p', { class: 'synthese-agent-role' },
-        n.poids === 'decision' ? 'Pèse dans la décision du chef d’orchestre (trait épais).' : 'Contexte : éclaire la décision sans la déterminer (trait pointillé).',
-        n.sens === 'depuis_centre' ? ' Il applique les décisions du chef d’orchestre.' : '',
-        coef != null && coef < 1 ? ` Ses données pèsent ${Math.round(coef * 100)} % de leur poids normal aujourd’hui.` : ''),
-      el('p', { class: 'synthese-agent-texte' }, n.description),
-      detail ? el('p', { class: 'synthese-agent-detail' }, detail) : null,
-      n.route ? el('button', { class: 'bouton bouton--accent synthese-agent-action', type: 'button', onclick: () => naviguer(n.route) }, n.action ?? 'Ouvrir') : null,
-    ].filter(Boolean));
-  }
+  /* ---------------------------------------------------------------- panneau complet d'un agent */
 
   function ouvrirPanneau(cle) {
-    // Agents qui ont un panneau : le composant commun (js/panneaux.js) ; les autres : synthèse
-    if (jarvis.aPanneau(cle)) {
-      if (agentOuvert && !jarvis.enConsultation()) fermerPanneau();
-      agentOuvert = cle;
-      defilement.scrollTo?.({ top: 0 });
-      jarvis.consulter(cle);
-      return;
-    }
-    jarvis.fermerConsultation();
-    const premiere = agentOuvert !== cle;
+    if (agentOuvert === cle || !panneaux.a(cle)) return;
+    jarvis.arreter();
     agentOuvert = cle;
-    remplirPanneau(cle);
-    panneau.hidden = false;
+    defilement.scrollTo?.({ top: 0 });
     section.classList.add('a-un-agent');
-    defilement.scrollTo?.({ top: 0, behavior: 'smooth' });
-    scene?.focaliser(cle);
-    if (premiere) requestAnimationFrame(() => panneau.querySelector('#synthese-agent-titre')?.focus({ preventScroll: true }));
+    panneaux.ouvrir(cle);
   }
 
-  function fermerPanneau() {
+  function fermerPanneau(options) {
     if (!agentOuvert) return;
-    jarvis.fermerConsultation();
-    const cle = agentOuvert;
     agentOuvert = null;
-    panneau.hidden = true;
     section.classList.remove('a-un-agent');
-    scene?.focaliser(null);
-    // Le focus revient sur la bulle de l'agent
-    if (panneau.contains(document.activeElement) || document.activeElement === document.body) section.querySelector(`.reseau-noeud[data-cle="${cle}"]`)?.focus({ preventScroll: true });
+    panneaux.refermer(options);
   }
 
   /* ---------------------------------------------------------------- interface publique */
 
   return {
-    /** Affiche l'accueil, avec la synthèse d'un agent si `cle` est donné. */
+    /** Affiche l'accueil, avec le panneau complet d'un agent si `cle` est donné. */
     afficher(cle) {
       demarrage ??= demarrer();
       demarrage.then(() => { if (cle) ouvrirPanneau(cle); else fermerPanneau(); });
@@ -294,7 +217,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     definirActif(a) {
       actif = a;
       section.hidden = !a;
-      if (!a) jarvis.arreter();
+      if (!a) { jarvis.arreter(); fermerPanneau({ doux: false }); }
       scene?.definirActif(a);
     },
     definirLeger(l) {
@@ -314,18 +237,4 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       if (fichier === 'data/chef.json') remplirCarte();
     },
   };
-}
-
-/** Petit échantillon de trait pour la légende (épaisseur et pointillés, couleur de l'état). */
-function trait(poids, etat = 'ok') {
-  const NS = 'http://www.w3.org/2000/svg';
-  const s = document.createElementNS(NS, 'svg');
-  s.setAttribute('viewBox', '0 0 28 8');
-  s.setAttribute('class', `reseau-trait reseau-trait--${etat}`);
-  s.setAttribute('aria-hidden', 'true');
-  const l = document.createElementNS(NS, 'line');
-  Object.entries({ x1: 2, y1: 4, x2: 26, y2: 4, 'stroke-width': poids === 'decision' ? 3 : 1.6, 'stroke-linecap': 'round', 'stroke-dasharray': poids === 'decision' ? (etat === 'panne' ? '7 3' : 'none') : '3 4' })
-    .forEach(([k, v]) => l.setAttribute(k, v));
-  s.append(l);
-  return s;
 }

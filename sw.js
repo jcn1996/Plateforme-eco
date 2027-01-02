@@ -12,8 +12,8 @@
    - TradingView (scripts des widgets, cotations) : jamais mis en cache, le service
      worker laisse passer ces requêtes telles quelles.
    - Chef d'orchestre : data/chef.json préchargé ; briefing et suivi (data/chef/) lus à la demande.
-   - Accueil « réseau d'agents » : js/accueil.js, js/reseau.js, js/reseau-scene.js et la table de
-     correspondance config/reseau_agents.json préchargés ; les données de ses bulles sont celles déjà
+   - Accueil « réseau d'agents » : js/accueil.js, js/reseau.js, js/jarvis-scene.js et la table de
+     correspondance config/reseau_agents.json préchargés ; les données de ses panneaux sont celles déjà
      préchargées, sauf initiés, données alternatives et backtest (lus après le premier affichage).
    - Agent trader (démo) : data/portefeuille.json préchargé (réseau d'abord : valeur en direct) ;
      journal complet des opérations (data/trader/) non préchargé.
@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v75';
+const VERSION = 'salle-controle-v76';
 
 const FICHIERS_APPLI = [
   './',
@@ -37,7 +37,7 @@ const FICHIERS_APPLI = [
   'js/app.js',
   'js/accueil.js',
   'js/reseau.js',
-  'js/reseau-scene.js',
+  'js/jarvis-scene.js',
   'js/jarvis.js',
   'js/jarvis-logique.js',
   'js/panneaux.js',

@@ -4,7 +4,7 @@
    - charge les données (data/*.json)
    - démarre le globe, l'horloge, le bandeau des marchés et les alertes
    - premier écran : l'accueil « réseau d'agents » (#/, js/accueil.js) ; le globe
-     est en #/globe (bulle « Pays » de l'accueil, ou Menu)
+     est en #/globe (panneau « Pays » de l'accueil, ou Menu)
    - gère la navigation : Accueil, Globe › Pays › Secteur › Entreprise, Portefeuille et Classement
      L'adresse de la page reflète l'écran affiché (#/pays/FR…), ce qui fait
      fonctionner le bouton « retour » du téléphone.
@@ -118,7 +118,7 @@ async function majSante() {
   bouton.title = probleme ? 'Santé des agents : problème détecté' : 'Santé des agents';
   $('#btn-sante .visuellement-cache').textContent = bouton.title;
   if (routeActuelle?.type === 'sante') $('#sante-contenu').replaceChildren(...ecranSante(agentsSante));
-  accueil?.majSante(agentsSante); // états des bulles du réseau (en panne, dégradé…)
+  accueil?.majSante(agentsSante); // états des panneaux de l'accueil (en panne, dégradé…)
 }
 
 /**
