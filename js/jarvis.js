@@ -152,7 +152,7 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
     zoneCarte.replaceChildren(el('div', { class: 'jarvis-fin' },
       briefing?.retires?.length ? el('p', {}, `Non lu, pour tenir en une minute : ${briefing.retires.join(' ; ')}.`) : null,
       el('div', { class: 'jarvis-actions' },
-        el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'investir' }) }, 'Où investir'),
+        el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'conseils' }) }, 'Recommandations'),
         el('button', { class: 'bouton', type: 'button', onclick: aller({ type: 'mes-portefeuilles' }) }, 'Mes portefeuilles')),
       el('p', { class: 'jarvis-source' }, briefing?.mention ?? '')));
   }

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from agents.jarvis import agent as A
 from agents.jarvis import briefing as B
+from agents.jarvis import conseils as C
 
 MAINTENANT = datetime(2027, 1, 4, 8, 0, tzinfo=timezone.utc)
 CFG = A.CONFIG
@@ -14,24 +15,6 @@ CFG = A.CONFIG
 
 def env(donnees, quand="2027-01-04T07:20:00Z"):
     return {"meta": {"genere_le": quand}, "donnees": donnees}
-
-
-def ligne(cle, conviction="forte", score=90, **k):
-    return {"cle": cle, "ticker": cle, "nom": f"Société {cle}", "categorie": "entreprises", "conviction": conviction, "score_selection": score, "devise": "USD",
-            "alerte_sortie": None, "backtest": [{"combinaison": "Règle A", "ecart_indice_pct": None}],
-            "fiche": {"pour": ["Le cash-flow représente 10,5 % de la valeur."], "contre": ["Z-score de 1,44 : zone de détresse."]}, **k}
-
-
-def point(statut, jour="2026-12-31", ecart=-15.4):
-    return {"statut": statut, "raison": "raison de test", "mesures": {"date": jour, "cours": 10.5, "ecart_mm200_pct": ecart}}
-
-
-def chef(*lignes, quand="2027-01-04T07:20:00Z"):
-    return env({"date": "2027-01-04", "liste": {"lignes": list(lignes)}}, quand)
-
-
-def antic(**points):
-    return env({"points_entree": {"entreprises": points}})
 
 
 def evenement(titre, gravite=4, categorie="conflit", pays=("IR",), dernier="2027-01-04T02:00:00Z", **k):
@@ -64,40 +47,104 @@ class TestNasdaq(unittest.TestCase):
         self.assertEqual(A.clotures_finies(pts, datetime(2027, 1, 4, 22, 0, tzinfo=timezone.utc)), pts)
 
 
-class TestSignaux(unittest.TestCase):
-    def cartes(self, c, a):
-        return B.cartes_signaux(c, a, MAINTENANT, CFG["signaux"])
+def fiche(t, secteur="Health Care", ecart=20, gap=5, **k):
+    """Fiche d'une société saine ; `gap` : écart du dernier cours à sa moyenne (%)."""
+    return {"ticker": t, "nom": f"Société {t} Inc.", "pays": "US", "region": "amerique_nord", "secteur_gics": secteur, "secteur_nom": secteur, "note": 75, "alertes": [],
+            "verdict": "Solide ; points forts : marge : 20,0 % ; point faible : dette.", "contre_scenario": ["Objection de test."],
+            "analyse_financiere": {"details": {"altman": {"z": 4.0, "zone": "sûre"}}}, "cours_hebdo": [["s", 100.0]] * 39 + [["f", 100.0 + gap]],
+            "recommandation": {"si_non_detenu": "Acheter", "cours": 100.0 + gap, "devise": "USD", "date_cours": "2026-12-31", "valeur": {"ecart_pct": ecart, "fiable": True},
+                               "conditions_invalidation": ["Note sous 65/100."]}, **k}
 
-    def test_choix_et_ordre(self):
-        c = chef(ligne("A", score=99), ligne("B"), ligne("C", "faible"), ligne("D"), ligne("E", alerte_sortie="sortie"), ligne("F"))
-        a = antic(A=point("Délaissé à surveiller"), B=point("Début de retournement"), C=point("Début de retournement"), D=point("Étiré"), E=point("Début de retournement"), F=point(None))
-        r = self.cartes(c, a)
-        self.assertEqual([x["id"] for x in r], ["signal-B", "signal-A"])
-        self.assertIn("15 % sous sa moyenne", r[1]["voix"][0])
-        self.assertTrue(r[0]["voix"][2].startswith("Contre : Z-score"))
-        self.assertIn("n'est pas disponible", r[0]["voix"][-1])
-        self.assertEqual(r[0]["faits"][-1]["texte"], "résultat non disponible pour cette règle")
 
-    def test_trois_au_plus(self):
-        cles = "ABCDE"
-        self.assertEqual(len(self.cartes(chef(*map(ligne, cles)), antic(**{k: point("Début de retournement") for k in cles}))), 3)
+def soc(t, verdict="Renforcer", geo=50):
+    return {"cle": t, "verdict": verdict, "score": 68.0, "familles": {"geopolitique": {"note": geo, "texte": "géo"}}}
 
-    def test_rien_a_faire(self):
-        r = self.cartes(chef(ligne("A")), antic(A=point("Étiré")))
-        self.assertEqual(r[0]["voix"], ["Aucun signal solide : rien à faire aujourd'hui."])
-        self.assertTrue(r[0]["disponible"])
 
-    def test_donnees_manquantes_ou_perimees(self):
-        ok = antic(A=point("Début de retournement"))
-        for c, a in ((None, ok), (chef(ligne("A"), quand="2027-01-01T07:00:00Z"), ok), (chef(ligne("A")), None), (chef(ligne("A")), antic(A=point("Début de retournement", "2026-12-01")))):
-            r = self.cartes(c, a)
-            self.assertEqual((len(r), r[0]["disponible"], r[0]["type"]), (1, False, "rien"))
+def fonds(cle, symbole="XLE", score=65, secteur=None, cours=105.0, **k):
+    return {"cle": cle, "nom": f"Fonds {cle}", "verdict": "Renforcer", "score": score, "conviction": "moyenne", "symbole": symbole, "secteur": secteur, "tendance_excessive": False,
+            "familles": {"tendance": {"libelle": "Tendance", "note": 80, "texte": "en hausse", "agent": "marches"}, "cycle": {"libelle": "Cycle", "note": 20, "texte": "mauvaise phase", "agent": "macro"}},
+            "pour": [{"cle": "tendance", "famille": "Tendance", "note": 80}], "contre": [{"cle": "cycle", "famille": "Cycle", "note": 20}], "donner_tort": ["Cycle (20/100) : répété", "Une récession."],
+            "suivi_tendance": {"date": "2026-12-31", "cours": cours, "mm200": 100.0}, **k}
 
-    def test_resultat_du_backtest_affiche(self):
-        li = ligne("A", backtest=[{"combinaison": "Règle A", "ecart_indice_pct": 6.0}])
-        r = self.cartes(chef(li), antic(A=point("Début de retournement")))
-        self.assertIn("+6,0 pt", r[0]["faits"][-1]["texte"])
-        self.assertEqual(len(r[0]["voix"]), 3)
+
+def fort(t):
+    return {"type": "entreprise", "ticker": t, "nombre_signaux": 4, "verdict": f"{t} : momentum et surprise convergent, confirmés par x ; filtres passés.", "valorisation": {"statut": "attractive"}}
+
+
+def lus(societes=(), forts=(), pays=(), secteurs=(), quand="2027-01-04T07:20:00Z", **k):
+    return {"chef": env({"date": "2027-01-04", "entreprises": list(societes), "pays": list(pays), "secteurs": list(secteurs), "liste": {"lignes": []}, "regime": {"palier": "Vigilance"}}, quand),
+            "signaux_forts": env({"lignes": list(forts), "taille": {"texte": "ligne réduite"}}), "anticipation": env({"points_entree": {"entreprises": {}}}), "inities": env({"societes": {}}), **k}
+
+
+class TestConseils(unittest.TestCase):
+    def conseils(self, l, fiches=(), precedent=None):
+        f = {x["ticker"]: x for x in fiches}
+        return C.conseiller(l, f.get, MAINTENANT, "2027-01-04", CFG["conseils"], precedent)
+
+    def test_action_convergente(self):
+        c = self.conseils(lus([soc("A")], [fort("A")], secteurs=[fonds("etats_unis:Health Care", secteur="Health Care")]), [fiche("A")])
+        a = c["actions"][0]
+        self.assertEqual((a["cle"], a["favorables"], a["defavorables"], a["confiance"], a["action"]), ("A", 5, 0, "faible", C.PISTE))
+        self.assertEqual(a["pour"][0], "Momentum et surprise convergent.")
+        self.assertIn("Même secteur", a["doublon"])
+        self.assertTrue(any("moyenne à 200 jours" in t for t in a["changer_avis"]))
+        self.assertIsNone(next(x for x in a["avis"] if x["nom"] == "Initiés")["sens"], "donnée absente signalée, pas comptée neutre")
+
+    def test_confiance_moyenne_au_plus(self):
+        us = {"cle": "US", "nom": "États-Unis", "verdict": "Renforcer", "score": 60}
+        a = self.conseils(lus([soc("A", geo=80)], [fort("A")], pays=[us], secteurs=[fonds("etats_unis:Health Care", secteur="Health Care")]), [fiche("A")])["actions"][0]
+        self.assertEqual((a["favorables"], a["confiance"], a["action"]), (7, "moyenne", C.ACHAT))
+
+    def test_exclusions(self):
+        detresse = {"details": {"altman": {"z": -1.03, "zone": "détresse"}}}
+        eviter = dict(fiche("C")["recommandation"], si_non_detenu="Éviter")
+        vieux = dict(fiche("E")["recommandation"], date_cours="2026-11-01")
+        fiches = [fiche("A", analyse_financiere=detresse), fiche("B", alertes=[{"titre": "Dilution", "texte": "+8 %"}]), fiche("C", recommandation=eviter), fiche("D"), fiche("E", recommandation=vieux)]
+        c = self.conseils(lus([soc("D", "Alléger")], [fort(t) for t in "ABCDE"]), fiches)
+        self.assertEqual(c["actions"], [])
+        r = {x["cle"]: x["raisons"][0] for x in c["ecartees"]}
+        for t, mot in zip("ABCDE", ("détresse", "alerte comptable", "Éviter", "Alléger", "trop ancien")):
+            self.assertIn(mot, r[t])
+        actions, _ = C.cartes_conseils(c)
+        self.assertEqual(actions[0]["voix"], ["Aucun signal solide : rien à faire aujourd'hui."])
+
+    def test_point_d_entree(self):
+        for gap, attendu in ((5, C.PISTE), (30, C.REPLI), (-10, C.REPRISE)):
+            self.assertEqual(self.conseils(lus([soc("A")], [fort("A")]), [fiche("A", gap=gap)])["actions"][0]["action"], attendu)
+        court = self.conseils(lus([soc("A")], [fort("A")]), [fiche("A", cours_hebdo=[["s", 1.0]] * 10)])["actions"][0]
+        self.assertEqual(court["action"], C.REPRISE)
+
+    def test_trois_au_plus_et_secteurs_differents(self):
+        fiches = [fiche(t, secteur=s) for t, s in zip("ABCDE", ("Energy", "Energy", "Health Care", "Materials", "Financials"))]
+        c = self.conseils(lus([soc(t) for t in "ABCDE"], [fort(t) for t in "ABCDE"]), fiches)
+        self.assertEqual([x["cle"] for x in c["actions"]], ["A", "C", "D"])
+
+    def test_fonds(self):
+        c = self.conseils(lus(pays=[fonds("AE", "UAE", 60), fonds("PL", "EPOL", 70, cours=95.0), fonds("XX", None, 90), fonds("FR", "X", 80, verdict="Neutre")],
+                              secteurs=[fonds("monde:Energy", "IXC", 60, "Energy"), fonds("europe:Energy", "EXH1.DE", 66, "Energy")]))
+        self.assertEqual([(x["cle"], x["action"]) for x in c["indices"]], [("AE", C.ACHAT), ("PL", C.REPRISE)])
+        self.assertEqual([x["cle"] for x in c["themes"]], ["europe:Energy"])
+        self.assertIn("UCITS", c["indices"][0]["note_fonds"])
+        self.assertIsNone(c["themes"][0]["note_fonds"])
+        self.assertEqual(c["indices"][0]["changer_avis"][0], "Une récession.")
+
+    def test_donnees_perimees(self):
+        for l in (lus([soc("A")], [fort("A")], quand="2027-01-01T07:00:00Z"), {"chef": None}):
+            c = self.conseils(l, [fiche("A")])
+            self.assertEqual((c["disponible"], c["actions"]), (False, []))
+            self.assertFalse(C.cartes_conseils(c)[0][0]["disponible"])
+
+    def test_suivi_depuis_le_premier_conseil(self):
+        l, f = lus([soc("A")], [fort("A")]), [fiche("A")]
+        avant = {"actions": [{"id": "action-A", "action": C.ACHAT, "depuis": "2026-12-20", "cours_depuis": 90.0}]}
+        a = self.conseils(l, f, avant)["actions"][0]
+        self.assertEqual((a["depuis"], a["cours_depuis"]), ("2026-12-20", 90.0))
+        avant["actions"][0]["action"] = C.REPLI
+        self.assertEqual(self.conseils(l, f, avant)["actions"][0]["depuis"], "2027-01-04")
+
+    def test_nom_dit(self):
+        for n, d in (("Astellas Pharma Inc.", "Astellas Pharma"), ("Asahi Intecc Co., Ltd.", "Asahi Intecc"), ("Énergie — États-Unis", "Énergie, États-Unis"), ("SAP SE", "SAP"), ("Sanofi", "Sanofi")):
+            self.assertEqual(C.nom_dit(n), d)
 
 
 class TestActualitesEtRisque(unittest.TestCase):
@@ -121,12 +168,14 @@ class TestExecution(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.data = Path(self.tmp.name)
-        for nom, o in {"chef.json": chef(*[ligne(k) for k in "ABC"]), "anticipation.json": antic(**{k: point("Début de retournement") for k in "ABC"}), "risque.json": RISQUE,
+        l = lus([soc(k) for k in "ABC"], [fort(k) for k in "ABC"], [fonds("AE")], [fonds("monde:Energy", secteur="Energy")])
+        for nom, o in {"chef.json": l["chef"], "signaux_forts.json": l["signaux_forts"], "anticipation.json": l["anticipation"], "inities.json": l["inities"],
+                       **{f"entreprises/fiches/{k}.json": fiche(k, s) for k, s in zip("ABC", ("Energy", "Materials", "Financials"))}, "risque.json": RISQUE,
                        "geopolitique.json": env({"evenements": [evenement("A"), evenement("B", 3, "commerce", ("CN",))]}),
                        "cours/marches.json": env({"^NDX": [["2026-10-06", 200.0], ["2026-12-31", 175.0]]}),
                        "portefeuille.json": env({"secret": "NE-PAS-LIRE"})}.items():
             f = self.data / nom
-            f.parent.mkdir(exist_ok=True)
+            f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps(o), encoding="utf-8")
 
     def longue(self):
@@ -137,7 +186,7 @@ class TestExecution(unittest.TestCase):
         avant = {f: f.read_bytes() for f in self.data.rglob("*.json")}
         d = A.executer(self.data, MAINTENANT, lire=self.longue)
         types = [c["type"] for c in d["cartes"]]
-        self.assertEqual(list(dict.fromkeys(types)), ["nasdaq", "signal", "precedent", "actualite", "risque"])
+        self.assertEqual(list(dict.fromkeys(types)), ["nasdaq", "conseil", "precedent", "actualite", "risque"])
         self.assertLessEqual(d["mots"], CFG["duree"]["mots_max"])
         self.assertTrue(all(c["date_donnee"] for c in d["cartes"] if c["disponible"]), "chaque donnée est datée")
         for f, contenu in avant.items():
@@ -158,10 +207,10 @@ class TestExecution(unittest.TestCase):
         self.assertFalse(any(c["disponible"] for c in d["cartes"]))
 
     def test_trop_long(self):
-        long = dict(CFG, duree={"mots_max": 60})
+        long = dict(CFG, duree={"mots_max": 80})
         d = A.executer(self.data, MAINTENANT, config=long, lire=self.longue)
-        self.assertEqual(sum(c["type"] == "signal" for c in d["cartes"]), 1)
-        self.assertEqual(d["retires"], ["B", "Société C", "Société B"])
+        self.assertEqual(sum(c["type"] == "conseil" for c in d["cartes"]), 2)
+        self.assertEqual(d["retires"], ["B", "Société C Inc. · C", "Société B Inc. · B", "Fonds monde:Energy · XLE"])
 
 
 if __name__ == "__main__":
