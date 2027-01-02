@@ -1,0 +1,456 @@
+{
+  "jour": "2027-01-02",
+  "propositions": [
+    {
+      "agent": "pays",
+      "fichier": "agents/pays/config.json",
+      "chemin": [
+        "ponderations"
+      ],
+      "actuel": {
+        "croissance_pib": 0.2,
+        "indicateur_avance": 0.15,
+        "inflation": 0.2,
+        "taux_reel": 0.15,
+        "valorisation": 0.15,
+        "momentum": 0.15,
+        "activite_reelle": 0.1
+      },
+      "propose": {
+        "croissance_pib": 0.171,
+        "indicateur_avance": 0.128,
+        "inflation": 0.286,
+        "taux_reel": 0.15,
+        "valorisation": 0.128,
+        "momentum": 0.137,
+        "activite_reelle": 0.1
+      },
+      "retenue": false,
+      "raison": "pas d'amélioration hors échantillon (IC -0,040 → -0,048, écart après frais -3,2 → -2,9 %/an) : pondérations actuelles conservées",
+      "detail": {
+        "croissance_pib": "IC d'apprentissage -0,079 → facteur 0,50",
+        "indicateur_avance": "IC d'apprentissage -0,163 → facteur 0,50",
+        "inflation": "IC d'apprentissage +0,034 → facteur 0,84",
+        "taux_reel": "non testé ou données insuffisantes : poids inchangé",
+        "valorisation": "IC d'apprentissage -0,008 → facteur 0,50",
+        "momentum": "IC d'apprentissage +0,003 → facteur 0,53"
+      },
+      "note_actuelle": {
+        "ic_verification": -0.0396,
+        "t_verification": -0.9,
+        "ecart_net_verification_pct": -3.18,
+        "ic_apprentissage": -0.0706,
+        "verdict": "Supprimer"
+      },
+      "note_recalibree": {
+        "ic_verification": -0.0477,
+        "t_verification": -1.03,
+        "ecart_net_verification_pct": -2.86,
+        "ic_apprentissage": -0.0491,
+        "verdict": "Supprimer"
+      }
+    },
+    {
+      "agent": "chef",
+      "fichier": "agents/chef/config.json",
+      "chemin": [
+        "poids",
+        "pays"
+      ],
+      "actuel": {
+        "fondamentaux": 20,
+        "valorisation": 15,
+        "tendance": 15,
+        "flux": 8,
+        "cycle": 12,
+        "risque": 12,
+        "geopolitique": 8,
+        "resultats": 10
+      },
+      "propose": {
+        "fondamentaux": 19,
+        "valorisation": 15,
+        "tendance": 16,
+        "flux": 8,
+        "cycle": 12,
+        "risque": 12,
+        "geopolitique": 8,
+        "resultats": 10
+      },
+      "retenue": true,
+      "raison": "hors échantillon, IC -0,033 → -0,021 et écart après frais -0,7 → -0,0 %/an",
+      "detail": {
+        "fondamentaux": "IC d'apprentissage -0,107 → facteur 0,50",
+        "valorisation": "IC d'apprentissage -0,008 → facteur 0,50",
+        "tendance": "IC d'apprentissage +0,003 → facteur 0,53",
+        "cycle": "IC d'apprentissage -0,049 → facteur 0,50"
+      },
+      "note_actuelle": {
+        "ic_verification": -0.033,
+        "t_verification": -0.75,
+        "ecart_net_verification_pct": -0.71,
+        "ic_apprentissage": -0.0728,
+        "verdict": "Supprimer"
+      },
+      "note_recalibree": {
+        "ic_verification": -0.0208,
+        "t_verification": -0.48,
+        "ecart_net_verification_pct": -0.01,
+        "ic_apprentissage": -0.0736,
+        "verdict": "Supprimer"
+      }
+    },
+    {
+      "agent": "entreprises",
+      "fichier": "agents/entreprises/config.json",
+      "chemin": [
+        "ponderations"
+      ],
+      "actuel": {
+        "croissance_ca": 0.07,
+        "croissance_benefice": 0.06,
+        "marge_op": 0.06,
+        "conversion_cash": 0.05,
+        "dette_ebitda": 0.05,
+        "couverture_interets": 0.03,
+        "roic": 0.06,
+        "per_secteur": 0.06,
+        "ev_ebitda_secteur": 0.04,
+        "momentum_12m": 0.06,
+        "fscore": 0.06,
+        "fcf_yield": 0.05,
+        "benefices_normalises": 0.03,
+        "roic_wacc": 0.05,
+        "regularite": 0.04,
+        "rendement_actionnaire": 0.03,
+        "altman_z": 0.04,
+        "mscore": 0.02,
+        "goodwill_actif": 0.02,
+        "current_ratio": 0.02,
+        "marge_brute": 0.03,
+        "cycle_cash": 0.02,
+        "capex_amortissements": 0.01,
+        "intensite_rd": 0.01,
+        "detention_dirigeants": 0.02,
+        "evolution_actions": 0.01
+      },
+      "propose": {
+        "croissance_ca": 0.052,
+        "croissance_benefice": 0.045,
+        "marge_op": 0.045,
+        "conversion_cash": 0.073,
+        "dette_ebitda": 0.037,
+        "couverture_interets": 0.022,
+        "roic": 0.045,
+        "per_secteur": 0.045,
+        "ev_ebitda_secteur": 0.03,
+        "momentum_12m": 0.088,
+        "fscore": 0.061,
+        "fcf_yield": 0.037,
+        "benefices_normalises": 0.029,
+        "roic_wacc": 0.037,
+        "regularite": 0.08,
+        "rendement_actionnaire": 0.044,
+        "altman_z": 0.03,
+        "mscore": 0.023,
+        "goodwill_actif": 0.027,
+        "current_ratio": 0.015,
+        "marge_brute": 0.048,
+        "cycle_cash": 0.023,
+        "capex_amortissements": 0.013,
+        "intensite_rd": 0.013,
+        "detention_dirigeants": 0.02,
+        "evolution_actions": 0.018
+      },
+      "retenue": true,
+      "raison": "hors échantillon, IC +0,024 → +0,029 et écart après frais -3,2 → -1,9 %/an",
+      "detail": {
+        "croissance_ca": "IC d'apprentissage -0,010 → facteur 0,50",
+        "croissance_benefice": "IC d'apprentissage -0,052 → facteur 0,50",
+        "marge_op": "IC d'apprentissage -0,045 → facteur 0,50",
+        "conversion_cash": "IC d'apprentissage +0,048 → facteur 0,98",
+        "dette_ebitda": "IC d'apprentissage -0,001 → facteur 0,50",
+        "couverture_interets": "IC d'apprentissage -0,023 → facteur 0,50",
+        "roic": "IC d'apprentissage -0,016 → facteur 0,50",
+        "per_secteur": "IC d'apprentissage -0,105 → facteur 0,50",
+        "ev_ebitda_secteur": "IC d'apprentissage -0,041 → facteur 0,50",
+        "momentum_12m": "IC d'apprentissage +0,049 → facteur 0,99",
+        "fscore": "IC d'apprentissage +0,018 → facteur 0,68",
+        "fcf_yield": "IC d'apprentissage -0,017 → facteur 0,50",
+        "benefices_normalises": "IC d'apprentissage +0,015 → facteur 0,65",
+        "roic_wacc": "IC d'apprentissage -0,011 → facteur 0,50",
+        "regularite": "IC d'apprentissage +0,085 → facteur 1,35",
+        "rendement_actionnaire": "IC d'apprentissage +0,050 → facteur 1,00",
+        "altman_z": "IC d'apprentissage -0,087 → facteur 0,50",
+        "mscore": "IC d'apprentissage +0,028 → facteur 0,78",
+        "goodwill_actif": "IC d'apprentissage +0,043 → facteur 0,93",
+        "current_ratio": "IC d'apprentissage -0,018 → facteur 0,50",
+        "marge_brute": "IC d'apprentissage +0,057 → facteur 1,07",
+        "cycle_cash": "IC d'apprentissage +0,029 → facteur 0,79",
+        "capex_amortissements": "IC d'apprentissage +0,037 → facteur 0,87",
+        "intensite_rd": "IC d'apprentissage +0,038 → facteur 0,88",
+        "detention_dirigeants": "non testé ou données insuffisantes : poids inchangé",
+        "evolution_actions": "IC d'apprentissage +0,074 → facteur 1,24"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0235,
+        "t_verification": 1.1,
+        "ecart_net_verification_pct": -3.24,
+        "ic_apprentissage": -0.004,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.0286,
+        "t_verification": 1.2,
+        "ecart_net_verification_pct": -1.95,
+        "ic_apprentissage": 0.0241,
+        "verdict": "Alléger"
+      }
+    },
+    {
+      "agent": "matieres_premieres",
+      "fichier": "agents/matieres_premieres/config.json",
+      "chemin": [
+        "familles",
+        "metaux_precieux",
+        "ponderations"
+      ],
+      "actuel": {
+        "tendance": 8,
+        "courbe": 3,
+        "stocks": 0,
+        "positionnement": 18,
+        "macro": 30,
+        "geopolitique": 10,
+        "flux": 15,
+        "niveau": 16
+      },
+      "propose": {
+        "tendance": 3,
+        "courbe": 1,
+        "stocks": 0,
+        "positionnement": 22,
+        "macro": 30,
+        "geopolitique": 10,
+        "flux": 15,
+        "niveau": 19
+      },
+      "retenue": false,
+      "raison": "hors échantillon, IC +0,005 → +0,048 et écart après frais +11,7 → +15,0 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "detail": {
+        "tendance": "IC d'apprentissage -0,082 → facteur 0,50",
+        "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
+        "stocks": "non testé ou données insuffisantes : poids inchangé",
+        "positionnement": "IC d'apprentissage +0,102 → facteur 1,50",
+        "niveau": "IC d'apprentissage +0,127 → facteur 1,50"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0051,
+        "t_verification": 0.11,
+        "ecart_net_verification_pct": 11.71,
+        "ic_apprentissage": 0.0417,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.048,
+        "t_verification": 1.02,
+        "ecart_net_verification_pct": 15.03,
+        "ic_apprentissage": 0.0643,
+        "verdict": "Alléger"
+      },
+      "deja_recalibree_le": "2026-11"
+    },
+    {
+      "agent": "matieres_premieres",
+      "fichier": "agents/matieres_premieres/config.json",
+      "chemin": [
+        "familles",
+        "metaux_industriels",
+        "ponderations"
+      ],
+      "actuel": {
+        "tendance": 12,
+        "courbe": 11,
+        "stocks": 10,
+        "positionnement": 20,
+        "macro": 20,
+        "geopolitique": 5,
+        "flux": 5,
+        "niveau": 17
+      },
+      "propose": {
+        "tendance": 5,
+        "courbe": 6,
+        "stocks": 10,
+        "positionnement": 27,
+        "macro": 20,
+        "geopolitique": 5,
+        "flux": 5,
+        "niveau": 22
+      },
+      "retenue": false,
+      "raison": "hors échantillon, IC +0,005 → +0,048 et écart après frais +11,7 → +15,0 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "detail": {
+        "tendance": "IC d'apprentissage -0,082 → facteur 0,50",
+        "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
+        "stocks": "non testé ou données insuffisantes : poids inchangé",
+        "positionnement": "IC d'apprentissage +0,102 → facteur 1,50",
+        "niveau": "IC d'apprentissage +0,127 → facteur 1,50"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0051,
+        "t_verification": 0.11,
+        "ecart_net_verification_pct": 11.71,
+        "ic_apprentissage": 0.0417,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.048,
+        "t_verification": 1.02,
+        "ecart_net_verification_pct": 15.03,
+        "ic_apprentissage": 0.0643,
+        "verdict": "Alléger"
+      },
+      "deja_recalibree_le": "2026-11"
+    },
+    {
+      "agent": "matieres_premieres",
+      "fichier": "agents/matieres_premieres/config.json",
+      "chemin": [
+        "familles",
+        "energie",
+        "ponderations"
+      ],
+      "actuel": {
+        "tendance": 10,
+        "courbe": 15,
+        "stocks": 25,
+        "positionnement": 15,
+        "macro": 10,
+        "geopolitique": 10,
+        "flux": 5,
+        "niveau": 10
+      },
+      "propose": {
+        "tendance": 5,
+        "courbe": 9,
+        "stocks": 25,
+        "positionnement": 21,
+        "macro": 10,
+        "geopolitique": 10,
+        "flux": 5,
+        "niveau": 15
+      },
+      "retenue": false,
+      "raison": "hors échantillon, IC +0,005 → +0,048 et écart après frais +11,7 → +15,0 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "detail": {
+        "tendance": "IC d'apprentissage -0,082 → facteur 0,50",
+        "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
+        "stocks": "non testé ou données insuffisantes : poids inchangé",
+        "positionnement": "IC d'apprentissage +0,102 → facteur 1,50",
+        "niveau": "IC d'apprentissage +0,127 → facteur 1,50"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0051,
+        "t_verification": 0.11,
+        "ecart_net_verification_pct": 11.71,
+        "ic_apprentissage": 0.0417,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.048,
+        "t_verification": 1.02,
+        "ecart_net_verification_pct": 15.03,
+        "ic_apprentissage": 0.0643,
+        "verdict": "Alléger"
+      },
+      "deja_recalibree_le": "2026-11"
+    },
+    {
+      "agent": "matieres_premieres",
+      "fichier": "agents/matieres_premieres/config.json",
+      "chemin": [
+        "familles",
+        "agricoles",
+        "ponderations"
+      ],
+      "actuel": {
+        "tendance": 8,
+        "courbe": 10,
+        "stocks": 25,
+        "positionnement": 20,
+        "macro": 5,
+        "geopolitique": 10,
+        "flux": 5,
+        "niveau": 17
+      },
+      "propose": {
+        "tendance": 3,
+        "courbe": 5,
+        "stocks": 25,
+        "positionnement": 26,
+        "macro": 5,
+        "geopolitique": 10,
+        "flux": 5,
+        "niveau": 21
+      },
+      "retenue": false,
+      "raison": "hors échantillon, IC +0,005 → +0,048 et écart après frais +11,7 → +15,0 %/an ; non proposée : ces pondérations ont déjà été recalibrées par le backtest de 2026-11 (proposition appliquée), pas de nouveau réglage sur presque les mêmes données avant 6 mois",
+      "detail": {
+        "tendance": "IC d'apprentissage -0,082 → facteur 0,50",
+        "courbe": "IC d'apprentissage +0,011 → facteur 0,61",
+        "stocks": "non testé ou données insuffisantes : poids inchangé",
+        "positionnement": "IC d'apprentissage +0,102 → facteur 1,50",
+        "niveau": "IC d'apprentissage +0,127 → facteur 1,50"
+      },
+      "note_actuelle": {
+        "ic_verification": 0.0051,
+        "t_verification": 0.11,
+        "ecart_net_verification_pct": 11.71,
+        "ic_apprentissage": 0.0417,
+        "verdict": "Alléger"
+      },
+      "note_recalibree": {
+        "ic_verification": 0.048,
+        "t_verification": 1.02,
+        "ecart_net_verification_pct": 15.03,
+        "ic_apprentissage": 0.0643,
+        "verdict": "Alléger"
+      },
+      "deja_recalibree_le": "2026-11"
+    }
+  ],
+  "a_valider": true,
+  "mention": "Proposition seulement : rien n'est appliqué sans validation dans une pull request séparée.",
+  "recalibrage": {
+    "texte": "Recalibrage du mois à valider : nouvelles pondérations (chef d'orchestre, agent entreprises)",
+    "changements": [
+      {
+        "classe": "chef",
+        "action": "pondérations",
+        "libelle": "agents/chef/config.json → poids → pays",
+        "raison": "hors échantillon, IC -0,033 → -0,021 et écart après frais -0,7 → -0,0 %/an"
+      },
+      {
+        "classe": "entreprises",
+        "action": "pondérations",
+        "libelle": "agents/entreprises/config.json → ponderations",
+        "raison": "hors échantillon, IC +0,024 → +0,029 et écart après frais -3,2 → -1,9 %/an"
+      }
+    ],
+    "refus": [
+      "entreprises : dernière combinaison de la poche conservée faute de remplaçante"
+    ],
+    "effets": {},
+    "verdicts": {
+      "entreprises": {
+        "mscore+goodwill_actif": "Non confirmée",
+        "goodwill_actif+fcf_yield": "Non confirmée",
+        "conversion_cash+goodwill_actif+fcf_yield": "Non confirmée"
+      },
+      "matieres": {
+        "niveau+positionnement": "Prometteuse (non significative)"
+      }
+    }
+  }
+}

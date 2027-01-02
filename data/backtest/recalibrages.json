@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2026-12-25T20:53:49Z",
+    "genere_le": "2027-01-02T01:31:25Z",
     "source": "agent backtest (entretien de la méthode)",
     "fictif": false
   },
@@ -51,6 +51,98 @@
         "effets": {},
         "modifications": [],
         "statut": "rien à modifier",
+        "pull_request": null,
+        "valide_le": null
+      },
+      {
+        "mois": "2027-01",
+        "jour": "2027-01-02",
+        "rapport": "data/backtest/rapport-2027-01.md",
+        "verdicts": {
+          "entreprises": {
+            "mscore+goodwill_actif": "Non confirmée",
+            "goodwill_actif+fcf_yield": "Non confirmée",
+            "conversion_cash+goodwill_actif+fcf_yield": "Non confirmée"
+          },
+          "matieres": {
+            "niveau+positionnement": "Prometteuse (non significative)"
+          }
+        },
+        "changements": [
+          {
+            "classe": "chef",
+            "action": "pondérations",
+            "libelle": "agents/chef/config.json → poids → pays",
+            "raison": "hors échantillon, IC -0,033 → -0,021 et écart après frais -0,7 → -0,0 %/an"
+          },
+          {
+            "classe": "entreprises",
+            "action": "pondérations",
+            "libelle": "agents/entreprises/config.json → ponderations",
+            "raison": "hors échantillon, IC +0,024 → +0,029 et écart après frais -3,2 → -1,9 %/an"
+          }
+        ],
+        "texte": "Recalibrage du mois à valider : nouvelles pondérations (chef d'orchestre, agent entreprises)",
+        "refus": [
+          "entreprises : dernière combinaison de la poche conservée faute de remplaçante"
+        ],
+        "effets": {},
+        "modifications": [
+          {
+            "fichier": "agents/chef/config.json",
+            "chemin": [
+              "poids",
+              "pays"
+            ],
+            "type": "ponderations",
+            "propose": {
+              "fondamentaux": 19,
+              "valorisation": 15,
+              "tendance": 16,
+              "flux": 8,
+              "cycle": 12,
+              "risque": 12,
+              "geopolitique": 8,
+              "resultats": 10
+            }
+          },
+          {
+            "fichier": "agents/entreprises/config.json",
+            "chemin": [
+              "ponderations"
+            ],
+            "type": "ponderations",
+            "propose": {
+              "croissance_ca": 0.052,
+              "croissance_benefice": 0.045,
+              "marge_op": 0.045,
+              "conversion_cash": 0.073,
+              "dette_ebitda": 0.037,
+              "couverture_interets": 0.022,
+              "roic": 0.045,
+              "per_secteur": 0.045,
+              "ev_ebitda_secteur": 0.03,
+              "momentum_12m": 0.088,
+              "fscore": 0.061,
+              "fcf_yield": 0.037,
+              "benefices_normalises": 0.029,
+              "roic_wacc": 0.037,
+              "regularite": 0.08,
+              "rendement_actionnaire": 0.044,
+              "altman_z": 0.03,
+              "mscore": 0.023,
+              "goodwill_actif": 0.027,
+              "current_ratio": 0.015,
+              "marge_brute": 0.048,
+              "cycle_cash": 0.023,
+              "capex_amortissements": 0.013,
+              "intensite_rd": 0.013,
+              "detention_dirigeants": 0.02,
+              "evolution_actions": 0.018
+            }
+          }
+        ],
+        "statut": "à valider",
         "pull_request": null,
         "valide_le": null
       }
