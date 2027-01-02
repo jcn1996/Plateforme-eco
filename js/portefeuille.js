@@ -25,6 +25,32 @@ export function indiceChangement(historique, date) {
   return i < 0 ? null : i;
 }
 
+/** Le marché est ouvert quelque part ce jour-là : du lundi au vendredi, hors 25 décembre et 1er janvier. */
+const jourOuvre = (d) => d.getUTCDay() % 6 !== 0 && !['12-25', '01-01'].includes(d.toISOString().slice(5, 10));
+
+/**
+ * Jours de bourse sans valorisation (agent en panne), du premier point de l'historique à hier : signalés, jamais reconstitués.
+ * Renvoie des périodes { debut, fin, jours } ; une journée isolée compte aussi.
+ */
+export function joursManquants(historique, aujourdhui) {
+  if (!historique?.length) return [];
+  const connus = new Set(historique.map((h) => h.date));
+  const periodes = [];
+  let ouverte = null;
+  for (let d = new Date(`${historique[0].date}T00:00:00Z`); d.toISOString().slice(0, 10) < aujourdhui; d.setUTCDate(d.getUTCDate() + 1)) {
+    const jour = d.toISOString().slice(0, 10);
+    if (connus.has(jour)) ouverte = null;
+    else if (jourOuvre(d)) {
+      if (ouverte) { ouverte.fin = jour; ouverte.jours += 1; } else periodes.push(ouverte = { debut: jour, fin: jour, jours: 1 });
+    }
+  }
+  return periodes;
+}
+
+const texteManquants = (p) => (p.jours === 1
+  ? `⚠ Pas de valorisation le ${dateCourte(p.debut)} : l’agent n’a pas tourné ce jour-là. La valeur n’est pas reconstituée.`
+  : `⚠ Pas de valorisation du ${dateCourte(p.debut)} au ${dateCourte(p.fin)} (${p.jours} jours de bourse) : l’agent était en panne. Ces valeurs ne sont pas reconstituées.`);
+
 function eurosPrecis(v, dec = 0) {
   if (v == null || Number.isNaN(v)) return 'n. d.';
   return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
@@ -77,6 +103,7 @@ export function ecranPortefeuille(d, nav) {
       pf.historique?.length >= 2 ? graphiquePerformance(pf.historique, pf.changements_methode)
         : el('p', { class: 'chef-petit' }, 'Historique en cours de constitution : un point par jour de valorisation. Le graphique apparaît dès le deuxième jour.'),
       el('p', { class: 'chef-petit' }, `Référence : ${pf.indice?.nom ?? 'MSCI World'} (source du jour : ${pf.indice?.source ?? 'n. d.'}).`),
+      ...joursManquants(pf.historique, new Date().toISOString().slice(0, 10)).map((p) => el('p', { class: 'chef-petit pf-manquants' }, texteManquants(p))),
       ...(pf.changements_methode ?? []).map((c) => el('p', { class: 'chef-petit pf-changement' }, `▏ ${dateCourte(c.date)} — ${c.texte}`)),
     ),
 
@@ -339,6 +366,7 @@ function graphiquePerformance(historique, changements = []) {
   const L = Math.round(Math.min(780, Math.max(300, innerWidth - 58))), H = 240;
   const m = { haut: 12, droite: 78, bas: 26, gauche: 50 };
   const n = historique.length;
+  const manquants = joursManquants(historique, historique[n - 1].date);
   const series = SERIES.filter((s) => historique.some((h) => h[s.cle] != null));
   const valeurs = historique.flatMap((h) => series.map((s) => h[s.cle])).filter((v) => v != null);
   const ampleur = Math.max(...valeurs) - Math.min(...valeurs);
@@ -370,7 +398,18 @@ function graphiquePerformance(historique, changements = []) {
   }
   for (const { s, yFin } of etiquettes) {
     let d = '';
-    historique.forEach((h, i) => { if (h[s.cle] != null) d += `${d ? 'L' : 'M'}${x(i).toFixed(1)},${y(h[s.cle]).toFixed(1)}`; });
+    let trous = '';
+    let avant = null;
+    historique.forEach((h, i) => {
+      if (h[s.cle] == null) return;
+      const p = `${x(i).toFixed(1)},${y(h[s.cle]).toFixed(1)}`;
+      // Jours manquants entre deux points : pointillé, pour ne pas laisser croire à des valeurs connues
+      const coupe = avant && manquants.some((m2) => m2.debut > avant.date && m2.fin < h.date);
+      if (coupe) trous += `M${avant.p}L${p}`;
+      d += `${d && !coupe ? 'L' : 'M'}${p}`;
+      avant = { date: h.date, p };
+    });
+    if (trous) courbes.append(svg('path', { class: 'serie pf-trou', d: trous, stroke: s.couleur }));
     courbes.append(svg('path', { class: 'serie', d, stroke: s.couleur }));
     courbes.append(svg('text', { class: 'etiquette-serie', x: L - m.droite + 8, y: yFin + 4 }, s.nom));
   }

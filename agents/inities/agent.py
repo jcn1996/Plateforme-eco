@@ -374,8 +374,17 @@ def collecter_elus(f, col: Collecte, etat: dict, cfg: dict, aujourdhui: date) ->
     limite = (aujourdhui - timedelta(days=ce["conservation_jours"])).isoformat()
     annees = [aujourdhui.year] + ([aujourdhui.year - 1] if aujourdhui.month <= 2 else [])
     declarations = []
+
+    def index(a: int):
+        try:
+            return f.chambre_index(a)
+        except Exception as e:  # noqa: BLE001
+            # En janvier, le fichier de la nouvelle année n'existe qu'à la première déclaration : ce n'est pas une panne
+            if a == aujourdhui.year and aujourdhui.month == 1 and "HTTP 404" in str(e):
+                return ""
+            raise
     for a in annees:
-        xml = col.appel("chambre", lambda a=a: f.chambre_index(a))
+        xml = col.appel("chambre", lambda a=a: index(a))
         if xml:
             declarations += A.lire_index_chambre(xml)
     nouvelles = sorted((d for d in declarations if d["doc"] not in lus and d["depot"] >= limite), key=lambda d: d["depot"], reverse=True)

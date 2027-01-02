@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..commun import bri
 from ..commun.journal import journal
 from ..commun.telechargement import ErreurSource, Telechargeur
 
@@ -35,7 +36,6 @@ CACHE = RACINE / "agents" / ".cache" / "backtest"
 
 OCDE_URL = "https://sdmx.oecd.org/public/rest/data/{flux}/{cle}"
 OCDE_FLUX_INFLATION = ["OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0", "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0"]
-BIS_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/{cle}"
 FMI_URL = "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 CFTC_URL = "https://publicreporting.cftc.gov/resource/72hh-3qpy.json"
@@ -243,7 +243,7 @@ class FournisseurReel:
     # --- BRI ---
     def bis_taux(self, codes: list[str], debut: str) -> dict[str, pd.Series]:
         try:
-            texte = self.t.texte(BIS_URL.format(cle="M." + "+".join(codes)), params={"startPeriod": debut[:7], "format": "csv"})
+            texte = bri.taux_directeurs(self.t, "M", codes, debut[:7])
             self._etat("BRI (taux directeurs)", True)
             return _sdmx_csv(texte)
         except Exception as e:

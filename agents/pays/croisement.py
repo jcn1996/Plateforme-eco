@@ -70,7 +70,7 @@ def choisir(candidats: list[dict], bornes: list[float] | None, tolerance: float 
     valides, rapport = [], []
     for ordre, c in enumerate(candidats):
         if c.get("echec"):
-            rapport.append({**_public(c), "statut": "échec", "raison": c["echec"]})
+            rapport.append({**_public(c), "statut": "manquante" if c.get("pas_publiee") else "échec", "raison": c["echec"]})
             continue
         raison = controler(c, bornes, aujourdhui)
         if raison:
@@ -103,7 +103,7 @@ def choisir(candidats: list[dict], bornes: list[float] | None, tolerance: float 
 
     statut = "divergent" if divergent else "concordant" if nb_comparables else "source_unique"
     # Ordre d'affichage : retenue d'abord, puis les autres sources valides, puis rejets et échecs
-    ordre_statut = {"retenue": 0, "concorde": 1, "diverge": 1, "non comparable": 2, "rejetée": 3, "échec": 4}
+    ordre_statut = {"retenue": 0, "concorde": 1, "diverge": 1, "non comparable": 2, "rejetée": 3, "échec": 4, "manquante": 4}
     rapport.sort(key=lambda s: ordre_statut[s["statut"]])
     return {"retenu": retenu, "sources": rapport, "verification": statut,
             "ecart_max": round(ecart_max, 2) if ecart_max is not None else None}
