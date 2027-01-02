@@ -60,12 +60,13 @@ async function lireDonnees(fichier) {
  * - conseils(), signauxForts() : promesse de { texte, route } pour le raccourci (null si indisponible) ;
  * - naviguer(route), fermer() : navigation de l'appli.
  */
-export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, leger = false, signauxForts = null, conseils = null }) {
+export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, surPartage = () => {}, leger = false, signauxForts = null, conseils = null }) {
   let config = null;
   let scene = null;
   let reseau = null;
   let sante = {};
   let actif = false;
+  let partage = false; // grand écran : Jarvis à gauche, un autre écran à droite
   let agentOuvert = null;
   let modeLeger = leger;
   const donnees = { ...sources };
@@ -95,6 +96,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   rendrePanneaux(false);
   const jarvis = creerJarvis({
     section, scene: () => scene, panneaux, rendrePanneaux, publics, naviguer, nouveautes,
+    surPartage: (oui) => { partage = oui; montrer(); surPartage(); },
     informer: (t) => { etatScene.textContent = t; },
     avantDebut: () => { if (agentOuvert) { fermerPanneau({ doux: false }); fermer(); } defilement.scrollTo?.({ top: 0 }); },
   });
@@ -148,6 +150,12 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     chargerManquants();
   }
 
+  /** L'accueil reste visible à gauche quand Jarvis partage l'écran. */
+  function montrer() {
+    section.hidden = !actif && !partage;
+    scene?.definirActif(actif || partage);
+  }
+
   const modeVoulu = () => (modeLeger || mouvementReduit.matches ? '2d' : '3d');
 
   async function lancerScene() {
@@ -157,7 +165,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     etatScene.textContent = mode === '2d'
       ? (modeLeger ? 'Visage à plat : mode léger.' : mouvementReduit.matches ? 'Visage à plat : l’appareil demande de réduire les animations.' : 'Visage à plat : la 3D n’est pas disponible sur cet appareil.')
       : '';
-    scene.definirActif(actif);
+    scene.definirActif(actif || partage);
   }
 
   /** Raccourcis « Recommandations » et « Signaux d'achat forts » (absents si les données manquent). */
@@ -249,9 +257,8 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     agentExiste: (cle) => !config || Boolean(config.agents.some((a) => a.cle === cle)),
     definirActif(a) {
       actif = a;
-      section.hidden = !a;
       if (!a) { jarvis.situer(false); fermerPanneau({ doux: false }); }
-      scene?.definirActif(a);
+      montrer();
     },
     definirLeger(l) {
       if (l === modeLeger) return;

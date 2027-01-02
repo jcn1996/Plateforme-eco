@@ -254,6 +254,7 @@ async function demarrer() {
     contexte: () => ({ chef, alertes: d.alertes, entrepriseExiste: (t) => d.entrepriseParTicker.has(t), paysExiste: (c) => d.paysParCode.has(c) }),
     naviguer,
     fermer: () => allerVers({ type: 'accueil' }),
+    surPartage: () => { majActiviteGlobe(); majCadrage(); },
     leger,
     publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }),
     // Raccourci sous la scène : écran « Signaux d'achat forts »
@@ -861,7 +862,7 @@ function afficher(route) {
 function majActiviteGlobe() {
   const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'signaux-forts'].includes(routeActuelle.type)
     || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
-  globe?.definirActif(!masque);
+  globe?.definirActif(!masque && !document.body.classList.contains('jarvis-partage'));
 }
 
 /** Applique la hauteur du panneau (réduit, normal ou plein écran). */
@@ -905,6 +906,7 @@ function majHautAccueil() {
   const bandeau = document.querySelector('.bandeau-marches');
   const bas = (bandeau?.getBoundingClientRect().bottom || dom.entete.getBoundingClientRect().bottom) + 14; // + mention « Cours différés »
   document.documentElement.style.setProperty('--haut-accueil', `${Math.round(bas)}px`);
+  document.documentElement.style.setProperty('--haut-entete', `${Math.round($('.entete-ligne').getBoundingClientRect().bottom + 10)}px`);
   // iPhone, appli installée : la page peut s'arrêter avant le bas de l'écran (bande vide de la hauteur de l'heure)
   const manque = navigator.standalone && innerHeight > innerWidth ? screen.height - innerHeight : 0;
   document.documentElement.style.setProperty('--manque-bas', `${manque > 0 && manque < 100 ? manque : 0}px`);

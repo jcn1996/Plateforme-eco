@@ -9,7 +9,7 @@
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
-import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur, origineReflexion } from './jarvis-parole-logique.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur, origineReflexion, raisonEchec } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
@@ -209,7 +209,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     if (!r.ok) {
       const x = await r.json().catch(() => null);
       if (r.status === 401) memoriserPreference(CLE_CODE, '');
-      throw Object.assign(new Error(x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.'), { pourMoi: true });
+      throw Object.assign(new Error((x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.') + raisonEchec(x)), { pourMoi: true });
     }
     return r;
   }

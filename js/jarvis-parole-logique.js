@@ -78,6 +78,12 @@ export function origineReflexion(x, ms) {
   return ` par ${[nom(x.modele), ...autres].join(' ; ')}`;
 }
 
+/** Pourquoi aucun modèle n'a répondu : dernier code d'erreur de chacun. */
+export function raisonEchec(x) {
+  const m = new Map((x?.essais ?? []).map((e) => [String(e.modele).replace(/^gemini-/, ''), e.statut]));
+  return m.size ? ` (${[...m].map(([nom, statut]) => `${nom} : ${statut}`).join(' ; ')})` : '';
+}
+
 /** Réponse découpée en phrases, pour la voix du téléphone. */
 export const phrasesReponse = (t) => String(t).trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
 

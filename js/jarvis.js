@@ -36,10 +36,10 @@ async function chargerBriefing() {
  * - panneaux : panneaux des agents (js/panneaux.js) ; rendrePanneaux() : les remet sur l'accueil ;
  * - section : #accueil (classe « jarvis-actif » pendant le briefing) ;
  * - publics() : données publiques déjà chargées { entreprises, pays, chef } ;
- * - naviguer(route), avantDebut() ;
+ * - naviguer(route), avantDebut() ; surPartage(oui) : grand écran, Jarvis à gauche et l'écran ouvert à droite ;
  * - nouveautes() : promesse des changements depuis la dernière visite (js/nouveautes.js) ; informer(message) : ligne d'état de l'accueil.
  */
-export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics, naviguer, avantDebut = () => {}, nouveautes, informer = () => {} }) {
+export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics, naviguer, avantDebut = () => {}, surPartage = () => {}, nouveautes, informer = () => {} }) {
   let briefing = null;
   let charge = null;
   let cartes = [];
@@ -160,16 +160,27 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     attendue = null;
   }
 
+  let partage = false;
+  /** Grand écran : tant que la conversation dure, Jarvis garde la moitié gauche (sauf devant le globe, qui prend tout). */
+  function majPartage() {
+    const oui = nomade && panneaux.grandEcran() && !adresse.startsWith('globe/');
+    if (oui === partage) return;
+    partage = oui;
+    document.body.classList.toggle('jarvis-partage', oui);
+    surPartage(oui);
+  }
+
   /** Place de Jarvis selon l'écran : en grand sur l'accueil, dans la barre ailleurs ; un briefing en cours s'arrête. */
   function situer(surAccueil) {
     if (!conversation) { if (!surAccueil) arreter(); return; }
-    if (nomade === !surAccueil) return;
+    if (nomade === !surAccueil) { majPartage(); return; }
     nomade = !surAccueil;
     deplie = false;
     panneau.classList.toggle('est-nomade', nomade);
     document.body.classList.toggle('jarvis-nomade', nomade);
     section.classList.toggle('jarvis-actif', !nomade);
     (nomade ? document.body : section).append(panneau);
+    majPartage();
     montrerTranscription();
   }
 
@@ -335,7 +346,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
 
   function fermer() {
     const ailleurs = nomade;
-    if (ailleurs) { nomade = false; panneau.classList.remove('est-nomade'); document.body.classList.remove('jarvis-nomade'); section.append(panneau); }
+    if (ailleurs) { nomade = false; panneau.classList.remove('est-nomade'); document.body.classList.remove('jarvis-nomade'); section.append(panneau); majPartage(); }
     if (conversation) { conversation = false; zoneSupports.hidden = true; zoneSupports.replaceChildren(); parole.fermer(); taireSession(); panneau.classList.remove('est-conversation', 'est-compact'); section.classList.remove('jarvis-compact'); transcrire.hidden = true; }
     if (!ailleurs) { panneaux.fermerDetail(); rendrePanneaux(false); } // avant de vider la carte : les panneaux retrouvent l'accueil
     section.classList.remove('jarvis-actif');
