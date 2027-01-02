@@ -124,6 +124,7 @@ def lire_wasde(texte: str, titre: str) -> dict | None:
     return res
 
 
+POINTS_MINI = 30  # en dessous, un historique demandé sur 11 ans est considéré comme tronqué
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
 
 
@@ -160,11 +161,11 @@ class FournisseurReel:
                 serie = cloture[s].dropna()
                 if len(serie):
                     res[s] = compacter([(d.strftime("%Y-%m-%d"), round(float(v), 4)) for d, v in serie.items()], aujourdhui)
-        # Symboles absents du téléchargement groupé (limite de requêtes de Yahoo, jeton refusé) : nouvel essai un par un,
+        # Symboles absents ou presque vides (historique coupé à un seul jour, ex. cacao en décembre 2026) du téléchargement groupé (limite de requêtes de Yahoo, jeton refusé) : nouvel essai un par un,
         # puis par l'API « chart » de Yahoo (sans jeton), même source et mêmes clôtures
-        for sym in [x for x in symboles if x not in res]:
+        for sym in [x for x in symboles if len(res.get(x) or []) < POINTS_MINI]:
             serie = self._cours_seul(sym)
-            if serie:
+            if len(serie) > len(res.get(sym) or []):
                 res[sym] = compacter(serie, aujourdhui)
         if not res:
             raise ErreurSource("Yahoo Finance : aucun cours reçu")
@@ -179,7 +180,7 @@ class FournisseurReel:
             col = brut["Close"]
             col = col[sym] if hasattr(col, "columns") and sym in col else col
             serie = col.dropna()
-            if len(serie):
+            if len(serie) >= POINTS_MINI:
                 return [(d.strftime("%Y-%m-%d"), round(float(v), 4)) for d, v in serie.items()]
         except Exception as e:  # noqa: BLE001
             LOG.warning("Yahoo (%s, essai seul) : %s", sym, str(e)[:120])

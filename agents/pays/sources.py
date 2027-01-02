@@ -15,6 +15,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from ..commun import bri
 from ..commun.journal import journal
 from ..commun.telechargement import ErreurSource, Telechargeur
 
@@ -22,7 +23,6 @@ LOG = journal("sources")
 
 FMI_URL = "https://www.imf.org/external/datamapper/api/v1/{serie}"
 OCDE_URL = "https://sdmx.oecd.org/public/rest/data/{flux}/{cle}"
-BIS_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/{cle}"
 BM_URL = "https://api.worldbank.org/v2/country/all/indicator/{indicateur}"
 EUROSTAT_URL = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{jeu}"
 BCE_URL = "https://data-api.ecb.europa.eu/service/data/{flux}/{cle}"
@@ -101,9 +101,7 @@ class FournisseurReel:
 
     # --- BIS : taux directeurs mensuels ---
     def bis_taux(self, codes: list[str], debut: str) -> dict[str, list[tuple[str, float]]]:
-        cle = "M." + "+".join(codes)
-        texte = self.t.texte(BIS_URL.format(cle=cle), params={"startPeriod": debut, "format": "csv"})
-        return _series_par_zone(_csv(texte))
+        return _series_par_zone(_csv(bri.taux_directeurs(self.t, "M", codes, debut)))
 
     # --- Yahoo Finance : cours des ETF pays et des devises (13 mois quotidiens) ---
     def cours(self, symboles: list[str]) -> dict[str, list[tuple[str, float]]]:
@@ -173,8 +171,9 @@ def _methodes_supplementaires(cls):
     """Nouvelles sources (vérification croisée), ajoutées au fournisseur réel."""
 
     def ocde_eo(self, iso3, annee):
+        # Version non précisée : toujours la dernière édition (une édition figée n'a pas les prévisions de l'année suivante)
         cle = "+".join(iso3) + ".GDPV_ANNPCT.A"
-        texte = self.t.texte(OCDE_URL.format(flux="OECD.ECO.MAD,DSD_EO@DF_EO,1.2", cle=cle),
+        texte = self.t.texte(OCDE_URL.format(flux="OECD.ECO.MAD,DSD_EO@DF_EO,", cle=cle),
                              params={"startPeriod": str(annee - 1), "endPeriod": str(annee), "format": "csvfilewithlabels"})
         resultat = {}
         for l in _csv(texte):

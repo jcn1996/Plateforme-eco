@@ -70,7 +70,7 @@ def choisir(candidats: list[dict], bornes: list[float] | None, tolerance: float 
     valides, rapport = [], []
     for ordre, c in enumerate(candidats):
         if c.get("echec"):
-            rapport.append({**_public(c), "statut": "échec", "raison": c["echec"]})
+            rapport.append({**_public(c), "statut": "manquante" if c.get("pas_publiee") else "échec", "raison": c["echec"]})
             continue
         raison = controler(c, bornes, aujourdhui)
         if raison:

@@ -19,6 +19,7 @@ import os
 from datetime import date
 from pathlib import Path
 
+from ..commun import bri
 from ..commun.journal import journal
 from ..commun.telechargement import ErreurSource, Telechargeur
 from ..pays.sources import FournisseurReel as FournisseurPays
@@ -29,7 +30,6 @@ FRED_API = "https://api.stlouisfed.org/fred/series/observations"
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 BUNDESBANK_URL = "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.{echeance}.R.A.A._Z._Z.A"
 BCE_YC_URL = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{maturite}"
-BIS_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/{cle}"
 
 Serie = list[tuple[str, float]]
 
@@ -87,7 +87,7 @@ class FournisseurReel:
 
     # --- BRI : taux directeurs quotidiens ---
     def bis_quotidien(self, codes: list[str], depuis: str) -> dict[str, Serie]:
-        texte = self.t.texte(BIS_URL.format(cle="D." + "+".join(codes)), params={"startPeriod": depuis, "format": "csv"})
+        texte = bri.taux_directeurs(self.t, "D", codes, depuis)
         res: dict[str, Serie] = {}
         for l in csv.DictReader(io.StringIO(texte)):
             v = _flottant(l.get("OBS_VALUE"))

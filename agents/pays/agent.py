@@ -263,7 +263,11 @@ def _annuel(src, cle, iso3, annees, source, nom_modele, niveau="internationale",
     for a in annees:
         if valeurs.get(str(a)) is not None:
             return _cand(source, nom_modele.format(annee=a, **format_nom), niveau, float(valeurs[str(a)]), str(a), "annuelle")
-    return _echec(source, nom_modele.format(annee=annees[0], **format_nom), niveau, "aucune donnée publiée pour ce pays")
+    nom = nom_modele.format(annee=annees[0], **format_nom)
+    # Année publiée pour aucun pays : la source n'a pas encore sorti son édition (ex. Banque mondiale en début d'année)
+    if donnees and not any(v.get(str(a)) is not None for v in donnees.values() for a in annees):
+        return {**_echec(source, nom, niveau, f"année {annees[0]} pas encore publiée par la source"), "pas_publiee": True}
+    return _echec(source, nom, niveau, "aucune donnée publiée pour ce pays")
 
 
 def _mensuel(src, cle, zone, source, nom, niveau="internationale", **extra):

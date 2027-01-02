@@ -45,7 +45,10 @@ COURTS = {"ishares": "iShares", "ssga": "SSGA", "vaneck": "VanEck", "globalx": "
 
 
 def _nombre(texte) -> float:
-    return float(str(texte).replace(",", "").replace("$", "").strip())
+    """« 20,900,000 », « $566.04 », « 715 M », « 1,383 M », « 24.1 B » → nombre."""
+    t = str(texte).replace(",", "").replace("$", "").strip()
+    facteur = {"K": 1e3, "M": 1e6, "B": 1e9}.get(t[-1:].upper())
+    return float(t[:-1]) * facteur if facteur else float(t)
 
 
 def _date_us(texte: str) -> str:
