@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import Anthropic from '../../relais/node_modules/@anthropic-ai/sdk/index.mjs';
-import { traiter } from '../../relais/worker.js';
+import { traiter, transcrireCloudflare } from '../../relais/worker.js';
 import { demanderClaude, demandeHaiku, cout, coutMaximal, HAIKU_CARACTERES, MODELES_CLAUDE } from '../../relais/claude.js';
 import { Memoire } from '../../relais/memoire.js';
 import { cibleOrdre, positionsPartageables, quiRepond, sansMontants, suiteDe } from '../menu-index.js';
@@ -91,6 +91,21 @@ test('Gemini en panne : Haiku répond, signalé ; les deux en panne : erreur cla
   const { x } = await un.poser({ texte: 'Comment va la bourse ?' });
   assert.deepEqual([x.reponse, x.modele, x.signal], ['Calme.', 'claude-haiku-5-5', 'gemini']);
   assert.ok((await relaisFaux([{ statut: 500 }], { geminiEnPanne: true }).poser({ texte: 'Comment va la bourse ?' })).x.erreur);
+});
+
+test('voix transcrite chez Cloudflare : Google au quota n’empêche plus de répondre ; secours si Cloudflare échoue ou tarde', async () => {
+  const audio = Buffer.from('Question de secours ?').toString('base64'), recus = [];
+  const AI = (rendre) => ({ run: async (m, x) => { recus.push([m, x]); return rendre(); } });
+  const un = relaisFaux([{ texte: 'Calme.' }], { geminiEnPanne: true, AI: AI(() => ({ text: ' Comment va la bourse ? ' })) });
+  const { x } = await un.poser({ audio });
+  assert.deepEqual([x.question, x.reponse, x.signal], ['Comment va la bourse ?', 'Calme.', 'gemini']);
+  assert.deepEqual([recus[0][0], recus[0][1].audio, recus[0][1].language], ['@cf/openai/whisper-large-v3-turbo', audio, 'fr']);
+  const ordre = (rendre) => relaisFaux([], { AI: AI(rendre) }).poser({ audio, ordres: true }).then((r) => r.x.question);
+  assert.equal(await ordre(() => { throw new Error('quota'); }), 'Question de secours ?');
+  assert.equal(await ordre(() => ({})), 'Question de secours ?');
+  for (const t of ['', 'Sous-titres réalisés par la communauté d’Amara.org', 'Merci d’avoir regardé cette vidéo !']) assert.equal(await ordre(() => ({ text: t })), ''); // silence
+  assert.equal(await transcrireCloudflare({ AI: { run: () => new Promise(() => {}) } }, audio, 20), null);
+  assert.equal(await transcrireCloudflare({}, audio), null);
 });
 
 test('Haiku : 2 000 tokens au plus, 4 derniers échanges, la question et les données gardent leur place', () => {

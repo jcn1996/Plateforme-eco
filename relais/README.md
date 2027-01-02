@@ -26,7 +26,7 @@ Le plafond de 0,10 $ par jour se règle dans `relais/wrangler.toml` (`PLAFOND_JO
 
 ## À savoir
 
-- Avec l'offre gratuite, Google peut utiliser les questions et les réponses pour améliorer ses produits. Ne dictez rien de confidentiel : tout ce que vous dites à voix haute passe par Google pour être transcrit ; ce que vous tapez aussi quand Gemini répond (question simple sur des données publiques), jamais quand il s'agit de vos portefeuilles. Vos portefeuilles ne sont jamais envoyés à Google. Claude n'en reçoit les noms et les poids en % que si vous activez « Partager avec Claude ».
-- Quota gratuit atteint : Jarvis le dit. Si seule la voix de synthèse est épuisée, celle du téléphone lit la réponse.
+- Avec l'offre gratuite, Google peut utiliser les questions et les réponses pour améliorer ses produits. Ne dictez rien de confidentiel : tout ce que vous dites à voix haute est transcrit par Cloudflare (Workers AI, quota gratuit distinct), ou par Google en secours ; le texte de la question va à Google quand Gemini répond (question simple sur des données publiques), jamais quand il s'agit de vos portefeuilles. Vos portefeuilles ne sont jamais envoyés à Google. Claude n'en reçoit les noms et les poids en % que si vous activez « Partager avec Claude ».
+- Quota gratuit de Google atteint : Claude répond à sa place dans la limite du plafond. Si la voix de synthèse est épuisée, celle du téléphone lit la réponse, et Google n'est plus sollicité pour la voix pendant 10 minutes.
 - Changer de code ou de clé : modifiez le secret, puis relancez le workflow.
 - Modèles et voix : `relais/wrangler.toml`. Modèles Claude et tarifs : `relais/claude.js`.

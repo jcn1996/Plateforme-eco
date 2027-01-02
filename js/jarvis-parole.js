@@ -3,7 +3,7 @@
    puis écoute de nouveau, sans rien toucher.
    Le micro est coupé pendant qu'il réfléchit et qu'il parle : il ne s'entend pas lui-même, et l'iPhone
    garde le plein volume. Sur ordinateur, il entend quand même « ouvre… » et « stop » pendant qu'il parle.
-   La question (le son) part vers le relais, qui la fait transcrire par Google ; rien n'est envoyé tant que personne ne parle.
+   La question (le son) part vers le relais, qui la transcrit chez Cloudflare (Google en secours) ; rien n'est envoyé tant que personne ne parle.
    Le relais choisit qui répond, du moins cher au plus cher : script, Gemini, Claude Haiku, puis Sonnet sur « analyse approfondie ».
    Ordres d'ouverture et questions personnelles : traités sur l'appareil (`surLocal`), sans réponse de l'IA.
    Seule exception, si « Partager avec Claude » est activé : noms et poids en % des positions, pour Claude seul (réponse lue par le téléphone).
@@ -17,7 +17,8 @@ import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demand
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
-const ATTENTE_VOIX_MS = 10000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
+const ATTENTE_VOIX_MS = 5000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
+const PAUSE_VOIX_MS = 10 * 60000; // quota de la voix de Google épuisé : inutile de redemander à chaque réponse
 const SILENCE_RESEAU_MS = 8000;
 const secondes = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
@@ -28,7 +29,7 @@ function lireAvant(lecteur, ms) {
 }
 
 const CLE_CODE = 'jarvis-code';
-const RESUME = 'Touchez pour reprendre. Ce que vous dites est envoyé à Google pour être transcrit : ne dictez rien de confidentiel. Vos portefeuilles ne lui sont jamais envoyés.';
+const RESUME = 'Touchez pour reprendre. Ce que vous dites est transcrit en ligne par Cloudflare, ou par Google en secours : ne dictez rien de confidentiel. Vos portefeuilles ne sont jamais envoyés à Google.';
 const ORDRES_MAX = 3; // phrases écoutées pendant une réponse
 const iOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
@@ -55,6 +56,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
   let etat = 'repos'; // repos, ecoute, reflexion, parole
   let micro = null; // { flux, enregistreur, contexte, suivi, finir }
   let fondConnu = null, incompris = 0; // bruit ambiant gardé d'un tour à l'autre ; tours sans question
+  let voixEnPause = 0; // voix de synthèse évitée jusqu'à cette heure (ms)
   let minuteur = null, jeton = 0, requete = null, requeteVoix = null, veilleEcran = null, ecrit = false; // `ecrit` : question tapée, le micro ne se rouvre pas
 
   const fil = el('div', { class: 'parole-fil', 'aria-live': 'polite' });
@@ -227,7 +229,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     if (!r.ok) {
       const x = await r.json().catch(() => null);
       if (r.status === 401) memoriserPreference(CLE_CODE, '');
-      throw Object.assign(new Error((x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.') + raisonEchec(x)), { pourMoi: true, quota: [401, 429].includes(r.status) });
+      throw Object.assign(new Error((x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.') + raisonEchec(x)), { pourMoi: true, quota: [401, 429].includes(r.status), google: x?.google === true });
     }
     return r;
   }
@@ -246,7 +248,13 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
   }
 
   function echouer(e, j) {
-    if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
+    if (j !== jeton) return;
+    const message = e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.';
+    changer('repos', message);
+    // Dit aussi à voix haute : on ne regarde pas toujours l'écran. Les détails entre parenthèses restent à l'écran.
+    taire();
+    voixJarvis.tenir();
+    dire([message.replace(/\s*\([^)]*\)/g, '')], () => voixJarvis.couper(), () => voixJarvis.couper());
   }
 
   /** Question tapée. Un ordre d'ouverture n'interrompt pas Jarvis ; il ne passe par aucun serveur, comme une question personnelle. */
@@ -273,11 +281,12 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     ajouter('lui', local.voix.join(' '), note);
     changer('parole', local.voix.join(' '));
     taire();
-    dire(local.voix, () => { if (j === jeton) reprendre(); }, () => {}, true);
+    voixJarvis.tenir();
+    dire(local.voix, () => { if (j === jeton) reprendre(); }, () => { annoncer(BLOQUE); }, true);
   }
 
   /** Après une réponse : nouvelle écoute, sauf si la question était tapée. */
-  function reprendre(message) { if (ecrit) changer('repos', message); else ecouter(message); }
+  function reprendre(message) { voixJarvis.couper(); if (ecrit) changer('repos', message); else ecouter(message); }
 
   /** Envoie la question ; renvoie { question, locale, suite } où `suite` donne la réponse au fil de l'eau. */
   async function interroger(corps, signal) {
@@ -290,6 +299,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     return { ...x, suite: x.reponse ? [{ texte: x.reponse }, { fin: x }] : null };
   }
 
+  const BLOQUE = 'L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.';
+  const QUOTA_VOIX = 'quota gratuit de la voix de Google épuisé, sans rapport avec votre budget Claude';
   const MOTIFS = { plafond: 'Plafond Claude du jour atteint', panne: 'Claude ne répond pas', indisponible: 'Claude n’est pas branché' };
 
   async function traiter(corps, j, depart, signal, delai, positions = null) {
@@ -444,16 +455,18 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       clearTimeout(minuteur);
       abandon.abort();
       voixJarvis.couper();
+      voixJarvis.tenir();
       changer('parole', `Voix du téléphone (${pourquoi}).`);
       if (!parti) surDebut();
       const dire1 = async () => {
         const t = await texte.segment(enCours++);
         if (j !== jeton) return;
-        if (t) dire(phrasesReponse(t), dire1, () => { annoncer('L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'); }, prive); else fini();
+        if (t) dire(phrasesReponse(t), dire1, () => { annoncer(BLOQUE); }, prive); else fini();
       };
       dire1();
     };
     if (prive) { telephone('réponse personnelle, rien pour Google'); return; }
+    if (Date.now() < voixEnPause) { telephone(QUOTA_VOIX); return; }
     const suivant = () => {
       if (!actif()) return;
       clearTimeout(minuteur);
@@ -515,7 +528,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       else if (!joue && actif()) fini();
     } catch (e) {
       // Coupure en cours de route : le téléphone reprend au début du passage en cours
-      telephone(e.pourMoi ? e.message : parti ? 'la connexion a coupé' : 'voix de synthèse indisponible');
+      if (e.google) voixEnPause = Date.now() + PAUSE_VOIX_MS;
+      telephone(e.google ? QUOTA_VOIX : e.pourMoi ? e.message : parti ? 'la connexion a coupé' : 'voix de synthèse indisponible');
     } finally { clearTimeout(attente); }
   }
 

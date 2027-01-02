@@ -71,6 +71,21 @@ export class VoixJarvis {
     } catch { /* voix du téléphone */ }
   }
 
+  /**
+   * Pendant que la voix du téléphone parle : un son muet en boucle sur le lecteur déjà autorisé. Sans lui, l'iPhone
+   * en mode silencieux coupe la voix du téléphone sans le signaler. S'arrête avec couper().
+   */
+  tenir() {
+    try {
+      const a = this.#element();
+      if (!a || this.courant || this.tenu) return;
+      a.onended = a.onerror = null;
+      a.src = (this.muet ??= this.adresse(new Blob([sonMuet()], { type: 'audio/wav' })));
+      a.loop = this.tenu = true;
+      a.play()?.catch?.(() => {});
+    } catch { /* la voix est tentée quand même */ }
+  }
+
   /** Octets d'un son → son prêt à jouer. Sans décodage possible, il reste jouable (lumière simulée). */
   async preparerSon(octets, type) {
     const url = this.adresse(new Blob([octets], { type }));
@@ -133,6 +148,7 @@ export class VoixJarvis {
   couper() {
     clearInterval(this.suivi);
     const a = this.audio;
+    if (this.tenu) { this.tenu = a.loop = false; try { a.pause(); } catch { /* déjà fini */ } }
     if (!this.courant) return;
     this.courant = null;
     a.onended = a.onerror = null;
