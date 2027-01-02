@@ -19,7 +19,7 @@
      journal complet des opérations (data/trader/) non préchargé.
    - Séries de cours des graphiques (data/cours/), matières premières (data/matieres_premieres.json),
      initiés (data/inities.json), données alternatives (data/donnees_alternatives.json) et backtest
-     (data/backtest/resultats.json), précédents historiques (data/precedents.json), signaux en observation (data/observation.json) et anticipation
+     (data/backtest/resultats.json), précédents historiques (data/precedents.json), labo maths (data/labo/), signaux en observation (data/observation.json) et anticipation
      (data/anticipation.json), signaux d'achat forts (data/signaux_forts.json) : non préchargés, lus à la demande.
    - Mes portefeuilles : les positions sont dans IndexedDB, jamais dans ce cache. Le fichier chiffré
      de synchronisation (requête « no-store » ou avec jeton) et la recherche ISIN → ticker
@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v78';
+const VERSION = 'salle-controle-v79';
 
 const FICHIERS_APPLI = [
   './',
@@ -77,6 +77,7 @@ const FICHIERS_APPLI = [
   'js/backtest.js',
   'js/observation.js',
   'js/precedents.js',
+  'js/labo.js',
   'js/anticipation.js',
   'js/conseils.js',
   'js/signaux-forts.js',

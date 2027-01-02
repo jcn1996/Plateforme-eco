@@ -11,6 +11,7 @@
 
 import { el, svg, nombre, variation } from './outils.js';
 import { badgePointEntree } from './anticipation.js';
+import { blocLabo } from './labo.js';
 
 const FICHIER = 'data/matieres_premieres.json';
 let cache; // undefined : pas encore chargé ; null : indisponible
@@ -246,6 +247,8 @@ function ficheMatiere(m, donnees, nav) {
     suivis.length ? el('button', { class: 'bouton bouton--accent mp-producteurs-btn', type: 'button', onclick: () => nav.voirProducteurs(m) }, 'Voir les pays producteurs') : null,
     el('p', { class: 'macro-source' }, 'Principaux producteurs : ', (m.producteurs ?? []).map((x) => `${x.rang}. ${x.nom}${x.suivi ? '' : ' (non suivi)'}`).join(', '),
       m.note_producteurs ? ` — ${m.note_producteurs}` : ''),
+
+    blocLabo(m.symbole, { fichier: 'marches', precision: m.unite }),
 
     el('section', {}, titre('Sous-notes', 'au-dessus de 50 : favorable à une exposition'), sousNotes(m)),
     el('section', {}, titre('Arguments pour'), el('ul', { class: 'contre-scenario' }, m.arguments_pour.map((t) => el('li', {}, t)))),
