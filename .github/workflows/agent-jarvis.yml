@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # lancer l'enregistrement de la voix
 
 concurrency:
   group: agent-jarvis
@@ -72,3 +73,9 @@ jobs:
             sleep $((essai * 5))
           done
           exit 1
+
+      - name: Enregistrer la voix du briefing
+        run: gh workflow run jarvis-voix.yml --ref main || echo "::warning::Voix non lancée : la voix du téléphone lira le briefing"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
