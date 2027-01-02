@@ -2,7 +2,7 @@
 Jarvis (lecture seule) : écrit data/jarvis.json (synthèse et recommandations, sans IA) et, une fois par jour de semaine, data/jarvis_matin.json (briefing lu par l'accueil, voir matin.py).
 
 Lit les sorties publiques des agents (chef, signaux d'achat forts, entreprises, anticipation, initiés, géopolitique, risque) et l'historique du Nasdaq 100
-(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
+(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pertinence.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
 ni signal, ni sélection, ni ordre. Ne lit aucun portefeuille.
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ from . import briefing as B
 from . import conseils as C
 from . import contexte as X
 from . import matin as M
+from . import pertinence as P
 from . import rubriques as R
 from . import ton as T
 
@@ -89,6 +90,16 @@ def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=histo
                "mention": "Avis indicatif généré automatiquement, sans prise en compte de votre situation personnelle. Aucun ordre n'est passé."}
     if (lire_json(sortie) or {}).get("donnees") != donnees:
         ecrire_json(sortie, enveloppe(donnees, "agent-jarvis", version_agent="2.0"))
+    # Information la plus pertinente de chaque agent : avant le briefing, qui la cite
+    try:
+        pertinence = P.calculer(data, maintenant, jour)
+        if (lire_json(data / "pertinence.json") or {}).get("donnees") != pertinence:
+            ecrire_json(data / "pertinence.json", enveloppe(pertinence, "agent-jarvis", version_agent="1.0"), compact=True)
+        LOG.info("Pertinence : %s information(s) examinée(s), %s au-dessus de %s", pertinence["examinees"], pertinence["retenues"], P.SEUIL)
+        sources.append({"nom": "Pertinence", "etat": "secours" if pertinence["erreurs"] else "ok"})
+    except Exception as e:
+        LOG.exception("Pertinence non écrite")
+        sources.append({"nom": "Pertinence", "etat": "échec", "detail": type(e).__name__})
     # Briefing du matin : une panne ici ne doit pas priver l'application des recommandations
     try:
         matin = M.executer(data, lus, conseils, lambda t: lire_fiche(data, t), maintenant, rediger, forcer)

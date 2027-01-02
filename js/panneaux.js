@@ -63,6 +63,20 @@ function grandeCourbe(f) {
     f.repere ? el('p', { class: 'pn-legende-repere' }, f.repere.libelle) : null);
 }
 
+const CRITERES = { nouveaute: 'Nouveauté', rarete: 'Rareté', confirmation: 'Confirmation', exploitable: 'Encore exploitable' };
+/** L'information mise en avant et, au toucher, le détail de sa note. */
+function pourquoi(f) {
+  if (f.info === undefined) return null;
+  if (!f.info) return el('p', { class: 'pn-info' }, el('strong', {}, 'Rien de notable.'), ' Aucune information récente ne dépasse 50 sur 100.');
+  return el('div', { class: 'pn-info' }, el('p', {}, insecable(f.info.texte)),
+    el('details', {}, el('summary', {}, 'Pourquoi cette info ?', el('b', { class: 'mono' }, ` ${f.info.note}/100`)),
+      el('dl', { class: 'pn-faits' }, Object.entries(CRITERES).map(([k, nom]) => {
+        const c = f.info.criteres[k];
+        return el('div', {}, el('dt', {}, nom), el('dd', {}, c.points == null ? 'exclu' : `${c.points} sur ${c.max}`, el('small', {}, insecable(c.texte))));
+      })),
+      el('small', {}, `Source : ${f.info.source}, donnée du ${jourLong(f.info.date)}.`)));
+}
+
 const ETATS_COURTS = { ok: 'à jour', degrade: 'dégradé', panne: 'en panne' };
 const role = (f) => [
   f.poids === 'decision' ? 'Pèse dans la décision du chef d’orchestre.' : 'Éclaire la décision sans la déterminer.',
@@ -111,6 +125,7 @@ export function creerPanneaux({ hote, visage, naviguer, surChoix, surFermer, sur
       el('p', { class: 'pn-chiffre mono' }, f.chiffre ?? (f.attente ? '…' : 'n. d.'), f.disponible ? el('small', {}, f.unite) : null),
       el('p', { class: 'pn-legende' }, insecable(f.legende)),
       el('p', { class: 'pn-phrase' }, insecable(f.phrase)),
+      pourquoi(f),
       grandeCourbe(f),
       f.route ? el('button', { class: 'bouton bouton--accent', type: 'button', onclick: () => { if (!ouvert) detail.close(); naviguer(f.route); } }, f.action ?? 'Ouvrir') : null,
       f.details.length ? el('dl', { class: 'pn-faits' }, f.details.map((x) => el('div', {}, el('dt', {}, x.libelle), el('dd', {}, insecable(x.texte), x.note ? el('small', {}, x.note) : null)))) : null,
@@ -221,7 +236,7 @@ export function creerPanneaux({ hote, visage, naviguer, surChoix, surFermer, sur
       b.setAttribute('aria-label', nomAccessible(f));
       b.replaceChildren(...contenu(f));
     }
-    if (ouvert) { const y = detail.scrollTop; remplirDetail(fiche(ouvert)); detail.scrollTop = y; }
+    if (ouvert) { const y = detail.scrollTop, deplie = detail.querySelector('details')?.open; remplirDetail(fiche(ouvert)); if (deplie && detail.querySelector('details')) detail.querySelector('details').open = true; detail.scrollTop = y; }
     marquer();
     placer();
   }

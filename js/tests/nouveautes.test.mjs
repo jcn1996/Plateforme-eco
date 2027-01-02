@@ -46,3 +46,12 @@ test('bourse : signalée à partir de 2 %, seulement si la date a changé', () =
   assert.match(comparer(a, instantane(sources('Vigilance', ['a', 'b'], 97, '2027-01-02')))[0].texte, /−3,0 %/);
   assert.deepEqual(comparer(a, instantane(sources('Vigilance', ['a', 'b'], 99, '2027-01-02'))), []);
 });
+
+test('informations notées : les mieux notées d’abord, une par agent, ni ancienne ni périmée ; une panne garde sa place', () => {
+  const f = (id, agent, note, points = 30, fin = '2027-01-10') => ({ id, agent, note, texte: `${id}.`, date: '2027-01-02', perime_le: fin, criteres: { nouveaute: { points } } });
+  const avec = (faits, agents = [{ cle: 'trader', nom: 'Trader démo', etat: 'ok' }]) => instantane({ ...sources(), 'data/pertinence.json': { faits } }, agents);
+  const avant = avec([f('vu', 'macro', 99)]);
+  const faits = [f('vu', 'macro', 99), f('c', 'pays', 60), f('a', 'matieres', 90), f('b', 'matieres', 85), f('vieux', 'risque', 95, 0), f('fini', 'geopolitique', 95, 30, '2027-01-01'), f('d', 'inities', 70), f('e', 'marches', 55)];
+  assert.deepEqual(comparer(avant, avec(faits), '2027-01-02').map((x) => x.texte), ['a.', 'd.', 'c.']);
+  assert.deepEqual(comparer(avant, avec(faits, [{ cle: 'trader', nom: 'Trader démo', etat: 'panne' }]), '2027-01-02').map((x) => x.agent), ['matieres', 'inities', 'trader']);
+});
