@@ -2421,6 +2421,16 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 .jarvis-ecrire { display: none; flex: none; gap: 8px; width: 100%; max-width: 520px; margin: 8px auto 0; }
 .est-conversation .jarvis-ecrire { display: flex; }
 .jarvis-ecrire input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--ligne-forte); border-radius: 999px; background: #08142a; font: inherit; font-size: 16px; color: var(--texte); }
+.jarvis-jauge { display: none; margin: 4px auto 0; min-height: 32px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 12px; color: var(--texte-3); cursor: pointer; }
+.est-conversation:not(.est-nomade) .jarvis-jauge { display: block; }
+.jarvis-jauge.est-plein { color: var(--ambre); }
+.jarvis-reglages { width: 100%; max-width: 520px; margin: 4px auto 0; padding: 12px 14px; border: 1px solid var(--ligne-forte); border-radius: 14px; background: #08142a; text-align: left; font-size: 14px; max-height: 46vh; overflow-y: auto; }
+.est-nomade .jarvis-reglages { display: none; }
+.jarvis-reglages p { margin: 0 0 10px; color: var(--texte-3); font-size: 13px; }
+.jarvis-reglages small { display: block; color: var(--texte-3); font-size: 12px; line-height: 1.4; }
+.jarvis-partager { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.jarvis-partager input { flex: none; width: 24px; height: 24px; margin: 0; }
+.jarvis-reglages textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 10px; border: 1px solid var(--ligne-forte); border-radius: 10px; background: #0a1a33; font: inherit; font-size: 16px; color: var(--texte); resize: vertical; }
 .jarvis-ecrire input::placeholder { color: var(--texte-3); }
 .jarvis-ecrire button { flex: none; width: 44px; height: 44px; border: 1px solid var(--ligne-forte); border-radius: 50%; background: #0a1a33; font-size: 20px; color: var(--texte); cursor: pointer; }
 .jarvis-supports button { flex: none; min-height: 40px; padding: 6px 14px; border: 1px solid var(--ligne-forte); border-radius: 999px; background: #0a1a33; font-size: 13.5px; color: var(--texte); cursor: pointer; }

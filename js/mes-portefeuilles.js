@@ -29,7 +29,7 @@ import {
 } from './portefeuilles-analyse.js';
 import { portefeuillesExemple } from './portefeuilles-exemple.js';
 
-const MENTION_CONFIDENTIALITE = 'Vos positions restent sur cet appareil : stockage local (IndexedDB), jamais envoyées sur Internet ni enregistrées dans le dépôt.';
+const MENTION_CONFIDENTIALITE = 'Vos positions restent sur cet appareil : stockage local (IndexedDB), jamais enregistrées dans le dépôt ni envoyées sur Internet. Seule exception, si vous activez « Partager avec Claude » chez Jarvis : noms et poids en %, sans montant.';
 const DETAIL_CONFIDENTIALITE = 'Les tickers sont d’abord retrouvés sur l’appareil. Seuls les identifiants publics des titres (ISIN, ticker) peuvent être demandés à Yahoo Finance et aux fiches publiques de l’appli, jamais les quantités ni les montants. Ces requêtes se désactivent dans « Sauvegarde, synchronisation et réglages ».';
 
 const ONGLETS = {
@@ -498,7 +498,7 @@ function ongletChef(enrichi) {
     el('thead', {}, el('tr', {}, [titre, 'Mes portefeuilles', 'Portefeuille démo'].map((t) => el('th', {}, t)))),
     el('tbody', {}, rangs.map((x) => el('tr', {}, el('td', {}, x.libelle), el('td', { class: 'mono' }, pct(x.moi)), el('td', { class: 'mono' }, pct(x.demo))))));
   return el('section', { class: 'carte mpf-face-liste' },
-    titreSection('Mes portefeuilles face à la liste', 'calculé sur cet appareil : vos positions ne quittent jamais le téléphone'),
+    titreSection('Mes portefeuilles face à la liste', 'calculé sur cet appareil, rien n’est envoyé'),
     !r.liste_disponible ? el('p', { class: 'chef-petit' }, 'Liste d’investissement du chef d’orchestre pas encore disponible.') : null,
     el('h4', { class: 'mpf-sous-titre' }, `Lignes détenues qui sont dans la liste (${r.dans.length})`),
     r.dans.length ? el('ul', { class: 'mpf-liste' }, r.dans.map((x) => el('li', {},

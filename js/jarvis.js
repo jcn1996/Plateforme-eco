@@ -16,12 +16,14 @@ import { creerParole, adresseRelais } from './jarvis-parole.js';
 import { VoixJarvis } from './jarvis-audio.js';
 import { traitsBuste } from './jarvis-buste.js';
 import { ficheNommee, indexNoms, moments, supportsReponse } from './jarvis-supports.js';
-import { cibleOrdre, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
-import { repondrePortefeuilles } from './jarvis-prive.js';
+import { cibleOrdre, demandeReflexion, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
+import { positionsEnPourcent, repondrePortefeuilles } from './jarvis-prive.js';
 import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIER = 'data/jarvis.json';
 const CLE_TRANSCRIPTION = 'salle-controle:jarvis-transcription';
+const CLE_PARTAGE = 'salle-controle:jarvis-partage-claude';
+const CLE_MESURES = 'salle-controle:jarvis-mesures'; // moyennes du jour : aucune question, aucune réponse
 
 async function chargerBriefing() {
   try {
@@ -74,6 +76,46 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   const ecrire = el('form', { class: 'jarvis-ecrire', onsubmit: (e) => { e.preventDefault(); const t = champ.value.trim(); if (!t) return; champ.value = ''; champ.blur(); parole.demanderTexte(t); } },
     champ, el('button', { type: 'submit', 'aria-label': 'Envoyer' }, '›'));
 
+  // Claude : dépense du jour, partage des positions (désactivé par défaut), fiche de profil (gardée dans la mémoire privée du relais)
+  const partageActif = () => lirePreference(CLE_PARTAGE, '0') === '1';
+  const jauge = el('button', { class: 'jarvis-jauge', type: 'button', 'aria-expanded': 'false', onclick: () => { reglages.hidden = !reglages.hidden; jauge.setAttribute('aria-expanded', String(!reglages.hidden)); if (!reglages.hidden) ouvrirReglages(); } }, 'Claude');
+  const coche = el('input', { type: 'checkbox', onchange: () => memoriserPreference(CLE_PARTAGE, coche.checked ? '1' : '0') });
+  const fiche = el('textarea', { rows: '5', maxlength: '2000', 'aria-label': 'Ma fiche de profil', placeholder: 'Mon objectif, ma façon de réagir, ce que j’attends de vous…' });
+  const etatFiche = el('small', { 'aria-live': 'polite' }), moyennes = el('p', {});
+  const reglages = el('form', { class: 'jarvis-reglages', hidden: true, onsubmit: (e) => { e.preventDefault(); etatFiche.textContent = 'Enregistrement…'; parole.relais('/profil', { texte: fiche.value }).then((x) => { etatFiche.textContent = x ? 'Enregistrée.' : 'Code personnel requis.'; }, (x) => { etatFiche.textContent = x.pourMoi ? x.message : 'Pas de connexion.'; }); } },
+    moyennes,
+    el('label', { class: 'jarvis-partager' }, coche, el('span', {}, el('strong', {}, 'Partager avec Claude'), el('small', {}, 'Noms et poids en % de vos positions, seulement quand vous demandez un avis dessus. Jamais de montant ni de numéro de compte, jamais à Google.'))),
+    el('label', {}, el('strong', {}, 'Ma fiche de profil'), fiche),
+    el('div', { class: 'jarvis-actions' }, el('button', { class: 'bouton', type: 'submit' }, 'Enregistrer la fiche'), etatFiche));
+
+  const dollars = (v, d = 3) => `${v.toFixed(d).replace('.', ',')} $`;
+  function montrerBudget(x) {
+    if (!x?.plafond) return;
+    jauge.textContent = x.claude === false ? 'Claude : pas branché ▾' : `Claude : ${dollars(x.depense, 4)} sur ${dollars(x.plafond, 2)} aujourd’hui ▾`;
+    jauge.classList.toggle('est-plein', x.depense > x.plafond * 0.9);
+  }
+  function mesures() {
+    let m = null;
+    try { m = JSON.parse(lirePreference(CLE_MESURES, 'null')); } catch { /* repart de zéro */ }
+    return m?.jour === new Date().toLocaleDateString('sv-SE') ? m : { jour: new Date().toLocaleDateString('sv-SE'), n: 0, cout: 0, delai: 0 };
+  }
+  function montrerMoyennes() {
+    const m = mesures();
+    moyennes.textContent = m.n ? `Aujourd’hui sur cet appareil : ${m.n} réponse${m.n > 1 ? 's' : ''}, en moyenne ${dollars(m.cout / m.n, 4)} et ${(m.delai / m.n / 1000).toFixed(1).replace('.', ',')} s avant les premiers mots.` : 'Pas encore de réponse aujourd’hui sur cet appareil.';
+  }
+  function noterMesure(x) {
+    montrerBudget(x);
+    if (x.delai == null) return;
+    const m = mesures();
+    memoriserPreference(CLE_MESURES, JSON.stringify({ ...m, n: m.n + 1, cout: m.cout + x.cout, delai: m.delai + x.delai }));
+    montrerMoyennes();
+  }
+  function ouvrirReglages() {
+    coche.checked = partageActif();
+    montrerMoyennes();
+    parole.relais('/profil').then((x) => { if (x && document.activeElement !== fiche) fiche.value = x.profil; }).catch(() => { etatFiche.textContent = 'Fiche illisible pour le moment.'; });
+  }
+
   /** Transcription ouverte ou repliée ; toujours ouverte quand le code personnel est demandé. */
   function montrerTranscription(codeDemande = false) {
     const ouverte = codeDemande || (nomade ? deplie : lirePreference(CLE_TRANSCRIPTION, '0') === '1');
@@ -89,7 +131,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
   matchMedia('(min-width: 960px)').addEventListener?.('change', () => arreter()); // rotation d'une tablette : disposition à refaire
 
-  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), zoneSupports, ecrire, sousTitre, avis, zoneCarte);
+  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), zoneSupports, ecrire, jauge, reglages, sousTitre, avis, zoneCarte);
 
   const voixJarvis = new VoixJarvis();
   const lecteur = new Lecteur({
@@ -123,8 +165,9 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     sansMicro(message) { if (nomade) notifier(message); fermer(); informer(message); },
     sansQuestion() { fermer(); },
     surMessage(texte, codeDemande) { if (!conversation) return; compteur.textContent = texte; montrerTranscription(codeDemande); },
-    surLocal: traiterIci,
-    surReponse: preparerSupports, surVoix: lancerSupports, surSilence: annulerSupports,
+    surLocal: traiterIci, partageActif, surMesure: noterMesure,
+    surOuvrir: (id) => lirePlan().then((p) => { const r = p.find((x) => x.id === id); if (r?.route && conversation) ouvrirSupport(r.route); }),
+    surReponse: preparerSupports, surVoix: () => lancerSupports(), surSilence: annulerSupports,
     session(type) { muetAudio?.pause(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
   });
 
@@ -153,7 +196,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
 
   /** Sans IA ni réseau : ordre d'ouverture, puis question personnelle. null : à l'IA de répondre. */
-  async function traiterIci(question) {
+  async function traiterIci(question, { suite = false, sansPartage = false } = {}) {
     const rubriques = await lirePlan(), cible = cibleOrdre(question);
     if (cible) {
       const r = rubriqueOrdre(question, rubriques), fiche = r?.exact ? null : ficheNommee(cible, noms());
@@ -164,7 +207,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
       if (r) { agir(r.rubrique.action === 'leger' ? 'menu' : r.rubrique.action); return { ouvert: r.rubrique.action === 'leger' ? 'le Menu, pour changer ce réglage vous-même' : r.rubrique.nom }; }
       if (/^(menu|tout)$/.test(cible)) { agir('menu'); return { ouvert: 'le Menu' }; }
     }
-    const privee = rubriquePrivee(question, rubriques);
+    const privee = rubriquePrivee(question, rubriques) ?? (suite || sansPartage ? rubriques.find((r) => r.id === 'mes-portefeuilles') : null);
     if (!privee) return null;
     annulerSupports();
     if (privee.route) montrerBoutons([{ libelle: privee.nom, route: privee.route }]);
@@ -172,11 +215,14 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     try {
       const [etat, series] = await Promise.all([lireEtat(), chargerSeriesPubliques()]);
       montrerBoutons([{ libelle: 'Mes portefeuilles', route: { type: 'mes-portefeuilles' } }]);
+      // Avis demandé et partage activé : noms et poids en % pour Claude ; sinon, calcul sur l'appareil
+      const positions = partageActif() && !sansPartage && (suite || demandeReflexion(question)) ? positionsEnPourcent(etat, { ...publics(), series }) : null;
+      if (positions) return { positions };
       return repondrePortefeuilles(question, etat, { ...publics(), series });
     } catch { return { voix: ['Portefeuilles : stockage de l’appareil illisible.'] }; }
   }
 
-  function preparerSupports(echange) {
+  function preparerSupports(echange, depuis = null) {
     annulerSupports();
     const { ordre, liste } = supportsReponse(echange, noms(), { surs: echange.sources });
     supports = liste;
@@ -184,11 +230,13 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     montrerBoutons(tous);
     if (!tous.length) lirePlan().then((p) => { const r = p.find((x) => x.id === echange.rubriques[0] && x.route); if (r && supports === liste) montrerBoutons([{ libelle: r.nom, route: r.route }]); });
     if (ordre) ouvrirSupport(ordre.route);
+    if (depuis != null) lancerSupports(depuis); // il parle déjà
   }
 
   /** La voix démarre : chaque écran s'ouvre quand son nom est prononcé. */
-  function lancerSupports() {
-    minuteurs = moments(supports).map((ms, i) => setTimeout(() => ouvrirSupport(supports[i].route), ms));
+  function lancerSupports(depuis = 0) {
+    const liste = supports;
+    minuteurs = moments(liste).map((ms, i) => setTimeout(() => ouvrirSupport(liste[i].route), Math.max(0, ms - depuis)));
   }
 
   /** Écran affiché par l'appli. Si vous naviguez vous-même pendant qu'il parle, il n'ouvre plus rien : les boutons restent. */
@@ -231,7 +279,9 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     informer('');
     conversation = true;
     zoneSupports.hidden = true;
+    supports = [];
     lirePlan();
+    parole.relais('/etat').then(montrerBudget).catch(() => {});
     section.classList.add('jarvis-actif');
     panneau.hidden = false;
     panneau.classList.add('est-conversation');

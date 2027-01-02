@@ -1,6 +1,6 @@
 # Relais de conversation de Jarvis. Déployé par .github/workflows/jarvis-relais.yml ; les secrets n'apparaissent jamais ici.
 name = "jarvis-relais"
-main = "worker.js"
+main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
@@ -12,6 +12,8 @@ SITE = "https://jcn1996.github.io/Plateforme-eco"
 MODELES = "gemini-helium:minimal,gemini-3.5-flash-lite:minimal,gemini-3.8-flash:low"
 MODELES_VOIX = "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts"
 VOIX = "Algenib"
+# Dépense maximale chez Claude, en dollars par jour (heure de Paris) ; au-delà, Gemini répond
+PLAFOND_JOUR = "0.10"
 
 [[ratelimits]]
 name = "LIMITE"
@@ -20,3 +22,12 @@ namespace_id = "1996"
   [ratelimits.simple]
   limit = 20
   period = 60
+
+# Mémoire privée : dépense Claude du jour et fiche de profil (relais/memoire.js)
+[[durable_objects.bindings]]
+name = "MEMOIRE"
+class_name = "Memoire"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Memoire"]
