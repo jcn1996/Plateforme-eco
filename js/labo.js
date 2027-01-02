@@ -6,7 +6,7 @@
 import { el, nombre, variation } from './outils.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
-const pct = (x, d = 1) => (ok(x) ? variation(Number(x.toFixed(d)), d) : 'n. d.');
+export const pct = (x, d = 1) => (ok(x) ? variation(Number(x.toFixed(d)), d) : 'n. d.');
 const dateFr = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 const prix = (x) => nombre(x, Math.abs(x) >= 1000 ? 0 : Math.abs(x) >= 1 ? 2 : 4);
 
@@ -14,7 +14,7 @@ const fichiers = new Map();
 /** Fichier d'une entreprise : première lettre ou premier chiffre du symbole (même règle dans agents/labo/agent.py). */
 export const fichierLabo = (symbole) => (/^[a-z0-9]/i.test(symbole) ? symbole[0].toUpperCase() : 'autres');
 
-function charger(fichier) {
+export function charger(fichier) {
   if (!fichiers.has(fichier)) {
     fichiers.set(fichier, fetch(`data/labo/${fichier}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.donnees ?? null)
       .catch(() => { fichiers.delete(fichier); return null; }));
@@ -63,7 +63,7 @@ function barre(f, cours) {
 
 const carte = (nom, ...contenu) => el('div', { class: 'labo-carte' }, el('h4', {}, nom), ...contenu);
 
-function contenu(m) {
+export function contenu(m) {
   if (!m) return [el('p', { class: 'sante-ligne' }, 'Pas encore mesuré pour cet actif.')];
   if (m.absent) return [el('p', { class: 'sante-ligne' }, `Non mesuré : ${m.absent}.`)];
   const e = m.exces, v = m.volatilite, f = m.fourchette, r = f ? lireReussite(f) : null;

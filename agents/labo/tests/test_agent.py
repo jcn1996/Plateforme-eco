@@ -10,8 +10,11 @@ import pandas as pd
 from agents.commun.sortie import ecrire_json, lire_json
 from agents.labo import agent as A
 from agents.labo import calculs as C
+from agents.labo import synthese as S
 
 T = datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc)
+
+GRANDS = [s for s, _ in S.PRINCIPAUX]
 
 
 def cours(n=2500, vol=0.015, graine=1, pente=0.0):
@@ -87,11 +90,11 @@ class Execution(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             d = self.prepare(tmp)
             A.executer(d, d / "config", T, True, self.panier())
-            self.assertEqual(sorted(p.name for p in (d / "labo").iterdir()), ["7.json", "A.json", "M.json", "marches.json"])
-            self.assertEqual(set(lire_json(d / "labo" / "marches.json")["donnees"]), {"SPY", "GC=F"})
+            self.assertEqual(sorted(p.name for p in (d / "labo").iterdir()), ["7.json", "A.json", "M.json", "index.json", "marches.json", "synthese.json"])
+            self.assertEqual(set(lire_json(d / "labo" / "marches.json")["donnees"]), {"SPY", *GRANDS})
             appels = []
             A.executer(d, d / "config", T, False, self.panier(appels=appels))
-            self.assertEqual(set(appels), {"SPY", "GC=F", "MSFT"})
+            self.assertEqual(set(appels), {"SPY", "MSFT", *GRANDS})
             self.assertEqual(set(lire_json(d / "labo" / "M.json")["donnees"]), {"MC.PA", "MSFT"}, "le quotidien garde les autres")
             self.assertEqual(lire_json(d / "journal" / "agent-labo.json")["meta"]["sante"]["degrade"], False)
 
@@ -106,7 +109,49 @@ class Execution(unittest.TestCase):
             A.executer(d, d / "config", T, True, lambda s: self.panier()(s).assign(**{"MC.PA": cours(1).reindex(cours(700).index)}))
             self.assertEqual(lire_json(d / "labo" / "M.json")["donnees"]["MC.PA"], avant["MC.PA"], "un historique réduit à une séance aussi")
             with self.assertRaises(RuntimeError):
-                A.executer(d, d / "config", T, True, self.panier(sans=("AAPL", "MC.PA", "7203.T", "MSFT", "SPY", "GC=F")))
+                A.executer(d, d / "config", T, True, self.panier(sans=("AAPL", "MC.PA", "7203.T", "MSFT", "SPY", *GRANDS)))
+
+
+def mesure(rang_vol=50.0, rang_ecart=50.0, force=0.2, ecart_force=0.5, jour="2026-12-31", fiable=True):
+    return {"date": jour, "tendance": {"6": {"gain_pct": 1.0, "force": force}}, "volatilite": {"rang_pct": rang_vol},
+            "exces": {"ecart_mm200_pct": ecart_force * 20, "ecart_rang_pct": rang_ecart, "ecart_force": ecart_force}, "fourchette": {"fiable": fiable}}
+
+
+class Synthese(unittest.TestCase):
+    def phrase(self, *m):
+        return S.phrase([{"nom": n, "mesure": x, "etats": S.etats(x) if x else None} for (_, n), x in zip(S.PRINCIPAUX, m)])
+
+    def test_phrase(self):
+        self.assertEqual(self.phrase(*[mesure(10)] * 5), ("calme", "Marchés calmes : aucun des 5 grands actifs n'est tendu."))
+        self.assertEqual(self.phrase(*[mesure()] * 4, mesure(91))[0], "normal")
+        self.assertEqual(self.phrase(*[mesure()] * 4, mesure(91))[1], "Marchés normaux : 1 actif tendu sur 5, Bitcoin (plus agité que 91 % du temps).")
+        etat, texte = self.phrase(mesure(91), mesure(91), mesure(50, 99), mesure(10), None)
+        self.assertEqual(etat, "tendu")
+        self.assertIn("3 actifs tendus sur 4", texte)
+        self.assertIn("et 1 autre", texte)
+        self.assertIsNone(self.phrase(mesure(), mesure(), None, None, None)[0], "trop peu de mesures : rien d'inventé")
+
+    def test_une_tendance_forte_seule_n_est_pas_une_tension(self):
+        self.assertEqual(S.etats(mesure(force=2.5))["tendance"], "tendu")
+        self.assertEqual(self.phrase(*[mesure(50, force=2.5)] * 5)[0], "normal")
+
+    def test_tendus_frais_fiables_sans_doublon(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            x = {"A": mesure(50, 99, ecart_force=1.0), "B": mesure(50, 97, ecart_force=2.0), "B2": mesure(50, 97, ecart_force=1.9), "C": mesure(50, 90, ecart_force=9), "D": mesure(50, 99, ecart_force=9, jour="2026-12-01"),
+                 "E": mesure(50, 99, ecart_force=9, fiable=False), "F": mesure(50, 2, ecart_force=-1.0), "G": {"absent": "cours indisponibles"}, "ORPHELIN": mesure(50, 99, ecart_force=9)}
+            ecrire_json(d / "labo" / "A.json", {"donnees": x})
+            ecrire_json(d / "entreprises.json", {"donnees": [{"ticker": t, "nom": "B SA" if t == "B2" else f"{t} SA"} for t in x if t != "ORPHELIN"]})
+            s, index = S.composer(d, "2027-01-02")
+            self.assertEqual(([y["symbole"] for y in s["hausse"]], [y["symbole"] for y in s["baisse"]]), (["B", "A"], ["F"]))
+            self.assertEqual(index[0], ["A", "A SA", "entreprise", "A"])
+            self.assertTrue(all(g["mesure"] is None for g in s["grands"]))
+
+    def test_bitcoin_en_jours_de_semaine(self):
+        tous = pd.date_range(end="2026-12-31", periods=3000)
+        b = pd.Series(100 * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 0.03, 3000))), index=tous)
+        m, _ = A.calculer(lambda s: pd.DataFrame({"BTC-USD": b}), ["BTC-USD"])
+        self.assertEqual(m["BTC-USD"], C.mesurer(b[b.index.day_of_week < 5]))
 
 
 if __name__ == "__main__":

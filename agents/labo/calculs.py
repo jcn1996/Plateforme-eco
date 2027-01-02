@@ -56,12 +56,12 @@ def volatilite(r: np.ndarray) -> dict:
     return {"niveau_pct": _a(v[-1]), "rang_pct": rang(passe, v[-1]), "annees": _a(np.isfinite(passe).sum() / SEANCES_AN, 1)}
 
 
-def exces(s: pd.Series) -> dict:
+def exces(s: pd.Series, vol_an: float) -> dict:
     ecart = ((s / s.rolling(200).mean() - 1) * 100).to_numpy()
     baisse = ((s / s.cummax() - 1) * 100).to_numpy()
     sommet = s.idxmax()
     # Un sommet sans recul (premiers mois de la série) fausserait le rang : on attend un an
-    return {"ecart_mm200_pct": _a(ecart[-1]), "ecart_rang_pct": rang(ecart, ecart[-1]), "baisse_pct": _a(baisse[-1]),
+    return {"ecart_mm200_pct": _a(ecart[-1]), "ecart_force": _a(ecart[-1] / vol_an, 2) if vol_an > 0 else None, "ecart_rang_pct": rang(ecart, ecart[-1]), "baisse_pct": _a(baisse[-1]),
             "baisse_rang_pct": rang(-baisse[SEANCES_AN:], -baisse[-1]), "sommet": _a(s.max(), 4), "sommet_date": sommet.date().isoformat(), "depuis": s.index[0].date().isoformat()}
 
 
@@ -114,4 +114,4 @@ def mesurer(cours: pd.Series) -> dict:
     simples = s.pct_change().to_numpy()[1:]
     vol_an = np.std(simples[-250:], ddof=1) * np.sqrt(SEANCES_AN) * 100
     return {"date": s.index[-1].date().isoformat(), "cours": float(f"{s.iloc[-1]:.6g}"), "tendance": tendance(s, vol_an), "volatilite": volatilite(simples),
-            "exces": exces(s), "fourchette": fourchette(s, np.diff(np.log(s.to_numpy())))}
+            "exces": exces(s, vol_an), "fourchette": fourchette(s, np.diff(np.log(s.to_numpy())))}

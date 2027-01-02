@@ -30,6 +30,7 @@ export const SECTIONS_MENU = [
     { libelle: 'Initiés', detail: 'dirigeants, super-investisseurs, activistes', route: { type: 'inities' } },
     { libelle: 'Données alternatives', detail: 'l’activité réelle avant l’officiel', route: { type: 'alternatives' } },
     { libelle: 'Précédents historiques', detail: 'ce qui a suivi des situations comparables ; largeur du marché', route: { type: 'precedents' } },
+    { libelle: 'Labo maths', detail: 'marchés calmes, normaux ou tendus ; fourchette à 1 mois', route: { type: 'labo' } },
     { libelle: 'Anticipation', detail: 'mouvements haussiers avant qu’ils soient installés ; point d’entrée', route: { type: 'anticipation' } },
   ] },
   { titre: 'Outils', entrees: [
