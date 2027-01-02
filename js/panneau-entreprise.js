@@ -14,6 +14,7 @@ import { graphiqueAvance } from './graphiques.js';
 import { blocDynamique } from './dynamique-resultats.js';
 import { blocAnalyseFinanciere } from './analyse-financiere.js';
 import { blocInities } from './inities.js';
+import { blocLabo } from './labo.js';
 import { badgePointEntree } from './anticipation.js';
 import { enteteFiche, listeIndicateurs, titreSection, carteAgent, piedFraicheur } from './panneau-pays.js';
 
@@ -109,6 +110,8 @@ export function ficheEntreprise(d, e, nav = {}) {
       titreSection('Graphique', 'bougies · moyennes mobiles 50 et 200 jours · volume'),
       graphiqueAvance({ yahoo: e.ticker, place: e.place, historique: historiqueEntreprise(e) }),
     ),
+
+    reel && e.fiche && e.detailCharge ? blocLabo(e.ticker) : null,
 
     blocMontants(e),
     blocFscore(e.fscore),

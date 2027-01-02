@@ -419,6 +419,17 @@ Que s'est-il passé après des situations comparables ? 32 situations (chutes, s
 python -m agents.precedents --data /tmp/essai
 ```
 
+## Labo maths, base (sans IA, lecture seule)
+
+Bloc « Labo maths » dans la fiche de chaque entreprise, pays (fonds coté) et matière première : tendance rapportée à la volatilité, volatilité et son rang sur 5 ans, écart à la moyenne 200 jours et baisse depuis le sommet en rang historique, fourchette à 1 mois (zones 50 % et 90 %) par rééchantillonnage, avec le taux de réussite des fourchettes passées. « Probabilité, pas prévision. » Règles : [`agents/labo/regles.md`](agents/labo/regles.md).
+
+- Sorties : `data/labo/<initiale>.json` (entreprises), `data/labo/marches.json` (pays, matières premières), `data/journal/agent-labo.json`.
+- Exécution : `.github/workflows/agent-labo.yml`, complet le samedi à 4 h 23 UTC, quotidien (actifs cités dans l'appli) du mardi au vendredi à 5 h 51 UTC. Aucun effet sur les signaux, les notes ou les sélections.
+
+```bash
+python -m agents.labo --mode complet --data /tmp/essai   # copier d'abord data/pays.json, matieres_premieres.json, entreprises.json
+```
+
 ## Agent initiés (sans IA)
 
 L'agent suit les achats des dirigeants, les activistes et les super-investisseurs, comme signal supplémentaire pour l'agent entreprises, et les transactions des élus du Congrès pour information. Règles détaillées : [`agents/inities/regles.md`](agents/inities/regles.md).

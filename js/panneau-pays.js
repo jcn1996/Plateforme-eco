@@ -10,6 +10,7 @@ import {
 } from './outils.js';
 import { sectionMacroPays } from './macro.js';
 import { graphiqueAvance, historiqueFichier } from './graphiques.js';
+import { blocLabo } from './labo.js';
 import { sectionGeopolitiquePays } from './geopolitique.js';
 import { sectionRisquePays } from './risque.js';
 import { sectionFluxPays } from './flux-investissement.js';
@@ -258,6 +259,7 @@ export function fichePays(d, p, nav) {
 
     // Graphique de l'indice national de référence (l'ETF pays n'apparaît plus que dans « Flux d'investissement »)
     sectionIndicePays(p),
+    blocLabo(p.etf, { fichier: 'marches', precision: `fonds ${p.etf}, en dollars` }),
 
     // Flux d'investissement de l'ETF pays (coté aux États-Unis) : 1 semaine, 1 mois, 3 mois, flux cumulés
     sectionFluxPays(p),

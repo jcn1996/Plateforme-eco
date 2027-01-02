@@ -2380,3 +2380,29 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 .pr-ligne summary .mono { flex: none; font-size: 12.5px; color: var(--texte-2); }
 .pr-ligne em { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--ligne-forte); border-radius: 999px; font-style: normal; font-size: 11px; }
 .pr-ligne[open] { padding-bottom: 12px; }
+
+/* ------------------------------------------------------------------ Labo maths, dans les fiches (js/labo.js) */
+.labo { display: grid; gap: 10px; }
+.labo-grille { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.labo-carte { min-width: 0; padding: 12px; border: 1px solid var(--ligne); border-radius: 12px; }
+.labo-carte h4 { margin: 0 0 8px; font-family: var(--police-titre); font-size: 14px; }
+.labo-carte p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--texte-2); }
+.labo-carte p b { color: var(--texte); font-weight: 500; }
+.labo-carte .labo-alerte { color: var(--orange); }
+.labo-chiffre { font-size: 20px; font-weight: 500; }
+.labo-rail { position: relative; height: 22px; margin: 4px 0 10px; }
+.labo-rail span { position: absolute; top: 50%; transform: translateY(-50%); border-radius: 4px; }
+.labo-z90 { height: 12px; background: rgba(47, 155, 232, 0.3); }
+.labo-z50 { height: 12px; background: #2f9be8; }
+.labo-rail .labo-cours { width: 2px; height: 22px; margin-left: -1px; border-radius: 1px; background: #ffffff; }
+.labo-zones, .labo-gains { margin: 0; padding: 0; list-style: none; }
+.labo-zones { display: grid; gap: 6px; font-size: 13px; color: var(--texte-2); }
+.labo-zones b { color: var(--texte); font-weight: 500; }
+.labo-zones small { display: block; padding-left: 20px; font-size: 11.5px; color: var(--texte-3); }
+.labo-cle::before { content: ""; display: inline-block; width: 12px; height: 10px; margin-right: 8px; border-radius: 2px; background: #2f9be8; }
+.labo-cle--90::before { background: rgba(47, 155, 232, 0.3); }
+.labo-cle--cours::before { width: 2px; margin: 0 13px 0 5px; background: #ffffff; }
+.labo-gains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.labo-gains li { display: grid; font-size: 12px; color: var(--texte-3); }
+.labo-gains b { font-size: 14px; font-weight: 500; color: var(--texte); }
+.labo-gains small { font-size: 11px; }
