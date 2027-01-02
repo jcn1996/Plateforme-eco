@@ -9,11 +9,20 @@
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
-import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret } from './jarvis-parole-logique.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 40; // personne ne parle : le micro se coupe
-const ATTENTE_VOIX_MS = 12000;
+const ATTENTE_VOIX_MS = 7000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
+const SILENCE_RESEAU_MS = 8000;
+const secondes = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
+
+/** Lit la suite d'un flux ; erreur si rien n'arrive à temps. */
+function lireAvant(lecteur, ms) {
+  let t;
+  return Promise.race([lecteur.read(), new Promise((_, ko) => { t = setTimeout(() => { lecteur.cancel().catch(() => {}); ko(new Error('lent')); }, ms); })]).finally(() => clearTimeout(t));
+}
+
 const CLE_CODE = 'jarvis-code';
 const RESUME = 'Touchez pour reprendre. Vos questions sont envoyées à Google : ne dictez rien de confidentiel. Vos portefeuilles ne sont jamais envoyés.';
 
@@ -186,17 +195,18 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     }
   }
 
-  async function poster(chemin, corps, signal) {
+  async function demander(chemin, corps, signal) {
     const r = await fetch((await adresseRelais()) + chemin, { method: 'POST', signal, cache: 'no-store', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'X-Jarvis-Code': encodeURIComponent(code()) }, body: JSON.stringify(corps) });
-    const x = await r.json().catch(() => null);
     if (!r.ok) {
+      const x = await r.json().catch(() => null);
       if (r.status === 401) memoriserPreference(CLE_CODE, '');
       throw Object.assign(new Error(x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.'), { pourMoi: true });
     }
-    return x;
+    return r;
   }
 
   async function envoyer(blob, debut, j) {
+    const depart = performance.now();
     requete = new AbortController();
     const { signal } = requete;
     const delai = setTimeout(() => requete?.abort(), 45000);
@@ -205,7 +215,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
       const audio = enBase64(wav(garder(son.getChannelData(0), debut, Infinity, son.sampleRate), son.sampleRate));
       if (j !== jeton) return;
       contexte ??= fetch('data/jarvis_contexte.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
-      const x = await poster('/question', { audio, historique: historique.slice(-4) }, signal);
+      const x = await (await demander('/question', { audio, historique: historique.slice(-4) }, signal)).json();
       if (j !== jeton) return;
       if (!x.question?.trim()) { // bruit : il ne répond pas dans le vide
         if (++incompris >= 3) changer('repos', 'Trop de bruit pour vous comprendre. Touchez pour réessayer.'); else ecouter('Je n’ai pas compris. Redites-le-moi ?');
@@ -217,40 +227,83 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
       const inconnus = nombresInconnus(x.reponse, `${await contexte} ${x.question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
       historique.push({ q: x.question, r: x.reponse });
-      await parler(x.reponse, j, signal);
+      clearTimeout(delai);
+      await parler(x.reponse, j, signal, performance.now() - depart);
     } catch (e) {
       if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
     } finally { clearTimeout(delai); }
   }
 
-  /** Voix de synthèse du relais si elle arrive à temps, sinon voix du téléphone ; puis retour à l'écoute. */
-  async function parler(texte, j, signal) {
+  /**
+   * Voix de synthèse du relais, jouée dès les premiers mots reçus ; trop lente ou refusée : voix du téléphone.
+   * Puis retour à l'écoute.
+   */
+  async function parler(texte, j, signal, reflexion) {
+    const debut = performance.now();
+    const file = [];
+    let joue = false, recu = false, parti = false, secours = false;
+    const actif = () => j === jeton && !secours;
     const fini = () => { if (j === jeton) { clearTimeout(minuteur); minuteur = setTimeout(() => { if (j === jeton) ecouter(); }, 250); } };
-    let son = null, raison = 'voix de synthèse trop lente';
-    try {
-      const attente = new Promise((_, ko) => { setTimeout(() => ko(new Error('lent')), ATTENTE_VOIX_MS); });
-      const x = await Promise.race([poster('/voix', { texte }, signal), attente]);
-      const data = (x?.steps ?? []).filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'audio').pop()?.data;
-      raison = 'voix de synthèse vide';
-      if (data) {
-        const o = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-        // Son brut (sans en-tête) : rendu lisible par le téléphone
-        const brut = o[0] === 0x52 && o[1] === 0x49 && o[2] === 0x46 && o[3] === 0x46 ? o : wav(Float32Array.from(new Int16Array(o.buffer, 0, o.length >> 1), (v) => v / 32768), 24000);
-        son = await voixJarvis.preparerSon(brut.buffer, 'audio/wav');
-      }
-    } catch (e) { if (e.pourMoi) raison = e.message; }
-    if (j !== jeton) return;
-    changer('parole');
     const telephone = (pourquoi) => {
-      if (j !== jeton) return;
+      if (!actif()) return;
+      secours = true;
       clearTimeout(minuteur);
+      requete?.abort();
       voixJarvis.couper();
-      aide.textContent = `Voix du téléphone (${pourquoi}).`;
+      changer('parole', `Voix du téléphone (${pourquoi}).`);
       dire(phrasesReponse(texte), fini, () => { aide.textContent = 'L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'; });
     };
-    if (!son) { telephone(raison); return; }
-    if (!voixJarvis.jouer(son, { texte, surLigne: () => scene()?.accentuer(), surFin: fini, surEchec: () => telephone('son refusé par l’appareil') })) { telephone('son illisible'); return; }
-    minuteur = setTimeout(() => { if (j === jeton && voixJarvis.avance < 0.2) telephone('son bloqué'); }, 2500);
+    const suivant = () => {
+      if (!actif()) return;
+      clearTimeout(minuteur);
+      const son = file.shift();
+      joue = Boolean(son);
+      if (!son) { if (recu) fini(); return; } // sinon : la suite arrive
+      if (!parti) {
+        parti = true;
+        changer('parole', `${TEXTES.parole[1]} (réflexion ${secondes(reflexion)}, voix ${secondes(performance.now() - debut)})`);
+      }
+      const libre = () => voixJarvis.liberer(son.url);
+      if (!voixJarvis.jouer(son, { texte: '.', surLigne: () => scene()?.accentuer(), surFin: () => { libre(); suivant(); }, surEchec: () => { libre(); telephone('son refusé par l’appareil'); } })) { telephone('son illisible'); return; }
+      minuteur = setTimeout(() => { if (voixJarvis.avance < 0.2) telephone('son bloqué'); }, 2500);
+    };
+    const ajouterSon = async (octets) => {
+      const son = await voixJarvis.preparerSon(octets.buffer, 'audio/wav');
+      if (!actif()) { voixJarvis.liberer(son.url); return; }
+      file.push(son);
+      if (!joue) suivant();
+    };
+    const attente = setTimeout(() => { if (!parti) telephone('voix de synthèse trop lente'); }, ATTENTE_VOIX_MS);
+    try {
+      const r = await demander('/voix', { texte, flux: true }, signal);
+      if (/event-stream/.test(r.headers.get('Content-Type') ?? '') && r.body) {
+        const lecteur = r.body.getReader(), lettres = new TextDecoder(), flux = new FluxVoix(), coupe = new Decoupeur();
+        while (actif()) {
+          const { done, value } = await lireAvant(lecteur, SILENCE_RESEAU_MS);
+          if (done) break;
+          coupe.ajouter(flux.lire(lettres.decode(value, { stream: true })));
+          for (let m = coupe.prendre(); m; m = coupe.prendre()) await ajouterSon(wav(m, 24000));
+          if (flux.erreur) throw new Error('flux');
+        }
+        coupe.ajouter(flux.lire('\n'));
+        const m = actif() ? coupe.prendre(true) : null;
+        if (m?.length) await ajouterSon(wav(m, 24000));
+      } else {
+        const x = await r.json();
+        const data = (x?.steps ?? []).filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'audio').pop()?.data;
+        if (data) {
+          const o = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+          // Son brut (sans en-tête) : rendu lisible par le téléphone
+          await ajouterSon(o[0] === 0x52 && o[1] === 0x49 && o[2] === 0x46 && o[3] === 0x46 ? o : wav(Float32Array.from(new Int16Array(o.buffer, 0, o.length >> 1), (v) => v / 32768), 24000));
+        }
+      }
+      recu = true;
+      if (!parti) telephone('voix de synthèse vide');
+      else if (!joue && actif()) fini();
+    } catch (e) {
+      // Coupure en cours de route : le téléphone relit la réponse depuis le début
+      telephone(e.pourMoi ? e.message : parti ? 'la connexion a coupé' : 'voix de synthèse indisponible');
+    } finally { clearTimeout(attente); }
   }
 
   return {

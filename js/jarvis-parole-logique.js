@@ -7,7 +7,7 @@ export const HZ = 16000;
  * 'debut', 'fin' ou null. Le bruit de fond est suivi en continu : rue ou salon, le seuil s'adapte.
  */
 export class Oreille {
-  constructor({ silence = 1.3, confirmation = 0.18, mini = 0.012, fond = null } = {}) {
+  constructor({ silence = 0.9, confirmation = 0.18, mini = 0.012, fond = null } = {}) {
     Object.assign(this, { silence, confirmation, mini, fond, parle: false, depuis: null, dernier: null });
   }
 
@@ -72,3 +72,59 @@ export function nombresInconnus(reponse, donnees) {
 
 /** Réponse découpée en phrases, pour la voix du téléphone. */
 export const phrasesReponse = (t) => String(t).trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
+
+/** Flux SSE de la voix : extrait le son (PCM 16 bits) des morceaux de texte reçus, même coupés n'importe où. */
+export class FluxVoix {
+  constructor() { this.reste = ''; this.impair = new Uint8Array(0); this.debut = true; this.erreur = false; }
+
+  /** Renvoie les échantillons (−1 à 1) nouvellement reçus. */
+  lire(texte) {
+    const lignes = (this.reste + texte).split(/\r?\n/);
+    this.reste = lignes.pop();
+    const sons = [];
+    for (const l of lignes) {
+      if (!l.startsWith('data:')) continue;
+      let x;
+      try { x = JSON.parse(l.slice(5)); } catch { continue; } // « [DONE] »
+      if (x?.event_type === 'error' || x?.error) this.erreur = true;
+      if (x?.delta?.type === 'audio' && typeof x.delta.data === 'string') sons.push(Uint8Array.from(atob(x.delta.data), (c) => c.charCodeAt(0)));
+    }
+    let o = new Uint8Array(this.impair.length + sons.reduce((s, b) => s + b.length, 0));
+    o.set(this.impair);
+    let p = this.impair.length;
+    for (const b of sons) { o.set(b, p); p += b.length; }
+    if (this.debut && o.length >= 4) { this.debut = false; if (String.fromCharCode(...o.subarray(0, 4)) === 'RIFF') o = o.slice(44); }
+    const n = o.length >> 1, v = new DataView(o.buffer, o.byteOffset);
+    this.impair = o.slice(n * 2);
+    return Float32Array.from({ length: n }, (_, i) => v.getInt16(i * 2, true) / 32768);
+  }
+}
+
+/**
+ * Coupe la voix reçue en morceaux à jouer l'un après l'autre, toujours au milieu d'un silence : l'enchaînement ne s'entend pas.
+ * Le premier part au plus tôt ; les suivants sont les plus longs possible.
+ */
+export class Decoupeur {
+  constructor({ hz = 24000, premier = 0.8, suivants = 2, silence = 0.12, seuil = 0.012 } = {}) {
+    Object.assign(this, { hz, premier, suivants, silence, seuil, tampon: new Float32Array(0), coupes: 0 });
+  }
+
+  ajouter(s) { const t = new Float32Array(this.tampon.length + s.length); t.set(this.tampon); t.set(s, this.tampon.length); this.tampon = t; }
+
+  /** Morceau prêt, ou null s'il faut attendre ; `fin` : tout ce qui reste. */
+  prendre(fin = false) {
+    let coupe = fin ? this.tampon.length : 0;
+    const pas = Math.round(this.hz * 0.02), voulu = Math.ceil(this.silence / 0.02);
+    for (let i = Math.round((this.coupes ? this.suivants : this.premier) * this.hz), calme = 0; !fin && i + pas <= this.tampon.length; i += pas) {
+      let s = 0;
+      for (let k = i; k < i + pas; k++) s += this.tampon[k] ** 2;
+      calme = Math.sqrt(s / pas) < this.seuil ? calme + 1 : 0;
+      if (calme >= voulu) { coupe = i + pas - Math.round((voulu * pas) / 2); if (!this.coupes) break; }
+    }
+    if (!coupe) return null;
+    const m = this.tampon.slice(0, coupe);
+    this.tampon = this.tampon.slice(coupe);
+    this.coupes++;
+    return m;
+  }
+}

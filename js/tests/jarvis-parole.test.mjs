@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse } from '../jarvis-parole-logique.js';
+import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur } from '../jarvis-parole-logique.js';
 import { sousTitres, enveloppe, VoixJarvis } from '../jarvis-audio.js';
 import { Lecteur, phrases } from '../jarvis-logique.js';
-import { traiter, memeCode, CONSIGNE } from '../../relais/worker.js';
+import { traiter, memeCode, compact, CONSIGNE } from '../../relais/worker.js';
 
 test('WAV mono 16 kHz 16 bits et base64', () => {
   const o = wav(new Float32Array([0, 1, -1, 2]));
@@ -90,7 +90,7 @@ test('oreille : début et fin de parole, pauses courtes, bruits brefs et fond br
   const phrase = ecouter([...plage(1, 0.003), ...plage(1, 0.1), ...plage(0.7, 0.003), ...plage(1, 0.1), ...plage(2, 0.003)]);
   assert.deepEqual(phrase.r.map((x) => x[0]), ['debut', 'fin']); // une hésitation de 0,7 s ne coupe pas la phrase
   assert.ok(Math.abs(phrase.o.debut - 1) < 0.1);
-  assert.ok(phrase.r[1][1] > 4.8 && phrase.r[1][1] < 5.2);
+  assert.ok(phrase.r[1][1] > 4.4 && phrase.r[1][1] < 4.8);
   assert.deepEqual(ecouter([...plage(1, 0.003), ...plage(0.1, 0.3), ...plage(3, 0.003)]).r, []); // claquement
   assert.deepEqual(ecouter(plage(10, 0.009)).r, []); // fond régulier
   assert.deepEqual(ecouter([...plage(3, 0.011), ...plage(1, 0.15), ...plage(2, 0.011)]).r.map((x) => x[0]), ['debut', 'fin']);
@@ -161,4 +161,49 @@ test('relais : /voix transmet le son ; aucun code du relais n’écrit dans les 
     assert.equal(appels[1].input[0].content[0].text, 'Bonjour');
   } finally { globalThis.fetch = vrai; }
   assert.ok(!/console\./.test(readFileSync(new URL('../../relais/worker.js', import.meta.url), 'utf8')));
+});
+
+test('flux de la voix : son reconstitué même coupé au milieu d’un octet ou d’une ligne', () => {
+  const pcm = new Int16Array([0, 16384, -16384, 32767, 5, 6]), o = new Uint8Array(pcm.buffer);
+  const ligne = (b) => `event: step.delta\ndata: ${JSON.stringify({ index: 0, delta: { type: 'audio', data: Buffer.from(b).toString('base64') }, event_type: 'step.delta' })}\n\n`;
+  const sse = `event: interaction.created\ndata: {"id":"x"}\n\n${ligne(o.slice(0, 5))}${ligne(o.slice(5))}event: done\ndata: [DONE]\n\n`;
+  for (const pas of [1, 7, 1000]) {
+    const f = new FluxVoix(), recu = [];
+    for (let i = 0; i < sse.length; i += pas) recu.push(...f.lire(sse.slice(i, i + pas)));
+    assert.deepEqual(recu, [...pcm].map((v) => v / 32768));
+    assert.equal(f.erreur, false);
+  }
+  const f = new FluxVoix();
+  f.lire('data: {"event_type":"error","error":{"code":"x"}}\n');
+  assert.equal(f.erreur, true);
+});
+
+test('découpeur : premier morceau dès la première pause, rien de perdu, coupé dans le silence', () => {
+  const hz = 1000, son = (s, v) => new Float32Array(s * hz).fill(v);
+  const d = new Decoupeur({ hz }), suite = [son(0.5, 0.2), son(0.3, 0), son(1, 0.2), son(0.3, 0), son(3, 0.2), son(0.3, 0), son(1, 0.2)];
+  const m = [];
+  for (const s of suite) { d.ajouter(s); for (let x = d.prendre(); x; x = d.prendre()) m.push(x); }
+  m.push(d.prendre(true));
+  assert.equal(m.length, 3);
+  assert.ok(m[0].length > 1800 && m[0].length < 2100);
+  for (const x of m.slice(0, -1)) assert.equal(x.at(-1), 0);
+  assert.deepEqual([...m.flatMap((x) => [...x])], [...suite.flatMap((x) => [...x])]);
+});
+
+test('relais : voix en flux, son entier si le flux est refusé, rien de plus si le quota est atteint', async () => {
+  const vrai = globalThis.fetch;
+  const essai = async (reponses) => {
+    const appels = [];
+    globalThis.fetch = async (u, o) => { const c = JSON.parse(o.body); appels.push(`${c.model}${c.stream ? '+flux' : ''}`); return reponses(c); };
+    const r = await traiter(demande({ texte: 'Bonjour', flux: true }, { chemin: '/voix' }), ENV());
+    return [r.status, r.headers.get('Content-Type'), appels];
+  };
+  try {
+    assert.deepEqual(await essai(() => new Response('data: {}\n\n', { headers: { 'Content-Type': 'text/event-stream; charset=utf-8' } })), [200, 'text/event-stream', ['v+flux']]);
+    assert.deepEqual(await essai((c) => (c.stream ? new Response('', { status: 400 }) : Response.json({ steps: [] }))), [200, 'application/json', ['v+flux', 'w+flux', 'v']]);
+    const [statut, , appels] = await essai(() => new Response('', { status: 429 }));
+    assert.deepEqual([statut, appels], [429, ['v+flux', 'w+flux']]);
+  } finally { globalThis.fetch = vrai; }
+  assert.equal(compact('{\n  "a": [1, "b c"]\n}'), '{"a":[1,"b c"]}');
+  assert.equal(compact('pas du JSON'), 'pas du JSON');
 });
