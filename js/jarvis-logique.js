@@ -189,7 +189,7 @@ export class Lecteur {
 
   /** Dans le geste : autorise la voix du téléphone pour la suite, même si la première phrase est un enregistrement (iPhone). */
   #deverrouiller() {
-    if (!this.synthese || !this.file[0]?.son) return;
+    if (!this.synthese || (this.file.length && !this.file[0].son)) return;
     const u = new this.Enonce(' ');
     u.volume = 0;
     u.lang = 'fr-FR';

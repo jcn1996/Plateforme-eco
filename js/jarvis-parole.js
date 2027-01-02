@@ -17,7 +17,7 @@ import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demand
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
-const ATTENTE_VOIX_MS = 7000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
+const ATTENTE_VOIX_MS = 10000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
 const SILENCE_RESEAU_MS = 8000;
 const secondes = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
@@ -227,7 +227,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     if (!r.ok) {
       const x = await r.json().catch(() => null);
       if (r.status === 401) memoriserPreference(CLE_CODE, '');
-      throw Object.assign(new Error((x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.') + raisonEchec(x)), { pourMoi: true });
+      throw Object.assign(new Error((x?.erreur ?? 'Le relais n’a pas répondu. Réessayez.') + raisonEchec(x)), { pourMoi: true, quota: [401, 429].includes(r.status) });
     }
     return r;
   }
@@ -478,7 +478,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       file.push(Object.assign(son, { segment }));
       if (!joue) suivant();
     };
-    const lireSegment = async (t, i) => {
+    const lireSegment = async (t, i, surSon) => {
       const r = await demander('/voix', { texte: t, flux: true }, abandon.signal);
       if (/event-stream/.test(r.headers.get('Content-Type') ?? '') && r.body) {
         const lecteur = r.body.getReader(), lettres = new TextDecoder(), flux = new FluxVoix(), coupe = new Decoupeur();
@@ -486,7 +486,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
           const { done, value } = await lireAvant(lecteur, SILENCE_RESEAU_MS);
           if (done) break;
           coupe.ajouter(flux.lire(lettres.decode(value, { stream: true })));
-          for (let m = coupe.prendre(); m; m = coupe.prendre()) await ajouterSon(wav(m, 24000), i);
+          for (let m = coupe.prendre(); m; m = coupe.prendre()) { surSon(); await ajouterSon(wav(m, 24000), i); }
           if (flux.erreur) throw new Error('flux');
         }
         coupe.ajouter(flux.lire('\n'));
@@ -504,7 +504,13 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     };
     const attente = setTimeout(() => { if (!parti) telephone('voix de synthèse trop lente'); }, ATTENTE_VOIX_MS);
     try {
-      for (let i = 0, t; actif() && (t = await texte.segment(i)); i++) if (actif()) await lireSegment(t, i);
+      for (let i = 0, t; actif() && (t = await texte.segment(i)); i++) {
+        if (!actif()) break;
+        let recus = 0;
+        const essai = () => lireSegment(t, i, () => { recus++; });
+        // Un raté avant le premier son du passage : second essai, pour ne pas changer de voix en pleine réponse
+        try { await essai(); } catch (e) { if (!actif() || recus || e.quota) throw e; await essai(); }
+      }
       recu = true;
       if (!parti) telephone('voix de synthèse vide');
       else if (!joue && actif()) fini();

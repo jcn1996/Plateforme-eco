@@ -101,20 +101,24 @@ export async function* evenements(lecteur) {
 }
 
 /**
- * Réponse qui arrive petit à petit, découpée pour la voix : la première phrase part seule, au plus tôt ;
- * chaque segment suivant réunit toutes les phrases arrivées entre-temps.
+ * Réponse qui arrive petit à petit, découpée pour la voix. Chaque segment est une demande de voix, et leur nombre gratuit est limité :
+ * - réponse terminée peu après sa première phrase (`patience` ms) : un seul segment ;
+ * - sinon la première phrase part seule, puis tout le reste d'un bloc (par paquets de MAX_SEGMENT signes pour un long développement).
  */
+const MAX_SEGMENT = 850; // le relais coupe au-delà de 900
+
 export class TexteContinu {
-  constructor() { this.texte = ''; this.pris = 0; this.fini = false; this.segments = []; this.eveil = () => {}; }
+  constructor({ patience = 600 } = {}) { this.patience = patience; this.texte = ''; this.pris = 0; this.fini = false; this.segments = []; this.eveil = () => {}; }
 
   ajouter(t) { this.texte += t; this.eveil(); }
   finir() { this.fini = true; this.eveil(); }
 
   pret() {
     const reste = this.texte.slice(this.pris);
-    if (this.fini) return reste.length;
+    if (this.fini && reste.length <= MAX_SEGMENT) return reste.length;
     const fins = [...reste.matchAll(/[.!?…]\s+(?=\S)/g)].map((m) => m.index + m[0].length).filter((n) => n > 15); // « Oui. » seul : trop court
-    return (this.segments.length > 1 ? fins.at(-1) : fins[0]) ?? 0;
+    if (!this.pris && !this.fini) return fins[0] ?? 0;
+    return reste.length > MAX_SEGMENT ? fins.filter((n) => n <= MAX_SEGMENT).at(-1) ?? MAX_SEGMENT : 0; // la suite : d'un bloc
   }
 
   /** Segment n° i, dès qu'il est prêt ; null après le dernier. Plusieurs lecteurs peuvent demander le même. */
@@ -122,6 +126,10 @@ export class TexteContinu {
     return (this.segments[i] ??= (async () => {
       if (i) await this.segments[i - 1];
       while (!this.pret() && !this.fini) await new Promise((ok) => { this.eveil = ok; });
+      if (!i && !this.fini) { // presque finie ? un seul segment
+        const limite = Date.now() + this.patience;
+        while (!this.fini && Date.now() < limite) await new Promise((ok) => { this.eveil = ok; setTimeout(ok, limite - Date.now()); });
+      }
       const t = this.texte.slice(this.pris, this.pris += this.pret()).trim();
       return t || null;
     })());
