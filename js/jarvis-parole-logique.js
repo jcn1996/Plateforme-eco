@@ -2,15 +2,43 @@
 
 export const HZ = 16000;
 
-/** AudioBuffer → WAV mono 16 kHz 16 bits (petit, accepté partout). */
-export async function enWav(tampon, Hors = globalThis.OfflineAudioContext ?? globalThis.webkitOfflineAudioContext) {
-  const h = new Hors(1, Math.max(1, Math.ceil(tampon.duration * HZ)), HZ);
-  const s = h.createBufferSource();
-  s.buffer = tampon;
-  s.connect(h.destination);
-  s.start();
-  return wav((await h.startRendering()).getChannelData(0));
+/**
+ * Repère à l'oreille le début et la fin d'une prise de parole. `mesurer(volume, t)` (secondes) renvoie
+ * 'debut', 'fin' ou null. Le bruit de fond est suivi en continu : rue ou salon, le seuil s'adapte.
+ */
+export class Oreille {
+  constructor({ silence = 1.3, confirmation = 0.18, mini = 0.012, fond = null } = {}) {
+    Object.assign(this, { silence, confirmation, mini, fond, parle: false, depuis: null, dernier: null });
+  }
+
+  mesurer(volume, t) {
+    this.fond ??= Math.min(volume, this.mini);
+    const seuil = Math.max(this.mini, this.fond * 3);
+    const fort = volume > (this.parle ? seuil * 0.6 : seuil);
+    if (!fort) this.fond += (volume - this.fond) * 0.05;
+    else this.fond *= 1.002; // un bruit qui s'installe (ventilateur) finit par être ignoré
+    if (fort) {
+      this.depuis ??= t;
+      this.dernier = t;
+      if (!this.parle && t - this.depuis >= this.confirmation) { this.parle = true; this.debut = this.depuis; return 'debut'; }
+    } else if (!this.parle) {
+      if (this.dernier == null || t - this.dernier > 0.12) this.depuis = null;
+    } else if (t - this.dernier >= this.silence) {
+      this.parle = false;
+      this.depuis = null;
+      return 'fin';
+    }
+    return null;
+  }
 }
+
+/** Garde la parole seule : le silence d'attente n'est pas envoyé. */
+export function garder(echantillons, debut, fin = Infinity, hz = HZ) {
+  return echantillons.subarray(Math.max(0, Math.floor((debut - 0.5) * hz)), Math.min(echantillons.length, fin === Infinity ? echantillons.length : Math.ceil((fin + 0.3) * hz)));
+}
+
+/** « Stop », « au revoir »… : Jarvis cesse d'écouter. */
+export const demandeArret = (t) => /^(ok |merci |bon |allez )*(jarvis )?(stop|arr[êe]te(-toi)?|au revoir|c[’']est tout|c[’']est bon merci|bonne (nuit|soir[ée]e|journ[ée]e)|[àa] plus( tard)?|tais-toi)( merci)?( jarvis)?$/i.test(String(t).replace(/[.,!?…]+/g, '').replace(/\s+/g, ' ').trim());
 
 export function wav(echantillons, hz = HZ) {
   const n = echantillons.length, o = new Uint8Array(44 + n * 2), v = new DataView(o.buffer);

@@ -1,15 +1,21 @@
 /* ==========================================================================
-   Jarvis : conversation vocale. Toucher le micro, parler, retoucher : il répond à voix haute.
-   La question (le son) part vers le relais puis Google ; aucune donnée de portefeuille n'est lue ni envoyée ici.
+   Jarvis : conversation vocale continue. On parle, il entend la fin de la phrase, répond à voix haute,
+   puis écoute de nouveau, sans rien toucher.
+   Le micro est coupé pendant qu'il réfléchit et qu'il parle : il ne s'entend pas lui-même, et l'iPhone
+   garde le plein volume. La question (le son) part vers le relais puis Google ; rien n'est envoyé tant que
+   personne ne parle, et aucune donnée de portefeuille n'est lue ni envoyée ici.
    ========================================================================== */
 
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
-import { enWav, enBase64, nombresInconnus, phrasesReponse } from './jarvis-parole-logique.js';
+import { decoder } from './jarvis-audio.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret } from './jarvis-parole-logique.js';
 
-const DUREE_MAX_MS = 30000;
-const ATTENTE_VOIX_MS = 9000;
+const PAROLE_MAX_S = 30;
+const SILENCE_MAX_S = 40; // personne ne parle : le micro se coupe
+const ATTENTE_VOIX_MS = 12000;
 const CLE_CODE = 'jarvis-code';
+const RESUME = 'Touchez pour reprendre. Vos questions sont envoyées à Google : ne dictez rien de confidentiel. Vos portefeuilles ne sont jamais envoyés.';
 
 let relais; // undefined : pas lu ; null : pas branché
 export async function adresseRelais() {
@@ -21,25 +27,27 @@ export async function adresseRelais() {
 
 /**
  * - scene() : état du visage ; voixJarvis : lecteur de sons (js/jarvis-audio.js) ;
- * - dire(phrases, fini) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone.
+ * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone.
  */
 export function creerParole({ scene, voixJarvis, dire, taire, session }) {
   const historique = [];
   let etat = 'repos'; // repos, ecoute, reflexion, parole
-  let enregistreur = null, flux = null, minuteur = null, jeton = 0, requete = null, contexte = null;
+  let micro = null; // { flux, enregistreur, contexte, suivi, finir }
+  let fondConnu = null, incompris = 0; // bruit ambiant gardé d'un tour à l'autre ; tours sans question
+  let minuteur = null, jeton = 0, requete = null, contexte = null, veilleEcran = null;
 
   const fil = el('div', { class: 'parole-fil', 'aria-live': 'polite' });
   const aide = el('p', { class: 'jarvis-avis' });
-  const micro = el('button', { class: 'bouton bouton--accent parole-micro', type: 'button', onclick: () => toucher() });
+  const bouton = el('button', { class: 'bouton bouton--accent parole-micro', type: 'button', onclick: () => toucher() });
   const champ = el('input', { class: 'parole-code', type: 'password', autocomplete: 'off', placeholder: 'Code personnel', 'aria-label': 'Code personnel' });
-  const formulaire = el('form', { class: 'parole-form', hidden: true, onsubmit: (e) => { e.preventDefault(); if (champ.value.trim()) { memoriserPreference(CLE_CODE, champ.value.trim()); champ.value = ''; changer('repos'); } } },
-    el('p', {}, 'Votre code personnel (une seule fois, gardé sur cet appareil) :'), champ, el('button', { class: 'bouton', type: 'submit' }, 'Valider'));
-  const noeud = el('div', { class: 'parole' }, fil, formulaire, micro, aide);
+  const formulaire = el('form', { class: 'parole-form', hidden: true, onsubmit: (e) => { e.preventDefault(); if (champ.value.trim()) { memoriserPreference(CLE_CODE, champ.value.trim()); champ.value = ''; champ.blur(); commencer(); } } },
+    el('p', {}, 'Votre code personnel (une seule fois, gardé sur cet appareil) :'), champ, el('button', { class: 'bouton', type: 'submit' }, 'Valider et parler'));
+  const noeud = el('div', { class: 'parole' }, fil, formulaire, bouton, aide);
 
   const code = () => lirePreference(CLE_CODE, '') || '';
   const TEXTES = {
-    repos: ['🎙 Toucher pour parler', 'Votre question est envoyée à Google pour être comprise. Ne dictez rien de confidentiel : vos portefeuilles ne sont jamais envoyés.'],
-    ecoute: ['■ J’ai fini de parler', 'Je vous écoute…'], reflexion: ['Annuler', 'Je réfléchis…'], parole: ['■ L’interrompre', ''],
+    repos: ['🎙 Parler', RESUME], ecoute: ['⏸ Pause', 'Je vous écoute, parlez…'],
+    reflexion: ['Annuler', 'Je réfléchis…'], parole: ['✋ L’interrompre', 'Je vous écoute dès que j’ai fini.'],
   };
   const VISAGE = { repos: 'veille', ecoute: 'ecoute', reflexion: 'reflexion', parole: 'parole' };
 
@@ -47,18 +55,29 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     etat = e;
     const sansCode = e === 'repos' && !code();
     formulaire.hidden = !sansCode;
-    micro.hidden = sansCode;
-    micro.textContent = TEXTES[e][0];
-    micro.classList.toggle('est-ecoute', e === 'ecoute');
+    bouton.hidden = sansCode;
+    bouton.textContent = TEXTES[e][0];
+    bouton.classList.toggle('est-ecoute', e === 'ecoute');
     aide.textContent = message ?? TEXTES[e][1];
     scene()?.definirEtatJarvis(VISAGE[e]);
+    if (e === 'repos') { veilleEcran?.release?.().catch?.(() => {}); veilleEcran = null; }
   }
 
   function ajouter(qui, texte, note) {
     const p = el('p', { class: `parole-${qui}` }, el('span', { class: 'visuellement-cache' }, qui === 'moi' ? 'Vous : ' : 'Jarvis : '), texte, note ? el('small', {}, note) : null);
     fil.append(p);
-    while (fil.children.length > 12) fil.firstChild.remove();
-    p.scrollIntoView({ block: 'nearest' });
+    while (fil.children.length > 20) fil.firstChild.remove();
+    fil.scrollTop = p.offsetTop - fil.offsetTop; // début de la réponse en haut
+  }
+
+  function couperMicro() {
+    const m = micro;
+    micro = null;
+    if (!m) return;
+    clearInterval(m.suivi);
+    if (m.enregistreur?.state === 'recording') { m.enregistreur.onstop = null; m.enregistreur.stop(); }
+    m.flux?.getTracks().forEach((t) => t.stop());
+    m.contexte?.close?.().catch?.(() => {});
   }
 
   function couper() {
@@ -66,42 +85,104 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     clearTimeout(minuteur);
     requete?.abort();
     requete = null;
-    if (enregistreur?.state === 'recording') { enregistreur.onstop = null; enregistreur.stop(); }
-    enregistreur = null;
-    flux?.getTracks().forEach((t) => t.stop());
-    flux = null;
+    couperMicro();
     voixJarvis.couper();
     taire();
   }
 
-  async function toucher() {
-    if (etat === 'ecoute') { voixJarvis.reveiller(); if (enregistreur?.state === 'recording') enregistreur.stop(); else { couper(); changer('repos'); } return; }
-    if (etat !== 'repos') { couper(); changer('repos'); return; }
+  /** Toujours dans un geste : l'iPhone autorise alors les sons et la voix pour toute la conversation. */
+  function commencer() {
     couper();
-    const j = jeton;
+    if (!code()) { changer('repos'); return; }
     if (!navigator.mediaDevices?.getUserMedia || !globalThis.MediaRecorder) { changer('repos', 'Ce navigateur ne permet pas d’enregistrer la voix.'); return; }
-    // Dans le geste : sons et voix autorisés pour la réponse
+    incompris = 0;
+    session('playback');
     voixJarvis.reveiller();
     dire([' '], () => {});
+    navigator.wakeLock?.request('screen').then((v) => { if (etat === 'repos') v.release(); else veilleEcran = v; }).catch(() => {});
+    ecouter();
+  }
+
+  function toucher() {
+    if (etat === 'repos') { commencer(); return; }
+    if (etat === 'ecoute') {
+      if (micro?.manuel) { micro.finir(); return; }
+      couper(); session('playback'); changer('repos');
+      return;
+    }
+    voixJarvis.couper();
+    couper();
+    voixJarvis.reveiller();
+    ecouter();
+  }
+
+  async function ecouter(message) {
+    const j = jeton;
     session('play-and-record');
-    changer('ecoute', 'Autorisez le micro si l’iPhone le demande…');
+    changer('ecoute', message ?? (historique.length ? undefined : 'Autorisez le micro si l’iPhone le demande, puis parlez…'));
+    let flux;
     try {
-      const f = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-      if (j !== jeton) { f.getTracks().forEach((t) => t.stop()); return; }
-      flux = f;
-      const morceaux = [];
-      const e = enregistreur = new MediaRecorder(f);
-      e.ondataavailable = (x) => { if (x.data?.size) morceaux.push(x.data); };
-      e.onstop = () => {
-        clearTimeout(minuteur);
-        f.getTracks().forEach((t) => t.stop()); // le micro se coupe tout de suite
-        if (j === jeton) envoyer(new Blob(morceaux, { type: e.mimeType }), j);
-      };
-      e.start();
-      changer('ecoute');
-      minuteur = setTimeout(() => e.state === 'recording' && e.stop(), DUREE_MAX_MS);
+      flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch (x) {
-      if (j === jeton) changer('repos', x?.name === 'NotAllowedError' ? 'Micro refusé : Réglages de l’iPhone → Safari → Microphone → Autoriser.' : 'Le micro n’a pas démarré. Réessayez.');
+      if (j === jeton) { session('playback'); changer('repos', x?.name === 'NotAllowedError' ? 'Micro refusé : Réglages de l’iPhone → Safari → Microphone → Autoriser.' : 'Le micro n’a pas démarré. Réessayez.'); }
+      return;
+    }
+    if (j !== jeton) { flux.getTracks().forEach((t) => t.stop()); return; }
+    try {
+      const morceaux = [], oreille = new Oreille({ fond: fondConnu });
+      const enregistreur = new MediaRecorder(flux);
+      const m = micro = { flux, enregistreur, manuel: false };
+      let depart = performance.now(), debut = null;
+      enregistreur.onstart = () => { depart = performance.now(); };
+      enregistreur.ondataavailable = (x) => { if (x.data?.size) morceaux.push(x.data); };
+      m.finir = () => {
+        if (enregistreur.state !== 'recording') return;
+        clearInterval(m.suivi);
+        fondConnu = oreille.fond;
+        enregistreur.onstop = () => {
+          couperMicro();
+          session('playback');
+          if (j === jeton) envoyer(new Blob(morceaux, { type: enregistreur.mimeType }), m.manuel ? 0 : debut ?? 0, j);
+        };
+        enregistreur.stop();
+        changer('reflexion');
+      };
+      flux.getAudioTracks()[0].onended = () => { if (micro === m) { couper(); changer('repos', 'Le micro a été coupé par l’iPhone. Touchez pour reprendre.'); } };
+      enregistreur.start();
+      changer('ecoute');
+
+      // Volume du micro : entend le début et la fin de la parole
+      const Contexte = globalThis.AudioContext ?? globalThis.webkitAudioContext;
+      let analyse = null;
+      try {
+        m.contexte = new Contexte();
+        m.contexte.resume?.().catch?.(() => {});
+        analyse = m.contexte.createAnalyser();
+        analyse.fftSize = 1024;
+        m.contexte.createMediaStreamSource(flux).connect(analyse);
+      } catch { /* mode manuel ci-dessous */ }
+      const ondes = new Float32Array(1024);
+      let entendu = false;
+      m.suivi = setInterval(() => {
+        const t = (performance.now() - depart) / 1000;
+        let v = 0;
+        if (analyse && m.contexte.state === 'running') {
+          analyse.getFloatTimeDomainData(ondes);
+          v = Math.sqrt(ondes.reduce((s, x) => s + x * x, 0) / ondes.length);
+        }
+        if (v > 0) entendu = true;
+        // Aucun volume mesurable : on garde la parole au bouton plutôt que de ne jamais répondre
+        if (!entendu && t > 2 && !m.manuel) { m.manuel = true; bouton.textContent = '■ J’ai fini de parler'; aide.textContent = 'Parlez, puis touchez le bouton.'; }
+        if (m.manuel) { if (t > PAROLE_MAX_S) m.finir(); return; }
+        const signe = oreille.mesurer(v, t);
+        if (signe === 'debut') { debut = oreille.debut; aide.textContent = 'Je vous entends…'; }
+        if (signe === 'fin' || (oreille.parle && t - debut > PAROLE_MAX_S)) m.finir();
+        else if (!oreille.parle && t > SILENCE_MAX_S) { couper(); session('playback'); changer('repos', 'Je n’entends personne : micro coupé. Touchez pour reprendre.'); }
+      }, 50);
+    } catch {
+      couper();
+      session('playback');
+      changer('repos', 'L’enregistrement n’a pas démarré. Réessayez.');
     }
   }
 
@@ -115,47 +196,67 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     return x;
   }
 
-  async function envoyer(blob, j) {
-    session('playback');
-    changer('reflexion');
+  async function envoyer(blob, debut, j) {
     requete = new AbortController();
     const { signal } = requete;
     const delai = setTimeout(() => requete?.abort(), 45000);
     try {
-      const audio = enBase64(await enWav(await voixJarvis.decoder(await blob.arrayBuffer())));
+      const son = await decoder(await blob.arrayBuffer());
+      const audio = enBase64(wav(garder(son.getChannelData(0), debut, Infinity, son.sampleRate), son.sampleRate));
       if (j !== jeton) return;
       contexte ??= fetch('data/jarvis_contexte.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
       const x = await poster('/question', { audio, historique: historique.slice(-4) }, signal);
       if (j !== jeton) return;
-      ajouter('moi', x.question || '(rien entendu)');
+      if (!x.question?.trim()) { // bruit : il ne répond pas dans le vide
+        if (++incompris >= 3) changer('repos', 'Trop de bruit pour vous comprendre. Touchez pour réessayer.'); else ecouter('Je n’ai pas compris. Redites-le-moi ?');
+        return;
+      }
+      incompris = 0;
+      ajouter('moi', x.question);
+      if (demandeArret(x.question)) { changer('repos', 'À plus tard. ' + RESUME); return; }
       const inconnus = nombresInconnus(x.reponse, `${await contexte} ${x.question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
-      historique.push({ q: x.question ?? '', r: x.reponse });
+      historique.push({ q: x.question, r: x.reponse });
       await parler(x.reponse, j, signal);
     } catch (e) {
       if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
     } finally { clearTimeout(delai); }
   }
 
-  /** Voix de synthèse du relais si elle arrive vite, sinon voix du téléphone. */
+  /** Voix de synthèse du relais si elle arrive à temps, sinon voix du téléphone ; puis retour à l'écoute. */
   async function parler(texte, j, signal) {
-    const fini = () => { if (j === jeton) changer('repos'); };
-    let son = null;
+    const fini = () => { if (j === jeton) { clearTimeout(minuteur); minuteur = setTimeout(() => { if (j === jeton) ecouter(); }, 250); } };
+    let son = null, raison = 'voix de synthèse trop lente';
     try {
       const attente = new Promise((_, ko) => { setTimeout(() => ko(new Error('lent')), ATTENTE_VOIX_MS); });
       const x = await Promise.race([poster('/voix', { texte }, signal), attente]);
       const data = (x?.steps ?? []).filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'audio').pop()?.data;
-      if (data) son = await voixJarvis.decoder(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer);
-    } catch { /* quota, lenteur : voix du téléphone */ }
+      raison = 'voix de synthèse vide';
+      if (data) {
+        const o = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+        // Son brut (sans en-tête) : rendu lisible par le téléphone
+        const brut = o[0] === 0x52 && o[1] === 0x49 && o[2] === 0x46 && o[3] === 0x46 ? o : wav(Float32Array.from(new Int16Array(o.buffer, 0, o.length >> 1), (v) => v / 32768), 24000);
+        son = await voixJarvis.preparerSon(brut.buffer, 'audio/wav');
+      }
+    } catch (e) { if (e.pourMoi) raison = e.message; }
     if (j !== jeton) return;
     changer('parole');
-    const telephone = () => dire(phrasesReponse(texte), fini);
-    voixJarvis.reveiller();
-    const depart = voixJarvis.horloge;
-    if (!son || !voixJarvis.jouer(son, { texte, surLigne: () => scene()?.accentuer(), surFin: fini })) { telephone(); return; }
-    // Son resté suspendu (iPhone, après le micro) : la voix du téléphone prend le relais
-    minuteur = setTimeout(() => { if (j === jeton && etat === 'parole' && voixJarvis.horloge - depart < 0.2) { voixJarvis.couper(); telephone(); } }, 2500);
+    const telephone = (pourquoi) => {
+      if (j !== jeton) return;
+      clearTimeout(minuteur);
+      voixJarvis.couper();
+      aide.textContent = `Voix du téléphone (${pourquoi}).`;
+      dire(phrasesReponse(texte), fini, () => { aide.textContent = 'L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'; });
+    };
+    if (!son) { telephone(raison); return; }
+    if (!voixJarvis.jouer(son, { texte, surLigne: () => scene()?.accentuer(), surFin: fini, surEchec: () => telephone('son refusé par l’appareil') })) { telephone('son illisible'); return; }
+    minuteur = setTimeout(() => { if (j === jeton && voixJarvis.avance < 0.2) telephone('son bloqué'); }, 2500);
   }
 
-  return { noeud, ouvrir: () => changer('repos'), fermer: () => { couper(); fil.replaceChildren(); historique.length = 0; contexte = null; } };
+  return {
+    noeud,
+    /** Ouvre et écoute aussitôt (appelé dans le geste). */
+    ouvrir: () => commencer(),
+    fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; contexte = null; },
+  };
 }

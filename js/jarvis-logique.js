@@ -207,10 +207,9 @@ export class Lecteur {
         this.file.unshift(...sousTitres(p.texte, 1).map((x) => ({ carte: p.carte, texte: x.texte, prive: false })));
         this.#suivante();
       };
-      const depart = this.voixJarvis?.horloge ?? 0;
-      const lance = this.voixJarvis?.jouer(p.texte, { surLigne: (texte) => this.surPhrase({ ...p, texte }), surFin: continuer });
+      const lance = this.voixJarvis?.jouer(p.texte, { surLigne: (texte) => this.surPhrase({ ...p, texte }), surFin: continuer, surEchec: secours });
       if (!lance) secours();
-      else this.veille = setTimeout(() => { if (this.voixJarvis.horloge - depart < 0.2) secours(); }, this.delaiDepart);
+      else this.veille = setTimeout(() => { if (this.voixJarvis.avance < 0.2) secours(); }, this.delaiDepart);
       return;
     }
     this.surPhrase(p);
