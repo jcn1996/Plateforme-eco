@@ -86,10 +86,32 @@ def carte_nasdaq(points: list[tuple[str, float]], complet: bool) -> dict:
 
 # ------------------------------------------------------------------ Précédent, actualités, risque
 
-def carte_precedent() -> dict:
-    """Étape 2 (script des précédents historiques) : tant qu'il n'existe pas, la carte le dit."""
-    return carte("precedent", "precedent", "backtest", "Précédent historique", ["Précédent historique : pas encore disponible"],
-                 [("État", "Cette rubrique arrivera avec l'étape 2.")], disponible=False)
+def carte_precedent(precedents: dict | None = None, maintenant: datetime | None = None, age_max_j: int = 7) -> dict:
+    """Première situation active (agents/precedents) : ce qui a suivi, comparé à une période quelconque."""
+    d = (precedents or {}).get("donnees") or {}
+    absente = lambda t: carte("precedent", "precedent", "backtest", "Précédent historique", [t], date_donnee=d.get("date"), source="Agent précédents historiques", route={"type": "precedents"}, disponible=False)
+    if not d.get("date") or (maintenant and (maintenant.date() - date.fromisoformat(d["date"])).days > age_max_j):
+        return absente("Précédent historique : donnée indisponible ou trop ancienne")
+    s = next((x for x in d.get("situations") or [] if x["cle"] in d.get("actives", [])[:1]), None)
+    if s is None:
+        return absente("Précédent historique : aucune situation particulière en ce moment")
+    cle = next(k for k, x in s["indices"].items() if x["active"])
+    x, nom = s["indices"][cle], {"sp500": "S&P 500", "nasdaq": "Nasdaq"}[cle]
+    h = x["horizons"]["12"]
+    if h.get("mediane_pct") is None:
+        return absente(f"Précédent historique : {s['nom']}, aucun cas passé à mesurer")
+    q, fiable = h.get("quelconque") or {}, h["fiable"]
+    gain = lambda v: f"{'+' if round(v, 1) > 0 else ''}{nombre(v)} %"
+    voix = [f"Précédent historique, {s['nom'][0].lower() + s['nom'][1:]} sur le {nom}",
+            f"Un an après, la Bourse avait monté dans {nombre(h['hausses_pct'], 0)} % des {h['cas']} cas" + (f", contre {nombre(q['hausses_pct'], 0)} % en temps normal" if q else "")]
+    if not fiable:
+        voix.append("Peu de cas, donc peu fiable")
+    return carte("precedent", "precedent", "backtest", s["nom"], voix,
+                 [("Règle", s["regle"]), ("En cours depuis", jour_fr(x["derniere"], True)),
+                  ("Un an après", f"{nombre(h['hausses_pct'], 0)} % de hausses, gain médian {gain(h['mediane_pct'])}, pire cas {gain(h['pire_pct'])}"),
+                  ("Période quelconque", f"{nombre(q['hausses_pct'], 0)} % de hausses, gain médian {gain(q['mediane_pct'])}" if q else None),
+                  ("Fiabilité", f"{h['cas']} cas" + ("" if fiable else " : peu fiable") + ". Probabilités passées, pas une prévision.")],
+                 d["date"], "Agent précédents historiques", {"type": "precedents"})
 
 
 def choisir_actualites(geo: dict | None, maintenant: datetime, cfg: dict) -> list[dict]:
@@ -161,12 +183,12 @@ def compter_mots(cartes: list[dict]) -> int:
     return sum(len(v.split()) for c in cartes for v in c["voix"])
 
 
-def composer(nasdaq: dict, actions: list[dict], fonds: list[dict], actualites: list[dict], risque: dict, mots_max: int) -> tuple[list[dict], list[str]]:
+def composer(nasdaq: dict, actions: list[dict], fonds: list[dict], actualites: list[dict], risque: dict, mots_max: int, precedent: dict | None = None) -> tuple[list[dict], list[str]]:
     """Ordre du briefing (les portefeuilles, calculés sur le téléphone, passent avant). Trop long : on retire la seconde
     actualité, puis les dernières actions, puis le second fonds ; ce qui est retiré est indiqué."""
     actions, fonds, actualites, retires = list(actions), list(fonds), list(actualites), []
     def tout():
-        return [nasdaq, *actions, *fonds, carte_precedent(), *actualites, risque]
+        return [nasdaq, *actions, *fonds, precedent or carte_precedent(), *actualites, risque]
     while compter_mots(tout()) > mots_max:
         groupe = next((g for g in (actualites, actions, fonds) if len(g) > 1), None)
         if groupe is None:

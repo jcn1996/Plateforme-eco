@@ -216,6 +216,19 @@ class TestExecution(unittest.TestCase):
         self.assertEqual(contexte["absents"], ["macro", "marches"])
         self.assertEqual(contexte["recommandations"]["actions"][0]["nom"], "Société A Inc.")
 
+    def test_carte_precedent(self):
+        h = {"cas": 28, "fiable": True, "hausses_pct": 82, "mediane_pct": 19.9, "pire_pct": -45.2, "quelconque": {"hausses_pct": 75, "mediane_pct": 15.0}}
+        s = {"cle": "rebond_10", "nom": "Rebond de 10 %", "regle": "Règle.", "indices": {"sp500": {"active": False}, "nasdaq": {"active": True, "derniere": "2026-12-18", "horizons": {"12": h}}}}
+        p = {"donnees": {"date": MAINTENANT.date().isoformat(), "actives": ["rebond_10"], "situations": [s]}}
+        c = B.carte_precedent(p, MAINTENANT)
+        self.assertTrue(c["disponible"])
+        self.assertEqual(c["voix"], ["Précédent historique, rebond de 10 % sur le Nasdaq.", "Un an après, la Bourse avait monté dans 82 % des 28 cas, contre 75 % en temps normal."])
+        h.update(cas=8, fiable=False)
+        self.assertIn("Peu de cas, donc peu fiable.", B.carte_precedent(p, MAINTENANT)["voix"])
+        p["donnees"]["date"] = "2026-01-05"
+        self.assertFalse(B.carte_precedent(p, MAINTENANT)["disponible"], "donnée trop ancienne")
+        self.assertFalse(B.carte_precedent(None, MAINTENANT)["disponible"])
+
     def test_panne_du_reseau(self):
         def panne():
             raise OSError("pas de réseau")

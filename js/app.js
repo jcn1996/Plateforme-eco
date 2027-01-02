@@ -40,6 +40,7 @@ import {
 } from './chef.js';
 import { ecranBacktest, chargerBacktest, chargerRecalibrages, etatPullRequest, alerteRecalibrage } from './backtest.js';
 import { ecranObservation, chargerObservation } from './observation.js';
+import { ecranPrecedents, chargerPrecedents } from './precedents.js';
 import { ecranAnticipation, chargerAnticipation, anticipationChargee } from './anticipation.js';
 import { ecranConseils, chargerConseils, conseilsCharges, texteRaccourci } from './conseils.js';
 import { ecranSignauxForts, chargerSignauxForts, signauxFortsCharges, textePastille } from './signaux-forts.js';
@@ -101,6 +102,7 @@ let suiviChef; // suivi de performance du chef d'orchestre : undefined = pas enc
 let backtest; // résultats du backtest des règles (data/backtest/resultats.json) : undefined = pas encore lu
 let recalibrages = []; // historique des recalibrages de la méthode (data/backtest/recalibrages.json)
 const etatsPR = {}; // état sur GitHub des pull requests de recalibrage en attente (lien → « ouverte », « fusionnée », « fermée »)
+let precedents; // précédents historiques (data/precedents.json) : undefined = pas encore lu
 let observation; // signaux en observation (data/observation.json) : undefined = pas encore lu
 let bilan; // bilan du mois (data/bilan/) : undefined = pas encore lu
 let analyses = { liste: [] }; // analyses à la demande (data/analyses/index.json)
@@ -589,6 +591,7 @@ function filAriane(route) {
     }
     case 'fiabilite-chef': return [racine, { libelle: 'Où investir', route: { type: 'investir' } }, { libelle: 'Fiabilité', route }];
     case 'backtest': return [racine, { libelle: 'Backtest', route }];
+    case 'precedents': return [racine, { libelle: 'Précédents historiques', route }];
     case 'observation': return [racine, { libelle: 'Signaux en observation', route }];
     case 'anticipation': return [racine, { libelle: 'Anticipation', route }];
     case 'conseils': return [racine, { libelle: 'Recommandations de Jarvis', route }];
@@ -620,7 +623,7 @@ function routeValide(route) {
   switch (route.type) {
     case 'accueil': return !route.id || (accueil?.agentExiste(route.id) ?? false);
     case 'globe': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
-    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'anticipation': case 'bilan': case 'conseils': case 'signaux-forts': return true;
+    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'signaux-forts': return true;
     case 'analyse': return Boolean(route.id);
     case 'pays': return d.paysParCode.has(route.id);
     case 'secteur': return d.secteurParId.has(route.id);
@@ -723,6 +726,7 @@ function afficher(route) {
     investir: { section: '#ecran-investir', contenu: '#investir-contenu', titre: 'Où investir', rendu: () => ecranInvestir(chef, navigateurPanneau, route.id) },
     'fiabilite-chef': { section: '#ecran-fiabilite-chef', contenu: '#fiabilite-chef-contenu', titre: 'Fiabilité du chef d’orchestre', rendu: () => ecranFiabiliteChef(suiviChef, navigateurPanneau) },
     backtest: { section: '#ecran-backtest', contenu: '#backtest-contenu', titre: 'Backtest', rendu: () => ecranBacktest(backtest, recalibrages, etatsPR) },
+    precedents: { section: '#ecran-precedents', contenu: '#precedents-contenu', titre: 'Précédents historiques', rendu: () => ecranPrecedents(precedents) },
     observation: { section: '#ecran-observation', contenu: '#observation-contenu', titre: 'Signaux en observation', rendu: () => ecranObservation(observation, navigateurPanneau) },
     bilan: { section: '#ecran-bilan', contenu: '#bilan-contenu', titre: 'Bilan du mois', rendu: () => ecranBilan(bilan, navigateurPanneau) },
     anticipation: { section: '#ecran-anticipation', contenu: '#anticipation-contenu', titre: 'Anticipation', rendu: () => ecranAnticipation(anticipationChargee(), navigateurPanneau) },
@@ -802,6 +806,12 @@ function afficher(route) {
       dom.panneauContenu.scrollTop = defilement;
     });
   }
+  if (route.type === 'precedents' && precedents === undefined) {
+    chargerPrecedents().then((p) => {
+      precedents = p;
+      if (routeActuelle.type === 'precedents') $('#precedents-contenu').replaceChildren(...ecranPrecedents(precedents).filter(Boolean));
+    });
+  }
   if (route.type === 'observation' && observation === undefined) {
     chargerObservation().then((o) => {
       observation = o;
@@ -848,7 +858,7 @@ function afficher(route) {
 
 /** Le globe ne se dessine que s'il est visible (économie de batterie). */
 function majActiviteGlobe() {
-  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'anticipation', 'bilan', 'conseils', 'signaux-forts'].includes(routeActuelle.type)
+  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'signaux-forts'].includes(routeActuelle.type)
     || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
   globe?.definirActif(!masque);
 }
