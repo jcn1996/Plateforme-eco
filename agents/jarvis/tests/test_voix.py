@@ -60,6 +60,13 @@ class TestEnregistrement(unittest.TestCase):
         self.assertFalse(ok("Le Nasdaq est 12,7 % sous son sommet.", "Le Nasdaq est 12,8 % sous son sommet."))
         self.assertFalse(ok("Actualité : tensions militaires croissantes en Iran. Gravité 5 sur 5.", "Actualité : tensions militaires. Gravité 5 sur 5."))
 
+    def test_debit_des_phrases_chiffrees(self):
+        """Une phrase courte pleine de chiffres n'est pas lente ; une phrase coupée de silences le reste."""
+        mini = voix.REGLAGES["signes_par_seconde_min"]
+        for d in (3.7, 4.6):
+            self.assertGreaterEqual(voix.debit("Le pétrole : −0,5 % en 5 séances.", d), mini)
+        self.assertLess(voix.debit("Le pétrole recule cette semaine.", 6), mini)
+
     def test_essai_monotone_refait(self):
         mesures = iter([(83, 1.9), (110, 4.5), (118, 5), (200, 5), (150, 5), (160, 5), (170, 5), (180, 5)])
         i = self.lancer(mesurer=lambda f: next(mesures))
