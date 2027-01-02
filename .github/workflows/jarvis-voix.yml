@@ -10,7 +10,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["agents/jarvis/voix/**", "agents/jarvis/voix.py", "agents/jarvis/diction.py"]
+    paths: ["agents/jarvis/voix/**", "agents/jarvis/voix.py", "agents/jarvis/diction.py", ".github/workflows/jarvis-voix.yml"]
   workflow_dispatch:
 
 permissions:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.plan.outputs.nombre != '0'
         with:
-          python-version: "3.12"
+          python-version: "3.13" # exigé par librosa 1.1 (les agents restent en 3.12)
           cache: pip
           cache-dependency-path: agents/jarvis/voix/requirements.txt
 
