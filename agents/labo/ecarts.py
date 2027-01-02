@@ -114,7 +114,7 @@ def largeur(cours, c):
     g = (t / t.shift(TRIMESTRE) - 1) * 100
     ecart = (g["SPY"] - g["RSP"]).dropna()
     bas, haut = ecart.iloc[:-1].quantile([0.1, 0.9])
-    return {"ecart": ecart, "apres": _apres(ecart, t["SPY"] / t["RSP"], TRIMESTRE), "suivi": "les très grandes sociétés ont encore fait mieux que la moyenne, trois mois plus tard,",
+    return {"ecart": ecart, "apres": _apres(ecart, t["SPY"] / t["RSP"], TRIMESTRE), "suivi": "les très grandes sociétés ont fait mieux que la moyenne les trois mois suivants",
             "modele": f"D'habitude, l'indice fait de {_n(bas)} à {_n(haut)} points d'écart avec la moyenne de ses actions en 3 mois.",
             "marche": f"En 3 mois : S&P 500 {_pct(g['SPY'].iloc[-1], 1)}, moyenne de ses actions {_pct(g['RSP'].iloc[-1], 1)}."}
 
