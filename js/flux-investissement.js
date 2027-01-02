@@ -1,77 +1,33 @@
 /* ==========================================================================
    Flux d'investissement des ETF pays (cotés aux États-Unis), agent pays
    --------------------------------------------------------------------------
-   - filtre du globe « Flux d'investissement » : couleur selon les flux nets
-     de la période choisie, en % de l'encours de l'ETF (vert = entrées,
-     rouge = sorties, intensité selon l'ampleur), sélecteur 1 sem. / 1 mois / 3 mois ;
+   - « Pays · Classement » : tri par flux nets de la période choisie, en % de
+     l'encours de l'ETF (1 semaine, 1 mois, 3 mois) ;
    - bloc « Flux d'investissement » de la fiche pays : trois périodes, flux
      cumulés (petit graphique), série de jours, source et date.
    Données : p.detail.flux_etrangers (data/pays.json).
    ========================================================================== */
 
 import { el, svg, nombre, variation } from './outils.js';
-import { lirePreference, memoriserPreference } from './interface.js';
 
 export const PERIODES_FLUX = [
   { cle: '1s', libelle: '1 sem.', long: '1 semaine' },
   { cle: '1m', libelle: '1 mois', long: '1 mois' },
   { cle: '3m', libelle: '3 mois', long: '3 mois' },
 ];
-export const METRIQUE_FLUX = { cle: 'flux_investissement', libelle: 'Flux d’investissement', court: 'Flux', source: 'flux' };
-
-/** Ampleur (en % de l'encours) qui donne la couleur la plus intense, selon la période. */
-const ECHELLE = { '1s': 2, '1m': 5, '3m': 10 };
-/* Teintes de la carte (mêmes que js/globe.js) : neutre gris bleu au milieu, vert et rouge aux extrémités */
-const NEUTRE = [0x2a, 0x42, 0x58];
-const ENTREES = [0x1f, 0xbf, 0x7a];
-const SORTIES = [0xf0, 0x56, 0x4a];
-const CLE_PERIODE = 'salle-controle:flux-periode';
-const SEUIL_STABLE = 0.25; // en % de l'encours : en dessous, flux « stables » (même seuil que l'agent)
-
-let periode = lirePreference(CLE_PERIODE, '1m');
-if (!PERIODES_FLUX.some((p) => p.cle === periode)) periode = '1m';
-export const periodeFlux = () => periode;
-
-const melange = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
-const versHex = ([r, g, b]) => (r << 16) | (g << 8) | b;
-
-/** Couleur d'un pays : intensité proportionnelle à l'ampleur, plafonnée à l'échelle de la période. */
-export function couleurFlux(pct, cle = periode) {
-  const t = Math.min(1, Math.abs(pct) / ECHELLE[cle]);
-  return versHex(melange(NEUTRE, pct >= 0 ? ENTREES : SORTIES, 0.25 + 0.75 * t));
-}
-
-/** Lecture pour le globe : { note, texte, couleur } ou null (pas d'ETF, pas de relevé). */
-export function lireFlux(p, cle = periode) {
-  const f = p.detail?.flux_etrangers;
-  const per = f?.periodes?.[cle];
-  if (!per || per.pct_encours == null) return null;
-  if (!per.complet) return { valeur: null, note: 50, niveau: 'neutre', texte: 'en constitution', couleur: versHex(NEUTRE) };
-  const pct = per.pct_encours;
-  // Étiquette : verte pour des entrées, rouge pour des sorties, ambre si presque nul
-  const niveau = pct >= SEUIL_STABLE ? 'attractif' : pct <= -SEUIL_STABLE ? 'defavorable' : 'neutre';
-  return { valeur: pct, note: Math.max(0, Math.min(100, 50 + 10 * pct)), niveau, texte: variation(pct, 1), couleur: couleurFlux(pct, cle) };
-}
-
-/** Sélecteur de période du filtre (puces 1 sem. / 1 mois / 3 mois), choix mémorisé sur l'appareil. */
-export function initialiserPeriodeFlux(noeud, surChangement) {
-  const boutons = PERIODES_FLUX.map((p) => el('button', {
-    type: 'button', role: 'radio', 'data-cle': p.cle, 'aria-label': `Flux sur ${p.long}`,
-    onclick: () => choisir(p.cle),
-  }, p.libelle));
-  noeud.replaceChildren(...boutons);
-  function choisir(cle, initial = false) {
-    periode = cle;
-    boutons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cle === cle)));
-    if (!initial) { memoriserPreference(CLE_PERIODE, cle); surChangement(cle); }
-  }
-  choisir(periode, true);
+/** Pays triés par flux, des plus fortes entrées aux plus fortes sorties ; puis ceux dont l'historique est trop court, puis ceux sans ETF. */
+export function classerFlux(pays, cle) {
+  const rang = (x) => (x.pct != null ? 0 : x.attente ? 1 : 2);
+  return pays.map((p) => {
+    const f = p.detail?.flux_etrangers, per = f?.periodes?.[cle];
+    return { pays: p, pct: per?.complet && per.pct_encours != null ? per.pct_encours : null, attente: Boolean(per && !per.complet), musd: per?.complet ? per.flux_musd : null, symbole: f?.symbole ?? null, date: f?.date ?? null };
+  }).sort((a, b) => rang(a) - rang(b) || (b.pct ?? 0) - (a.pct ?? 0) || a.pays.nom.localeCompare(b.pays.nom, 'fr'));
 }
 
 /* ------------------------------------------------------------------ fiche pays */
 
-const dateFr = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
-const millions = (m) => `${variation(m, Math.abs(m) >= 100 ? 0 : 1, '')} M$`;
+export const dateFr = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
+export const millions = (m) => `${variation(m, Math.abs(m) >= 100 ? 0 : 1, '')} M$`;
 
 /** Une période : flux en M$ et en % de l'encours, ou « en cours de constitution ». */
 function tuilePeriode(cle, per) {

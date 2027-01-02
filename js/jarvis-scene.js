@@ -1,6 +1,6 @@
 /* ==========================================================================
    Scène de l'accueil : le visage de Jarvis, seul (js/jarvis-buste.js).
-   - Version 3D (Three.js, déjà chargé pour le globe), rendue à la résolution exacte de l'écran ;
+   - Version 3D (Three.js), rendue à la résolution exacte de l'écran ;
      cadence surveillée : sous 40 images/s, la densité de pixels baisse.
    - Version à plat (SVG, sans animation) : mode léger, « réduire les animations », ou WebGL indisponible.
    Le visage est un vrai bouton (clavier, lecteur d'écran) ; les agents sont des panneaux (js/panneaux.js).

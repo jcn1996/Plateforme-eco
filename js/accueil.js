@@ -7,7 +7,6 @@
      deux colonnes courbes de chaque côté sur grand écran ; toucher = panneau complet (#/accueil/<agent>) ;
    - les raccourcis : « Briefing », « Quoi de neuf ? », « Où investir », puis recommandations et signaux d'achat ;
    - « À retenir aujourd'hui » : carte repliable, bande horizontale en bas sur grand écran (liste unique du chef d'orchestre, révisée chaque mois).
-   Le globe reste accessible par le panneau « Pays » et par le Menu.
    ========================================================================== */
 
 import { el } from './outils.js';
@@ -138,7 +137,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   async function demarrer() {
     config = await chargerConfig();
     if (!config) {
-      zone.replaceChildren(el('p', { class: 'reseau-erreur' }, 'Agents indisponibles (configuration illisible). Le globe et tous les écrans restent accessibles par le Menu.'));
+      zone.replaceChildren(el('p', { class: 'reseau-erreur' }, 'Agents indisponibles (configuration illisible). Tous les écrans restent accessibles par le Menu.'));
       return;
     }
     reconstruire();

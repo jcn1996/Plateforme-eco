@@ -70,7 +70,7 @@ const SUJETS = [
   ['Où investir', { type: 'investir' }, /\bou investir\b/, null, 'liste'],
   ['Mes portefeuilles', { type: 'mes-portefeuilles' }, null, /\bmes portefeuilles?\b|\bmon portefeuille\b/],
   ['Santé des agents', { type: 'sante' }, null, /\bsante des agents\b|\betat des agents\b/],
-  ['Globe', { type: 'globe' }, null, /\bglobe\b|\bcarte du monde\b/],
+  ['Classement', { type: 'classement' }, null, /\bglobe\b|\bcarte du monde\b|\bclassement\b|\bflux (?:des )?etf\b/],
   ['Accueil', { type: 'accueil' }, null, /\baccueil\b/],
 ].map(([libelle, route, dit, demande, genre = 'sujet']) => ({ libelle, route, dit, demande, genre })); // 'liste' : inutile si un actif de la liste est cité
 

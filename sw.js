@@ -4,10 +4,8 @@
      L'appli affiche donc toujours la dernière version dès l'ouverture ;
      le cache ne sert qu'en l'absence de réseau.
    - Icônes : cache d'abord (elles changent rarement ; une nouvelle VERSION
-     les renouvelle). Le globe est 100 % vectoriel : aucune image de la Terre.
-   - La carte détaillée data/countries-50m.json n'est pas préchargée : elle
-     est mise en cache au premier zoom rapproché.
-   - Ressources externes (Three.js, lignes épaisses, polices, Lightweight Charts) : cache dès
+     les renouvelle).
+   - Ressources externes (Three.js, polices, Lightweight Charts) : cache dès
      le premier chargement, mis à jour en arrière-plan.
    - TradingView (scripts des widgets, cotations) : jamais mis en cache, le service
      worker laisse passer ces requêtes telles quelles.
@@ -27,7 +25,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v91';
+const VERSION = 'salle-controle-v92';
 
 const FICHIERS_APPLI = [
   './',
@@ -48,8 +46,6 @@ const FICHIERS_APPLI = [
   'js/jarvis-buste.js',
   'config/reseau_agents.json',
   'js/donnees.js',
-  'js/globe.js',
-  'js/carte-vecteur.js',
   'js/interface.js',
   'js/outils.js',
   'js/panneau-pays.js',
@@ -71,7 +67,6 @@ const FICHIERS_APPLI = [
   'js/graphiques.js',
   'js/symboles-tradingview.js',
   'js/flux-investissement.js',
-  'js/pulsations.js',
   'js/dynamique-resultats.js',
   'js/analyse-financiere.js',
   'js/backtest.js',
@@ -110,7 +105,6 @@ const FICHIERS_APPLI = [
   'data/chef.json',
   'data/journal/index.json',
   'data/analyses/index.json',
-  'data/countries-110m.json',
 ];
 
 self.addEventListener('install', (evenement) => {

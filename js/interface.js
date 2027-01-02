@@ -260,41 +260,12 @@ export function initialiserAlertes({ bouton, liste, compte, apercu }, paysParCod
   return { replier, afficher };
 }
 
-/* ---------- Filtres du globe (ce que représentent les couleurs) ---------- */
-const CLE_METRIQUE = 'salle-controle:metrique';
-
+/* ---------- Préférences de l'appareil ---------- */
 export function lirePreference(cle, defaut) {
   try { return localStorage.getItem(cle) ?? defaut; } catch { return defaut; }
 }
 export function memoriserPreference(cle, valeur) {
   try { localStorage.setItem(cle, valeur); } catch { /* stockage indisponible */ }
-}
-
-/**
- * Puces horizontales défilantes : une par métrique.
- * Le choix est mémorisé sur l'appareil.
- */
-export function initialiserFiltres({ puces }, metriques, { surMetrique }) {
-  let active = lirePreference(CLE_METRIQUE, 'note');
-  if (!metriques.some((m) => m.cle === active)) active = 'note';
-
-  const boutons = metriques.map((m) => el('button', {
-    class: 'puce', type: 'button', role: 'radio', 'data-cle': m.cle,
-    onclick: () => choisir(m.cle),
-  }, m.libelle));
-  puces.replaceChildren(...boutons);
-
-  function choisir(cle, initial = false) {
-    active = cle;
-    boutons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cle === cle)));
-    if (!initial) {
-      memoriserPreference(CLE_METRIQUE, cle);
-      boutons.find((b) => b.dataset.cle === cle)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-    }
-    surMetrique(cle, initial);
-  }
-  choisir(active, true);
-  return { metriqueActive: () => active };
 }
 
 /* ---------- Notification temporaire ---------- */

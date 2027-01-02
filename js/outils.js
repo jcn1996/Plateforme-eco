@@ -237,10 +237,10 @@ export function svg(balise, attributs = {}, ...enfants) {
   return noeud;
 }
 
-/* ---------- Métriques (filtres du globe, comparateur, alertes personnalisées) ---------- */
+/* ---------- Métriques (comparateur, alertes personnalisées) ---------- */
 
 /**
- * Ce que peuvent représenter les couleurs du globe.
+ * Notes et indicateurs comparables d'un pays à l'autre.
  * « source » indique où lire la valeur dans un pays :
  *   - 'note' : la note globale
  *   - 'indicateur' : p.indicateurs[cle]

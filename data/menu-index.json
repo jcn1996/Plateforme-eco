@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-02T18:20:42Z",
+    "genere_le": "2027-01-02T18:32:36Z",
     "source": "agent-jarvis",
     "fictif": false,
     "version_agent": "3.0"
@@ -194,11 +194,14 @@
       "nom": "Briefing du chef d'orchestre",
       "synonymes": [
         "briefing du chef",
-        "synthèse du chef"
+        "synthèse du chef",
+        "alertes du jour"
       ],
-      "description": "synthèse complète du jour",
-      "route": null,
-      "action": "briefing",
+      "description": "synthèse complète et alertes du jour",
+      "route": {
+        "type": "synthese"
+      },
+      "action": null,
       "noms": [],
       "fichier": "data/chef.json",
       "resume": "data/jarvis/briefing-chef.json",
@@ -232,26 +235,6 @@
       "noms": [],
       "fichier": "data/marches.json",
       "resume": "data/jarvis/marches.json",
-      "date": "2027-01-02",
-      "type": "public"
-    },
-    {
-      "id": "globe",
-      "nom": "Globe des pays",
-      "synonymes": [
-        "globe",
-        "carte du monde",
-        "flux d'investissement",
-        "flux etf"
-      ],
-      "description": "notes, flux d'investissement, risques",
-      "route": {
-        "type": "globe"
-      },
-      "action": null,
-      "noms": [],
-      "fichier": "data/pays.json",
-      "resume": "data/jarvis/globe.json",
       "date": "2027-01-02",
       "type": "public"
     },
@@ -291,9 +274,13 @@
         "classement",
         "pays",
         "meilleur pays",
-        "note des pays"
+        "note des pays",
+        "flux d'investissement",
+        "flux etf",
+        "globe",
+        "carte du monde"
       ],
-      "description": "notes des pays suivis",
+      "description": "notes et flux d'investissement des ETF (1 semaine, 1 mois, 3 mois)",
       "route": {
         "type": "classement"
       },
@@ -853,7 +840,7 @@
         "légende",
         "légende des couleurs"
       ],
-      "description": "points des agents, ou couleurs du globe",
+      "description": "points et couleurs des panneaux",
       "route": null,
       "action": "legende",
       "noms": [],

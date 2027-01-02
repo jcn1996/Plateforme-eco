@@ -83,43 +83,6 @@ button { font: inherit; color: inherit; }
 .note--neutre { --c-note: var(--orange); }
 .note--defavorable { --c-note: var(--rouge); }
 
-/* ---------- Globe ---------- */
-#globe {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;           /* on gère nous-mêmes les gestes */
-  cursor: grab;
-}
-#globe:active { cursor: grabbing; }
-
-/* Étiquettes des pays (positionnées en JavaScript) */
-.etiquettes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-.etiquette {
-  position: absolute;
-  left: 0; top: 0;
-  display: flex; align-items: center; gap: 6px;
-  padding: 3px 8px 3px 6px;
-  border: 1px solid color-mix(in srgb, var(--c-note) 55%, transparent);
-  border-radius: 999px;
-  background: rgba(5, 11, 24, 0.72);
-  font-size: 11px;
-  white-space: nowrap;
-  pointer-events: auto;
-  cursor: pointer;
-  transition: opacity 0.25s;
-  will-change: transform;
-}
-.etiquette::before {
-  content: ""; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--c-note); box-shadow: 0 0 6px var(--c-note);
-}
-.etiquette .mono { color: var(--c-note); font-weight: 600; }
-.etiquette.est-cachee, .etiquette.est-masquee { opacity: 0; pointer-events: none; }
-.etiquette.est-active { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 229, 255, 0.45); z-index: 2; }
-
 /* ---------- Boutons ---------- */
 .bouton {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -256,7 +219,7 @@ button { font: inherit; color: inherit; }
 .bulle-marche-note { margin-top: 6px; max-width: 240px; font-size: 11px; color: var(--ambre-discret); }
 .bulle-marche-pied { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ligne); color: var(--texte-3); font-size: 11px; }
 .bulle-marche-ancienne { color: var(--orange); }
-/* Panneau ouvert : on libère de la place pour le globe */
+/* Panneau ouvert : on libère de la place pour la fiche */
 body.panneau-ouvert .bandeau-marches,
 body.panneau-ouvert .legende-bulle,
 body.panneau-ouvert .mention-differe { display: none; }
@@ -279,44 +242,8 @@ body.panneau-ouvert .mention-differe { display: none; }
 .bouton-libelle { display: none; }
 #btn-legende[aria-expanded="true"] { border-color: var(--cyan); background: var(--cyan-doux); }
 
-/* ---------- Alertes du jour ---------- */
-.alertes {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  z-index: 11;
-  padding: 0 10px calc(var(--bas-sur) + 10px);
-  transition: transform 0.35s ease, opacity 0.35s;
-}
-body.panneau-ouvert .alertes { transform: translateY(110%); opacity: 0; pointer-events: none; }
-.alertes-bascule {
-  display: flex; align-items: center; gap: 8px;
-  width: 100%; min-height: 48px; padding: 8px 14px;
-  border: 1px solid var(--ligne-forte); border-radius: var(--rayon);
-  background: var(--verre);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  text-align: left; cursor: pointer;
-}
-.alertes-voyant {
-  flex: none; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--rouge); box-shadow: 0 0 8px var(--rouge);
-  animation: clignote 1.6s ease-in-out infinite;
-}
-@keyframes clignote { 50% { opacity: 0.3; } }
-.alertes-titre { font-family: var(--police-titre); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; white-space: nowrap; }
-.alertes-compte {
-  padding: 0 6px; border-radius: 4px; background: var(--cyan-doux); color: var(--cyan); font-size: 12px;
-}
-.alertes-apercu { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texte-2); font-size: 12px; }
-.chevron {
-  flex: none; width: 9px; height: 9px;
-  border-right: 2px solid var(--cyan); border-top: 2px solid var(--cyan);
-  transform: rotate(-45deg); transition: transform 0.25s;
-}
-.alertes-bascule[aria-expanded="true"] .chevron { transform: rotate(135deg); }
-.alertes-liste {
-  display: grid; gap: 6px;
-  max-height: 46dvh; overflow-y: auto;
-  margin-top: 6px;
-}
+/* ---------- Synthèse du chef d'orchestre et alertes du jour ---------- */
+.alertes-liste { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
 .alerte {
   display: grid; grid-template-columns: auto 1fr; gap: 2px 10px;
   width: 100%; padding: 10px 12px;
@@ -334,26 +261,16 @@ a.alerte { color: inherit; text-decoration: none; box-sizing: border-box; }
 .alerte-titre { font-weight: 600; font-size: 14px; }
 .alerte-texte { grid-column: 2; font-size: 13px; color: var(--texte-2); }
 
-/* ---------- Panneau montant ---------- */
+/* ---------- Fiche pays, secteur ou entreprise : plein écran ---------- */
 .panneau {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  z-index: 20;
-  height: var(--hauteur-panneau); /* ajustée en JavaScript : réduit, normal, plein écran */
-  max-height: 100dvh;
-  display: flex; flex-direction: column;
-  border: 1px solid var(--ligne-forte); border-bottom: 0;
-  border-radius: 18px 18px 0 0;
-  background: rgba(6, 14, 30, 0.94);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5), 0 -1px 18px rgba(0, 229, 255, 0.12);
-  transform: translateY(105%);
-  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: fixed; inset: 0 0 calc(-1 * var(--manque-bas, 0px)); z-index: 30;
+  display: none; flex-direction: column;
+  padding-top: var(--haut-sur);
+  background: radial-gradient(100% 60% at 50% 0%, #0b1d3d 0%, var(--fond) 70%), var(--fond);
+  animation: apparition 0.3s ease;
 }
-.panneau.est-plein { border-radius: 0; }
-.panneau.est-ouvert { transform: translateY(0); }
-.panneau.est-glisse { transition: none; }
-.panneau-poignee { display: flex; justify-content: center; padding: 10px 0 6px; cursor: grab; touch-action: none; }
-.panneau-poignee span { width: 42px; height: 4px; border-radius: 2px; background: var(--ligne-forte); }
+.panneau.est-ouvert { display: flex; }
+.panneau .navigation { padding-top: 10px; }
 
 /* Barre de navigation : retour + fil d'Ariane */
 .navigation {
@@ -375,6 +292,7 @@ a.alerte { color: inherit; text-decoration: none; box-sizing: border-box; }
 
 .panneau-contenu {
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  width: 100%; max-width: 860px; margin: 0 auto;
   padding: 14px var(--marge) calc(var(--bas-sur) + 24px);
   -webkit-overflow-scrolling: touch;
 }
@@ -606,15 +524,11 @@ a.alerte { color: inherit; text-decoration: none; box-sizing: border-box; }
 }
 
 /* ---------- Mode léger : moins d'effets coûteux ---------- */
-body.mode-leger .alertes-bascule,
 body.mode-leger .alerte,
 body.mode-leger .panneau { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fond-2); }
-body.mode-leger .alertes-voyant { animation: none; }
 body.mode-leger .barre span, body.mode-leger .jauge-valeur, body.mode-leger .bulle { box-shadow: none; filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .alertes-voyant { animation: none; }
-  .panneau, .alertes { transition: none; }
 }
 
 /* ---------- Petits téléphones ---------- */
@@ -639,51 +553,20 @@ body.mode-leger .barre span, body.mode-leger .jauge-valeur, body.mode-leger .bul
 @media (min-width: 960px) {
   :root { --marge: 22px; }
   .marque h1 { font-size: 19px; }
-  .etiquette { font-size: 12px; }
-  .alertes { left: auto; right: 22px; bottom: 18px; width: 460px; padding: 0; }
-  body.panneau-ouvert .alertes { transform: translateX(120%); }
-  .panneau {
-    left: auto; top: calc(var(--haut-sur) + 62px); right: 16px; bottom: 16px;
-    width: 440px; height: auto !important; max-height: none;
-    border: 1px solid var(--ligne-forte); border-radius: 16px;
-    transform: translateX(calc(100% + 30px));
-  }
-  .panneau-poignee { display: none; }
   .navigation { padding-top: 12px; }
   .kpis { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ==========================================================================
-   Filtres du globe, flux d'investissement, comparateur, mes alertes
+   Puces de choix, flux d'investissement, comparateur, mes alertes
    ========================================================================== */
 
 /* ---------- Légende : titres et dégradé des flux d'investissement ---------- */
 .legende-titre { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-3); }
 .legende-titre strong { color: var(--cyan); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .legende + .legende-titre { margin-top: 12px; }
-.degrade-flux {
-  display: block; height: 8px; border-radius: 4px; margin: 2px 0 4px;
-  background: linear-gradient(to right, #f0564a, #5a3a44 40%, #2a4258 50%, #2f5a4a 60%, #1fbf7a);
-}
-.degrade-flux-reperes { display: flex; justify-content: space-between; font-size: 11px; color: var(--texte-3); }
 
 /* ---------- Puces (filtres, exemples) ---------- */
-.filtres {
-  position: fixed; left: 0; right: 0; bottom: calc(var(--bas-sur) + 66px);
-  z-index: 9;
-  display: flex; align-items: center; gap: 6px;
-  padding: 0 10px;
-  transition: opacity 0.3s, transform 0.3s;
-}
-body.panneau-ouvert .filtres { opacity: 0; transform: translateY(30px); pointer-events: none; }
-.filtres-puces {
-  flex: 1; min-width: 0;
-  display: flex; gap: 6px;
-  overflow-x: auto; scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 88%, transparent);
-  padding: 2px 0;
-}
-.filtres-puces::-webkit-scrollbar { display: none; }
 .puce {
   flex: none;
   display: inline-flex; align-items: center; gap: 5px;
@@ -696,11 +579,6 @@ body.panneau-ouvert .filtres { opacity: 0; transform: translateY(30px); pointer-
 }
 .puce[aria-checked="true"] { border-color: var(--cyan); background: rgba(0, 229, 255, 0.18); color: #eafcff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.25); }
 /* Sélecteur de période des flux d'investissement (1 semaine / 1 mois / 3 mois) */
-.flux-periode { flex: none; display: inline-flex; border: 1px solid var(--ligne-forte); border-radius: 999px; overflow: hidden;
-  background: rgba(5, 11, 24, 0.82); }
-.flux-periode[hidden] { display: none; }
-.flux-periode button { min-height: 32px; padding: 0 10px; border: 0; background: none; color: var(--texte-2); font-size: 12px; cursor: pointer; }
-.flux-periode button[aria-checked="true"] { background: rgba(0, 229, 255, 0.18); color: #eafcff; }
 body.mode-leger .puce { backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* ---------- Boutons supplémentaires ---------- */
@@ -775,7 +653,6 @@ body.comparaison-active .panneau-contenu { padding-bottom: calc(var(--bas-sur) +
 
 /* ---------- Mes alertes ---------- */
 .alertes-outils .bouton { min-height: 40px; background: var(--fond-2); }
-body.alertes-ouvertes .barre-comparaison { display: none; }
 .alerte--perso { border-color: rgba(0, 229, 255, 0.45); }
 .badge-mon-alerte {
   padding: 1px 6px; border-radius: 4px;
@@ -823,9 +700,7 @@ body.alertes-ouvertes .barre-comparaison { display: none; }
 }
 
 @media (min-width: 960px) {
-  .filtres { right: 500px; bottom: 22px; }
   .barre-comparaison { left: auto; right: 500px; width: 480px; bottom: 74px; }
-  body.panneau-ouvert .barre-comparaison { right: 470px; }
 }
 
 /* ==========================================================================
@@ -1475,46 +1350,6 @@ body.mode-leger .pastille-risque-point { box-shadow: none; }
 .flux-graphique-bulle { position: absolute; top: -4px; padding: 3px 8px; border: 1px solid var(--ligne-forte); border-radius: 8px;
   background: rgba(5, 11, 24, 0.94); color: var(--texte); font-size: 11px; white-space: nowrap; pointer-events: none; }
 
-/* ==========================================================================
-   Pulsations du globe : flux d'investissement des ETF pays
-   ========================================================================== */
-.puce--pulsations svg { width: 16px; height: 16px; }
-.puce--pulsations[aria-pressed="true"] { border-color: var(--vert); color: #c9fbe8; }
-.puce--pulsations[aria-pressed="false"] { opacity: 0.7; text-decoration: line-through; }
-body.mode-leger .puce--pulsations { opacity: 0.55; }
-.halo-legende { position: relative; display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; }
-.halo-legende::before, .halo-legende::after { content: ""; position: absolute; border-radius: 50%; border: 1.5px solid var(--c-halo); }
-.halo-legende::before { inset: 5px; background: var(--c-halo); }
-.halo-legende::after { inset: 0; opacity: 0.55; }
-.halo-legende--entrees { --c-halo: var(--vert); }
-.halo-legende--sorties { --c-halo: var(--rouge); }
-
-.bulle-pulsation {
-  position: absolute; left: 0; top: 0; z-index: 3;
-  display: flex; flex-direction: column; gap: 2px;
-  width: max-content; max-width: min(320px, calc(100vw - 16px));
-  padding: 8px 12px;
-  border: 1px solid var(--c-halo, var(--cyan)); border-radius: 10px;
-  background: rgba(5, 11, 24, 0.94);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--c-halo, var(--cyan)) 35%, transparent);
-  color: var(--texte); font-size: 13px;
-  pointer-events: auto;
-  animation: fondu-pulsation 0.2s ease; /* opacité seule : la position est fixée par transform */
-}
-@keyframes fondu-pulsation { from { opacity: 0; } }
-.bulle-pulsation--entrees { --c-halo: var(--vert); }
-.bulle-pulsation--sorties { --c-halo: var(--rouge); }
-.bulle-pulsation-titre { font-weight: 600; }
-.bulle-pulsation-detail { font-size: 12px; color: var(--texte-2); }
-.bulle-pulsation-detail:last-of-type { font-size: 11px; color: var(--texte-3); }
-.bulle-pulsation-fiche { align-self: flex-start; margin-top: 6px; }
-#legende-pulsations { margin-top: 12px; }
-@media (max-width: 479px) {
-  /* Téléphone : bouton en icône seule, pour laisser la place aux filtres */
-  .puce--pulsations { padding: 0 9px; }
-  .puce--pulsations span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-
 /* ---------- Écran « Matières premières » (agent matières premières) ---------- */
 .mp-familles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (min-width: 760px) { .mp-familles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1556,7 +1391,6 @@ body.mode-leger .puce--pulsations { opacity: 0.55; }
 .mp-resume > div { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
 .mp-resume small { font-size: 11px; color: var(--texte-3); }
 .mp-resume strong { font-size: 16px; }
-.mp-producteurs-btn { margin: 4px 0 6px; }
 .mp-sous-notes { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .mp-sous-ligne { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
 .mp-barre { height: 4px; margin: 4px 0; border-radius: 2px; background: var(--fond-3); overflow: hidden; }
@@ -1588,7 +1422,6 @@ body.mode-leger .puce--pulsations { opacity: 0.55; }
 .mp-deja { color: var(--orange) !important; }
 .mp-alerte { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--orange); background: rgba(255, 181, 71, 0.08); font-size: 12.5px; }
 .mp-publications { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 12px; color: var(--texte-2); }
-.puce--producteurs { border-color: var(--ambre); color: var(--ambre-clair); }
 
 /* ---------- Écran « Initiés » (agent initiés) et bloc de la fiche entreprise ---------- */
 .ini-onglets { display: flex; gap: 6px; overflow-x: auto; margin: 10px 0 4px; padding-bottom: 2px; scrollbar-width: none; }
@@ -1895,7 +1728,7 @@ body.mode-leger .puce--pulsations { opacity: 0.55; }
 body.menu-ouvert { overflow: hidden; }
 
 /* Défilement horizontal au doigt (onglets, puces, filtres, tableaux) */
-.onglets, .filtres-puces, .pepites-puces, .geo-filtres, .graphique-periodes, .ini-onglets, .barre-comparaison-elements, .tableau-defilant, .chef-table {
+.onglets, .pepites-puces, .geo-filtres, .graphique-periodes, .ini-onglets, .barre-comparaison-elements, .tableau-defilant, .chef-table {
   -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
 }
 /* Portefeuille démo : icône + performance du jour, sans écrasement sur téléphone */
@@ -1980,17 +1813,13 @@ body.menu-ouvert { overflow: hidden; }
 
 /* ==========================================================================
    Accueil : Jarvis et ses agents (js/accueil.js, js/jarvis-scene.js, js/panneaux.js)
-   Premier écran, sous l'en-tête et le bandeau des marchés ; le globe est en #/globe.
+   Premier écran, sous l'en-tête et le bandeau des marchés.
    ========================================================================== */
 .accueil {
   position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--manque-bas, 0px));
   top: var(--haut-accueil, 104px);
   z-index: 6;
 }
-body.accueil-actif #globe,
-body.accueil-actif .etiquettes,
-body.accueil-actif .filtres,
-body.accueil-actif .alertes { display: none !important; }
 .accueil-defilement {
   height: 100%; overflow-y: auto; overscroll-behavior: contain;
   width: 100%; max-width: 860px; margin: 0 auto;
@@ -2465,7 +2294,7 @@ body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 195px); }
 /* Grand écran : Jarvis à gauche, l'écran ouvert à droite (js/jarvis.js, majPartage) */
 @media (min-width: 960px) {
   body.jarvis-partage { --part: 40vw; }
-  body.jarvis-partage :is(#globe, .etiquettes, .filtres, .alertes, .bandeau-marches, .mention-differe) { display: none !important; }
+  body.jarvis-partage :is(.bandeau-marches, .mention-differe) { display: none !important; }
   body.jarvis-partage .accueil { top: var(--haut-entete, 60px); right: auto; width: var(--part); }
   body.jarvis-partage .accueil-plateau > :not(.visage-zone), body.jarvis-partage .accueil :is(.a-retenir, .pn-filet) { display: none; }
   body.jarvis-partage .accueil-defilement { overflow: hidden; }
@@ -2549,3 +2378,11 @@ body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 195px); }
 .br-avis { display: flex; gap: 8px; margin-top: 8px; }
 .br-avis button { min-height: 44px; padding: 0 14px; border: 1px solid var(--ligne); border-radius: 22px; background: none; color: var(--texte-2); font-size: 13px; }
 .br-avis .est-actif { border-color: var(--cyan); color: var(--cyan); }
+
+/* Classement des pays : tri par note ou par flux des ETF (js/classement.js) */
+.classement-tri { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.classement-tri .puce { min-height: 44px; }
+.ligne-classement.ligne-classement--flux { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.ligne-classement-flux { max-width: 130px; text-align: right; font-size: 16px; color: var(--texte-2); }
+.ligne-classement-flux.hausse { color: var(--vert); }
+.ligne-classement-flux.baisse { color: var(--rouge); }

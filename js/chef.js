@@ -7,7 +7,6 @@
      backtest, date d'entrée, ce qui la ferait sortir), les entrées et sorties du mois, et le contexte (notes du
      chef d'orchestre, non prédictives d'après le backtest, sans verdict) ;
    - écran « Fiabilité du chef d'orchestre » (suivi de performance des anciens verdicts) ;
-   - filtre du globe « Note de contexte ».
    ========================================================================== */
 
 import { el, nombre, classeNote } from './outils.js';
@@ -80,44 +79,17 @@ function toutes(chef) {
   return [...(chef.pays ?? []), ...(chef.secteurs ?? []), ...(chef.matieres ?? []), ...(chef.or ? [chef.or] : []), ...(chef.obligations ?? []), ...(chef.liquidites ?? []), ...(chef.entreprises ?? [])];
 }
 
-/* ------------------------------------------------------------------ globe */
-
-export const METRIQUE_ATTRACTIVITE = { cle: 'attractivite', libelle: 'Note de contexte (chef d’orchestre)', court: 'Note (contexte)', source: 'chef' };
-
-/** Filtre du globe « Note de contexte » : score du chef d'orchestre (non prédictif d'après le backtest), sans verdict. */
-export function lireAttractivite(chef, code) {
-  const l = chef?.pays?.find((p) => p.cle === code);
-  if (!l || l.score == null) return null;
-  return { valeur: l.score, note: l.score, niveau: l.score >= 58 ? 'attractif' : l.score >= 43 ? 'neutre' : 'defavorable', texte: nombre(l.score), unite: '/100' };
-}
-
 /* ------------------------------------------------------------------ panneau « Synthèse » */
 
 const NOTE_NIVEAU = { attractif: 80, neutre: 57, defavorable: 30 };
 
-/**
- * Panneau « Synthèse » repliable en bas du globe. Même interface que l'ancien bandeau des alertes
- * (afficher(alertesAgents, mesAlertes, alertesQualite), replier()), plus definirChef(chef).
- */
-export function initialiserSynthese({ bouton, liste, compte, apercu, titre }, paysParCode, ouvrir) {
+/** Écran « Synthèse » (#/synthese) : régime, top 3, briefing complet, alertes du jour. Renvoie { afficher(alertesAgents, mesAlertes, alertesQualite), definirChef(chef), ecran() }. */
+export function initialiserSynthese(liste, paysParCode, ouvrir) {
   let chef = null;
   let briefing; // undefined = pas chargé ; null = indisponible
   let briefingOuvert = false;
   let derniers = [[], [], []];
-  const replier = () => {
-    bouton.setAttribute('aria-expanded', 'false');
-    liste.hidden = true;
-    apercu.hidden = false;
-    document.body.classList.remove('alertes-ouvertes');
-  };
-  bouton.addEventListener('click', () => {
-    const ouvert = bouton.getAttribute('aria-expanded') === 'true';
-    bouton.setAttribute('aria-expanded', String(!ouvert));
-    liste.hidden = ouvert;
-    apercu.hidden = !ouvert;
-    document.body.classList.toggle('alertes-ouvertes', !ouvert);
-  });
-  const aller = (route) => { replier(); ouvrir(route); };
+  const aller = ouvrir;
 
   function ligneAlerte(a) {
     const prefixe = a.qualite ? el('span', { class: 'badge-qualite' }, 'Qualité des données')
@@ -143,14 +115,8 @@ export function initialiserSynthese({ bouton, liste, compte, apercu, titre }, pa
   function rendre() {
     const [alertesAgents, mesAlertes, qualite] = derniers;
     const toutesAlertes = [...qualite, ...mesAlertes, ...alertesAgents];
-    compte.textContent = String(toutesAlertes.length);
     const top = chef?.synthese?.top3 ?? [];
     const regime = chef?.regime;
-    titre.textContent = chef ? 'Synthèse' : 'Alertes du jour';
-    apercu.replaceChildren(...(chef ? [
-      regime?.palier ? el('span', { class: `synthese-palier risque-palier--${(regime.palier ?? 'inconnu').toLowerCase()}` }, regime.palier) : null,
-      top.length ? `Liste : ${top.map((t) => t.nom).join(' · ')}` : 'Liste d’investissement vide',
-    ] : [toutesAlertes[0] ? `${toutesAlertes[0].heure ?? ''} · ${toutesAlertes[0].titre}` : 'Aucune alerte notable']).filter(Boolean));
     const blocs = [];
     if (chef) {
       blocs.push(el('li', { class: 'synthese-regime' },
@@ -188,7 +154,6 @@ export function initialiserSynthese({ bouton, liste, compte, apercu, titre }, pa
   }
 
   return {
-    replier,
     afficher(alertesAgents, mesAlertes = [], alertesQualite = []) {
       // L'ordre des alertes des agents est celui du chef d'orchestre (rang) ; à défaut, les plus récentes d'abord
       const agents = [...alertesAgents].sort((a, b) => (a.rang ?? 99) - (b.rang ?? 99) || String(b.date ?? b.heure).localeCompare(String(a.date ?? a.heure)));
@@ -196,14 +161,10 @@ export function initialiserSynthese({ bouton, liste, compte, apercu, titre }, pa
       rendre();
     },
     definirChef(c) { chef = c; rendre(); },
-    /** Déplie le panneau et ouvre le briefing complet (entrée « Briefing » du Menu). */
-    ouvrirBriefing() {
-      bouton.setAttribute('aria-expanded', 'true');
-      liste.hidden = false;
-      apercu.hidden = true;
-      document.body.classList.add('alertes-ouvertes');
+    /** Contenu de l'écran, briefing complet ouvert. */
+    ecran() {
       if (!briefingOuvert) basculerBriefing();
-      liste.querySelector('.synthese-briefing')?.scrollIntoView({ block: 'start' });
+      return [el('header', {}, el('div', { class: 'fiche-surtitre' }, 'Chef d’orchestre'), el('h2', { class: 'fiche-titre' }, 'Briefing et alertes du jour')), liste];
     },
   };
 }

@@ -2,18 +2,17 @@
    Point d'entrée de l'application
    --------------------------------------------------------------------------
    - charge les données (data/*.json)
-   - démarre le globe, l'horloge, le bandeau des marchés et les alertes
-   - premier écran : l'accueil « réseau d'agents » (#/, js/accueil.js) ; le globe
-     est en #/globe (panneau « Pays » de l'accueil, ou Menu)
-   - gère la navigation : Accueil, Globe › Pays › Secteur › Entreprise, Portefeuille et Classement
+   - démarre l'horloge, le bandeau des marchés et la synthèse du chef d'orchestre
+   - premier écran : l'accueil « réseau d'agents » (#/, js/accueil.js)
+   - gère la navigation : Accueil, Classement › Pays › Secteur › Entreprise, Portefeuille et Classement
      L'adresse de la page reflète l'écran affiché (#/pays/FR…), ce qui fait
      fonctionner le bouton « retour » du téléphone.
    ========================================================================== */
 
 import { chargerDonnees } from './donnees.js';
-import { el, nombre, variation, lireMetrique, METRIQUES_PAYS } from './outils.js';
+import { el } from './outils.js';
 import {
-  demarrerHorloge, remplirBandeau, initialiserFiltres, lireModeLeger, memoriserModeLeger, lirePreference, memoriserPreference,
+  demarrerHorloge, remplirBandeau, lireModeLeger, memoriserModeLeger,
 } from './interface.js';
 import { initialiserComparateur, boutonComparer, majBarre, ecranComparaison } from './comparateur.js';
 import { evaluerRegles, ecranMesAlertes } from './mes-alertes.js';
@@ -25,18 +24,16 @@ import { ecranMesPortefeuilles } from './mes-portefeuilles.js';
 import { ecranClassement } from './classement.js';
 import { alertesActuelles, chargerSante, ecranSante, problemeDetecte } from './sante.js';
 import { chargerMacro, ecranMacro } from './macro.js';
-import { chargerGeopolitique, ecranGeopolitique, lireRisque, METRIQUE_RISQUE } from './geopolitique.js';
-import { chargerRisque, ecranRisque, lireRisquePays, majPastilleRisque, METRIQUE_RISQUE_PAYS } from './risque.js';
+import { chargerGeopolitique, ecranGeopolitique } from './geopolitique.js';
+import { chargerRisque, ecranRisque, majPastilleRisque } from './risque.js';
 import { chargerPepites, ecranPepites } from './pepites.js';
-import { chargerMatieres, ecranMatieres, matieresChargees, metriqueProducteurs } from './matieres-premieres.js';
+import { chargerMatieres, ecranMatieres, matieresChargees } from './matieres-premieres.js';
 import { chargerInities, ecranInities, initiesCharges, ONGLETS_INITIES } from './inities.js';
-import { chargerAlternatives, alternativesChargees, ecranAlternatives, METRIQUE_ACTIVITE, lireActivite } from './donnees-alternatives.js';
-import { METRIQUE_FLUX, lireFlux, initialiserPeriodeFlux, periodeFlux } from './flux-investissement.js';
-import { choisirPulsations, bilanPulsations, libellePeriode } from './pulsations.js';
+import { chargerAlternatives, alternativesChargees, ecranAlternatives } from './donnees-alternatives.js';
 import { chargerAnalyses, chargerEnCours, chargerAnalyse, chargerRecommandations, ecranAnalyses, ecranFiabilite, ouvrirDialogue } from './analyses.js';
 import { initialiserMenu } from './menu.js';
 import {
-  chargerChef, initialiserSynthese, ecranInvestir, ecranFiabiliteChef, chargerSuiviChef, METRIQUE_ATTRACTIVITE, lireAttractivite, ONGLETS_INVESTIR,
+  chargerChef, initialiserSynthese, ecranInvestir, ecranFiabiliteChef, chargerSuiviChef, ONGLETS_INVESTIR,
 } from './chef.js';
 import { ecranBacktest, chargerBacktest, chargerRecalibrages, etatPullRequest, alerteRecalibrage } from './backtest.js';
 import { ecranObservation, chargerObservation } from './observation.js';
@@ -54,44 +51,24 @@ const $ = (sel) => document.querySelector(sel);
 const dom = {
   panneau: $('#panneau'),
   panneauContenu: $('#panneau-contenu'),
-  poignee: $('#panneau-poignee'),
   ecranPortefeuille: $('#ecran-portefeuille'),
   portefeuilleContenu: $('#portefeuille-contenu'),
   ecranClassement: $('#ecran-classement'),
   classementContenu: $('#classement-contenu'),
   btnLegende: $('#btn-legende'),
-  filtres: $('#filtres'),
   barreComparaison: $('#barre-comparaison'),
   legende: $('#legende'),
   entete: $('.entete'),
-  alertes: $('#alertes'),
   message: $('#message'),
   btnLeger: $('#btn-leger'),
 };
 
 let d = null;      // données chargées
 let menu = null;   // panneau « Menu » (tous les écrans)
-let globe = null;  // instance du globe 3D (null si WebGL indisponible)
-let globeEnEchec = false; // le globe 3D n'a pas pu démarrer : liste des pays proposée en secours
 let accueil = null; // accueil « réseau d'agents » (premier écran)
 let alertes = null;
 let recherche = null;
 let routeActuelle = { type: 'accueil' };
-
-/*
- * Hauteurs du panneau sur téléphone (fractions de la hauteur d'écran).
- * La poignée permet de passer de l'une à l'autre.
- */
-const ETATS_PANNEAU = ['reduit', 'normal', 'plein'];
-const HAUTEURS_PANNEAU = { reduit: 0.34, normal: 0.58, plein: 1 };
-let etatPanneau = 'normal';
-
-function hauteurPanneau(etat = etatPanneau) {
-  return etat === 'plein' ? innerHeight - 6 : Math.round(innerHeight * HAUTEURS_PANNEAU[etat]);
-}
-function estLarge() {
-  return matchMedia('(min-width: 960px)').matches;
-}
 
 /* ========================== Santé des agents ========================== */
 
@@ -135,7 +112,6 @@ async function majSante() {
 function majBadgesFictifs(route) {
   const f = d.fictifPar ?? {};
   const fictif = {
-    globe: f.alertes !== false,
     pays: f.pays !== false || f.secteurs !== false,
     secteur: f.secteurs !== false || f.entreprises !== false,
     entreprise: f.entreprises !== false,
@@ -196,48 +172,14 @@ async function demarrer() {
   // La mention « Données fictives » disparaît quand plus aucun fichier n'est fictif
   majBadgesFictifs({ type: 'accueil' });
   remplirBandeau($('#bandeau-piste'), d.marches);
-  // Panneau « Synthèse » du chef d'orchestre (à la place de l'ancien bandeau des alertes)
+  // Écran « Synthèse » du chef d'orchestre (#/synthese) : briefing complet et alertes du jour
   alertes = initialiserSynthese(
-    { bouton: $('#alertes-bascule'), liste: $('#alertes-liste'), compte: $('#alertes-compte'), apercu: $('#alertes-apercu'), titre: $('#alertes-titre') },
-    d.paysParCode, naviguer,
+    el('ul', { class: 'alertes-liste' }), d.paysParCode, naviguer,
   );
   alertes.definirChef(chef);
   majAlertes(); // alertes des agents + mes alertes (règles vérifiées à chaque chargement)
   suivreRecalibrages(); // alerte « Recalibrage à valider » (backtest mensuel)
   initialiserComparateur(d, { barre: dom.barreComparaison, ouvrir: () => naviguer({ type: 'comparaison' }) });
-
-  // Filtres : ce que représentent les couleurs du globe (choix mémorisé)
-  let metriqueInitiale = 'note';
-  metriqueCourante = 'note';
-  // Filtres « Flux d'investissement » (ETF pays), « Risque » (agent risque) et « Risque géopolitique » :
-  // seulement pour le globe (pas dans le comparateur ni les alertes)
-  const avecFlux = d.pays.some((p) => p.detail?.flux_etrangers?.periodes);
-  // Filtre « Activité réelle » : seulement si l'agent pays publie la sous-note pour au moins un pays
-  const avecActivite = d.pays.some((p) => p.indicateurs?.activite_reelle?.valeur != null);
-  const metriquesGlobe = [...METRIQUES_PAYS, ...(avecActivite ? [METRIQUE_ACTIVITE] : []), ...(chef?.pays?.length ? [METRIQUE_ATTRACTIVITE] : []), ...(avecFlux ? [METRIQUE_FLUX] : []), ...(risque ? [METRIQUE_RISQUE_PAYS] : []), ...(geopolitique ? [METRIQUE_RISQUE] : [])];
-  const estRisque = (cle) => cle === METRIQUE_RISQUE.cle || cle === METRIQUE_RISQUE_PAYS.cle;
-  const estFlux = (cle) => cle === METRIQUE_FLUX.cle;
-  // Sélecteur 1 semaine / 1 mois / 3 mois, visible seulement avec le filtre « Flux d'investissement » ;
-  // il règle aussi la période des pulsations du globe
-  initialiserPeriodeFlux($('#flux-periode'), () => {
-    globe?.definirMetrique(objetMetrique(METRIQUE_FLUX.cle));
-    globe?.definirPulsations(choisirPulsations(d.pays, periodeFlux()));
-    majLegendePulsations();
-  });
-  initialiserBoutonPulsations(avecFlux);
-  initialiserFiltres({ puces: $('#filtres-puces') }, metriquesGlobe, {
-    surMetrique: (cle, initial) => {
-      $('#legende-metrique').textContent = metriquesGlobe.find((m) => m.cle === cle).libelle;
-      $('#legende-notes').hidden = estRisque(cle) || estFlux(cle) || cle === METRIQUE_ATTRACTIVITE.cle;
-      $('#legende-attractivite').hidden = cle !== METRIQUE_ATTRACTIVITE.cle;
-      $('#legende-risque').hidden = !estRisque(cle);
-      $('#legende-flux').hidden = !estFlux(cle);
-      $('#flux-periode').hidden = !estFlux(cle);
-      metriqueCourante = cle;
-      $('#btn-producteurs').hidden = true; // un filtre choisi remplace la surbrillance des producteurs
-      if (initial) metriqueInitiale = cle; else globe?.definirMetrique(objetMetrique(cle));
-    },
-  });
 
   // Mode léger
   let leger = lireModeLeger();
@@ -259,7 +201,6 @@ async function demarrer() {
     contexte: () => ({ chef, alertes: alertesActuelles(d.alertes, agentsSante), entrepriseExiste: (t) => d.entrepriseParTicker.has(t), paysExiste: (c) => d.paysParCode.has(c) }),
     naviguer,
     fermer: () => allerVers({ type: 'accueil' }),
-    surPartage: () => { majActiviteGlobe(); majCadrage(); },
     leger,
     publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }),
     agir: (action) => (action === 'menu' ? menu.ouvrir() : actionsMenu[action]?.()),
@@ -281,7 +222,6 @@ async function demarrer() {
   $('#btn-geopolitique').addEventListener('click', () => naviguer({ type: 'geopolitique' }));
   $('#btn-matieres').addEventListener('click', () => naviguer({ type: 'matieres' }));
   $('#btn-inities').addEventListener('click', () => naviguer({ type: 'inities' }));
-  $('#btn-producteurs').addEventListener('click', masquerProducteurs);
   // Pastille permanente du palier de risque mondial : ouvre l'écran « Risque »
   majPastilleRisque($('#btn-risque'), risque);
   $('#btn-risque').addEventListener('click', () => naviguer({ type: 'risque' }));
@@ -290,10 +230,9 @@ async function demarrer() {
   $('#btn-analyses').addEventListener('click', () => naviguer({ type: 'analyses' }));
   // Menu : tous les écrans, classés (sur téléphone, l'en-tête ne garde que l'essentiel)
   actionsMenu = {
-    briefing: () => { if (routeActuelle.type !== 'globe') allerVers({ type: 'globe' }); setTimeout(() => alertes.ouvrirBriefing(), 0); },
     analyser: () => ouvrirDialogue(),
     legende: () => {
-      if (!['globe', 'accueil'].includes(routeActuelle.type)) allerVers({ type: 'accueil' });
+      if (routeActuelle.type !== 'accueil') allerVers({ type: 'accueil' });
       // Après la fermeture du menu (le toucher qui l'a fermé ne doit pas refermer la légende)
       setTimeout(() => { if (dom.legende.hidden) dom.btnLegende.click(); }, 0);
     },
@@ -307,79 +246,27 @@ async function demarrer() {
   setInterval(majSante, 60_000);
   // Portefeuille démo : nouvelle valorisation de l'agent trader relue toutes les 5 minutes
   setInterval(rafraichirPortefeuille, 300_000);
-  // Recherche : toucher un résultat ouvre la fiche (le globe se centre sur le pays)
+  // Recherche : toucher un résultat ouvre la fiche
   recherche = initialiserRecherche(d, {
     bouton: $('#btn-recherche'), panneau: $('#recherche'), champ: $('#recherche-champ'),
     liste: $('#recherche-resultats'), fermer: $('#recherche-fermer'),
   }, naviguer);
   brancherLegende();
   document.querySelectorAll('.js-retour').forEach((b) => b.addEventListener('click', retour));
-  document.querySelectorAll('.js-fermer').forEach((b) => b.addEventListener('click', () => allerVers({ type: 'globe' })));
+  document.querySelectorAll('.js-fermer').forEach((b) => b.addEventListener('click', () => allerVers({ type: 'accueil' })));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (menu?.ouvert()) menu.fermer();
     else if (recherche?.ouverte()) recherche.fermer();
     else if (routeActuelle.type !== 'accueil' || routeActuelle.id) retour(); // Échap ferme aussi la synthèse d'un agent
   });
-  brancherGlissementPanneau();
 
-  // Le globe est chargé à part : si Three.js ou WebGL est indisponible,
-  // le reste de l'application continue de fonctionner.
-  try {
-    const { Globe } = await import('./globe.js');
-    globe = new Globe($('#globe'), $('#etiquettes'), {
-      pays: d.pays,
-      frontieres: d.frontieres,
-      leger,
-      metrique: objetMetrique(metriqueInitiale),
-      pulsations: avecFlux ? choisirPulsations(d.pays, periodeFlux()) : [],
-      afficherPulsations: pulsationsVisibles,
-      formaterPulsation: textePulsation,
-      surSelection: (code) => naviguer({ type: 'pays', id: code }),
-    });
-  } catch (erreur) {
-    console.error(erreur);
-    globeEnEchec = true; // liste des pays proposée à l'ouverture du globe
-  }
-  // Accès au globe pour les tests automatiques uniquement (adresse avec ?test)
-  if (new URLSearchParams(location.search).has('test')) window.__globe = globe;
-
-  addEventListener('resize', () => { appliquerEtatPanneau(); majHautAccueil(); majCadrage(); });
+  addEventListener('resize', majHautAccueil);
   majHautAccueil();
   if ('ResizeObserver' in window) new ResizeObserver(majHautAccueil).observe($('.entete-ligne'));
   addEventListener('hashchange', surChangementAdresse);
   pile = [location.hash || '#/'];
   afficher(lireAdresse());
-}
-
-/* ---------- Pays producteurs d'une matière première (fiche « Matières premières ») ---------- */
-let metriqueCourante = 'note';
-
-/** Met en surbrillance sur le globe les principaux producteurs suivis, puis affiche le globe. */
-function voirProducteurs(m) {
-  globe?.definirMetrique(metriqueProducteurs(m));
-  $('#legende-metrique').textContent = `Producteurs : ${m.nom}`;
-  const b = $('#btn-producteurs');
-  b.querySelector('span').textContent = `Producteurs : ${m.nom}`;
-  b.hidden = false;
-  allerVers({ type: 'globe' });
-}
-
-/** Retour à la métrique choisie dans les filtres. */
-function masquerProducteurs() {
-  $('#btn-producteurs').hidden = true;
-  globe?.definirMetrique(objetMetrique(metriqueCourante));
-  $('#legende-metrique').textContent = document.querySelector(`#filtres-puces [data-cle="${metriqueCourante}"]`)?.textContent ?? '';
-}
-
-/** Métrique au format attendu par le globe : note et texte de chaque pays. */
-function objetMetrique(cle) {
-  if (cle === METRIQUE_RISQUE.cle) return { cle, lire: (p) => lireRisque(geopolitique, p.code) };
-  if (cle === METRIQUE_RISQUE_PAYS.cle) return { cle, lire: (p) => lireRisquePays(risque, p.code) };
-  if (cle === METRIQUE_FLUX.cle) return { cle, lire: (p) => lireFlux(p) };
-  if (cle === METRIQUE_ATTRACTIVITE.cle) return { cle, lire: (p) => lireAttractivite(chef, p.code) };
-  if (cle === METRIQUE_ACTIVITE.cle) return { cle, lire: lireActivite };
-  return { cle, lire: (p) => lireMetrique(p, cle) };
 }
 
 /** Bandeau des alertes : « Qualité des données » et mes alertes en tête, puis celles des agents. */
@@ -414,65 +301,7 @@ function appliquerModeLeger(actif) {
   document.body.classList.toggle('mode-leger', actif);
   dom.btnLeger.setAttribute('aria-pressed', String(actif));
   dom.btnLeger.title = actif ? 'Mode léger activé (cliquer pour le désactiver)' : 'Activer le mode léger (économie de batterie)';
-  globe?.definirLeger(actif);
   accueil?.definirLeger(actif); // version 2D à plat du réseau, sans impulsions
-  majLegendePulsations();
-}
-
-/* ================= Pulsations du globe : flux d'investissement des ETF pays ================= */
-
-const CLE_PULSATIONS = 'salle-controle:pulsations';
-let pulsationsVisibles = lirePreference(CLE_PULSATIONS, '1') === '1';
-const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
-
-/** Bouton « Flux ETF » (à côté des filtres) : masque ou affiche les pulsations ; choix mémorisé. */
-function initialiserBoutonPulsations(avecFlux) {
-  const bouton = $('#btn-pulsations');
-  bouton.hidden = !avecFlux;
-  $('#legende-pulsations').hidden = !avecFlux;
-  const maj = () => {
-    bouton.setAttribute('aria-pressed', String(pulsationsVisibles));
-    bouton.title = pulsationsVisibles ? 'Masquer les pulsations des flux d’investissement' : 'Afficher les pulsations des flux d’investissement';
-  };
-  bouton.addEventListener('click', () => {
-    pulsationsVisibles = !pulsationsVisibles;
-    memoriserPreference(CLE_PULSATIONS, pulsationsVisibles ? '1' : '0');
-    maj();
-    globe?.definirAffichagePulsations(pulsationsVisibles);
-    majLegendePulsations();
-  });
-  mouvementReduit.addEventListener?.('change', majLegendePulsations);
-  maj();
-  majLegendePulsations();
-}
-
-/** Ligne d'état de la légende : nombre de pays qui pulsent, historique en cours de constitution, désactivation. */
-function majLegendePulsations() {
-  const noeud = $('#legende-pulsations-etat');
-  if (!noeud || !d) return;
-  const periode = periodeFlux();
-  const n = choisirPulsations(d.pays, periode).length;
-  const { constitution } = bilanPulsations(d.pays, periode);
-  const morceaux = [];
-  if (document.body.classList.contains('mode-leger')) morceaux.push('Pulsations désactivées en mode ⚡.');
-  else if (mouvementReduit.matches) morceaux.push('Pulsations désactivées : l’appareil demande de réduire les animations.');
-  else if (!pulsationsVisibles) morceaux.push('Pulsations masquées (bouton « Flux ETF »).');
-  else morceaux.push(n ? `${n} pays pulse${n > 1 ? 'nt' : ''} (${libellePeriode(periode)}).` : 'Aucun flux assez marqué pour pulser.');
-  if (constitution) morceaux.push(`${constitution} pays en cours de constitution (historique insuffisant).`);
-  noeud.textContent = morceaux.join(' ');
-}
-
-/** Bulle d'un pays qui pulse : montant, % de l'encours, période et date de la donnée. */
-function textePulsation(x) {
-  const date = x.date ? new Date(`${x.date}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
-  const m = x.flux_musd;
-  const montant = `${m > 0 ? '+' : m < 0 ? '−' : ''}${nombre(Math.abs(m), Math.abs(m) >= 100 ? 0 : 1)} M$`;
-  return [
-    `${x.nom} · ETF ${x.symbole}`,
-    `${x.sens === 'entrees' ? 'Entrées' : 'Sorties'} nettes : ${montant} · ${variation(x.pct, 2)} de l’encours`,
-    `Sur ${libellePeriode(x.periode)}${x.repli ? ` (${libellePeriode(x.demandee)} en cours de constitution)` : ''} · donnée du ${date ?? 'n.d.'}`,
-    'ETF cotés aux États-Unis uniquement',
-  ];
 }
 
 /* ============================== Navigation ============================== */
@@ -481,13 +310,17 @@ function textePulsation(x) {
 function versAdresse(route) {
   // Lien direct vers une analyse à la demande : #analyse-TICKER (adresse donnée dans la réponse de l'issue)
   if (route.type === 'analyse') return `#analyse-${encodeURIComponent(route.id)}`;
-  // Accueil « réseau d'agents » : #/ ; synthèse d'un agent : #/accueil/risque ; globe : #/globe
+  // Accueil « réseau d'agents » : #/ ; synthèse d'un agent : #/accueil/risque
   return route.type === 'accueil' && !route.id ? '#/' : route.id ? `#/${route.type}/${encodeURIComponent(route.id)}` : `#/${route.type}`;
 }
 function lireAdresse() {
   const analyse = location.hash.match(/^#analyse-(.+)$/);
   if (analyse) return { type: 'analyse', id: decodeURIComponent(analyse[1]) };
   const [type, id] = location.hash.replace(/^#\/?/, '').split('/');
+  if (type === 'globe') { // ancien écran : ses flux des ETF sont dans le classement des pays
+    history.replaceState(null, '', '#/classement');
+    return { type: 'classement' };
+  }
   if (!type) return { type: 'accueil' };
   return { type, id: id ? decodeURIComponent(id) : undefined };
 }
@@ -508,12 +341,13 @@ function naviguer(route) {
 }
 
 function surChangementAdresse() {
+  const route = lireAdresse(); // redirige d'abord une ancienne adresse
   const adresse = location.hash || '#/';
   const index = pile.lastIndexOf(adresse);
   if (mouvementAttendu === 'avant' || index === -1) pile.push(adresse);
   else pile.length = index + 1; // retour (bouton du téléphone ou de l'appli)
   mouvementAttendu = null;
-  afficher(lireAdresse());
+  afficher(route);
 }
 
 /** Va vers une route « ancêtre » en remontant l'historique si possible. */
@@ -542,26 +376,25 @@ function retour() {
 }
 
 /**
- * Fil d'Ariane d'une route : liste des niveaux depuis l'accueil (depuis le globe pour
+ * Fil d'Ariane d'une route : liste des niveaux depuis l'accueil (depuis le classement pour
  * les fiches pays, secteur et entreprise). Chaque entrée : { libelle, route }.
  */
 function filAriane(route) {
   const racine = { libelle: 'Accueil', route: { type: 'accueil' } };
-  const niveauGlobe = { libelle: 'Globe', route: { type: 'globe' } };
+  const niveauClassement = { libelle: 'Classement', route: { type: 'classement' } };
   const niveauPays = (code) => ({ libelle: d.paysParCode.get(code)?.nom ?? code, route: { type: 'pays', id: code } });
   const niveauSecteur = (s) => ({ libelle: s.nom, route: { type: 'secteur', id: s.id } });
   switch (route.type) {
-    case 'globe': return [racine, niveauGlobe];
     case 'accueil': return [racine];
-    case 'pays': return [niveauGlobe, niveauPays(route.id)];
+    case 'pays': return [racine, niveauClassement, niveauPays(route.id)];
     case 'secteur': {
       const s = d.secteurParId.get(route.id);
-      return [niveauGlobe, niveauPays(s.pays), niveauSecteur(s)];
+      return [racine, niveauClassement, niveauPays(s.pays), niveauSecteur(s)];
     }
     case 'entreprise': {
       const e = d.entrepriseParTicker.get(route.id);
       const s = d.secteurParId.get(e.secteur);
-      return [niveauGlobe, niveauPays(e.pays), niveauSecteur(s), { libelle: e.nom, route }];
+      return [racine, niveauClassement, niveauPays(e.pays), niveauSecteur(s), { libelle: e.nom, route }];
     }
     case 'portefeuille': return [racine, { libelle: 'Portefeuille démo', route }];
     case 'mes-portefeuilles': return [racine, { libelle: 'Mes portefeuilles', route }];
@@ -604,6 +437,7 @@ function filAriane(route) {
     case 'observation': return [racine, { libelle: 'Signaux en observation', route }];
     case 'anticipation': return [racine, { libelle: 'Anticipation', route }];
     case 'labo': return [racine, { libelle: 'Labo maths', route }];
+    case 'synthese': return [racine, { libelle: 'Briefing du chef d’orchestre', route }];
     case 'brief': return [racine, { libelle: 'Brief du matin', route }];
     case 'registre': return [racine, { libelle: 'Registre des propositions d’achat', route }];
     case 'conseils': return [racine, { libelle: 'Recommandations de Jarvis', route }];
@@ -634,7 +468,7 @@ function majAriane(route) {
 function routeValide(route) {
   switch (route.type) {
     case 'accueil': return !route.id || (accueil?.agentExiste(route.id) ?? false);
-    case 'globe': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
+    case 'synthese': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
     case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'brief': case 'registre': case 'labo': case 'signaux-forts': return true;
     case 'analyse': return Boolean(route.id);
     case 'pays': return d.paysParCode.has(route.id);
@@ -660,7 +494,6 @@ function afficher(route) {
     ouvrirEntreprise: (ticker) => naviguer({ type: 'entreprise', id: ticker }),
     ouvrirFiabilite: () => naviguer({ type: 'fiabilite' }),
     ouvrir: naviguer,
-    voirProducteurs,
     entrepriseExiste: (ticker) => d.entrepriseParTicker.has(ticker),
     boutonComparer,
   };
@@ -705,7 +538,6 @@ function afficher(route) {
 
   const panneauOuvert = Boolean(contenu);
   // À l'ouverture, le panneau part de sa hauteur normale ; ensuite il garde la hauteur choisie
-  if (panneauOuvert && !dom.panneau.classList.contains('est-ouvert')) etatPanneau = 'normal';
   if (contenu) {
     dom.panneauContenu.replaceChildren(...contenu.filter(Boolean));
     dom.panneauContenu.scrollTop = 0;
@@ -714,8 +546,7 @@ function afficher(route) {
   dom.panneau.setAttribute('aria-hidden', String(!panneauOuvert));
   dom.panneau.inert = !panneauOuvert;
   document.body.classList.toggle('panneau-ouvert', panneauOuvert);
-  if (panneauOuvert) { alertes?.replier(); fermerLegende(); }
-  appliquerEtatPanneau();
+  if (panneauOuvert) { fermerLegende(); }
 
   // Écrans plein écran (portefeuille, classement, comparaison, mes alertes)
   const ECRANS = {
@@ -743,6 +574,7 @@ function afficher(route) {
     bilan: { section: '#ecran-bilan', contenu: '#bilan-contenu', titre: 'Bilan du mois', rendu: () => ecranBilan(bilan, navigateurPanneau) },
     anticipation: { section: '#ecran-anticipation', contenu: '#anticipation-contenu', titre: 'Anticipation', rendu: () => ecranAnticipation(anticipationChargee(), navigateurPanneau) },
     labo: { section: '#ecran-labo', contenu: '#labo-contenu', titre: 'Labo maths', rendu: () => ecranLabo(syntheseLaboChargee(), navigateurPanneau) },
+    synthese: { section: '#ecran-synthese', contenu: '#synthese-contenu', titre: 'Briefing du chef d’orchestre', rendu: () => alertes.ecran() },
     brief: { section: '#ecran-brief', contenu: '#brief-contenu', titre: 'Brief du matin', rendu: () => ecranBrief(briefCharge(), { ouvrir: naviguer, ecouter: () => { allerVers({ type: 'accueil' }); accueil.ecouterBrief(); }, publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }) }) },
     registre: { section: '#ecran-registre', contenu: '#registre-contenu', titre: 'Registre des propositions d’achat', rendu: () => ecranRegistre(registreCharge(), navigateurPanneau) },
     conseils: { section: '#ecran-conseils', contenu: '#conseils-contenu', titre: 'Recommandations de Jarvis', rendu: () => ecranConseils(conseilsCharges(), navigateurPanneau) },
@@ -867,42 +699,12 @@ function afficher(route) {
   accueil?.surRoute(route);
   accueil?.definirActif(surAccueil);
   if (surAccueil) accueil.afficher(route.id);
-  if (route.type === 'globe' && globeEnEchec) afficherSecours();
   // Les pays sont produits par l'agent pays (données réelles) : pas de badge « Données fictives » sur leur fiche
   majBadgesFictifs(route);
   document.body.classList.toggle('ecran-ouvert', route.type in ECRANS);
 
-  // Globe : pivot vers le pays concerné, pause quand il est masqué
-  if (globe) {
-    majActiviteGlobe();
-    if (codePays) globe.focaliser(codePays);
-    else if (route.type === 'globe') globe.deselectionner();
-  }
-
   majAriane(route);
   document.title = titre;
-  majCadrage();
-}
-
-/** Le globe ne se dessine que s'il est visible (économie de batterie). */
-function majActiviteGlobe() {
-  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'brief', 'registre', 'labo', 'signaux-forts'].includes(routeActuelle.type)
-    || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
-  globe?.definirActif(!masque && !document.body.classList.contains('jarvis-partage'));
-}
-
-/** Applique la hauteur du panneau (réduit, normal ou plein écran). */
-function appliquerEtatPanneau() {
-  if (estLarge()) { dom.panneau.style.height = ''; return; }
-  dom.panneau.style.height = `${hauteurPanneau()}px`;
-  dom.panneau.classList.toggle('est-plein', etatPanneau === 'plein');
-}
-
-function changerEtatPanneau(etat) {
-  etatPanneau = etat;
-  appliquerEtatPanneau();
-  majActiviteGlobe();
-  majCadrage();
 }
 
 /* ---------- Légende repliée derrière le bouton « ? » ---------- */
@@ -910,10 +712,6 @@ function brancherLegende() {
   dom.btnLegende.addEventListener('click', (e) => {
     e.stopPropagation();
     const ouvrir = dom.legende.hidden;
-    // Accueil : points d'état et couleurs des panneaux ; ailleurs : couleurs du globe
-    const surAccueil = routeActuelle.type === 'accueil';
-    $('#legende-accueil').hidden = !surAccueil;
-    $('#legende-globe').hidden = surAccueil;
     dom.legende.hidden = !ouvrir;
     dom.btnLegende.setAttribute('aria-expanded', String(ouvrir));
   });
@@ -938,102 +736,10 @@ function majHautAccueil() {
   document.documentElement.style.setProperty('--manque-bas', `${manque > 0 && manque < 100 ? manque : 0}px`);
 }
 
-/**
- * Calcule la zone de l'écran laissée libre par l'en-tête, les alertes et le
- * panneau, et y centre le globe.
- */
-function majCadrage() {
-  if (!globe) return;
-  const L = innerWidth, H = innerHeight;
-  const haut = dom.entete.getBoundingClientRect().bottom;
-  const large = estLarge();
-  const ouvert = dom.panneau.classList.contains('est-ouvert');
-  // Bas de la zone libre : au-dessus des filtres (eux-mêmes au-dessus des alertes)
-  let bas = dom.filtres.getBoundingClientRect().top - 4;
-  let droite = L;
-  const facteur = 0.94; // le globe occupe presque toute la zone libre (les colonnes sont courtes)
-
-  if (ouvert && large) {
-    droite = L - dom.panneau.offsetWidth - 32;
-    bas = H;
-  } else if (ouvert) {
-    // Hauteur visée (et non la hauteur en cours d'animation)
-    bas = H - Math.min(hauteurPanneau(), H - haut - 120);
-  }
-  const largeurZone = Math.max(100, droite);
-  const hauteurZone = Math.max(100, bas - haut);
-  globe.definirCadrage({
-    cx: droite / 2,
-    cy: haut + hauteurZone / 2,
-    rayon: (Math.min(largeurZone, hauteurZone) / 2) * facteur,
-    hautLibre: haut,
-    basLibre: bas,
-  });
-}
-
-/* ---------- Poignée du panneau : tirer vers le haut (plein écran) ou vers le bas (réduit, puis fermé) ---------- */
-function brancherGlissementPanneau() {
-  let depart = null, hauteurDepart = 0, id = null, dernier = null, vitesse = 0;
-  const zones = [dom.poignee, dom.panneau.querySelector('.navigation')];
-  for (const zone of zones) {
-    zone.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button') || estLarge()) return;
-      id = e.pointerId; depart = e.clientY; hauteurDepart = dom.panneau.offsetHeight;
-      dernier = { y: e.clientY, t: performance.now() }; vitesse = 0;
-      zone.setPointerCapture(id);
-      dom.panneau.classList.add('est-glisse');
-    });
-    zone.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== id) return;
-      const h = Math.min(innerHeight - 6, Math.max(60, hauteurDepart - (e.clientY - depart)));
-      dom.panneau.style.height = `${h}px`;
-      const t = performance.now();
-      vitesse = (e.clientY - dernier.y) / Math.max(1, t - dernier.t); // px/ms, positif vers le bas
-      dernier = { y: e.clientY, t };
-    });
-    const fin = (e) => {
-      if (e.pointerId !== id) return;
-      id = null;
-      dom.panneau.classList.remove('est-glisse');
-      const deplacement = e.clientY - depart;
-      if (performance.now() - dernier.t > 120) vitesse = 0; // doigt arrêté avant le lâcher : pas d'élan
-      const h = dom.panneau.offsetHeight;
-      const rang = ETATS_PANNEAU.indexOf(etatPanneau);
-      if (Math.abs(deplacement) < 6) {
-        // Simple toucher sur la poignée : bascule normal ↔ plein écran
-        changerEtatPanneau(etatPanneau === 'plein' ? 'normal' : 'plein');
-      } else if (vitesse > 0.6) {
-        // Geste rapide vers le bas : un cran plus bas, ou fermeture
-        if (rang === 0) allerVers({ type: 'globe' }); else changerEtatPanneau(ETATS_PANNEAU[rang - 1]);
-      } else if (vitesse < -0.6) {
-        changerEtatPanneau(ETATS_PANNEAU[Math.min(2, rang + 1)]);
-      } else if (h < hauteurPanneau('reduit') * 0.6) {
-        allerVers({ type: 'globe' });
-      } else {
-        // Sinon : la hauteur la plus proche
-        const plusProche = ETATS_PANNEAU.reduce((a, b) => (Math.abs(hauteurPanneau(b) - h) < Math.abs(hauteurPanneau(a) - h) ? b : a));
-        changerEtatPanneau(plusProche);
-      }
-    };
-    zone.addEventListener('pointerup', fin);
-    zone.addEventListener('pointercancel', fin);
-  }
-}
-
 /* ---------- Messages et solution de secours ---------- */
 function afficherMessage(texte, ...enfants) {
   dom.message.replaceChildren(el('p', {}, texte), ...enfants);
   dom.message.hidden = false;
-}
-
-/** Sans globe 3D : on propose la liste des pays pour continuer à naviguer. */
-function afficherSecours() {
-  const liste = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px', justifyContent: 'center', marginTop: '12px' } },
-    d.pays.map((p) => el('button', {
-      class: 'bouton', type: 'button',
-      onclick: () => { dom.message.hidden = true; naviguer({ type: 'pays', id: p.code }); },
-    }, `${p.nom} · ${p.note}`)));
-  afficherMessage("Le globe 3D n'a pas pu démarrer sur cet appareil. Choisissez un pays :", liste);
 }
 
 /* ---------- PWA : service worker (mise en cache pour un usage hors ligne) ---------- */

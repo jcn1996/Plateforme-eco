@@ -6,7 +6,6 @@
      TSA…), activité réelle par pays, attention du public pour les sociétés suivies ;
    - fiche pays : bloc « Activité réelle » (score, lecture, indicateurs avec mini-graphiques,
      divergence éventuelle avec les statistiques officielles) ;
-   - filtre du globe « Activité réelle » : sous-note de l'agent pays (data/pays.json).
    ========================================================================== */
 
 import { el, svg, nombre, variation } from './outils.js';
@@ -27,14 +26,6 @@ export async function chargerAlternatives(forcer = false) {
   return cache;
 }
 export const alternativesChargees = () => cache;
-
-/** Filtre du globe : score d'activité réelle repris par l'agent pays (au moins 2 indicateurs). */
-export const METRIQUE_ACTIVITE = { cle: 'activite_reelle', libelle: 'Activité réelle', court: 'Activité', source: 'indicateur' };
-export function lireActivite(p) {
-  const ind = p?.indicateurs?.activite_reelle;
-  if (!ind || ind.valeur == null) return null;
-  return { valeur: ind.valeur, note: ind.note, texte: nombre(ind.valeur, 0), unite: '/100' };
-}
 
 /* ------------------------------------------------------------------ outils */
 

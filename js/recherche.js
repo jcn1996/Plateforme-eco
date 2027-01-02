@@ -1,7 +1,7 @@
 /* ==========================================================================
    Recherche : pays, secteurs et entreprises, par nom ou ticker,
    sans tenir compte des accents ni des majuscules.
-   Toucher un résultat ouvre la fiche (le globe se centre sur le pays).
+   Toucher un résultat ouvre la fiche.
    ========================================================================== */
 
 import { el, nombre, classeNote, normaliser } from './outils.js';
