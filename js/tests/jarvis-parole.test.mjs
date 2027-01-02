@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur, origineReflexion, raisonEchec } from '../jarvis-parole-logique.js';
 import { sousTitres, enveloppe, VoixJarvis } from '../jarvis-audio.js';
 import { Lecteur, phrases } from '../jarvis-logique.js';
-import { traiter, memeCode, compact, CONSIGNE, GEMINI } from '../../relais/worker.js';
+import { traiter, memeCode, CONSIGNE, GEMINI } from '../../relais/worker.js';
 
 test('WAV mono 16 kHz 16 bits et base64', () => {
   const o = wav(new Float32Array([0, 1, -1, 2]));
@@ -121,32 +121,40 @@ test('relais : origine, code, limite, taille', async () => {
   assert.equal(await memeCode('', undefined), false);
 });
 
+const INDEX = [
+  { id: 'accueil', nom: 'Accueil', synonymes: [], noms: [], resume: 'data/jarvis/accueil.json', type: 'public' },
+  { id: 'risque', nom: 'Risque', synonymes: ['stress'], noms: [], resume: 'data/jarvis/risque.json', type: 'public' },
+  { id: 'secret', nom: 'Journal intime', synonymes: [], noms: [], resume: 'data/jarvis/secret.json' }, // non classée
+];
+const fichiers = (u) => (String(u).endsWith('menu-index.json') ? Response.json({ donnees: INDEX }) : Response.json({ donnees: { rubrique: String(u).split('/').pop(), date: '2027-01-02', contenu: '64' } }));
+
 test('relais : question → Gemini, modèle suivant si quota, clé jamais renvoyée', async () => {
   const vrai = globalThis.fetch, appels = [];
   globalThis.fetch = async (u, o) => {
-    if (String(u).endsWith('jarvis_contexte.json')) return new Response('{"risque":64}');
+    if (String(u).endsWith('.json')) return fichiers(u);
     const corps = JSON.parse(o.body);
     appels.push({ ...corps, cle: o.headers['x-goog-api-key'] });
     if (corps.model === 'a') return new Response('quota', { status: 429 });
-    return Response.json({ steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: '{"question":"Le risque ?","reponse":"64 sur 100."}' }] }] });
+    return Response.json({ steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: corps.system_instruction === CONSIGNE ? '{"reponse":"64 sur 100."}' : '{"question":"Le risque ?"}' }] }] });
   };
   try {
     const r = await traiter(demande({ audio: 'QUJD', historique: [{ q: 'avant', r: 'oui' }] }), ENV());
     const t = await r.text();
     assert.equal(r.status, 200);
     const { essais, ...x } = JSON.parse(t);
-    assert.deepEqual(x, { question: 'Le risque ?', reponse: '64 sur 100.', modele: 'b' });
+    assert.deepEqual(x, { question: 'Le risque ?', reponse: '64 sur 100.', modele: 'b', rubriques: ['risque'] });
     assert.deepEqual(essais.map((e) => [e.modele, e.statut]), [['a', 429], ['b', 200]]);
     assert.ok(!t.includes('cle-secrete'));
     assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://site.test');
-    assert.deepEqual(appels.map((a) => a.model), ['a', 'b']);
-    const a = appels[1];
+    assert.deepEqual(appels.map((a) => a.model), ['a', 'b', 'a', 'b']); // transcription, puis réponse
+    assert.deepEqual(appels[1].input, [{ type: 'audio', data: 'QUJD', mime_type: 'audio/wav' }]); // le son seul, sans donnée
+    const a = appels[3];
     assert.equal(a.cle, 'cle-secrete');
     assert.equal(a.store, false);
     assert.equal(a.generation_config.thinking_level, 'minimal');
     assert.equal(a.system_instruction, CONSIGNE);
-    assert.deepEqual(a.input.at(-1), { type: 'audio', data: 'QUJD', mime_type: 'audio/wav' });
-    assert.ok(a.input[0].text.includes('"risque":64'));
+    assert.deepEqual(a.input.at(-1), { type: 'text', text: 'Question : Le risque ?' });
+    assert.ok(a.input[0].text.includes('"contenu":"64"'));
     const q = await traiter(demande({ texte: 'x' }), { ...ENV(), MODELES: 'a' });
     assert.equal(q.status, 429);
     assert.match((await q.json()).erreur, /quota/);
@@ -206,8 +214,6 @@ test('relais : voix en flux, son entier si le flux est refusé, rien de plus si 
     const [statut, , appels] = await essai(() => new Response('', { status: 429 }));
     assert.deepEqual([statut, appels], [429, ['v+flux', 'w+flux']]);
   } finally { globalThis.fetch = vrai; }
-  assert.equal(compact('{\n  "a": [1, "b c"]\n}'), '{"a":[1,"b c"]}');
-  assert.equal(compact('pas du JSON'), 'pas du JSON');
 });
 
 test('relais : un modèle lent est doublé, la première bonne réponse gagne, l’autre est abandonné', async () => {
@@ -218,7 +224,7 @@ test('relais : un modèle lent est doublé, la première bonne réponse gagne, l
       const m = JSON.parse(o.body).model, [ms, statut] = delais[m];
       appels.push(m);
       return new Promise((ok, ko) => {
-        const t = setTimeout(() => ok(statut === 200 ? Response.json({ steps: [{ type: 'model_output', content: [{ type: 'text', text: `{"question":"q","reponse":"${m}"}` }] }] }) : new Response('', { status: statut })), ms);
+        const t = setTimeout(() => ok(statut === 200 ? Response.json({ steps: [{ type: 'model_output', content: [{ type: 'text', text: `{"reponse":"${m}"}` }] }] }) : new Response('', { status: statut })), ms);
         o.signal.addEventListener('abort', () => { clearTimeout(t); coupes.push(m); ko(o.signal.reason); });
       });
     };

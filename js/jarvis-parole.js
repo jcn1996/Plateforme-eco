@@ -2,13 +2,16 @@
    Jarvis : conversation vocale continue. On parle, il entend la fin de la phrase, répond à voix haute,
    puis écoute de nouveau, sans rien toucher.
    Le micro est coupé pendant qu'il réfléchit et qu'il parle : il ne s'entend pas lui-même, et l'iPhone
-   garde le plein volume. La question (le son) part vers le relais puis Google ; rien n'est envoyé tant que
-   personne ne parle, et aucune donnée de portefeuille n'est lue ni envoyée ici.
+   garde le plein volume. Sur ordinateur, il entend quand même « ouvre… » et « stop » pendant qu'il parle.
+   La question (le son) part vers le relais, qui la fait transcrire par Google ; rien n'est envoyé tant que personne ne parle.
+   Ordres d'ouverture et questions personnelles : traités sur l'appareil (`surLocal`), sans réponse de l'IA, et jamais gardés
+   dans l'historique transmis. Aucune donnée de portefeuille n'est envoyée ici.
    ========================================================================== */
 
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
+import { cibleOrdre, rubriquePrivee } from './menu-index.js';
 import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur, origineReflexion, raisonEchec } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
@@ -24,7 +27,9 @@ function lireAvant(lecteur, ms) {
 }
 
 const CLE_CODE = 'jarvis-code';
-const RESUME = 'Touchez pour reprendre. Vos questions sont envoyées à Google : ne dictez rien de confidentiel. Vos portefeuilles ne sont jamais envoyés.';
+const RESUME = 'Touchez pour reprendre. Ce que vous dites est envoyé à Google pour être transcrit : ne dictez rien de confidentiel. Vos portefeuilles ne sont jamais envoyés.';
+const ORDRES_MAX = 3; // phrases écoutées pendant une réponse
+const iOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 let relais; // undefined : pas lu ; null : pas branché
 export async function adresseRelais() {
@@ -39,14 +44,15 @@ export async function adresseRelais() {
  * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone ;
  * - sansMicro(message) : micro refusé ou indisponible ; sansQuestion() : personne n'a parlé à la première écoute ;
  * - surMessage(texte, codeDemande) : ligne d'état, affichée même sans la transcription ;
- * - surReponse({ question, reponse }) : réponse reçue, avant la voix ; surVoix() : premiers mots prononcés ; surSilence() : tout est coupé.
+ * - surLocal(question) : promesse de { ouvert } (écran ouvert), de { voix: [phrases] } (réponse calculée sur l'appareil), ou null (à l'IA de répondre) ;
+ * - surReponse({ question, reponse, rubriques, sources }) : réponse reçue, avant la voix ; surVoix() : premiers mots prononcés ; surSilence() : tout est coupé.
  */
-export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion, surMessage = () => {}, surReponse = () => {}, surVoix = () => {}, surSilence = () => {} }) {
+export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion, surMessage = () => {}, surLocal = async () => null, surReponse = () => {}, surVoix = () => {}, surSilence = () => {} }) {
   const historique = [];
   let etat = 'repos'; // repos, ecoute, reflexion, parole
   let micro = null; // { flux, enregistreur, contexte, suivi, finir }
   let fondConnu = null, incompris = 0; // bruit ambiant gardé d'un tour à l'autre ; tours sans question
-  let minuteur = null, jeton = 0, requete = null, contexte = null, veilleEcran = null;
+  let minuteur = null, jeton = 0, requete = null, veilleEcran = null, ecrit = false; // `ecrit` : question tapée, le micro ne se rouvre pas
 
   const fil = el('div', { class: 'parole-fil', 'aria-live': 'polite' });
   const aide = el('p', { class: 'jarvis-avis' });
@@ -59,7 +65,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
   const code = () => lirePreference(CLE_CODE, '') || '';
   const TEXTES = {
     repos: ['🎙 Parler', RESUME], ecoute: ['⏸ Pause', 'Je vous écoute, parlez…'],
-    reflexion: ['Annuler', 'Je réfléchis…'], parole: ['■ Stop', 'Je vous écoute dès que j’ai fini.'],
+    reflexion: ['Annuler', 'Je réfléchis…'], parole: ['■ Stop', 'Touchez-moi pour me couper la parole.'],
   };
   const VISAGE = { repos: 'veille', ecoute: 'ecoute', reflexion: 'reflexion', parole: 'parole' };
 
@@ -114,6 +120,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     if (!code()) { changer('repos'); return; }
     if (!navigator.mediaDevices?.getUserMedia || !globalThis.MediaRecorder) { sansMicro('Micro indisponible sur ce navigateur. Les raccourcis restent utilisables.'); return; }
     incompris = 0;
+    ecrit = false;
     session('playback');
     voixJarvis.reveiller();
     dire([' '], () => {});
@@ -205,6 +212,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
   }
 
   async function demander(chemin, corps, signal) {
+    // Verrou : même après une erreur ailleurs, une question personnelle ne part pas
+    if (chemin === '/question' && [corps.texte, ...(corps.historique ?? []).map((h) => h.q)].some((t) => t && rubriquePrivee(t, []))) throw Object.assign(new Error('Question personnelle : rien n’a été envoyé.'), { pourMoi: true });
     const r = await fetch((await adresseRelais()) + chemin, { method: 'POST', signal, cache: 'no-store', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'X-Jarvis-Code': encodeURIComponent(code()) }, body: JSON.stringify(corps) });
     if (!r.ok) {
       const x = await r.json().catch(() => null);
@@ -223,8 +232,46 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       const son = await decoder(await blob.arrayBuffer());
       const audio = enBase64(wav(garder(son.getChannelData(0), debut, Infinity, son.sampleRate), son.sampleRate));
       if (j !== jeton) return;
-      contexte ??= fetch('data/jarvis_contexte.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
-      const x = await (await demander('/question', { audio, historique: historique.slice(-4) }, signal)).json();
+      await traiter({ audio }, j, depart, signal, delai);
+    } catch (e) { echouer(e, j); } finally { clearTimeout(delai); }
+  }
+
+  function echouer(e, j) {
+    if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
+  }
+
+  /** Question tapée. Un ordre d'ouverture n'interrompt pas Jarvis ; il ne passe par aucun serveur, comme une question personnelle. */
+  async function demanderTexte(texte) {
+    const local = await surLocal(texte);
+    if (local?.ouvert) { ajouter('moi', texte); if (etat === 'repos') annoncer(`Voici : ${local.ouvert}.`); return; }
+    couper();
+    const j = jeton;
+    ecrit = true;
+    session('playback');
+    voixJarvis.reveiller();
+    dire([' '], () => {});
+    if (local) { ajouter('moi', texte); direLocal(local, j); return; }
+    if (!code()) { changer('repos'); return; }
+    changer('reflexion');
+    requete = new AbortController();
+    const { signal } = requete, delai = setTimeout(() => requete?.abort(), 45000);
+    try { await traiter({ texte, sansOrdre: true }, j, performance.now(), signal, delai); } catch (e) { echouer(e, j); } finally { clearTimeout(delai); }
+  }
+
+  /** Réponse calculée sur l'appareil : voix du téléphone, rien dans l'historique transmis. */
+  function direLocal(local, j) {
+    ajouter('lui', local.voix.join(' '), 'Calculé sur cet appareil, rien n’a été envoyé.');
+    changer('parole', local.voix.join(' '));
+    taire();
+    dire(local.voix, () => { if (j === jeton) reprendre(); }, () => {}, true);
+  }
+
+  /** Après une réponse : nouvelle écoute, sauf si la question était tapée. */
+  function reprendre(message) { if (ecrit) changer('repos', message); else ecouter(message); }
+
+  async function traiter(corps, j, depart, signal, delai) {
+      const passe = historique.slice(-4);
+      let x = await (await demander('/question', { ...corps, historique: passe }, signal)).json();
       if (j !== jeton) return;
       if (!x.question?.trim()) { // bruit : il ne répond pas dans le vide
         if (++incompris >= 3) changer('repos', 'Trop de bruit pour vous comprendre. Touchez pour réessayer.'); else ecouter('Je n’ai pas compris. Redites-le-moi ?');
@@ -233,17 +280,78 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       incompris = 0;
       ajouter('moi', x.question);
       if (demandeArret(x.question)) { changer('repos', 'À plus tard. ' + RESUME); return; }
-      const inconnus = nombresInconnus(x.reponse, `${await contexte} ${x.question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
+      if (x.locale) {
+        const local = await surLocal(x.question);
+        if (j !== jeton) return;
+        if (local?.ouvert) { reprendre(`Voici : ${local.ouvert}. Autre chose ?`); return; }
+        if (local) { direLocal(local, j); return; }
+        x = { ...x, ...await (await demander('/question', { texte: x.question, sansOrdre: true, historique: passe }, signal)).json() }; // rien à ouvrir à ce nom
+        if (j !== jeton) return;
+      }
+      const sources = await lireResumes(x.rubriques);
+      if (j !== jeton) return;
+      const inconnus = nombresInconnus(x.reponse, `${sources} ${x.question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
       reserve = inconnus.length ? `À vérifier, absent des données : ${inconnus.join(', ')}.` : '';
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
       historique.push({ q: x.question, r: x.reponse });
-      surReponse({ question: x.question, reponse: x.reponse });
+      surReponse({ question: x.question, reponse: x.reponse, rubriques: x.rubriques ?? [], sources });
       clearTimeout(delai);
       const duree = performance.now() - depart;
       await parler(x.reponse, j, signal, secondes(duree) + origineReflexion(x, duree));
-    } catch (e) {
-      if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
-    } finally { clearTimeout(delai); }
+  }
+
+  /** Résumés publics dont la réponse est tirée, relus ici pour vérifier les chiffres cités. */
+  const lireResumes = (ids) => Promise.all((ids ?? []).filter((i) => /^[a-z0-9-]+$/.test(i)).map((i) => fetch(`data/jarvis/${i}.json`).then((r) => (r.ok ? r.text() : '')).catch(() => ''))).then((t) => t.join(' '));
+
+  /**
+   * Ordinateur : pendant qu'il parle, une phrase dite par-dessus est transcrite ; seuls « ouvre… » et « stop » ont un effet
+   * (sa propre voix, captée par le micro, ne déclenche donc rien). Pas sur iPhone : ouvrir le micro y baisse le volume.
+   */
+  async function surveiller(j) {
+    if (ecrit || iOS()) return;
+    const la = () => j === jeton && etat === 'parole';
+    let flux, contexte, suivi;
+    const fermer = () => { clearInterval(suivi); flux?.getTracks().forEach((t) => t.stop()); contexte?.close?.().catch?.(() => {}); };
+    try {
+      flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (!la()) { fermer(); return; }
+      contexte = new AudioContext();
+      const analyse = contexte.createAnalyser(), ondes = new Float32Array(1024);
+      analyse.fftSize = 1024;
+      contexte.createMediaStreamSource(flux).connect(analyse);
+      let reste = ORDRES_MAX, enregistreur, morceaux, oreille, depart;
+      const armer = () => {
+        const m = morceaux = [];
+        oreille = new Oreille({ mini: 0.03, confirmation: 0.25, silence: 0.7 });
+        enregistreur = new MediaRecorder(flux);
+        enregistreur.ondataavailable = (x) => { if (x.data?.size) m.push(x.data); };
+        depart = performance.now();
+        enregistreur.start();
+      };
+      const entendre = (debut) => {
+        const e = enregistreur, m = morceaux;
+        e.onstop = async () => {
+          try {
+            const son = await decoder(await new Blob(m, { type: e.mimeType }).arrayBuffer());
+            const { question } = await (await demander('/question', { audio: enBase64(wav(garder(son.getChannelData(0), debut, Infinity, son.sampleRate), son.sampleRate)), ordres: true })).json();
+            if (!la() || !question) return;
+            if (demandeArret(question)) { arreter(); return; }
+            if (cibleOrdre(question)) await surLocal(question);
+          } catch { /* écoute d'appoint : la réponse continue */ }
+        };
+        e.stop();
+        if (--reste > 0) armer(); else fermer();
+      };
+      armer();
+      suivi = setInterval(() => {
+        if (!la()) { fermer(); return; }
+        analyse.getFloatTimeDomainData(ondes);
+        const t = (performance.now() - depart) / 1000;
+        const signe = oreille.mesurer(Math.sqrt(ondes.reduce((s, x) => s + x * x, 0) / ondes.length), t);
+        if (signe === 'fin') entendre(oreille.debut);
+        else if (t > 8) { enregistreur.stop(); armer(); } // rien d'utile : on repart sans rien envoyer
+      }, 50);
+    } catch { fermer(); }
   }
 
   /**
@@ -255,7 +363,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     const file = [];
     let joue = false, recu = false, parti = false, secours = false;
     const actif = () => j === jeton && !secours;
-    const fini = () => { if (j === jeton) { clearTimeout(minuteur); minuteur = setTimeout(() => { if (j === jeton) ecouter(); }, 250); } };
+    const fini = () => { if (j === jeton) { clearTimeout(minuteur); minuteur = setTimeout(() => { if (j === jeton) reprendre(); }, 250); } };
     const telephone = (pourquoi) => {
       if (!actif()) return;
       secours = true;
@@ -276,6 +384,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
         parti = true;
         changer('parole', `${TEXTES.parole[1]} (réflexion ${reflexion}, voix ${secondes(performance.now() - debut)})`);
         surVoix();
+        surveiller(j);
       }
       const libre = () => voixJarvis.liberer(son.url);
       if (!voixJarvis.jouer(son, { texte: '.', surLigne: () => scene()?.accentuer(), surFin: () => { libre(); suivant(); }, surEchec: () => { libre(); telephone('son refusé par l’appareil'); } })) { telephone('son illisible'); return; }
@@ -324,8 +433,11 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     noeud,
     /** Ouvre et écoute aussitôt (appelé dans le geste). */
     ouvrir: () => commencer(),
-    /** Visage touché pendant la conversation : stop, ou nouvelle écoute si Jarvis est au repos. */
-    toucherVisage: () => { if (etat === 'repos') commencer(); else if (etat === 'ecoute' && micro?.manuel) micro.finir(); else arreter(); },
-    fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; contexte = null; },
+    demanderTexte,
+    /** Champ touché : le micro se ferme pendant qu'on écrit. */
+    ecrire: () => { if (etat === 'ecoute') { couper(); changer('repos', 'Écrivez votre question.'); } },
+    /** Visage touché pendant la conversation : il se tait et écoute ; touché pendant qu'il écoute : stop. */
+    toucherVisage: () => { if (etat === 'repos' || etat === 'parole') commencer(); else if (etat === 'ecoute' && micro?.manuel) micro.finir(); else arreter(); },
+    fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; },
   };
 }

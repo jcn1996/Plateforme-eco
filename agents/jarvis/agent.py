@@ -2,7 +2,7 @@
 Jarvis (sans IA, lecture seule) : écrit data/jarvis.json, le briefing lu par l'accueil.
 
 Lit les sorties publiques des agents (chef, signaux d'achat forts, entreprises, anticipation, initiés, géopolitique, risque) et l'historique du Nasdaq 100
-(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_contexte.json et son journal :
+(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
 ni signal, ni sélection, ni ordre. Ne lit aucun portefeuille.
 """
 from __future__ import annotations
@@ -20,6 +20,7 @@ from agents.commun.sortie import ecrire_json, enveloppe, lire_json
 from . import briefing as B
 from . import conseils as C
 from . import contexte as X
+from . import rubriques as R
 from . import ton as T
 
 LOG = journal("agent-jarvis")
@@ -88,9 +89,7 @@ def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=histo
     if (lire_json(sortie) or {}).get("donnees") != donnees:
         ecrire_json(sortie, enveloppe(donnees, "agent-jarvis", version_agent="2.0"))
     # Ce que l'IA recevra avec une question (conversation) : synthèses publiques seulement
-    contexte, fichier = X.composer(lus, donnees), data / "jarvis_contexte.json"
-    if (lire_json(fichier) or {}).get("donnees") != contexte:
-        ecrire_json(fichier, enveloppe(contexte, "agent-jarvis", version_agent="2.0"))
+    R.generer(data, X.composer(lus, donnees))
     chemin = data / "journal" / "agent-jarvis.json"
     precedent = ((lire_json(chemin) or {}).get("meta") or {}).get("sante")
     sources.append(s_nasdaq)

@@ -1,6 +1,6 @@
 # Relais de conversation de Jarvis : installe (ou met à jour) le Worker Cloudflare et note son adresse dans config/jarvis_relais.json.
 # - à la main : onglet Actions → « Jarvis (relais de conversation) » → « Run workflow », une fois les trois secrets ajoutés ;
-# - puis tout seul quand le dossier relais/ change.
+# - puis tout seul quand le dossier relais/ ou js/menu-index.js (tri des questions, partagé avec l'appli) change.
 # Secrets du dépôt : CLOUDFLARE_API_TOKEN, JARVIS_CODE (code personnel, 8 caractères au moins) et une clé Gemini :
 # GEMINI_API_KEY_JARVIS si elle existe, sinon GEMINI_API_KEY, celle des agents.
 name: Jarvis (relais de conversation)
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["relais/**"]
+    paths: ["relais/**", "js/menu-index.js"]
 
 permissions:
   contents: write

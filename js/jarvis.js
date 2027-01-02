@@ -1,6 +1,6 @@
 /* ==========================================================================
    Jarvis : briefing de l'accueil (lecture seule).
-   Toucher le visage : il écoute aussitôt (js/jarvis-parole.js) ; le toucher pendant qu'il parle l'arrête.
+   Toucher le visage : il écoute aussitôt (js/jarvis-parole.js) ; le toucher pendant qu'il parle le fait taire et écouter.
    La conversation garde le visage en grand ; la transcription ne s'ouvre qu'à la demande (choix mémorisé).
    Pendant la conversation on peut changer d'écran : Jarvis suit dans une barre en bas, et ouvre les écrans qu'il cite (js/jarvis-supports.js).
    « Quoi de neuf ? » : 3 changements au plus depuis la dernière visite (js/nouveautes.js).
@@ -15,7 +15,9 @@ import { lirePreference, memoriserPreference, notifier } from './interface.js';
 import { creerParole, adresseRelais } from './jarvis-parole.js';
 import { VoixJarvis } from './jarvis-audio.js';
 import { traitsBuste } from './jarvis-buste.js';
-import { indexNoms, moments, supportsReponse } from './jarvis-supports.js';
+import { ficheNommee, indexNoms, moments, supportsReponse } from './jarvis-supports.js';
+import { cibleOrdre, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
+import { repondrePortefeuilles } from './jarvis-prive.js';
 import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIER = 'data/jarvis.json';
@@ -37,9 +39,10 @@ async function chargerBriefing() {
  * - section : #accueil (classe « jarvis-actif » pendant le briefing) ;
  * - publics() : données publiques déjà chargées { entreprises, pays, chef } ;
  * - naviguer(route), avantDebut() ; surPartage(oui) : grand écran, Jarvis à gauche et l'écran ouvert à droite ;
+ * - agir(action) : 'analyser', 'legende' ou 'menu' (js/app.js) ;
  * - nouveautes() : promesse des changements depuis la dernière visite (js/nouveautes.js) ; informer(message) : ligne d'état de l'accueil.
  */
-export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics, naviguer, avantDebut = () => {}, surPartage = () => {}, nouveautes, informer = () => {} }) {
+export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics, naviguer, avantDebut = () => {}, surPartage = () => {}, nouveautes, informer = () => {}, agir = () => {} }) {
   let briefing = null;
   let charge = null;
   let cartes = [];
@@ -66,6 +69,10 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     svg('svg', { viewBox: '-1.25 -1.2 2.5 2.35', 'aria-hidden': 'true' }, ...traitsBuste().slice(0, 2).map((d) => svg('path', { d }))));
   const zoneSupports = el('div', { class: 'jarvis-supports', hidden: true, role: 'group', 'aria-label': 'Écrans cités par Jarvis' });
   let nomade = false, deplie = false;
+  // Écrire au lieu de parler : un ordre (« ouvre le risque ») ou une question personnelle ne quitte pas l'appareil
+  const champ = el('input', { type: 'text', maxlength: '300', autocomplete: 'off', enterkeyhint: 'send', placeholder: 'Écrire : « ouvre le risque »…', 'aria-label': 'Écrire à Jarvis', onfocus: () => parole.ecrire() });
+  const ecrire = el('form', { class: 'jarvis-ecrire', onsubmit: (e) => { e.preventDefault(); const t = champ.value.trim(); if (!t) return; champ.value = ''; champ.blur(); parole.demanderTexte(t); } },
+    champ, el('button', { type: 'submit', 'aria-label': 'Envoyer' }, '›'));
 
   /** Transcription ouverte ou repliée ; toujours ouverte quand le code personnel est demandé. */
   function montrerTranscription(codeDemande = false) {
@@ -82,7 +89,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
   matchMedia('(min-width: 960px)').addEventListener?.('change', () => arreter()); // rotation d'une tablette : disposition à refaire
 
-  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), zoneSupports, sousTitre, avis, zoneCarte);
+  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), zoneSupports, ecrire, sousTitre, avis, zoneCarte);
 
   const voixJarvis = new VoixJarvis();
   const lecteur = new Lecteur({
@@ -111,18 +118,19 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   const parole = creerParole({
     scene: () => ({ definirEtatJarvis(e) { panneau.dataset.etat = e; scene()?.definirEtatJarvis(e); }, accentuer() { scene()?.accentuer(); } }),
     voixJarvis,
-    dire(liste, fini, muet) { finReponse = null; secours.arreter(); finReponse = fini; sansVoix = muet; secours.demarrer(liste.map((texte) => ({ carte: -1, texte }))); },
+    dire(liste, fini, muet, prive = false) { finReponse = null; secours.arreter(); finReponse = fini; sansVoix = muet; secours.demarrer(liste.map((texte) => ({ carte: -1, texte, prive }))); },
     taire() { finReponse = sansVoix = null; secours.arreter(); },
     sansMicro(message) { if (nomade) notifier(message); fermer(); informer(message); },
     sansQuestion() { fermer(); },
     surMessage(texte, codeDemande) { if (!conversation) return; compteur.textContent = texte; montrerTranscription(codeDemande); },
+    surLocal: traiterIci,
     surReponse: preparerSupports, surVoix: lancerSupports, surSilence: annulerSupports,
     session(type) { muetAudio?.pause(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
   });
 
   /* ---------------------------------------------------------------- écrans à l'appui de la réponse */
 
-  let index = null, contexte = '', supports = [], minuteurs = [], adresse = '', attendue = null;
+  let index = null, plan = null, supports = [], minuteurs = [], adresse = '', attendue = null;
   const cle = (route) => `${route.type}/${route.id ?? ''}`;
 
   function annulerSupports() { minuteurs.forEach(clearTimeout); minuteurs = []; }
@@ -133,16 +141,48 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     naviguer(route);
   }
 
+  const noms = () => { const { entreprises, pays } = publics(); return (index ??= indexNoms({ entreprises, pays })); };
+  /** Plan de l'appli (data/menu-index.json) ; absent : liste vide, les questions personnelles restent reconnues. */
+  const lirePlan = () => (plan ??= fetch('data/menu-index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((x) => x?.donnees ?? []).catch(() => { plan = null; return []; }));
+
+  /** « Voir le détail » : l'écran d'où vient la réponse d'abord, puis les autres écrans cités. */
+  function montrerBoutons(liste) {
+    zoneSupports.hidden = !liste.length;
+    zoneSupports.replaceChildren(...liste.map((x, i) => el('button', { type: 'button', onclick: () => { annulerSupports(); naviguer(x.route); } }, `${i ? '' : 'Voir le détail : '}${x.libelle} ›`)));
+    zoneSupports.scrollLeft = 0;
+  }
+
+  /** Sans IA ni réseau : ordre d'ouverture, puis question personnelle. null : à l'IA de répondre. */
+  async function traiterIci(question) {
+    const rubriques = await lirePlan(), cible = cibleOrdre(question);
+    if (cible) {
+      const r = rubriqueOrdre(question, rubriques), fiche = r?.exact ? null : ficheNommee(cible, noms());
+      if (fiche) { annulerSupports(); ouvrirSupport(fiche.route); return { ouvert: fiche.libelle }; }
+      if (r?.rubrique.route) { annulerSupports(); ouvrirSupport(r.rubrique.route); return { ouvert: r.rubrique.nom }; }
+      if (r?.rubrique.action === 'briefing') { setTimeout(lancer, 0); return { ouvert: r.rubrique.nom }; }
+      // Lecture seule : Jarvis ne change pas un réglage, il montre où il se trouve
+      if (r) { agir(r.rubrique.action === 'leger' ? 'menu' : r.rubrique.action); return { ouvert: r.rubrique.action === 'leger' ? 'le Menu, pour changer ce réglage vous-même' : r.rubrique.nom }; }
+      if (/^(menu|tout)$/.test(cible)) { agir('menu'); return { ouvert: 'le Menu' }; }
+    }
+    const privee = rubriquePrivee(question, rubriques);
+    if (!privee) return null;
+    annulerSupports();
+    if (privee.route) montrerBoutons([{ libelle: privee.nom, route: privee.route }]);
+    if (privee.id !== 'mes-portefeuilles') return { voix: [`Cela reste sur votre appareil, je n'en parle à personne. ${privee.route ? 'Touchez « Voir le détail ».' : 'C’est dans le Menu.'}`] };
+    try {
+      const [etat, series] = await Promise.all([lireEtat(), chargerSeriesPubliques()]);
+      montrerBoutons([{ libelle: 'Mes portefeuilles', route: { type: 'mes-portefeuilles' } }]);
+      return repondrePortefeuilles(question, etat, { ...publics(), series });
+    } catch { return { voix: ['Portefeuilles : stockage de l’appareil illisible.'] }; }
+  }
+
   function preparerSupports(echange) {
     annulerSupports();
-    const { entreprises, pays } = publics();
-    index ??= indexNoms({ entreprises, pays });
-    const { ordre, liste } = supportsReponse(echange, index, { surs: contexte });
+    const { ordre, liste } = supportsReponse(echange, noms(), { surs: echange.sources });
     supports = liste;
     const tous = [ordre, ...liste].filter(Boolean);
-    zoneSupports.hidden = !tous.length;
-    zoneSupports.replaceChildren(...tous.map((x) => el('button', { type: 'button', onclick: () => { annulerSupports(); naviguer(x.route); } }, `${x.libelle} ›`)));
-    zoneSupports.scrollLeft = 0;
+    montrerBoutons(tous);
+    if (!tous.length) lirePlan().then((p) => { const r = p.find((x) => x.id === echange.rubriques[0] && x.route); if (r && supports === liste) montrerBoutons([{ libelle: r.nom, route: r.route }]); });
     if (ordre) ouvrirSupport(ordre.route);
   }
 
@@ -191,7 +231,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     informer('');
     conversation = true;
     zoneSupports.hidden = true;
-    fetch('data/jarvis_contexte.json').then((r) => (r.ok ? r.text() : '')).then((t) => { contexte = t; }).catch(() => {});
+    lirePlan();
     section.classList.add('jarvis-actif');
     panneau.hidden = false;
     panneau.classList.add('est-conversation');
