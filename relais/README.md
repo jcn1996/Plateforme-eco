@@ -1,0 +1,24 @@
+# Parler à Jarvis : installation (une seule fois, environ 15 minutes, gratuit)
+
+Trois informations à créer, puis à coller dans GitHub. Ne les mettez nulle part ailleurs : ni dans un fichier, ni dans une conversation.
+
+1. **La clé de l'IA.** Sur https://aistudio.google.com/apikey, connectez-vous avec un compte Google, « Créer une clé API », copiez-la. N'activez pas la facturation : sans elle, rien ne peut être facturé.
+2. **Le jeton du relais.** Créez un compte gratuit sur https://dash.cloudflare.com/sign-up et validez l'e-mail. Puis https://dash.cloudflare.com/profile/api-tokens → « Create Token » → modèle « Edit Cloudflare Workers » → « Use template ». Choisissez votre compte dans « Account Resources » et « All zones » dans « Zone Resources », puis « Continue to summary », « Create Token », et copiez-le.
+3. **Votre code personnel.** Inventez une phrase d'au moins 8 caractères, que vous n'utilisez nulle part ailleurs. Le téléphone la demandera une fois.
+
+Dans le dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**, trois fois :
+
+| Nom (exactement) | Valeur |
+| --- | --- |
+| `GEMINI_API_KEY` | la clé de l'étape 1 |
+| `CLOUDFLARE_API_TOKEN` | le jeton de l'étape 2 |
+| `JARVIS_CODE` | votre code personnel |
+
+Enfin **Actions → « Jarvis (relais de conversation) » → Run workflow**. Quelques minutes après la coche verte, le bouton « 🎙 Parler à Jarvis » apparaît sur l'accueil.
+
+## À savoir
+
+- Avec l'offre gratuite, Google peut utiliser les questions et les réponses pour améliorer ses produits. Ne dictez rien de confidentiel. Les portefeuilles ne sont jamais envoyés.
+- Quota gratuit atteint : Jarvis le dit. Si seule la voix de synthèse est épuisée, celle du téléphone lit la réponse.
+- Changer de code ou de clé : modifiez le secret, puis relancez le workflow.
+- Modèles et voix : `relais/wrangler.toml`. Autre IA : fournir les deux fonctions `repondre` et `parler` de `GEMINI` dans `relais/worker.js`.

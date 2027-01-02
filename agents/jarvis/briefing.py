@@ -12,6 +12,8 @@ from datetime import date, datetime
 
 from agents.commun.sante import lire_iso
 
+from .ton import situation_baisse
+
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 # Indicateurs de stress en langage courant (à défaut : nom donné par l'agent risque)
 INDICATEURS = {
@@ -79,7 +81,7 @@ def carte_nasdaq(points: list[tuple[str, float]], complet: bool) -> dict:
          ("Sommet (clôture)", f"{nombre(b['sommet'], 0)} pts, le {jour_fr(b['date_sommet'], True)}"),
          ("Dernière clôture", f"{nombre(b['cours'], 0)} pts, le {jour_fr(b['date'], True)}"),
          ("Attention", None if complet else "Historique complet indisponible aujourd'hui : calcul sur un an seulement.")],
-        b["date"], f"Yahoo Finance, clôtures depuis le {jour_fr(b['debut'], True)}")
+        b["date"], f"Yahoo Finance, clôtures depuis le {jour_fr(b['debut'], True)}") | {"humeur": situation_baisse(b["baisse_pct"])}
 
 
 # ------------------------------------------------------------------ Précédent, actualités, risque
@@ -150,7 +152,7 @@ def carte_risque(risque: dict | None, maintenant: datetime, cfg: dict) -> dict:
         voix.append(f"Point de tension : {tension[0].lower() + tension[1:]}".replace(" : plus tendu", ", plus tendu"))
     return carte("risque", "risque", "risque", "Risque du jour", voix,
                  [("Palier", f"{m['palier']} · {nombre(m['score'], 0)}/100"), ("Point de tension", tension), ("Scénario contraire", _premier_texte(m.get("contre")))],
-                 m.get("date_donnees"), "Agent risque", {"type": "risque"})
+                 m.get("date_donnees"), "Agent risque", {"type": "risque"}) | {"humeur": str(m["palier"]).lower()}
 
 
 # ------------------------------------------------------------------ Assemblage

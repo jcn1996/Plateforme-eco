@@ -3,10 +3,13 @@
    Toucher le visage : environ une minute, lue par la voix française du téléphone, avec sous-titres,
    une seule carte à la fois et la bulle de l'agent cité allumée. Aucune requête n'est faite avec des
    données de portefeuille : leur carte est calculée ici, puis oubliée à la fermeture.
+   « Parler à Jarvis » ouvre la conversation (js/jarvis-parole.js) dans le même panneau.
    ========================================================================== */
 
 import { el } from './outils.js';
 import { lireEtat, chargerSeriesPubliques } from './portefeuilles-donnees.js';
+import { creerParole, adresseRelais } from './jarvis-parole.js';
+import { VoixJarvis } from './jarvis-audio.js';
 import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIER = 'data/jarvis.json';
@@ -44,7 +47,9 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
   const stop = el('button', { class: 'bouton jarvis-stop', type: 'button', onclick: () => arreter() }, '■ Stop');
   panneau.append(el('div', { class: 'jarvis-tete' }, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, stop), sousTitre, avis, zoneCarte);
 
+  const voixJarvis = new VoixJarvis();
   const lecteur = new Lecteur({
+    voixJarvis,
     surPhrase(p) {
       avis.textContent = AIDE_SON;
       sousTitre.textContent = p.texte;
@@ -61,6 +66,36 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
       if (raison === 'fini') terminer(); else fermer();
     },
   });
+
+  // Conversation : mêmes voix et même visage ; la voix du téléphone n'y sert que de secours
+  let conversation = false;
+  let finReponse = null;
+  const secours = new Lecteur({ surPhrase: () => scene()?.accentuer(), surFin: (raison) => { if (raison === 'fini') finReponse?.(); } });
+  const parole = creerParole({
+    scene, voixJarvis,
+    dire(liste, fini) { finReponse = fini; secours.demarrer(liste.map((texte) => ({ carte: -1, texte }))); },
+    taire() { finReponse = null; secours.arreter(); },
+    session(type) { if (type === 'playback') ouvrirSession(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
+  });
+
+  /** Ouvre la conversation (le micro n'est demandé qu'au toucher du bouton micro). */
+  function converser() {
+    if (lecteur.actif) lecteur.arreter();
+    avantDebut();
+    conversation = true;
+    section.classList.add('jarvis-actif');
+    panneau.hidden = false;
+    panneau.classList.add('est-conversation');
+    suivant.hidden = true;
+    stop.textContent = 'Fermer';
+    compteur.textContent = 'Conversation';
+    sousTitre.textContent = '';
+    avis.textContent = '';
+    scene()?.citer(null);
+    scene()?.ecouterVoix(() => voixJarvis.lireNiveau());
+    zoneCarte.replaceChildren(parole.noeud);
+    parole.ouvrir();
+  }
 
   // Mode silencieux : iOS coupe les sons « d'ambiance ». Un son muet en boucle demande le mode « lecture »
   // (comme une vidéo). Sans garantie pour la voix du téléphone : l'aide reste affichée.
@@ -84,8 +119,16 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
   /** Préparation sans bloquer : fichier du jour et liste des voix (vide au premier appel sur iPhone). */
   function preparer() {
     globalThis.speechSynthesis?.getVoices();
-    charge = chargerBriefing().then((b) => { briefing = b ?? briefing; });
+    charge = chargerBriefing().then((b) => {
+      briefing = b ?? briefing;
+      if (briefing) voixJarvis.preparer([introduction(briefing), ...briefing.cartes.map((c) => c.voix.join(' '))]);
+    });
     return charge;
+  }
+
+  function introduction(b) {
+    if (!b) return 'Bonjour. Le briefing du jour n’est pas disponible.';
+    return b.date === new Date().toLocaleDateString('sv-SE') ? `Bonjour. ${b.intro}` : `Bonjour. Dernier briefing disponible : celui du ${jourLong(b.date)}.`;
   }
 
   function dessinerCarte(c) {
@@ -108,7 +151,7 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
 
   /** Appelé dans le geste de l'utilisateur : la première phrase doit partir tout de suite (règle de l'iPhone). */
   function lancer() {
-    if (lecteur.actif) { arreter(); return; }
+    if (lecteur.actif || conversation) { arreter(); return; }
     avantDebut();
     cartes = [];
     section.classList.add('jarvis-actif');
@@ -117,18 +160,18 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
     stop.textContent = '■ Stop';
     zoneCarte.replaceChildren();
     const b = briefing;
-    const aujourdhui = new Date().toLocaleDateString('sv-SE');
-    const intro = !b ? 'Bonjour. Le briefing du jour n’est pas disponible.'
-      : b.date === aujourdhui ? `Bonjour. ${b.intro}` : `Bonjour. Dernier briefing disponible : celui du ${jourLong(b.date)}.`;
+    const intro = introduction(b);
     scene()?.citer(null); // tout de suite : libellés masqués et bulles écartées, rien ne se superpose
     ouvrirSession();
-    lecteur.demarrer([{ carte: -1, texte: intro }]);
+    voixJarvis.reveiller();
+    scene()?.ecouterVoix(() => voixJarvis.lireNiveau());
+    lecteur.demarrer([{ carte: -1, texte: intro, son: voixJarvis.a(intro) }]);
     lecteur.attendreSuite();
     const numero = (lancer.numero = (lancer.numero ?? 0) + 1);
     portefeuilles().then((c) => {
       if (!lecteur.actif || numero !== lancer.numero) return; // arrêté pendant le calcul
       cartes = [c, ...(b?.cartes ?? [])];
-      lecteur.completer(phrases(cartes));
+      lecteur.completer(phrases(cartes, (t) => voixJarvis.a(t)));
     });
   }
 
@@ -152,12 +195,14 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
     zoneCarte.replaceChildren(el('div', { class: 'jarvis-fin' },
       briefing?.retires?.length ? el('p', {}, `Non lu, pour tenir en une minute : ${briefing.retires.join(' ; ')}.`) : null,
       el('div', { class: 'jarvis-actions' },
+        relaisPret ? el('button', { class: 'bouton', type: 'button', onclick: converser }, '🎙 Lui parler') : null,
         el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'conseils' }) }, 'Recommandations'),
         el('button', { class: 'bouton', type: 'button', onclick: aller({ type: 'mes-portefeuilles' }) }, 'Mes portefeuilles')),
       el('p', { class: 'jarvis-source' }, briefing?.mention ?? '')));
   }
 
   function fermer() {
+    if (conversation) { conversation = false; parole.fermer(); taireSession(); panneau.classList.remove('est-conversation'); }
     section.classList.remove('jarvis-actif');
     panneau.hidden = true;
     zoneCarte.replaceChildren(); // les montants ne restent pas dans la page
@@ -175,5 +220,9 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
   document.addEventListener('visibilitychange', () => { if (document.hidden) arreter(); else if (panneau.hidden) preparer(); });
   addEventListener('pagehide', arreter);
 
-  return { preparer, lancer, arreter };
+  let relaisPret = false;
+  /** La conversation n'apparaît que si son relais est installé (config/jarvis_relais.json). */
+  const conversationPrete = () => adresseRelais().then((u) => (relaisPret = Boolean(u)));
+
+  return { preparer, lancer, arreter, converser, conversationPrete };
 }

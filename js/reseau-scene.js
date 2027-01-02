@@ -618,6 +618,7 @@ export class SceneReseau {
     centre.amplitude = 0.025;
     const buste = creerBuste(THREE, { additif, transparent });
     buste.definirEtat(this.etatJarvis ?? 'veille');
+    buste.ecouterVoix(() => this.niveauVoix?.() ?? null);
     centre.verre.visible = false; // pas de bulle autour de la silhouette
     centre.racine.add(buste.objet);
     Object.assign(t, { centre, buste });
@@ -901,6 +902,9 @@ export class SceneReseau {
     this.trois?.buste.definirEtat(etat);
     this.#demander();
   }
+
+  /** Source du niveau réel de la voix : la lumière orange la suit. */
+  ecouterVoix(f) { this.niveauVoix = f; }
 
   /** Jarvis commence une phrase : bref éclat du visage. */
   accentuer() { this.trois?.buste.phrase(); }

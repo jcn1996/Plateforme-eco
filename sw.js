@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v69';
+const VERSION = 'salle-controle-v70';
 
 const FICHIERS_APPLI = [
   './',
@@ -40,6 +40,9 @@ const FICHIERS_APPLI = [
   'js/reseau-scene.js',
   'js/jarvis.js',
   'js/jarvis-logique.js',
+  'js/jarvis-audio.js',
+  'js/jarvis-parole.js',
+  'js/jarvis-parole-logique.js',
   'js/jarvis-buste.js',
   'config/reseau_agents.json',
   'js/donnees.js',
@@ -131,6 +134,9 @@ self.addEventListener('fetch', (evenement) => {
   // authentifiée) ni pour la recherche ISIN → ticker (Yahoo Finance)
   if (requete.cache === 'no-store' || requete.headers.has('Authorization')) return;
   if (/(^|\.)finance\.yahoo\.com$/.test(url.hostname)) return;
+
+  // Voix de Jarvis : sons du jour, déjà gardés par le navigateur ; inutile de les accumuler ici
+  if (url.pathname.includes('/jarvis-voix/')) return;
 
   if (url.origin !== location.origin) {
     evenement.respondWith(cacheEtMiseAJour(evenement, requete));
