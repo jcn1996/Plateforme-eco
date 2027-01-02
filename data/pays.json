@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-01T14:53:58Z",
+    "genere_le": "2027-01-02T06:19:11Z",
     "source": "agent-pays",
     "fictif": false,
-    "mise_a_jour_precedente": "2027-01-01T06:20:06Z",
+    "mise_a_jour_precedente": "2027-01-01T14:53:58Z",
     "version_agent": "1.2",
     "sources": {
       "source nationale officielle": [
@@ -52,6 +52,11 @@
       "bce_change": "ok",
       "yahoo_cours": "ok",
       "yahoo_per": "ok",
+      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
+      "flux_ishares": "erreur : ECH : could not convert string to float: '715 M' ; EIDO : could not convert string to float: '464 M' ; EPOL : could not convert string to float: '1383 M'",
+      "flux_ssga": "ok",
+      "flux_vaneck": "ok",
+      "flux_yahoo_parts": "partiel (21/30)",
       "bm_croissance": "ok",
       "bm_inflation": "ok",
       "bm_solde_courant": "ok",
@@ -66,12 +71,7 @@
       "national_dbnomics_INSEE_IPC-2025_M.IPC.SO.00.00.GLISSEMENT_ANNUEL.ENSEMBLE.FE.POURCENT.BRUT.2025.FALSE": "ok",
       "national_dbnomics_DESTATIS_61111BM001_DG.PREIS1": "ok",
       "national_dbnomics_STATJP_CPIm_001": "ok",
-      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)",
-      "flux_globalx": "erreur : ARGT : requêtes automatiques bloquées par la protection anti-robots du site (page « Security Checkpoint », HTTP 429) ; pas de contournement : parts en circulati",
-      "flux_ishares": "erreur : ECH : could not convert string to float: '715 M' ; EIDO : could not convert string to float: '464 M' ; EPOL : could not convert string to float: '1383 M'",
-      "flux_ssga": "ok",
-      "flux_vaneck": "ok",
-      "flux_yahoo_parts": "partiel (21/30)"
+      "textes": "règles (pas de clé GEMINI_API_KEY ou rédaction refusée)"
     },
     "ponderations": {
       "croissance_pib": 0.2,
@@ -94,7 +94,7 @@
       "AE",
       "EG"
     ],
-    "flux_etf_mis_a_jour_le": "2027-01-02T02:18:02Z"
+    "flux_etf_mis_a_jour_le": "2027-01-02T06:19:11Z"
   },
   "donnees": [
     {
@@ -114,7 +114,7 @@
       "niveau": "neutre",
       "note_brute": 49.2,
       "note_ramenee_en_zone_neutre": true,
-      "verdict": "États-Unis : un seul signal défavorable net, PER supérieur de 66 % à la médiane des pays suivis, sans confirmation par un second indicateur ; note maintenue en zone neutre.",
+      "verdict": "États-Unis : un seul signal défavorable net, PER supérieur de 69 % à la médiane des pays suivis, sans confirmation par un second indicateur ; note maintenue en zone neutre.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -136,14 +136,14 @@
         ]
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (65,8) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (69,1) est inhabituelle et reste à vérifier.",
         "Un retournement de la politique de la banque centrale.",
         "Des bénéfices supérieurs aux attentes qui justifieraient la prime de valorisation."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,3 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,9 et en hausse) ; activité réelle « ralentissement » selon 3 indicateurs alternatifs (score 16/100) ; inflation à 3,7 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,5 pt (banque centrale qui relève ses taux) ; devise à +5,2 % contre le dollar sur 3 mois ; solde courant de −3,9 % du PIB.",
-        "marches": "S&P 500 à +6,1 % sur 12 mois en monnaie locale (+17,7 % en euros) ; PER supérieur de 66 % à la médiane des pays suivis ; sorties nettes sur l'ETF SPY de 0,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "S&P 500 à +6,1 % sur 12 mois en monnaie locale (+17,7 % en euros) ; PER supérieur de 69 % à la médiane des pays suivis ; sorties nettes sur l'ETF SPY de 0,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -256,10 +256,10 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 3.68,
-              "date": "2026-11",
+              "valeur": 3.74,
+              "date": "2026-09",
               "statut": "concorde",
-              "ecart": 0.06
+              "ecart": 0.01
             },
             {
               "source": "fmi",
@@ -336,9 +336,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 65.8,
+          "valeur": 69.08,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF SPY ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -349,14 +349,14 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF SPY",
               "niveau": "marche",
               "valeur": 21.95,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 21.9,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "SPY",
           "mention_source": "calculée via l'ETF SPY (le PER des indices n'est pas disponible gratuitement)",
           "note": 0,
@@ -364,9 +364,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 65.92,
+            "valeur": 65.8,
             "note": 0,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -409,7 +409,7 @@
           "libelle": "Activité réelle",
           "valeur": 16,
           "unite": "/100",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "agent données alternatives (demande d'électricité, mises en chantier de logements, passagers contrôlés dans les aéroports)",
           "source_courte": "les données alternatives",
           "niveau_source": "alternative",
@@ -425,9 +425,9 @@
           "note": 16,
           "confiance": "élevé",
           "precedent": {
-            "valeur": 13,
-            "note": 13,
-            "date": "2026-12-31"
+            "valeur": 16,
+            "note": 16,
+            "date": "2027-01-01"
           }
         }
       },
@@ -862,11 +862,11 @@
         "monnaie": "CAD",
         "historique": true
       },
-      "note": 60,
+      "note": 59,
       "niveau": "neutre",
-      "note_brute": 59.9,
+      "note_brute": 59.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Canada : signaux partagés, avec d'un côté inflation à 2,4 % pour une cible de 2,0 %, de l'autre PER supérieur de 39 % à la médiane des pays suivis.",
+      "verdict": "Canada : signaux partagés, avec d'un côté inflation à 2,4 % pour une cible de 2,0 %, de l'autre PER supérieur de 42 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 1.0,
@@ -894,7 +894,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,7 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,5 et en baisse) ; inflation à 2,4 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,3 pt (banque centrale qui relève ses taux) ; devise à −1,3 % contre le dollar sur 3 mois ; solde courant de −0,1 % du PIB.",
-        "marches": "S&P/TSX à +10,9 % sur 12 mois en monnaie locale (+16,7 % en euros) ; PER supérieur de 39 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWC de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "S&P/TSX à +10,9 % sur 12 mois en monnaie locale (+16,7 % en euros) ; PER supérieur de 42 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWC de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -1078,9 +1078,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 39.14,
+          "valeur": 41.9,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWC ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1091,22 +1091,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWC",
               "niveau": "marche",
               "valeur": 18.42,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 18.4,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWC",
           "mention_source": "calculée via l'ETF EWC (le PER des indices n'est pas disponible gratuitement)",
-          "note": 21,
+          "note": 18,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 39.05,
+            "valeur": 39.14,
             "note": 21,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -1170,7 +1170,7 @@
               "nom": "Yahoo Finance via yfinance, cours CAD=X",
               "niveau": "marche",
               "valeur": -1.68,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.38
             }
@@ -1406,8 +1406,8 @@
         }
       },
       "precedent": {
-        "note": 59,
-        "date": "2026-12-31"
+        "note": 60,
+        "date": "2027-01-01"
       }
     },
     {
@@ -1425,7 +1425,7 @@
       },
       "note": 69,
       "niveau": "attractif",
-      "note_brute": 69.0,
+      "note_brute": 68.8,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Mexique : taux réel de +2,5 pt (banque centrale qui baisse ses taux) et inflation à 3,6 % pour une cible de 3,0 % soutiennent la note ; point de vigilance : croissance du PIB de 1,8 % en 2027 selon le FMI.",
       "confiance": {
@@ -1455,7 +1455,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,8 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,2 et en hausse) ; inflation à 3,6 % pour une cible de 3,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,5 pt (banque centrale qui baisse ses taux) ; devise à −9,3 % contre le dollar sur 3 mois ; solde courant de −0,3 % du PIB.",
-        "marches": "IPC (S&P/BMV) à +9,7 % sur 12 mois en monnaie locale (+9,3 % en euros) ; PER inférieur de 8 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWW de 6,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "IPC (S&P/BMV) à +9,7 % sur 12 mois en monnaie locale (+9,3 % en euros) ; PER inférieur de 6 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWW de 6,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -1605,7 +1605,7 @@
           "verification_inflation": "source_unique",
           "note": 84,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 2.7,
@@ -1615,9 +1615,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -7.67,
+          "valeur": -5.84,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWW ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -1628,22 +1628,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWW",
               "niveau": "marche",
               "valeur": 12.22,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 12.2,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWW",
           "mention_source": "calculée via l'ETF EWW (le PER des indices n'est pas disponible gratuitement)",
-          "note": 68,
+          "note": 66,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -8.46,
+            "valeur": -7.67,
             "note": 68,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -1706,14 +1706,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours MXN=X",
               "niveau": "marche",
-              "valeur": -8.51,
-              "date": "2027-01-01",
+              "valeur": -9.68,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.79
+              "ecart": 0.38
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.79,
+          "ecart_max": 0.38,
           "devise": "MXN",
           "note": 18,
           "confiance": "élevé",
@@ -2098,10 +2098,10 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 4.82,
-              "date": "2026-11",
+              "valeur": 4.63,
+              "date": "2026-10",
               "statut": "concorde",
-              "ecart": 0.0
+              "ecart": 0.19
             },
             {
               "source": "fmi",
@@ -2123,7 +2123,7 @@
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.0,
+          "ecart_max": 0.19,
           "cible": 3.0,
           "note": 63,
           "confiance": "élevé",
@@ -2189,7 +2189,7 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWZ",
               "niveau": "marche",
               "valeur": 0.23,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "rejetée",
               "raison": "valeur aberrante (0.229614, hors de l'intervalle 3 à 100)"
             }
@@ -2256,14 +2256,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours BRL=X",
               "niveau": "marche",
-              "valeur": -8.46,
-              "date": "2027-01-01",
+              "valeur": -9.4,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.79
+              "ecart": 0.15
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.79,
+          "ecart_max": 0.15,
           "devise": "BRL",
           "note": 18,
           "confiance": "élevé",
@@ -2511,11 +2511,11 @@
         "historique": false,
         "raison": "cours arrêtés au 2026-10-16 chez Yahoo Finance"
       },
-      "note": 41,
+      "note": 40,
       "niveau": "defavorable",
-      "note_brute": 40.5,
+      "note_brute": 40.3,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Argentine : inflation à 31,9 % et marché à −21,6 % sur 12 mois (ETF en dollars) pèsent sur la note ; appui : PER inférieur de 21 % à la médiane des pays suivis.",
+      "verdict": "Argentine : inflation à 33,1 % et marché à −21,6 % sur 12 mois (ETF en dollars) pèsent sur la note ; appui : PER inférieur de 20 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.55,
@@ -2542,9 +2542,9 @@
         "Des données manquantes (indicateur avancé (OCDE), taux réel) qui pourraient modifier l'analyse."
       ],
       "lecture": {
-        "activite_et_prix": "Croissance du PIB de 3,5 % en 2027 selon le FMI ; inflation à 31,9 %.",
+        "activite_et_prix": "Croissance du PIB de 3,5 % en 2027 selon le FMI ; inflation à 33,1 %.",
         "politique_monetaire_et_risques": "Devise à −6,4 % contre le dollar sur 3 mois ; solde courant de +0,6 % du PIB.",
-        "marches": "Marché à −21,6 % sur 12 mois (ETF en dollars) ; PER inférieur de 21 % à la médiane des pays suivis."
+        "marches": "Marché à −21,6 % sur 12 mois (ETF en dollars) ; PER inférieur de 20 % à la médiane des pays suivis."
       },
       "textes": "règles",
       "indicateurs": {
@@ -2607,9 +2607,9 @@
         },
         "inflation": {
           "libelle": "Inflation",
-          "valeur": 31.9,
+          "valeur": 33.13,
           "unite": "%",
-          "date": "2026-11",
+          "date": "2026-10",
           "source": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
           "source_courte": "l'OCDE",
           "niveau_source": "internationale",
@@ -2619,8 +2619,8 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 31.9,
-              "date": "2026-11",
+              "valeur": 33.13,
+              "date": "2026-10",
               "statut": "retenue"
             },
             {
@@ -2649,9 +2649,9 @@
           "confirmee": "valeur inhabituelle mais confirmée par une seconde source (FMI)",
           "confiance": "moyen",
           "precedent": {
-            "valeur": 33.13,
+            "valeur": 31.9,
             "note": 0,
-            "date": "2026-10"
+            "date": "2026-11"
           }
         },
         "taux_reel": {
@@ -2676,9 +2676,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -21.09,
+          "valeur": -19.52,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ARGT ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -2689,22 +2689,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ARGT",
               "niveau": "marche",
               "valeur": 10.45,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 10.4,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "ARGT",
           "mention_source": "calculée via l'ETF ARGT (le PER des indices n'est pas disponible gratuitement)",
-          "note": 81,
+          "note": 80,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -21.93,
-            "note": 82,
-            "date": "2026-12-31"
+            "valeur": -21.09,
+            "note": 81,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -2842,8 +2842,8 @@
         }
       },
       "precedent": {
-        "note": 38,
-        "date": "2026-12-31"
+        "note": 41,
+        "date": "2027-01-01"
       }
     },
     {
@@ -2859,9 +2859,9 @@
         "monnaie": "GBP",
         "historique": true
       },
-      "note": 62,
+      "note": 61,
       "niveau": "neutre",
-      "note_brute": 61.5,
+      "note_brute": 61.2,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Royaume-Uni : signaux partagés, avec d'un côté taux réel de +0,4 pt (banque centrale qui relève ses taux), de l'autre croissance du PIB de 1,2 % en 2027 selon le FMI.",
       "confiance": {
@@ -2892,7 +2892,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,2 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,2 et stable) ; inflation à 3,6 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à −4,0 % contre le dollar sur 3 mois ; solde courant de −3,3 % du PIB.",
-        "marches": "FTSE 100 à +10,4 % sur 12 mois en monnaie locale (+15,4 % en euros) ; PER inférieur de 3 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWU de 6,0 % de l'encours sur un mois (ETF cotés aux États-Unis) ; position possiblement encombrée."
+        "marches": "FTSE 100 à +10,4 % sur 12 mois en monnaie locale (+15,4 % en euros) ; PER inférieur de 1 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWU de 6,0 % de l'encours sur un mois (ETF cotés aux États-Unis) ; position possiblement encombrée."
       },
       "textes": "règles",
       "indicateurs": {
@@ -2996,10 +2996,10 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 3.6,
-              "date": "2026-11",
+              "valeur": 3.7,
+              "date": "2026-10",
               "statut": "concorde",
-              "ecart": 0.0
+              "ecart": 0.1
             },
             {
               "source": "fmi",
@@ -3021,7 +3021,7 @@
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.0,
+          "ecart_max": 0.1,
           "cible": 2.0,
           "note": 66,
           "confiance": "élevé",
@@ -3060,7 +3060,7 @@
           "verification_inflation": "concordant",
           "note": 75,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 0.15,
@@ -3070,9 +3070,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -3.27,
+          "valeur": -1.36,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWU ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -3083,22 +3083,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWU",
               "niveau": "marche",
               "valeur": 12.8,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 12.8,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWU",
           "mention_source": "calculée via l'ETF EWU (le PER des indices n'est pas disponible gratuitement)",
-          "note": 63,
+          "note": 61,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -4.19,
-            "note": 64,
-            "date": "2026-12-31"
+            "valeur": -3.27,
+            "note": 63,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -3161,14 +3161,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours GBPUSD=X",
               "niveau": "marche",
-              "valeur": -4.04,
-              "date": "2027-01-01",
+              "valeur": -4.25,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.06
+              "ecart": 0.27
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.06,
+          "ecart_max": 0.27,
           "devise": "GBP",
           "note": 39,
           "confiance": "élevé",
@@ -3404,8 +3404,8 @@
         }
       },
       "precedent": {
-        "note": 61,
-        "date": "2026-12-30"
+        "note": 62,
+        "date": "2027-01-01"
       }
     },
     {
@@ -3423,9 +3423,9 @@
       },
       "note": 58,
       "niveau": "neutre",
-      "note_brute": 58.1,
+      "note_brute": 57.8,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "France : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 23 % à la médiane des pays suivis.",
+      "verdict": "France : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 25 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 1.0,
@@ -3453,7 +3453,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,7 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,8 et en hausse) ; inflation à 2,6 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale qui relève ses taux) ; devise à −6,3 % contre le dollar sur 3 mois ; solde courant de −0,7 % du PIB.",
-        "marches": "CAC 40 à +2,8 % sur 12 mois en monnaie locale ; PER supérieur de 23 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWQ de 2,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "CAC 40 à +2,8 % sur 12 mois en monnaie locale ; PER supérieur de 25 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWQ de 2,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -3646,9 +3646,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 22.53,
+          "valeur": 24.95,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWQ ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -3659,22 +3659,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWQ",
               "niveau": "marche",
               "valeur": 16.22,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 16.2,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWQ",
           "mention_source": "calculée via l'ETF EWQ (le PER des indices n'est pas disponible gratuitement)",
-          "note": 37,
+          "note": 35,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 22.22,
-            "note": 38,
-            "date": "2026-12-31"
+            "valeur": 22.53,
+            "note": 37,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -3736,14 +3736,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.2,
-              "date": "2027-01-01",
+              "valeur": -6.45,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.11
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.11,
+          "ecart_max": 0.13,
           "devise": "EUR",
           "note": 30,
           "confiance": "élevé",
@@ -3992,9 +3992,9 @@
       },
       "note": 58,
       "niveau": "neutre",
-      "note_brute": 58.0,
+      "note_brute": 57.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Allemagne : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 36 % à la médiane des pays suivis.",
+      "verdict": "Allemagne : signaux partagés, avec d'un côté inflation à 2,6 % pour une cible de 2,0 %, de l'autre PER supérieur de 39 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 1.0,
@@ -4022,7 +4022,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,1 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,0 et en hausse) ; inflation à 2,6 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale qui relève ses taux) ; devise à −6,3 % contre le dollar sur 3 mois ; solde courant de +4,5 % du PIB.",
-        "marches": "DAX 40 à +8,6 % sur 12 mois en monnaie locale ; PER supérieur de 36 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWG de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "DAX 40 à +8,6 % sur 12 mois en monnaie locale ; PER supérieur de 39 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWG de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -4123,15 +4123,6 @@
               "statut": "retenue"
             },
             {
-              "source": "ocde_inflation",
-              "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
-              "niveau": "internationale",
-              "valeur": 2.61,
-              "date": "2026-11",
-              "statut": "concorde",
-              "ecart": 0.0
-            },
-            {
               "source": "eurostat",
               "nom": "Eurostat, IPCH (prc_hicp_minr, glissement annuel), mensuel",
               "niveau": "internationale",
@@ -4139,6 +4130,15 @@
               "date": "2026-11",
               "statut": "concorde",
               "ecart": 0.09
+            },
+            {
+              "source": "ocde_inflation",
+              "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
+              "niveau": "internationale",
+              "valeur": 2.85,
+              "date": "2026-10",
+              "statut": "concorde",
+              "ecart": 0.24
             },
             {
               "source": "fmi",
@@ -4160,7 +4160,7 @@
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.09,
+          "ecart_max": 0.24,
           "cible": 2.0,
           "note": 81,
           "confiance": "élevé",
@@ -4215,9 +4215,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 35.83,
+          "valeur": 38.52,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWG ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -4228,22 +4228,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWG",
               "niveau": "marche",
               "valeur": 17.98,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 18.0,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWG",
           "mention_source": "calculée via l'ETF EWG (le PER des indices n'est pas disponible gratuitement)",
-          "note": 24,
+          "note": 21,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 36.45,
+            "valeur": 35.83,
             "note": 24,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -4305,14 +4305,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.2,
-              "date": "2027-01-01",
+              "valeur": -6.45,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.11
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.11,
+          "ecart_max": 0.13,
           "devise": "EUR",
           "note": 30,
           "confiance": "élevé",
@@ -4563,7 +4563,7 @@
       "niveau": "neutre",
       "note_brute": 52.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Suisse : signaux partagés, avec d'un côté inflation à 1,4 % pour une cible de 1,0 %, de l'autre PER supérieur de 98 % à la médiane des pays suivis.",
+      "verdict": "Suisse : signaux partagés, avec d'un côté inflation à 1,4 % pour une cible de 1,0 %, de l'autre PER supérieur de 102 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "faible",
         "score": 0.5,
@@ -4587,14 +4587,14 @@
         ]
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (98,0) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (101,9) est inhabituelle et reste à vérifier.",
         "Un nouvel écart de l'inflation par rapport à la cible.",
         "Un repli du marché qui effacerait la performance des 12 derniers mois."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,2 % en 2027 selon le FMI ; inflation à 1,4 % pour une cible de 1,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −1,4 pt (banque centrale aux taux stables) ; devise à −4,0 % contre le dollar sur 3 mois ; solde courant de +6,2 % du PIB.",
-        "marches": "SMI à +13,8 % sur 12 mois en monnaie locale (+14,7 % en euros) ; PER supérieur de 98 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWL de 2,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "SMI à +13,8 % sur 12 mois en monnaie locale (+14,7 % en euros) ; PER supérieur de 102 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWL de 2,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -4741,7 +4741,7 @@
           "verification_inflation": "concordant",
           "note": 57,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -1.5,
@@ -4751,9 +4751,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 97.95,
+          "valeur": 101.87,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWL ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -4764,14 +4764,14 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWL",
               "niveau": "marche",
               "valeur": 26.2,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 26.2,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWL",
           "mention_source": "calculée via l'ETF EWL (le PER des indices n'est pas disponible gratuitement)",
           "note": 0,
@@ -4779,9 +4779,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 97.55,
+            "valeur": 97.95,
             "note": 0,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -4844,17 +4844,17 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CHF=X",
               "niveau": "marche",
-              "valeur": -5.01,
-              "date": "2027-01-01",
-              "statut": "diverge",
-              "ecart": 1.02
+              "valeur": -3.83,
+              "date": "2026-12-31",
+              "statut": "concorde",
+              "ecart": 0.17
             }
           ],
-          "verification": "divergent",
-          "ecart_max": 1.02,
+          "verification": "concordant",
+          "ecart_max": 0.17,
           "devise": "CHF",
           "note": 39,
-          "confiance": "faible",
+          "confiance": "élevé",
           "precedent": {
             "valeur": -3.96,
             "note": 39,
@@ -5099,9 +5099,9 @@
         "historique": false,
         "raison": "moins de 12 mois d'historique chez Yahoo Finance"
       },
-      "note": 74,
+      "note": 75,
       "niveau": "attractif",
-      "note_brute": 74.4,
+      "note_brute": 75.1,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Arabie saoudite : croissance du PIB de 7,9 % en 2027 selon le FMI et inflation à 2,2 % pour une cible de 2,0 % soutiennent la note ; point de vigilance : marché à −5,2 % sur 12 mois (ETF en dollars).",
       "confiance": {
@@ -5131,7 +5131,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,9 % en 2027 selon le FMI ; inflation à 2,2 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,6 pt (banque centrale qui relève ses taux) ; devise à −0,7 % contre le dollar sur 3 mois ; solde courant de −3,5 % du PIB.",
-        "marches": "Marché à −5,2 % sur 12 mois (ETF en dollars) ; PER supérieur de 4 % à la médiane des pays suivis ; sorties nettes sur l'ETF KSA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à −5,2 % sur 12 mois (ETF en dollars) ; PER inférieur de 0 % à la médiane des pays suivis ; sorties nettes sur l'ETF KSA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -5251,7 +5251,7 @@
           "verification_inflation": "source_unique",
           "note": 75,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 2.6,
@@ -5261,9 +5261,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 4.4,
+          "valeur": 0.0,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF KSA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5273,23 +5273,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF KSA",
               "niveau": "marche",
-              "valeur": 13.82,
-              "date": "2027-01-01",
+              "valeur": 12.98,
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 13.8,
-          "mediane": 13.2,
+          "per": 13.0,
+          "mediane": 13.0,
           "symbole": "KSA",
           "mention_source": "calculée via l'ETF KSA (le PER des indices n'est pas disponible gratuitement)",
-          "note": 56,
+          "note": 60,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 3.31,
-            "note": 57,
-            "date": "2026-12-31"
+            "valeur": 4.4,
+            "note": 56,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -5357,7 +5357,7 @@
           "devise": "SAR",
           "note": 52,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (Yahoo Finance via yfinance : trop ancienne (cours du 2026-12-18, plus de 10 jours))) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (Yahoo Finance via yfinance : trop ancienne (cours du 2026-12-18, plus de 10 jours))) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -0.62,
@@ -5579,8 +5579,8 @@
         }
       },
       "precedent": {
-        "note": 54,
-        "date": "2026-12-31"
+        "note": 74,
+        "date": "2027-01-01"
       }
     },
     {
@@ -5598,9 +5598,9 @@
       },
       "note": 62,
       "niveau": "neutre",
-      "note_brute": 62.2,
+      "note_brute": 62.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Afrique du Sud : signaux partagés, avec d'un côté PER inférieur de 24 % à la médiane des pays suivis, de l'autre JSE Top 40 à −4,9 % sur 12 mois en monnaie locale (−2,7 % en euros).",
+      "verdict": "Afrique du Sud : signaux partagés, avec d'un côté PER inférieur de 23 % à la médiane des pays suivis, de l'autre JSE Top 40 à −4,9 % sur 12 mois en monnaie locale (−2,7 % en euros).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.9,
@@ -5629,7 +5629,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,3 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (99,9 et en baisse) ; inflation à 3,9 % pour une cible de 4,5 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,9 pt (banque centrale qui relève ses taux) ; devise à −8,5 % contre le dollar sur 3 mois ; solde courant de −0,7 % du PIB.",
-        "marches": "JSE Top 40 à −4,9 % sur 12 mois en monnaie locale (−2,7 % en euros) ; PER inférieur de 24 % à la médiane des pays suivis ; sorties nettes sur l'ETF EZA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "JSE Top 40 à −4,9 % sur 12 mois en monnaie locale (−2,7 % en euros) ; PER inférieur de 23 % à la médiane des pays suivis ; sorties nettes sur l'ETF EZA de 0,0 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -5779,7 +5779,7 @@
           "verification_inflation": "source_unique",
           "note": 74,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 2.85,
@@ -5789,9 +5789,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -24.5,
+          "valeur": -23.0,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EZA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -5802,22 +5802,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EZA",
               "niveau": "marche",
               "valeur": 9.99,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 10.0,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EZA",
           "mention_source": "calculée via l'ETF EZA (le PER des indices n'est pas disponible gratuitement)",
-          "note": 84,
+          "note": 83,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -25.19,
-            "note": 85,
-            "date": "2026-12-31"
+            "valeur": -24.5,
+            "note": 84,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -6138,7 +6138,7 @@
       "niveau": "neutre",
       "note_brute": 58.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Inde : signaux partagés, avec d'un côté croissance du PIB de 7,0 % en 2027 selon le FMI, de l'autre PER supérieur de 73 % à la médiane des pays suivis.",
+      "verdict": "Inde : signaux partagés, avec d'un côté croissance du PIB de 7,0 % en 2027 selon le FMI, de l'autre PER supérieur de 68 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.65,
@@ -6161,14 +6161,14 @@
         ]
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (72,9) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (67,5) est inhabituelle et reste à vérifier.",
         "Une révision en baisse de la croissance par le FMI.",
         "Un passage de l'indicateur avancé de l'OCDE sous 100."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,0 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (102,1 et en hausse) ; inflation à 6,1 % pour une cible de 4,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,8 pt (banque centrale aux taux stables) ; devise à +3,0 % contre le dollar sur 3 mois ; solde courant de −1,5 % du PIB.",
-        "marches": "Nifty 50 à −3,3 % sur 12 mois en monnaie locale (+3,3 % en euros) ; PER supérieur de 73 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Nifty 50 à −3,3 % sur 12 mois en monnaie locale (+2,7 % en euros) ; PER supérieur de 68 % à la médiane des pays suivis ; entrées nettes sur l'ETF INDA de 7,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6327,7 +6327,7 @@
           "verification_inflation": "source_unique",
           "note": 64,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -0.32,
@@ -6337,9 +6337,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 72.94,
+          "valeur": 67.55,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF INDA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -6349,15 +6349,15 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF INDA",
               "niveau": "marche",
-              "valeur": 22.89,
-              "date": "2027-01-01",
+              "valeur": 21.75,
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 22.9,
-          "mediane": 13.2,
+          "per": 21.7,
+          "mediane": 13.0,
           "symbole": "INDA",
           "mention_source": "calculée via l'ETF INDA (le PER des indices n'est pas disponible gratuitement)",
           "note": 0,
@@ -6365,9 +6365,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": 71.73,
+            "valeur": 72.94,
             "note": 0,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -6395,8 +6395,8 @@
           "base": "indice",
           "indice": "Nifty 50",
           "monnaie": "INR",
-          "performance_eur": 3.26,
-          "effet_change": 6.59,
+          "performance_eur": 2.68,
+          "effet_change": 6.01,
           "source_change": "Yahoo Finance via yfinance, cours EURINR=X (conversion en euros)",
           "note": 46,
           "confiance": "moyen",
@@ -6430,14 +6430,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours INR=X",
               "niveau": "marche",
-              "valeur": 2.85,
-              "date": "2027-01-01",
+              "valeur": 2.86,
+              "date": "2027-01-02",
               "statut": "concorde",
-              "ecart": 0.14
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.14,
+          "ecart_max": 0.13,
           "devise": "INR",
           "note": 67,
           "confiance": "élevé",
@@ -6684,7 +6684,7 @@
       },
       "note": 54,
       "niveau": "neutre",
-      "note_brute": 53.6,
+      "note_brute": 53.7,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Chine : signaux partagés, avec d'un côté taux réel de +2,3 pt (banque centrale aux taux stables), de l'autre indicateur avancé de l'OCDE en dessous de 100 (96,5 et en baisse).",
       "confiance": {
@@ -6713,9 +6713,9 @@
         "Un redressement de l'indicateur avancé au-dessus de 100."
       ],
       "lecture": {
-        "activite_et_prix": "Croissance du PIB de 4,0 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (96,5 et en baisse) ; inflation à 0,6 % pour une cible de 3,0 %.",
+        "activite_et_prix": "Croissance du PIB de 4,0 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (96,5 et en baisse) ; inflation à 0,7 % pour une cible de 3,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,3 pt (banque centrale aux taux stables) ; devise à +0,6 % contre le dollar sur 3 mois ; solde courant de +4,0 % du PIB.",
-        "marches": "Shanghai Composite à −9,0 % sur 12 mois en monnaie locale (+4,5 % en euros) ; PER inférieur de 17 % à la médiane des pays suivis ; entrées nettes sur l'ETF MCHI de 0,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Shanghai Composite à −9,0 % sur 12 mois en monnaie locale (+4,5 % en euros) ; PER inférieur de 15 % à la médiane des pays suivis ; entrées nettes sur l'ETF MCHI de 0,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -6799,9 +6799,9 @@
         },
         "inflation": {
           "libelle": "Inflation",
-          "valeur": 0.6,
+          "valeur": 0.7,
           "unite": "%",
-          "date": "2026-11",
+          "date": "2026-10",
           "source": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
           "source_courte": "l'OCDE",
           "niveau_source": "internationale",
@@ -6811,8 +6811,8 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 0.6,
-              "date": "2026-11",
+              "valeur": 0.7,
+              "date": "2026-10",
               "statut": "retenue"
             },
             {
@@ -6837,12 +6837,12 @@
           "verification": "source_unique",
           "ecart_max": null,
           "cible": 3.0,
-          "note": 54,
+          "note": 56,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 0.7,
-            "note": 56,
-            "date": "2026-10"
+            "valeur": 0.6,
+            "note": 54,
+            "date": "2026-11"
           }
         },
         "taux_reel": {
@@ -6874,7 +6874,7 @@
           "verification_inflation": "source_unique",
           "note": 80,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 2.4,
@@ -6884,9 +6884,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -17.12,
+          "valeur": -15.47,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF MCHI ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -6897,22 +6897,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF MCHI",
               "niveau": "marche",
               "valeur": 10.97,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 11.0,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "MCHI",
           "mention_source": "calculée via l'ETF MCHI (le PER des indices n'est pas disponible gratuitement)",
-          "note": 77,
+          "note": 75,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -18.54,
-            "note": 79,
-            "date": "2026-12-31"
+            "valeur": -17.12,
+            "note": 77,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -6976,7 +6976,7 @@
               "nom": "Yahoo Finance via yfinance, cours CNY=X",
               "niveau": "marche",
               "valeur": 0.59,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.02
             }
@@ -7229,9 +7229,9 @@
       },
       "note": 72,
       "niveau": "attractif",
-      "note_brute": 72.3,
+      "note_brute": 72.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Corée du Sud : PER inférieur de 57 % à la médiane des pays suivis et inflation à 2,7 % pour une cible de 2,0 % soutiennent la note ; point de vigilance : indicateur avancé de l'OCDE au-dessus de 100 (101,3 et en baisse).",
+      "verdict": "Corée du Sud : PER inférieur de 56 % à la médiane des pays suivis et inflation à 2,8 % pour une cible de 2,0 % soutiennent la note ; point de vigilance : indicateur avancé de l'OCDE au-dessus de 100 (101,3 et en baisse).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.8,
@@ -7254,14 +7254,14 @@
         ]
       },
       "contre_scenario": [
-        "La valeur « valorisation relative » (−56,6) est inhabituelle et reste à vérifier.",
+        "La valeur « valorisation relative » (−55,7) est inhabituelle et reste à vérifier.",
         "Une décote qui refléterait en fait une baisse des bénéfices attendus.",
         "Un nouvel écart de l'inflation par rapport à la cible."
       ],
       "lecture": {
-        "activite_et_prix": "Croissance du PIB de 2,8 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,3 et en baisse) ; inflation à 2,7 % pour une cible de 2,0 %.",
+        "activite_et_prix": "Croissance du PIB de 2,8 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,3 et en baisse) ; inflation à 2,8 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,4 pt (banque centrale qui relève ses taux) ; devise à +2,5 % contre le dollar sur 3 mois ; solde courant de +18,8 % du PIB.",
-        "marches": "KOSPI à +22,9 % sur 12 mois en monnaie locale (+46,8 % en euros) ; PER inférieur de 57 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWY de 0,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "KOSPI à +22,9 % sur 12 mois en monnaie locale (+46,8 % en euros) ; PER inférieur de 56 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWY de 0,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -7345,9 +7345,9 @@
         },
         "inflation": {
           "libelle": "Inflation",
-          "valeur": 2.73,
+          "valeur": 2.82,
           "unite": "%",
-          "date": "2026-11",
+          "date": "2026-10",
           "source": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
           "source_courte": "l'OCDE",
           "niveau_source": "internationale",
@@ -7357,8 +7357,8 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 2.73,
-              "date": "2026-11",
+              "valeur": 2.82,
+              "date": "2026-10",
               "statut": "retenue"
             },
             {
@@ -7383,12 +7383,12 @@
           "verification": "source_unique",
           "ecart_max": null,
           "cible": 2.0,
-          "note": 79,
+          "note": 78,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 2.82,
-            "note": 78,
-            "date": "2026-10"
+            "valeur": 2.73,
+            "note": 79,
+            "date": "2026-11"
           }
         },
         "taux_reel": {
@@ -7420,7 +7420,7 @@
           "verification_inflation": "source_unique",
           "note": 75,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 0.52,
@@ -7430,9 +7430,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -56.58,
+          "valeur": -55.72,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWY ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -7443,14 +7443,14 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWY",
               "niveau": "marche",
               "valeur": 5.75,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 5.7,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWY",
           "mention_source": "calculée via l'ETF EWY (le PER des indices n'est pas disponible gratuitement)",
           "note": 100,
@@ -7458,9 +7458,9 @@
           "raison_a_verifier": "valeur inhabituelle (hors de l'intervalle -45 à 60) : à vérifier avant d'en tirer une conclusion",
           "confiance": "faible",
           "precedent": {
-            "valeur": -56.78,
+            "valeur": -56.58,
             "note": 100,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -7524,7 +7524,7 @@
               "nom": "Yahoo Finance via yfinance, cours KRW=X",
               "niveau": "marche",
               "valeur": 2.55,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.07
             }
@@ -7779,11 +7779,11 @@
         "monnaie": "JPY",
         "historique": true
       },
-      "note": 57,
+      "note": 56,
       "niveau": "neutre",
-      "note_brute": 56.8,
+      "note_brute": 56.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Japon : signaux partagés, avec d'un côté inflation à 2,5 % pour une cible de 2,0 %, de l'autre PER supérieur de 27 % à la médiane des pays suivis.",
+      "verdict": "Japon : signaux partagés, avec d'un côté inflation à 2,5 % pour une cible de 2,0 %, de l'autre PER supérieur de 29 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.9,
@@ -7812,7 +7812,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,7 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (100,1 et en baisse) ; inflation à 2,5 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −1,2 pt (banque centrale qui relève ses taux) ; devise à −2,8 % contre le dollar sur 3 mois ; solde courant de +4,6 % du PIB.",
-        "marches": "Nikkei 225 à +21,3 % sur 12 mois en monnaie locale (+28,8 % en euros) ; PER supérieur de 27 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWJ de 1,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Nikkei 225 à +21,3 % sur 12 mois en monnaie locale (+28,8 % en euros) ; PER supérieur de 29 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWJ de 1,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -7971,7 +7971,7 @@
           "verification_inflation": "source_unique",
           "note": 55,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -0.75,
@@ -7981,9 +7981,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 26.67,
+          "valeur": 29.18,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWJ ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -7994,22 +7994,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWJ",
               "niveau": "marche",
               "valeur": 16.77,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 16.8,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWJ",
           "mention_source": "calculée via l'ETF EWJ (le PER des indices n'est pas disponible gratuitement)",
-          "note": 33,
+          "note": 31,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 26.15,
-            "note": 34,
-            "date": "2026-12-31"
+            "valeur": 26.67,
+            "note": 33,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -8072,14 +8072,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours JPY=X",
               "niveau": "marche",
-              "valeur": -2.84,
-              "date": "2027-01-01",
+              "valeur": -3.0,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.01
+              "ecart": 0.16
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.01,
+          "ecart_max": 0.16,
           "devise": "JPY",
           "note": 44,
           "confiance": "élevé",
@@ -8309,8 +8309,8 @@
         }
       },
       "precedent": {
-        "note": 56,
-        "date": "2026-12-30"
+        "note": 57,
+        "date": "2027-01-01"
       }
     },
     {
@@ -8326,11 +8326,11 @@
         "monnaie": "AUD",
         "historique": true
       },
-      "note": 49,
+      "note": 48,
       "niveau": "defavorable",
-      "note_brute": 48.6,
+      "note_brute": 48.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Australie : PER supérieur de 45 % à la médiane des pays suivis et croissance du PIB de 1,6 % en 2027 selon le FMI pèsent sur la note ; appui : taux réel de −0,1 pt (banque centrale qui relève ses taux).",
+      "verdict": "Australie : PER supérieur de 48 % à la médiane des pays suivis et croissance du PIB de 1,6 % en 2027 selon le FMI pèsent sur la note ; appui : taux réel de −0,1 pt (banque centrale qui relève ses taux).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.9,
@@ -8358,7 +8358,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,6 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (100,0 et stable) ; inflation à 4,9 % pour une cible de 2,5 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,1 pt (banque centrale qui relève ses taux) ; devise à −6,7 % contre le dollar sur 3 mois ; solde courant de −3,1 % du PIB.",
-        "marches": "S&P/ASX 200 à +3,2 % sur 12 mois en monnaie locale (+10,6 % en euros) ; PER supérieur de 45 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWA de 1,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "S&P/ASX 200 à +3,2 % sur 12 mois en monnaie locale (+10,6 % en euros) ; PER supérieur de 48 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWA de 1,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -8517,7 +8517,7 @@
           "verification_inflation": "source_unique",
           "note": 69,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -0.32,
@@ -8527,9 +8527,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 45.39,
+          "valeur": 48.27,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWA ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -8540,22 +8540,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWA",
               "niveau": "marche",
               "valeur": 19.24,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 19.2,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWA",
           "mention_source": "calculée via l'ETF EWA (le PER des indices n'est pas disponible gratuitement)",
-          "note": 15,
+          "note": 12,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 45.18,
+            "valeur": 45.39,
             "note": 15,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -8619,7 +8619,7 @@
               "nom": "Yahoo Finance via yfinance, cours AUDUSD=X",
               "niveau": "marche",
               "valeur": -6.51,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.23
             }
@@ -8855,8 +8855,8 @@
         }
       },
       "precedent": {
-        "note": 50,
-        "date": "2026-12-31"
+        "note": 49,
+        "date": "2027-01-01"
       }
     },
     {
@@ -8874,7 +8874,7 @@
       },
       "note": 47,
       "niveau": "defavorable",
-      "note_brute": 47.0,
+      "note_brute": 46.7,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Italie : inflation à 5,4 % pour une cible de 2,0 % et taux réel de −2,6 pt (banque centrale qui relève ses taux) pèsent sur la note ; appui : FTSE MIB à +15,0 % sur 12 mois en monnaie locale.",
       "confiance": {
@@ -8903,7 +8903,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 0,6 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (99,6 et en baisse) ; inflation à 5,4 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −2,6 pt (banque centrale qui relève ses taux) ; devise à −6,3 % contre le dollar sur 3 mois ; solde courant de +0,7 % du PIB.",
-        "marches": "FTSE MIB à +15,0 % sur 12 mois en monnaie locale ; PER inférieur de 0 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWI de 4,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "FTSE MIB à +15,0 % sur 12 mois en monnaie locale ; PER supérieur de 2 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWI de 4,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -9087,9 +9087,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 0.0,
+          "valeur": 1.98,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWI ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -9100,22 +9100,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWI",
               "niveau": "marche",
               "valeur": 13.24,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 13.2,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWI",
           "mention_source": "calculée via l'ETF EWI (le PER des indices n'est pas disponible gratuitement)",
-          "note": 60,
+          "note": 58,
           "confiance": "moyen",
           "precedent": {
             "valeur": 0.0,
             "note": 60,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -9177,14 +9177,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.2,
-              "date": "2027-01-01",
+              "valeur": -6.45,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.11
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.11,
+          "ecart_max": 0.13,
           "devise": "EUR",
           "note": 30,
           "confiance": "élevé",
@@ -9431,9 +9431,9 @@
         "monnaie": "EUR",
         "historique": true
       },
-      "note": 55,
+      "note": 54,
       "niveau": "neutre",
-      "note_brute": 54.6,
+      "note_brute": 54.3,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Espagne : signaux partagés, avec d'un côté IBEX 35 à +12,8 % sur 12 mois en monnaie locale, de l'autre indicateur avancé de l'OCDE en dessous de 100 (99,4 et en baisse).",
       "confiance": {
@@ -9463,7 +9463,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,8 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (99,4 et en baisse) ; inflation à 4,0 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −1,3 pt (banque centrale qui relève ses taux) ; devise à −6,3 % contre le dollar sur 3 mois ; solde courant de +2,6 % du PIB.",
-        "marches": "IBEX 35 à +12,8 % sur 12 mois en monnaie locale ; PER supérieur de 2 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWP de 3,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "IBEX 35 à +12,8 % sur 12 mois en monnaie locale ; PER supérieur de 4 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWP de 3,8 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -9647,9 +9647,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 2.38,
+          "valeur": 4.4,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWP ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -9660,22 +9660,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWP",
               "niveau": "marche",
               "valeur": 13.55,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 13.6,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWP",
           "mention_source": "calculée via l'ETF EWP (le PER des indices n'est pas disponible gratuitement)",
-          "note": 58,
+          "note": 56,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 3.05,
-            "note": 57,
-            "date": "2026-12-31"
+            "valeur": 2.38,
+            "note": 58,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -9737,14 +9737,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.2,
-              "date": "2027-01-01",
+              "valeur": -6.45,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.11
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.11,
+          "ecart_max": 0.13,
           "devise": "EUR",
           "note": 30,
           "confiance": "élevé",
@@ -9999,8 +9999,8 @@
         }
       },
       "precedent": {
-        "note": 56,
-        "date": "2026-12-31"
+        "note": 55,
+        "date": "2027-01-01"
       }
     },
     {
@@ -10016,11 +10016,11 @@
         "monnaie": "EUR",
         "historique": true
       },
-      "note": 56,
+      "note": 55,
       "niveau": "neutre",
-      "note_brute": 55.6,
+      "note_brute": 55.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Pays-Bas : signaux partagés, avec d'un côté AEX à +20,6 % sur 12 mois en monnaie locale, de l'autre PER supérieur de 34 % à la médiane des pays suivis.",
+      "verdict": "Pays-Bas : signaux partagés, avec d'un côté AEX à +20,6 % sur 12 mois en monnaie locale, de l'autre PER supérieur de 36 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.85,
@@ -10049,7 +10049,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 1,3 % en 2027 selon le FMI ; inflation à 3,4 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −0,6 pt (banque centrale qui relève ses taux) ; devise à −6,3 % contre le dollar sur 3 mois ; solde courant de +8,3 % du PIB.",
-        "marches": "AEX à +20,6 % sur 12 mois en monnaie locale ; PER supérieur de 34 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWN de 4,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "AEX à +20,6 % sur 12 mois en monnaie locale ; PER supérieur de 36 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWN de 4,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10212,9 +10212,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 33.77,
+          "valeur": 36.41,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWN ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -10225,22 +10225,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWN",
               "niveau": "marche",
               "valeur": 17.71,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 17.7,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWN",
           "mention_source": "calculée via l'ETF EWN (le PER des indices n'est pas disponible gratuitement)",
-          "note": 26,
+          "note": 24,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 33.6,
+            "valeur": 33.77,
             "note": 26,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -10302,14 +10302,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours EURUSD=X",
               "niveau": "marche",
-              "valeur": -6.2,
-              "date": "2027-01-01",
+              "valeur": -6.45,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.11
+              "ecart": 0.13
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.11,
+          "ecart_max": 0.13,
           "devise": "EUR",
           "note": 30,
           "confiance": "élevé",
@@ -10539,8 +10539,8 @@
         }
       },
       "precedent": {
-        "note": 55,
-        "date": "2026-12-30"
+        "note": 56,
+        "date": "2027-01-01"
       }
     },
     {
@@ -10556,11 +10556,11 @@
         "monnaie": "SEK",
         "historique": true
       },
-      "note": 66,
+      "note": 65,
       "niveau": "attractif",
-      "note_brute": 65.6,
+      "note_brute": 65.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Suède : inflation à 1,9 % pour une cible de 2,0 % et taux réel de +0,1 pt (banque centrale qui relève ses taux) soutiennent la note ; point de vigilance : PER supérieur de 19 % à la médiane des pays suivis.",
+      "verdict": "Suède : inflation à 1,9 % pour une cible de 2,0 % et taux réel de +0,1 pt (banque centrale qui relève ses taux) soutiennent la note ; point de vigilance : PER supérieur de 22 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -10589,7 +10589,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,2 % en 2027 selon le FMI ; inflation à 1,9 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,1 pt (banque centrale qui relève ses taux) ; devise à −5,5 % contre le dollar sur 3 mois ; solde courant de +7,3 % du PIB.",
-        "marches": "OMX Stockholm 30 à +17,3 % sur 12 mois en monnaie locale (+12,9 % en euros) ; PER supérieur de 19 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWD de 6,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "OMX Stockholm 30 à +17,3 % sur 12 mois en monnaie locale (+12,9 % en euros) ; PER supérieur de 22 % à la médiane des pays suivis ; entrées nettes sur l'ETF EWD de 6,7 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -10736,7 +10736,7 @@
           "verification_inflation": "concordant",
           "note": 72,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 0.4,
@@ -10746,9 +10746,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 19.31,
+          "valeur": 21.67,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWD ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -10759,22 +10759,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWD",
               "niveau": "marche",
               "valeur": 15.79,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 15.8,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWD",
           "mention_source": "calculée via l'ETF EWD (le PER des indices n'est pas disponible gratuitement)",
-          "note": 41,
+          "note": 38,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 18.97,
+            "valeur": 19.31,
             "note": 41,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -10838,7 +10838,7 @@
               "nom": "Yahoo Finance via yfinance, cours SEK=X",
               "niveau": "marche",
               "valeur": -5.78,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.33
             }
@@ -11074,8 +11074,8 @@
         }
       },
       "precedent": {
-        "note": 65,
-        "date": "2026-12-30"
+        "note": 66,
+        "date": "2027-01-01"
       }
     },
     {
@@ -11094,7 +11094,7 @@
       },
       "note": 72,
       "niveau": "attractif",
-      "note_brute": 71.9,
+      "note_brute": 71.7,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Pologne : inflation à 3,1 % pour une cible de 2,5 % et taux réel de +0,7 pt (banque centrale aux taux stables) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
@@ -11126,7 +11126,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,5 % en 2027 selon le FMI ; inflation à 3,1 % pour une cible de 2,5 %.",
         "politique_monetaire_et_risques": "Taux réel de +0,7 pt (banque centrale aux taux stables) ; devise à −7,8 % contre le dollar sur 3 mois ; solde courant de −1,9 % du PIB.",
-        "marches": "Marché à +17,0 % sur 12 mois (ETF en dollars) ; PER inférieur de 16 % à la médiane des pays suivis ; entrées nettes sur l'ETF EPOL de 12,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à +17,0 % sur 12 mois (ETF en dollars) ; PER inférieur de 15 % à la médiane des pays suivis ; entrées nettes sur l'ETF EPOL de 12,4 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11273,7 +11273,7 @@
           "verification_inflation": "divergent",
           "note": 80,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 0.05,
@@ -11283,9 +11283,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -16.39,
+          "valeur": -14.73,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EPOL ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11296,22 +11296,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EPOL",
               "niveau": "marche",
               "valeur": 11.07,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 11.1,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EPOL",
           "mention_source": "calculée via l'ETF EPOL (le PER des indices n'est pas disponible gratuitement)",
-          "note": 76,
+          "note": 75,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -16.42,
+            "valeur": -16.39,
             "note": 76,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -11628,11 +11628,11 @@
         "monnaie": "TWD",
         "historique": true
       },
-      "note": 70,
+      "note": 69,
       "niveau": "attractif",
-      "note_brute": 69.6,
+      "note_brute": 69.2,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Taïwan : TAIEX à +34,1 % sur 12 mois en monnaie locale (+40,4 % en euros) et inflation à 1,8 % pour une cible de 2,0 % soutiennent la note ; point de vigilance : PER supérieur de 34 % à la médiane des pays suivis.",
+      "verdict": "Taïwan : TAIEX à +34,1 % sur 12 mois en monnaie locale (+40,4 % en euros) et inflation à 1,8 % pour une cible de 2,0 % soutiennent la note ; point de vigilance : PER supérieur de 36 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.55,
@@ -11659,7 +11659,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 4,3 % en 2027 selon le FMI ; inflation à 1,8 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à −3,6 % contre le dollar sur 3 mois ; solde courant de +22,0 % du PIB.",
-        "marches": "TAIEX à +34,1 % sur 12 mois en monnaie locale (+40,4 % en euros) ; PER supérieur de 34 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "TAIEX à +34,1 % sur 12 mois en monnaie locale (+40,4 % en euros) ; PER supérieur de 36 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWT de 4,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -11754,9 +11754,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 33.73,
+          "valeur": 36.38,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWT ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -11767,22 +11767,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWT",
               "niveau": "marche",
               "valeur": 17.7,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 17.7,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWT",
           "mention_source": "calculée via l'ETF EWT (le PER des indices n'est pas disponible gratuitement)",
-          "note": 26,
+          "note": 24,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 33.45,
-            "note": 27,
-            "date": "2026-12-31"
+            "valeur": 33.73,
+            "note": 26,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -12066,8 +12066,8 @@
         }
       },
       "precedent": {
-        "note": 80,
-        "date": "2026-12-31"
+        "note": 70,
+        "date": "2027-01-01"
       }
     },
     {
@@ -12083,11 +12083,11 @@
         "monnaie": "IDR",
         "historique": true
       },
-      "note": 62,
+      "note": 61,
       "niveau": "neutre",
-      "note_brute": 61.8,
+      "note_brute": 61.1,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Indonésie : signaux partagés, avec d'un côté PER inférieur de 43 % à la médiane des pays suivis, de l'autre IDX Composite à −40,4 % sur 12 mois en monnaie locale (−38,6 % en euros).",
+      "verdict": "Indonésie : signaux partagés, avec d'un côté PER inférieur de 42 % à la médiane des pays suivis, de l'autre IDX Composite à −40,4 % sur 12 mois en monnaie locale (−38,6 % en euros).",
       "confiance": {
         "niveau": "moyen",
         "score": 0.65,
@@ -12115,9 +12115,9 @@
         "Un nouvel écart de l'inflation par rapport à la cible."
       ],
       "lecture": {
-        "activite_et_prix": "Croissance du PIB de 5,1 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (98,4 et en baisse) ; inflation à 3,0 % pour une cible de 2,5 %.",
+        "activite_et_prix": "Croissance du PIB de 5,1 % en 2027 selon le FMI ; indicateur avancé de l'OCDE en dessous de 100 (98,4 et en baisse) ; inflation à 3,2 % pour une cible de 2,5 %.",
         "politique_monetaire_et_risques": "Taux réel de +2,8 pt (banque centrale qui relève ses taux) ; devise à −3,1 % contre le dollar sur 3 mois ; solde courant de −1,6 % du PIB.",
-        "marches": "IDX Composite à −40,4 % sur 12 mois en monnaie locale (−38,6 % en euros) ; PER inférieur de 43 % à la médiane des pays suivis ; entrées nettes sur l'ETF EIDO de 8,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "IDX Composite à −40,4 % sur 12 mois en monnaie locale (−38,6 % en euros) ; PER inférieur de 42 % à la médiane des pays suivis ; entrées nettes sur l'ETF EIDO de 8,6 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12201,9 +12201,9 @@
         },
         "inflation": {
           "libelle": "Inflation",
-          "valeur": 3.01,
+          "valeur": 3.23,
           "unite": "%",
-          "date": "2026-11",
+          "date": "2026-10",
           "source": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
           "source_courte": "l'OCDE",
           "niveau_source": "internationale",
@@ -12213,8 +12213,8 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 3.01,
-              "date": "2026-11",
+              "valeur": 3.23,
+              "date": "2026-10",
               "statut": "retenue"
             },
             {
@@ -12239,12 +12239,12 @@
           "verification": "source_unique",
           "ecart_max": null,
           "cible": 2.5,
-          "note": 82,
+          "note": 79,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 3.23,
-            "note": 79,
-            "date": "2026-10"
+            "valeur": 3.01,
+            "note": 82,
+            "date": "2026-11"
           }
         },
         "taux_reel": {
@@ -12276,7 +12276,7 @@
           "verification_inflation": "source_unique",
           "note": 74,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 2.99,
@@ -12286,9 +12286,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -42.79,
+          "valeur": -41.65,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EIDO ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12299,22 +12299,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EIDO",
               "niveau": "marche",
               "valeur": 7.57,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 7.6,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EIDO",
           "mention_source": "calculée via l'ETF EIDO (le PER des indices n'est pas disponible gratuitement)",
           "note": 100,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -43.06,
+            "valeur": -42.79,
             "note": 100,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -12379,14 +12379,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours IDR=X",
               "niveau": "marche",
-              "valeur": -2.69,
-              "date": "2027-01-01",
+              "valeur": -3.21,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.42
+              "ecart": 0.1
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.42,
+          "ecart_max": 0.1,
           "devise": "IDR",
           "note": 43,
           "confiance": "élevé",
@@ -12614,8 +12614,8 @@
         }
       },
       "precedent": {
-        "note": 61,
-        "date": "2026-12-30"
+        "note": 62,
+        "date": "2027-01-01"
       }
     },
     {
@@ -12632,9 +12632,9 @@
         "historique": false,
         "raison": "moins de 12 mois d'historique chez Yahoo Finance"
       },
-      "note": 74,
+      "note": 73,
       "niveau": "attractif",
-      "note_brute": 73.6,
+      "note_brute": 73.2,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Vietnam : croissance du PIB de 7,5 % en 2027 selon le FMI et inflation à 4,9 % pour une cible de 4,5 % soutiennent la note ; point de vigilance : marché à −20,7 % sur 12 mois (ETF en dollars).",
       "confiance": {
@@ -12664,7 +12664,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,5 % en 2027 selon le FMI ; inflation à 4,9 % pour une cible de 4,5 %.",
         "politique_monetaire_et_risques": "Devise à +0,1 % contre le dollar sur 3 mois ; solde courant de +0,3 % du PIB.",
-        "marches": "Marché à −20,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 20 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 1,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à −20,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 18 % à la médiane des pays suivis ; sorties nettes sur l'ETF VNM de 1,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -12777,9 +12777,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -19.64,
+          "valeur": -18.05,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF VNM ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -12790,22 +12790,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF VNM",
               "niveau": "marche",
               "valeur": 10.64,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 10.6,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "VNM",
           "mention_source": "calculée via l'ETF VNM (le PER des indices n'est pas disponible gratuitement)",
-          "note": 80,
+          "note": 78,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -20.42,
+            "valeur": -19.64,
             "note": 80,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -13259,8 +13259,8 @@
         }
       },
       "precedent": {
-        "note": 76,
-        "date": "2026-12-31"
+        "note": 74,
+        "date": "2027-01-01"
       }
     },
     {
@@ -13278,9 +13278,9 @@
       },
       "note": 63,
       "niveau": "neutre",
-      "note_brute": 63.4,
+      "note_brute": 62.9,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Singapour : signaux partagés, avec d'un côté inflation à 2,2 % pour une cible de 2,0 %, de l'autre PER supérieur de 14 % à la médiane des pays suivis.",
+      "verdict": "Singapour : signaux partagés, avec d'un côté inflation à 2,2 % pour une cible de 2,0 %, de l'autre PER supérieur de 16 % à la médiane des pays suivis.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.7,
@@ -13307,7 +13307,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,0 % en 2027 selon le FMI ; inflation à 2,2 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à −1,8 % contre le dollar sur 3 mois ; solde courant de +16,7 % du PIB.",
-        "marches": "STI à +4,3 % sur 12 mois en monnaie locale (+14,0 % en euros) ; PER supérieur de 14 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWS de 8,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "STI à +4,3 % sur 12 mois en monnaie locale (+14,0 % en euros) ; PER supérieur de 16 % à la médiane des pays suivis ; sorties nettes sur l'ETF EWS de 8,9 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -13420,9 +13420,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": 13.68,
+          "valeur": 15.93,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWS ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -13433,22 +13433,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF EWS",
               "niveau": "marche",
               "valeur": 15.05,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 15.0,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "EWS",
           "mention_source": "calculée via l'ETF EWS (le PER des indices n'est pas disponible gratuitement)",
-          "note": 46,
+          "note": 44,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 12.46,
-            "note": 48,
-            "date": "2026-12-31"
+            "valeur": 13.68,
+            "note": 46,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -13512,7 +13512,7 @@
               "nom": "Yahoo Finance via yfinance, cours SGD=X",
               "niveau": "marche",
               "valeur": -1.83,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "concorde",
               "ecart": 0.05
             }
@@ -13770,9 +13770,9 @@
       },
       "note": 67,
       "niveau": "attractif",
-      "note_brute": 66.9,
+      "note_brute": 66.5,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Thaïlande : inflation à 1,7 % pour une cible de 2,0 % et PER inférieur de 7 % à la médiane des pays suivis soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
+      "verdict": "Thaïlande : inflation à 1,7 % pour une cible de 2,0 % et marché à +13,9 % sur 12 mois (ETF en dollars) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -13794,13 +13794,13 @@
       },
       "contre_scenario": [
         "Un nouvel écart de l'inflation par rapport à la cible.",
-        "Une décote qui refléterait en fait une baisse des bénéfices attendus.",
+        "Un repli du marché qui effacerait la performance des 12 derniers mois.",
         "Des données manquantes (indicateur avancé (OCDE)) qui pourraient modifier l'analyse."
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,1 % en 2027 selon le FMI ; inflation à 1,7 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Taux réel de −1,1 pt (banque centrale aux taux stables) ; devise à −1,3 % contre le dollar sur 3 mois ; solde courant de −1,2 % du PIB.",
-        "marches": "Marché à +13,9 % sur 12 mois (ETF en dollars) ; PER inférieur de 7 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à +13,9 % sur 12 mois (ETF en dollars) ; PER inférieur de 5 % à la médiane des pays suivis ; sorties nettes sur l'ETF THD de 5,1 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -13920,7 +13920,7 @@
           "verification_inflation": "source_unique",
           "note": 61,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": -1.1,
@@ -13930,9 +13930,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -6.61,
+          "valeur": -4.77,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF THD ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -13943,22 +13943,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF THD",
               "niveau": "marche",
               "valeur": 12.36,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 12.4,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "THD",
           "mention_source": "calculée via l'ETF THD (le PER des indices n'est pas disponible gratuitement)",
-          "note": 67,
+          "note": 65,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -6.55,
+            "valeur": -6.61,
             "note": 67,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -14280,7 +14280,7 @@
       },
       "note": 65,
       "niveau": "attractif",
-      "note_brute": 65.5,
+      "note_brute": 65.1,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Chili : inflation à 3,5 % pour une cible de 3,0 % et taux réel de +0,8 pt (banque centrale aux taux stables) soutiennent la note ; point de vigilance : marché à −13,8 % sur 12 mois (ETF en dollars).",
       "confiance": {
@@ -14310,8 +14310,8 @@
       ],
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 2,6 % en 2027 selon le FMI ; inflation à 3,5 % pour une cible de 3,0 %.",
-        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −4,0 % contre le dollar sur 3 mois ; solde courant de −0,3 % du PIB.",
-        "marches": "Marché à −13,8 % sur 12 mois (ETF en dollars) ; PER inférieur de 14 % à la médiane des pays suivis ; sorties nettes sur l'ETF ECH de 7,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "politique_monetaire_et_risques": "Taux réel de +0,8 pt (banque centrale aux taux stables) ; devise à −4,9 % contre le dollar sur 3 mois ; solde courant de −0,3 % du PIB.",
+        "marches": "Marché à −13,8 % sur 12 mois (ETF en dollars) ; PER inférieur de 12 % à la médiane des pays suivis ; sorties nettes sur l'ETF ECH de 7,2 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -14440,7 +14440,7 @@
           "verification_inflation": "source_unique",
           "note": 80,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 0.8,
@@ -14450,9 +14450,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -13.64,
+          "valeur": -11.93,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ECH ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14463,22 +14463,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF ECH",
               "niveau": "marche",
               "valeur": 11.43,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 11.4,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "ECH",
           "mention_source": "calculée via l'ETF ECH (le PER des indices n'est pas disponible gratuitement)",
-          "note": 74,
+          "note": 72,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -13.83,
+            "valeur": -13.64,
             "note": 74,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -14523,9 +14523,9 @@
       "detail": {
         "devise_3m": {
           "libelle": "Devise sur 3 mois",
-          "valeur": -4.04,
+          "valeur": -4.86,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2026-12-31",
           "source": "Yahoo Finance via yfinance, cours CLP=X",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14535,20 +14535,20 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours CLP=X",
               "niveau": "marche",
-              "valeur": -4.04,
-              "date": "2027-01-01",
+              "valeur": -4.86,
+              "date": "2026-12-31",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "devise": "CLP",
-          "note": 39,
+          "note": 36,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -4.86,
-            "note": 36,
-            "date": "2026-12-31"
+            "valeur": -4.04,
+            "note": 39,
+            "date": "2027-01-01"
           }
         },
         "solde_courant": {
@@ -14789,11 +14789,11 @@
         "historique": false,
         "raison": "indice non publié par Yahoo Finance"
       },
-      "note": 59,
+      "note": 60,
       "niveau": "neutre",
-      "note_brute": 59.1,
+      "note_brute": 60.0,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Colombie : signaux partagés, avec d'un côté PER inférieur de 42 % à la médiane des pays suivis, de l'autre inflation à 6,6 % pour une cible de 3,0 %.",
+      "verdict": "Colombie : signaux partagés, avec d'un côté PER inférieur de 41 % à la médiane des pays suivis, de l'autre inflation à 6,3 % pour une cible de 3,0 %.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -14820,9 +14820,9 @@
         "Des données manquantes (indicateur avancé (OCDE)) qui pourraient modifier l'analyse."
       ],
       "lecture": {
-        "activite_et_prix": "Croissance du PIB de 2,3 % en 2027 selon le FMI ; inflation à 6,6 % pour une cible de 3,0 %.",
+        "activite_et_prix": "Croissance du PIB de 2,3 % en 2027 selon le FMI ; inflation à 6,3 % pour une cible de 3,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +6,0 pt (banque centrale qui relève ses taux) ; devise à −4,7 % contre le dollar sur 3 mois ; solde courant de −2,6 % du PIB.",
-        "marches": "Marché à +11,6 % sur 12 mois (ETF en dollars) ; PER inférieur de 42 % à la médiane des pays suivis."
+        "marches": "Marché à +11,6 % sur 12 mois (ETF en dollars) ; PER inférieur de 41 % à la médiane des pays suivis."
       },
       "textes": "règles",
       "indicateurs": {
@@ -14885,9 +14885,9 @@
         },
         "inflation": {
           "libelle": "Inflation",
-          "valeur": 6.62,
+          "valeur": 6.3,
           "unite": "%",
-          "date": "2026-11",
+          "date": "2026-10",
           "source": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
           "source_courte": "l'OCDE",
           "niveau_source": "internationale",
@@ -14897,8 +14897,8 @@
               "source": "ocde_inflation",
               "nom": "OCDE, indice des prix à la consommation (DF_PRICES_C2018_ALL ou DF_PRICES_ALL, la plus récente), glissement annuel mensuel",
               "niveau": "internationale",
-              "valeur": 6.62,
-              "date": "2026-11",
+              "valeur": 6.3,
+              "date": "2026-10",
               "statut": "retenue"
             },
             {
@@ -14923,12 +14923,12 @@
           "verification": "source_unique",
           "ecart_max": null,
           "cible": 3.0,
-          "note": 36,
+          "note": 40,
           "confiance": "moyen",
           "precedent": {
-            "valeur": 6.3,
-            "note": 40,
-            "date": "2026-10"
+            "valeur": 6.62,
+            "note": 36,
+            "date": "2026-11"
           }
         },
         "taux_reel": {
@@ -14960,7 +14960,7 @@
           "verification_inflation": "source_unique",
           "note": 52,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 5.63,
@@ -14970,9 +14970,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -41.81,
+          "valeur": -40.66,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF COLO ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -14983,22 +14983,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF COLO",
               "niveau": "marche",
               "valeur": 7.7,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 7.7,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "COLO",
           "mention_source": "calculée via l'ETF COLO (le PER des indices n'est pas disponible gratuitement)",
           "note": 100,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -42.25,
+            "valeur": -41.81,
             "note": 100,
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -15136,8 +15136,8 @@
         }
       },
       "precedent": {
-        "note": 60,
-        "date": "2026-12-30"
+        "note": 59,
+        "date": "2027-01-01"
       }
     },
     {
@@ -15156,7 +15156,7 @@
       },
       "note": 85,
       "niveau": "attractif",
-      "note_brute": 85.0,
+      "note_brute": 85.2,
       "note_ramenee_en_zone_neutre": false,
       "verdict": "Émirats arabes unis : croissance du PIB de 7,7 % en 2027 selon le FMI et marché à +27,7 % sur 12 mois (ETF en dollars) soutiennent la note ; point de vigilance : aucun indicateur défavorable à ce stade.",
       "confiance": {
@@ -15185,7 +15185,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 7,7 % en 2027 selon le FMI ; inflation à 2,5 % pour une cible de 2,0 %.",
         "politique_monetaire_et_risques": "Devise à 0,0 % contre le dollar sur 3 mois ; solde courant de +4,8 % du PIB.",
-        "marches": "Marché à +27,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 15 % à la médiane des pays suivis ; entrées nettes sur l'ETF UAE de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "Marché à +27,7 % sur 12 mois (ETF en dollars) ; PER inférieur de 16 % à la médiane des pays suivis ; entrées nettes sur l'ETF UAE de 6,5 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -15298,9 +15298,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -15.14,
+          "valeur": -15.85,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF UAE ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15310,23 +15310,23 @@
               "source": "yahoo_per",
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF UAE",
               "niveau": "marche",
-              "valeur": 11.23,
-              "date": "2027-01-01",
+              "valeur": 10.92,
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
-          "per": 11.2,
-          "mediane": 13.2,
+          "per": 10.9,
+          "mediane": 13.0,
           "symbole": "UAE",
           "mention_source": "calculée via l'ETF UAE (le PER des indices n'est pas disponible gratuitement)",
-          "note": 75,
+          "note": 76,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -16.08,
-            "note": 76,
-            "date": "2026-12-31"
+            "valeur": -15.14,
+            "note": 75,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -15636,9 +15636,9 @@
       },
       "note": 54,
       "niveau": "neutre",
-      "note_brute": 53.8,
+      "note_brute": 53.6,
       "note_ramenee_en_zone_neutre": false,
-      "verdict": "Turquie : signaux partagés, avec d'un côté PER inférieur de 28 % à la médiane des pays suivis, de l'autre inflation à 30,1 % pour une cible de 5,0 %.",
+      "verdict": "Turquie : signaux partagés, avec d'un côté PER inférieur de 27 % à la médiane des pays suivis, de l'autre inflation à 30,1 % pour une cible de 5,0 %.",
       "confiance": {
         "niveau": "moyen",
         "score": 0.75,
@@ -15667,7 +15667,7 @@
       "lecture": {
         "activite_et_prix": "Croissance du PIB de 3,6 % en 2027 selon le FMI ; indicateur avancé de l'OCDE au-dessus de 100 (101,0 et en hausse) ; inflation à 30,1 % pour une cible de 5,0 %.",
         "politique_monetaire_et_risques": "Taux réel de +5,9 pt (banque centrale qui baisse ses taux) ; devise à −5,4 % contre le dollar sur 3 mois ; solde courant de −2,9 % du PIB.",
-        "marches": "BIST 100 à +4,5 % sur 12 mois en monnaie locale (−3,7 % en euros) ; PER inférieur de 28 % à la médiane des pays suivis ; entrées nettes sur l'ETF TUR de 2,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
+        "marches": "BIST 100 à +4,5 % sur 12 mois en monnaie locale (−3,7 % en euros) ; PER inférieur de 27 % à la médiane des pays suivis ; entrées nettes sur l'ETF TUR de 2,3 % de l'encours sur un mois (ETF cotés aux États-Unis)."
       },
       "textes": "règles",
       "indicateurs": {
@@ -15836,7 +15836,7 @@
           "verification_inflation": "concordant",
           "note": 60,
           "ancienne": true,
-          "raison_ancienne": "source indisponible le 01/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
+          "raison_ancienne": "source indisponible le 02/01/2027 (aucune valeur valable (BIS : source indisponible lors de cette exécution)) : dernière valeur connue conservée",
           "confiance": "faible",
           "precedent": {
             "valeur": 5.9,
@@ -15846,9 +15846,9 @@
         },
         "valorisation": {
           "libelle": "Valorisation relative",
-          "valeur": -28.48,
+          "valeur": -27.06,
           "unite": "%",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "source": "Yahoo Finance via yfinance, PER (trailing) de l'ETF TUR ; médiane des pays suivis",
           "source_courte": "le marché",
           "niveau_source": "marche",
@@ -15859,22 +15859,22 @@
               "nom": "Yahoo Finance via yfinance, PER (trailing) de l'ETF TUR",
               "niveau": "marche",
               "valeur": 9.47,
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "statut": "retenue"
             }
           ],
           "verification": "source_unique",
           "ecart_max": null,
           "per": 9.5,
-          "mediane": 13.2,
+          "mediane": 13.0,
           "symbole": "TUR",
           "mention_source": "calculée via l'ETF TUR (le PER des indices n'est pas disponible gratuitement)",
-          "note": 88,
+          "note": 87,
           "confiance": "moyen",
           "precedent": {
-            "valeur": -30.53,
-            "note": 91,
-            "date": "2026-12-31"
+            "valeur": -28.48,
+            "note": 88,
+            "date": "2027-01-01"
           }
         },
         "momentum": {
@@ -15937,14 +15937,14 @@
               "source": "yahoo_cours",
               "nom": "Yahoo Finance via yfinance, cours TRY=X",
               "niveau": "marche",
-              "valeur": -5.24,
-              "date": "2027-01-01",
+              "valeur": -5.33,
+              "date": "2026-12-31",
               "statut": "concorde",
-              "ecart": 0.16
+              "ecart": 0.08
             }
           ],
           "verification": "concordant",
-          "ecart_max": 0.16,
+          "ecart_max": 0.08,
           "devise": "TRY",
           "note": 33,
           "confiance": "élevé",
