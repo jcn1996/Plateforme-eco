@@ -529,7 +529,7 @@ a.alerte { color: inherit; text-decoration: none; box-sizing: border-box; }
 
 /* ---------- Écran portefeuille ---------- */
 .ecran {
-  position: fixed; inset: 0; z-index: 30;
+  position: fixed; inset: 0 0 calc(-1 * var(--manque-bas, 0px)); z-index: 30;
   display: flex; flex-direction: column;
   padding-top: var(--haut-sur);
   background: radial-gradient(100% 60% at 50% 0%, #0b1d3d 0%, var(--fond) 70%), var(--fond);
@@ -1983,7 +1983,7 @@ body.menu-ouvert { overflow: hidden; }
    Premier écran, sous l'en-tête et le bandeau des marchés ; le globe est en #/globe.
    ========================================================================== */
 .accueil {
-  position: fixed; left: 0; right: 0; bottom: 0;
+  position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--manque-bas, 0px));
   top: var(--haut-accueil, 104px);
   z-index: 6;
 }
@@ -2002,7 +2002,7 @@ body.accueil-actif .alertes { display: none !important; }
 .accueil.a-un-agent .accueil-defilement { overflow: hidden; }
 
 /* Visage de Jarvis (js/jarvis-scene.js) */
-.visage-zone { --grille: 606px; position: relative; height: clamp(140px, calc(100dvh - var(--haut-accueil, 104px) - var(--grille)), 300px); }
+.visage-zone { position: relative; height: clamp(240px, 43dvh, 400px); } /* téléphone : Jarvis d'abord, les panneaux défilent dessous */
 .visage-fond { position: absolute; inset: 0; }
 .visage-toile { display: block; width: 100%; height: 100%; }
 .visage-bouton { position: absolute; padding: 0; border: 0; border-radius: 40%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2108,7 +2108,11 @@ body.accueil-actif .alertes { display: none !important; }
 .jarvis-panneau.est-compact { height: auto; min-height: 76px; justify-content: center; border-top-color: transparent; background: none; box-shadow: none; }
 .est-compact .jarvis-zone-carte { display: none; }
 @media (max-width: 959px) {
-  .accueil.jarvis-compact { --jarvis-h: 128px !important; }
+  .accueil.jarvis-compact { --jarvis-h: 150px !important; }
+  /* On peut parler et faire défiler les agents : la barre de Jarvis reste en bas */
+  .accueil.jarvis-actif.jarvis-compact :is(.accueil-agents, .reseau-raccourcis, .a-retenir) { visibility: visible; }
+  .accueil.jarvis-actif.jarvis-compact .accueil-defilement { overflow-y: auto; padding-bottom: 180px; }
+  .accueil .jarvis-panneau.est-compact { bottom: 0; padding-top: 22px; background: linear-gradient(transparent, #050b18 20px); }
   .est-compact .jarvis-tete { flex-wrap: wrap; justify-content: center; }
   .est-compact .jarvis-tete .jarvis-compteur { order: -1; flex: 1 0 100%; text-align: center; }
 }
@@ -2406,3 +2410,32 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 .labo-gains li { display: grid; font-size: 12px; color: var(--texte-3); }
 .labo-gains b { font-size: 14px; font-weight: 500; color: var(--texte); }
 .labo-gains small { font-size: 11px; }
+
+/* ------------------------------------------------------------------ Jarvis pendant la navigation (js/jarvis.js) : barre en bas, buste à toucher, écrans cités */
+.jarvis-mini { display: none; flex: none; width: 52px; height: 52px; padding: 2px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(14, 76, 160, 0.55), transparent 70%); cursor: pointer; }
+.jarvis-mini svg { display: block; width: 100%; height: 100%; }
+.jarvis-mini path { fill: rgba(3, 8, 20, 0.92); stroke: #5fd6ff; stroke-width: 0.09; filter: drop-shadow(0 0 0.08px #0a7dff); }
+.jarvis-supports { display: flex; flex: none; gap: 8px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; }
+.jarvis-supports[hidden], .jarvis-panneau:not(.est-conversation) .jarvis-supports { display: none; }
+.est-compact .jarvis-supports { justify-content: safe center; }
+.jarvis-supports button { flex: none; min-height: 40px; padding: 6px 14px; border: 1px solid var(--ligne-forte); border-radius: 999px; background: #0a1a33; font-size: 13.5px; color: var(--texte); cursor: pointer; }
+.jarvis-panneau.est-nomade { --jarvis-h: 48dvh; z-index: 50; }
+.est-nomade .jarvis-mini { display: block; }
+.est-nomade .jarvis-nom { display: none; }
+.jarvis-panneau.est-nomade.est-compact { left: 8px; right: 8px; bottom: calc(var(--bas-sur) + 8px); min-height: 0; padding: 8px 10px; border: 1px solid #2c8fe0; border-radius: 18px; background: rgba(6, 15, 32, 0.97); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
+.est-nomade.est-compact .jarvis-tete { flex-wrap: nowrap; }
+.est-nomade.est-compact .jarvis-tete .jarvis-compteur { order: 0; flex: 1 1 0; min-width: 0; text-align: left; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.est-nomade.est-compact .jarvis-tete .bouton { padding-inline: 10px; font-size: 13px; }
+.est-nomade.est-compact .jarvis-supports { justify-content: flex-start; }
+.jarvis-mini { transition: box-shadow 0.25s ease; }
+[data-etat="ecoute"] .jarvis-mini { box-shadow: 0 0 0 2px #2ee59d; }
+[data-etat="reflexion"] .jarvis-mini { box-shadow: 0 0 0 2px var(--ambre); }
+[data-etat="parole"] .jarvis-mini { box-shadow: 0 0 0 2px #2c8fe0, 0 0 18px #2c8fe0; }
+body.jarvis-nomade :is(.ecran-contenu, .panneau-contenu, .pn-detail) { padding-bottom: calc(var(--bas-sur) + 150px); }
+body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 140px); }
+@media (min-width: 960px) {
+  .jarvis-panneau.est-nomade { left: 28px; right: auto; width: min(560px, calc(100vw - 56px)); bottom: 20px; border: 1px solid #2c8fe0; border-radius: 18px; }
+  .jarvis-panneau.est-nomade.est-compact { left: 28px; right: auto; bottom: 20px; }
+  /* Détail d'un agent ouvert sur l'accueil : la barre se met de l'autre côté */
+  body.accueil-actif:not(:has(.pn-detail.est-a-droite)) .jarvis-panneau.est-nomade { left: auto; right: 28px; }
+}

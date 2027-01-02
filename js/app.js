@@ -837,6 +837,7 @@ function afficher(route) {
   // Accueil « réseau d'agents » : scène active seulement quand il est affiché
   const surAccueil = route.type === 'accueil';
   document.body.classList.toggle('accueil-actif', surAccueil);
+  accueil?.surRoute(route);
   accueil?.definirActif(surAccueil);
   if (surAccueil) accueil.afficher(route.id);
   if (route.type === 'globe' && globeEnEchec) afficherSecours();
@@ -904,6 +905,9 @@ function majHautAccueil() {
   const bandeau = document.querySelector('.bandeau-marches');
   const bas = (bandeau?.getBoundingClientRect().bottom || dom.entete.getBoundingClientRect().bottom) + 14; // + mention « Cours différés »
   document.documentElement.style.setProperty('--haut-accueil', `${Math.round(bas)}px`);
+  // iPhone, appli installée : la page peut s'arrêter avant le bas de l'écran (bande vide de la hauteur de l'heure)
+  const manque = navigator.standalone && innerHeight > innerWidth ? screen.height - innerHeight : 0;
+  document.documentElement.style.setProperty('--manque-bas', `${manque > 0 && manque < 100 ? manque : 0}px`);
 }
 
 /**
