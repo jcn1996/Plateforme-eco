@@ -17,6 +17,7 @@ import { statutAgent } from './sante.js';
 import { CONFIG_RESEAU, ETATS_RESEAU, calculerReseau, fichiersReseau, aRetenir } from './reseau.js';
 import { SceneReseau } from './reseau-scene.js';
 import { creerJarvis } from './jarvis.js';
+import { fichesPanneaux, fichiersPanneaux } from './panneaux-logique.js';
 
 const CLE_CARTE = 'salle-controle:a-retenir';
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
@@ -81,7 +82,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   const panneau = el('aside', { class: 'synthese-agent', id: 'synthese-agent', hidden: true, 'aria-labelledby': 'synthese-agent-titre' });
   section.replaceChildren(defilement, panneau);
   const jarvis = creerJarvis({
-    section, scene: () => scene, publics, naviguer,
+    section, scene: () => scene, publics, naviguer, quitter: fermer,
     avantDebut: () => { if (agentOuvert) fermer(); defilement.scrollTo?.({ top: 0 }); },
   });
 
@@ -91,12 +92,13 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     if (!config) return;
     reseau = calculerReseau(config, { sources: donnees, sante, entrees: donnees['data/chef.json']?.entrees ?? contexte().chef?.entrees ?? [] });
     scene?.maj(reseau);
+    jarvis.majPanneaux(fichesPanneaux(reseau.agents, donnees, new Date().toLocaleDateString('sv-SE')));
     if (agentOuvert) remplirPanneau(agentOuvert);
   }
 
   /** Fichiers que l'appli n'a pas encore lus : chargés après le premier affichage. */
   function chargerManquants() {
-    const manquants = fichiersReseau(config).filter((f) => donnees[f] === undefined);
+    const manquants = [...new Set([...fichiersReseau(config), ...fichiersPanneaux()])].filter((f) => donnees[f] === undefined);
     const lancer = () => manquants.forEach((f) => {
       (chargeurs[f] ?? (() => lireDonnees(f)))().then((x) => { donnees[f] = x ?? null; reconstruire(); });
     });
@@ -125,7 +127,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       reseau, mode: modeVoulu(),
       // Téléphone : la bulle au-dessus du panneau de synthèse (en bas) ; grand écran : panneau à droite
       focus: () => (matchMedia('(min-width: 960px)').matches ? 0.42 : 0.3),
-      surChoix: (cle) => { jarvis.arreter(); naviguer({ type: 'accueil', id: cle }); },
+      surChoix: (cle) => { if (!jarvis.enConsultation()) jarvis.arreter(); naviguer({ type: 'accueil', id: cle }); },
       surCentre: () => jarvis.lancer(),
     });
     const mode = await scene.demarrer();
@@ -249,6 +251,15 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   }
 
   function ouvrirPanneau(cle) {
+    // Agents qui ont un panneau : le composant commun (js/panneaux.js) ; les autres : synthèse
+    if (jarvis.aPanneau(cle)) {
+      if (agentOuvert && !jarvis.enConsultation()) fermerPanneau();
+      agentOuvert = cle;
+      defilement.scrollTo?.({ top: 0 });
+      jarvis.consulter(cle);
+      return;
+    }
+    jarvis.fermerConsultation();
     const premiere = agentOuvert !== cle;
     agentOuvert = cle;
     remplirPanneau(cle);
@@ -261,6 +272,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
 
   function fermerPanneau() {
     if (!agentOuvert) return;
+    jarvis.fermerConsultation();
     const cle = agentOuvert;
     agentOuvert = null;
     panneau.hidden = true;
