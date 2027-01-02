@@ -28,7 +28,7 @@
    - Scène en pause quand l'onglet est caché ou l'écran masqué.
    ========================================================================== */
 
-import { disposition, separerEtiquettes, texteAccessible, ETATS_RESEAU } from './reseau.js';
+import { disposition, dispositionBriefing, separerEtiquettes, texteAccessible, ETATS_RESEAU } from './reseau.js';
 import { creerBuste, traitsBuste, HALO } from './jarvis-buste.js';
 
 const COULEURS = { ok: 0x00e5ff, degrade: 0xffb547, panne: 0xff4d6a, centre: 0x00e5ff };
@@ -46,11 +46,12 @@ const AMORTI = 0.9;          // inertie (par image à 60 images/s)
 const ZOOM_MIN = 0.75, ZOOM_MAX = 2.2;
 const DISTANCE = 10, CHAMP = 40; // caméra : distance au centre, champ vertical (degrés)
 const RAYON_AGENT = 0.3;
-const RAYON_CENTRE_PX = [44, 78]; // buste : rayon minimal et maximal à l'écran (px)
+const RAYON_CENTRE_PX = [44, 84]; // buste : rayon minimal et maximal à l'écran (px)
 const SEGMENTS = [64, 48]; // sphères lisses (64 segments au moins)
 const DPR_MAX = 3;         // netteté : jusqu'à 3 pixels physiques par pixel CSS // rayons des sphères (unités de la scène)
 const TACTILE = 44; // zone tactile minimale (px)
-const MARGE_X = 50, MARGE_HAUT = 30, MARGE_BAS = 62, MARGE_BAS_BRIEFING = 46; // place réservée aux libellés autour de l'ellipse (px)
+const MARGE_X = 50, MARGE_HAUT = 30, MARGE_BAS = 62; // place réservée aux libellés autour de l'ellipse (px)
+const MARGES_BRIEFING = { x: 27, haut: 40, bas: 24 }; // pendant le briefing : bulles sur les côtés, visage en grand
 const PULSATION_CAMERA = 11;  // ressort critique de la caméra (rad/s) : ~95 % du trajet en 400 ms, départ et arrivée doux
 const RESSORT = { raideur: 170, amorti: 11 }; // rebond amorti d'une bulle touchée
 const PARTICULES = 220;
@@ -474,15 +475,19 @@ export class SceneReseau {
 
   /** Rayons de l'ellipse (px) et centre de la scène, d'après la taille de la zone. */
   #cadre() {
-    const rx = Math.max(60, this.largeur / 2 - MARGE_X);
-    const ry = Math.max(60, (this.hauteur - MARGE_HAUT - (this.briefing ? MARGE_BAS_BRIEFING : MARGE_BAS)) / 2);
-    return { rx, ry, cx: this.largeur / 2, cy: MARGE_HAUT + ry };
+    const m = this.briefing ? MARGES_BRIEFING : { x: MARGE_X, haut: MARGE_HAUT, bas: MARGE_BAS };
+    const rx = Math.min(this.briefing ? 230 : Infinity, Math.max(60, this.largeur / 2 - m.x));
+    const ry = Math.max(60, (this.hauteur - m.haut - m.bas) / 2);
+    return { rx, ry, cx: this.largeur / 2, cy: m.haut + ry };
   }
+
+  #disposition() { return (this.briefing ? dispositionBriefing : disposition)(this.reseau.agents.length); }
 
   /** Rayon du buste à l'écran (px) : aussi grand que la scène le permet sans toucher les agents. */
   #rayonCentre() {
     const { rx, ry } = this.#cadre();
-    return Math.min(RAYON_CENTRE_PX[1], Math.max(RAYON_CENTRE_PX[0], Math.min(rx * 0.5, ry * (this.briefing ? 0.66 : 0.5))));
+    if (this.briefing) return Math.max(RAYON_CENTRE_PX[0], Math.min(rx * 0.76, ry * 1.02));
+    return Math.min(RAYON_CENTRE_PX[1], Math.max(RAYON_CENTRE_PX[0], Math.min(rx * 0.56, ry * 0.56)));
   }
 
   redimensionner() {
@@ -490,7 +495,7 @@ export class SceneReseau {
     if (!r.width || !r.height) return;
     this.largeur = r.width;
     this.hauteur = r.height;
-    if (this.trois) this.#redimensionner3D();
+    if (this.trois) { this.#redimensionner3D(); this.#dessiner(); } // dessin immédiat : pas d'image vide
     if (this.svg) this.#construire2D();
     this.signature = '';
     this.#demander();
@@ -503,7 +508,7 @@ export class SceneReseau {
     const NS = 'http://www.w3.org/2000/svg';
     const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
     const { rx, ry, cx, cy } = this.#cadre();
-    const pos = disposition(this.reseau.agents.length);
+    const pos = this.#disposition();
     this.svg ??= mk('svg', { class: 'reseau-svg', 'aria-hidden': 'true' });
     this.svg.setAttribute('viewBox', `0 0 ${this.largeur} ${this.hauteur}`);
     const defs = mk('defs', {});
@@ -539,13 +544,10 @@ export class SceneReseau {
       projections.push({ cle: n.cle, x, y, r: 14 });
     });
     // Jarvis à plat : fond sombre (cache les liens) et lignes de niveau du buste
-    const etatCentre = couleurEtat(this.reseau.centre.etat);
     const jarvis = mk('g', { class: 'jarvis-plat', transform: `translate(${cx} ${cy}) scale(${rc})` });
-    jarvis.append(mk('circle', { r: 1, class: 'jarvis-plat-fond' }));
     defs.append(haloVoix());
-    for (const d of (this.traits ??= traitsBuste())) jarvis.append(mk('path', { d, 'vector-effect': 'non-scaling-stroke' }));
+    for (const d of (this.traits ??= traitsBuste())) jarvis.append(mk('path', { d, class: jarvis.childElementCount < 2 ? 'jarvis-plat-contour' : '', 'vector-effect': 'non-scaling-stroke' }));
     jarvis.append(mk('ellipse', { class: 'jarvis-plat-voix', cx: HALO.x, cy: -HALO.y, rx: HALO.rx * 1.25, ry: HALO.ry * 1.25, fill: 'url(#jarvis-voix)' }));
-    if (etatCentre != null) jarvis.append(mk('circle', { r: 1.05, fill: 'none', stroke: css(etatCentre), 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
     bulles.append(jarvis);
     this.svg.replaceChildren(defs, liens, bulles);
     if (!this.svg.isConnected) this.fond.replaceChildren(this.svg);
@@ -603,7 +605,7 @@ export class SceneReseau {
       racine.add(verre, anneau);
       groupe.add(racine);
       const o = {
-        cle, racine, verre, anneau, rayonBase: rayon, rayon, pos: new THREE.Vector3(), base: new THREE.Vector3(),
+        cle, racine, verre, anneau, rayonBase: rayon, rayon, rayonCible: rayon, pos: new THREE.Vector3(), base: new THREE.Vector3(), baseCible: new THREE.Vector3(),
         phases: [i * 1.7, i * 2.3 + 1, i * 0.9 + 2], frequences: [0.31 + (i % 4) * 0.045, 0.26 + (i % 3) * 0.05, 0.22 + (i % 5) * 0.03],
         amplitude: 0.07, echelle: 1, vEchelle: 0, cibleEchelle: 1, onde: -1, lumiere: 1, lumiereCible: 1, profondeur: 1,
       };
@@ -614,7 +616,7 @@ export class SceneReseau {
     // Centre : Jarvis
     const centre = noeud(this.reseau.centre.cle, 1, teinte(this.reseau.centre), 0.45, 0, 0);
     centre.amplitude = 0.025;
-    const buste = creerBuste(THREE, { additif, transparent, couche: COUCHE_LUMIERE });
+    const buste = creerBuste(THREE, { additif, transparent });
     buste.definirEtat(this.etatJarvis ?? 'veille');
     centre.verre.visible = false; // pas de bulle autour de la silhouette
     centre.racine.add(buste.objet);
@@ -702,20 +704,39 @@ export class SceneReseau {
     const { rx, ry, cy } = this.#cadre();
     const pxParUnite = (this.hauteur / 2) / (DISTANCE * Math.tan((CHAMP * Math.PI) / 360));
     const profondeur = 1.5;
-    const reduction = DISTANCE / (DISTANCE + 0.55 * profondeur); // les bulles proches paraissent plus écartées
-    t.groupe.position.y = (this.hauteur / 2 - cy) / pxParUnite;
+    const reduction = this.briefing ? 1 : DISTANCE / (DISTANCE + 0.55 * profondeur); // les bulles proches paraissent plus écartées
+    // Changement de taille : chaque bulle garde d'abord sa place à l'écran, puis glisse vers la nouvelle (#glisser)
+    const premier = !t.pxParUnite;
+    if (!premier && (t.pxParUnite !== pxParUnite || t.hauteur !== this.hauteur)) {
+      const k = t.pxParUnite / pxParUnite;
+      for (const o of t.noeuds.values()) { o.base.multiplyScalar(k); o.rayon *= k; }
+      t.groupe.position.y = (this.hauteur / 2 - (t.hauteur / 2 - t.groupe.position.y * t.pxParUnite)) / pxParUnite;
+    }
+    t.hauteur = this.hauteur;
+    t.hautCible = (this.hauteur / 2 - cy) / pxParUnite;
     t.pxParUnite = pxParUnite;
-    t.centre.rayon = this.#rayonCentre() / pxParUnite;
-    const pos = disposition(this.reseau.agents.length);
+    t.centre.rayonCible = this.#rayonCentre() / pxParUnite;
+    const pos = this.#disposition();
     this.reseau.agents.forEach((n, i) => {
       const o = t.noeuds.get(n.cle);
-      o.base.set((pos[i].x * rx * reduction) / pxParUnite, (pos[i].y * ry * reduction) / pxParUnite, pos[i].z * profondeur);
+      o.baseCible.set((pos[i].x * rx * reduction) / pxParUnite, (pos[i].y * ry * reduction) / pxParUnite, pos[i].z * (this.briefing ? 0 : profondeur));
       // Bulles du fond un peu plus petites et moins lumineuses
       const fond = Math.max(0, -pos[i].z) / 0.55;
-      o.rayon = o.rayonBase * (1 - 0.15 * fond);
+      o.rayonCible = this.briefing ? 11 / pxParUnite : o.rayonBase * (1 - 0.15 * fond);
       o.profondeur = 1 - 0.38 * fond;
     });
-    this.#deriver(0);
+    if (premier) this.#glisser(1);
+    this.#deriver(t.temps.value);
+  }
+
+  /** Avance vers les positions visées (v : part du trajet, 1 = tout de suite). */
+  #glisser(v) {
+    const t = this.trois;
+    t.groupe.position.y += (t.hautCible - t.groupe.position.y) * v;
+    for (const o of t.noeuds.values()) {
+      o.base.lerp(o.baseCible, v);
+      o.rayon += (o.rayonCible - o.rayon) * v;
+    }
   }
 
   /** Couleurs selon l'état ; pas d'impulsion pour un agent en panne ; un agent dégradé garde ses couleurs. */
@@ -886,9 +907,11 @@ export class SceneReseau {
 
   /** Briefing en cours : la bulle de l'agent cité s'illumine, les autres s'effacent (null : aucune citée). */
   citer(cle) {
+    const debut = !this.briefing;
     this.briefing = true;
     this.citee = cle && cle !== this.reseau.centre.cle && this.boutons.has(cle) ? cle : null;
     this.#majCitation();
+    if (debut && this.trois) this.#positions3D();
     if (this.citee) this.#reagir(this.citee);
   }
 
@@ -896,6 +919,7 @@ export class SceneReseau {
   finBriefing() {
     this.briefing = false;
     this.citee = null;
+    if (this.trois) this.#positions3D();
     this.#majCitation();
   }
 
@@ -1058,6 +1082,7 @@ export class SceneReseau {
     this.#surveillerCadence(maintenant, ecart);
     const dt = Math.min(3, ecart / 16.7 || 1);
     const secondes = Math.min(0.05, ecart / 1000 || 1 / 60);
+    this.#glisser(1 - Math.exp(-secondes * 6.5));
     const pas = Math.max(1, Math.ceil(secondes / (1 / 120))); // sous-pas : ressorts stables même à basse cadence
     const ds = secondes / pas;
     const t = this.trois;
@@ -1110,6 +1135,7 @@ export class SceneReseau {
       }
     }
     // Centre : Jarvis selon son état, liens atténués pendant le briefing
+    t.buste.objet.quaternion.copy(t.qAnneau); // toujours de face
     t.buste.animer(s, secondes, t.centre.lumiere);
     for (const lien of t.liens) {
       const u = lien.materiau.uniforms.uOpacite;
@@ -1118,6 +1144,12 @@ export class SceneReseau {
     }
     t.particules.rotation.y = Math.sin(s * 0.05) * 0.06;
     this.#deriver(s);
+    this.#dessiner();
+  }
+
+  /** Image de la scène, puis libellés. */
+  #dessiner() {
+    if (!this.actif) return;
     this.#rendre();
 
     // Libellés : suivent les bulles (dérive comprise), au pixel près
@@ -1173,6 +1205,7 @@ export class SceneReseau {
       [post.seuil, post.flou, post.composition].forEach((m) => m.dispose());
       [post.rtScene, post.rtLumiere, post.rtA, post.rtB].forEach((rt) => rt.dispose());
       halo.dispose();
+      this.trois.buste.liberer();
       rendu.dispose();
     }
     this.trois = null;

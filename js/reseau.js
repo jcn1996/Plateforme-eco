@@ -171,6 +171,15 @@ export function disposition(n) {
   });
 }
 
+/** Pendant le briefing : deux colonnes (droite de haut en bas, puis gauche de bas en haut), le visage a toute la place. */
+export function dispositionBriefing(n) {
+  const droite = Math.ceil(n / 2);
+  return Array.from({ length: n }, (_, i) => {
+    const [x, rang, total] = i < droite ? [1, i, droite] : [-1, n - 1 - i, n - droite];
+    return { x, y: total > 1 ? 1 - (2 * rang) / (total - 1) : 0, z: 0 };
+  });
+}
+
 const chevauche = (a, b, marge) => a.x < b.x + b.l + marge && b.x < a.x + a.l + marge && a.y < b.y + b.h + marge && b.y < a.y + a.h + marge;
 
 /**

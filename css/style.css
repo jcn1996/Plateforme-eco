@@ -2139,7 +2139,8 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
 .reseau-raccourci-signaux { color: var(--ambre); }
 
 /* Jarvis (js/jarvis.js) : visage au centre, panneau du briefing en bas, une seule carte à la fois */
-.accueil { --jarvis-h: 46dvh; }
+.accueil { --jarvis-h: 43dvh; }
+.accueil.jarvis-actif :is(.reseau-raccourcis, .reseau-legende, .reseau-mode) { visibility: hidden; }
 .accueil.jarvis-actif .accueil-defilement { overflow: hidden; }
 .accueil.jarvis-actif .reseau-zone { height: calc(100dvh - var(--haut-accueil, 104px) - var(--jarvis-h)); }
 .reseau-calque.en-briefing .reseau-libelle { visibility: hidden; }
@@ -2147,8 +2148,8 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
 .reseau-calque.en-briefing .reseau-info, .reseau-calque.en-briefing .reseau-etat { display: none; }
 .reseau-noeud--centre .reseau-nom { letter-spacing: 0.08em; }
 .reseau-zone[data-jarvis="parole"] .reseau-noeud--centre .reseau-nom { color: var(--orange); }
-.jarvis-plat { fill: none; stroke: #4fb0ff; stroke-width: 1; stroke-opacity: 0.85; }
-.jarvis-plat-fond { fill: #050b18; stroke: none; }
+.jarvis-plat { fill: none; stroke: #2f8fe6; stroke-width: 0.9; stroke-opacity: 0.75; }
+.reseau-zone .jarvis-plat-contour { fill: rgba(3, 8, 20, 0.92); stroke: #35c4ff; stroke-width: 3; stroke-opacity: 1; filter: drop-shadow(0 0 4px #0a7dff); }
 .jarvis-plat-voix { stroke: none; opacity: 0; transition: opacity 0.3s ease; }
 .reseau-zone[data-jarvis="parole"] .jarvis-plat-voix { opacity: 1; }
 .jarvis-panneau {
@@ -2158,7 +2159,9 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
   border-top: 1px solid color-mix(in srgb, var(--orange) 55%, transparent);
   border-radius: 16px 16px 0 0;
   background: #081226;
+  animation: jarvis-monte 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+@keyframes jarvis-monte { from { transform: translateY(100%); } }
 .jarvis-panneau[hidden] { display: none; }
 .jarvis-tete { display: flex; align-items: center; gap: 8px; }
 .jarvis-nom { font-family: var(--police-titre); color: var(--orange); letter-spacing: 0.08em; }
@@ -2167,7 +2170,7 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
 .jarvis-stop { border-color: var(--orange); color: var(--orange); }
 .jarvis-sous-titre { margin: 8px 0 0; min-height: 2.7em; font-size: 17px; line-height: 1.35; color: #fff; }
 .jarvis-sous-titre:focus { outline: none; }
-.jarvis-avis { margin: 4px 0 0; font-size: 12px; color: var(--ambre); }
+.jarvis-avis { margin: 2px 0 0; font-size: 12px; color: var(--ambre); }
 .jarvis-zone-carte { flex: 1; min-height: 0; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; }
 .jarvis-carte { padding: 10px 12px; border: 1px solid var(--ligne-forte); border-radius: var(--rayon); background: var(--fond-3); animation: apparition 0.25s ease; }
 .jarvis-carte.est-indisponible { border-style: dashed; }
@@ -2180,7 +2183,7 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
 .jarvis-fin { display: grid; gap: 10px; font-size: 13.5px; color: var(--texte-2); }
 .jarvis-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .jarvis-actions .bouton { min-height: 44px; }
-@media (prefers-reduced-motion: reduce) { .jarvis-carte { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jarvis-carte, .jarvis-panneau { animation: none; } }
 @media (min-width: 960px) {
   .accueil { --jarvis-h: 38dvh; }
   .jarvis-panneau { left: 50%; right: auto; width: 640px; margin-left: -320px; }

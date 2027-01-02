@@ -7,7 +7,7 @@
 
 import { el } from './outils.js';
 import { lireEtat, chargerSeriesPubliques } from './portefeuilles-donnees.js';
-import { Lecteur, cartePortefeuilles, phrases, jourLong } from './jarvis-logique.js';
+import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIER = 'data/jarvis.json';
 
@@ -36,7 +36,8 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
   section.append(panneau);
 
   const sousTitre = el('p', { class: 'jarvis-sous-titre', tabindex: '-1' });
-  const avis = el('p', { class: 'jarvis-avis', hidden: true });
+  const avis = el('p', { class: 'jarvis-avis' });
+  const AIDE_SON = 'Pas de son ? Coupez le mode silencieux de l’iPhone.';
   const compteur = el('span', { class: 'jarvis-compteur mono' });
   const zoneCarte = el('div', { class: 'jarvis-zone-carte' });
   const suivant = el('button', { class: 'bouton', type: 'button', onclick: () => lecteur.passer() }, 'Suivant');
@@ -45,21 +46,40 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
 
   const lecteur = new Lecteur({
     surPhrase(p) {
-      avis.hidden = true;
+      avis.textContent = AIDE_SON;
       sousTitre.textContent = p.texte;
       if (p.carte !== rang) montrer(p.carte);
       scene()?.definirEtatJarvis('parole');
       scene()?.accentuer();
     },
     surMuet(p) {
-      avis.textContent = p.prive ? 'Lecture à l’écran : aucune voix installée sur l’appareil, rien n’est envoyé à un service de voix.' : 'Lecture à l’écran : la voix n’est pas disponible.';
-      avis.hidden = false;
+      avis.textContent = p.prive ? 'Lecture à l’écran : aucune voix installée sur l’appareil, rien n’est envoyé à un service de voix.' : 'La voix du téléphone n’a pas démarré : lecture à l’écran. Touchez Stop, puis le visage, pour réessayer.';
     },
     surFin(raison) {
+      taireSession();
       scene()?.definirEtatJarvis('veille');
       if (raison === 'fini') terminer(); else fermer();
     },
   });
+
+  // Mode silencieux : iOS coupe les sons « d'ambiance ». Un son muet en boucle demande le mode « lecture »
+  // (comme une vidéo). Sans garantie pour la voix du téléphone : l'aide reste affichée.
+  let muetAudio = null;
+  function ouvrirSession() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* non géré */ }
+    try {
+      if (!muetAudio) {
+        muetAudio = new Audio(URL.createObjectURL(new Blob([sonMuet()], { type: 'audio/wav' })));
+        muetAudio.loop = true;
+        muetAudio.setAttribute('playsinline', '');
+      }
+      muetAudio.play()?.catch?.(() => {});
+    } catch { /* pas d'audio : la voix est tentée quand même */ }
+  }
+  function taireSession() {
+    muetAudio?.pause();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch { /* non géré */ }
+  }
 
   /** Préparation sans bloquer : fichier du jour et liste des voix (vide au premier appel sur iPhone). */
   function preparer() {
@@ -100,6 +120,8 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
     const aujourdhui = new Date().toLocaleDateString('sv-SE');
     const intro = !b ? 'Bonjour. Le briefing du jour n’est pas disponible.'
       : b.date === aujourdhui ? `Bonjour. ${b.intro}` : `Bonjour. Dernier briefing disponible : celui du ${jourLong(b.date)}.`;
+    scene()?.citer(null); // tout de suite : libellés masqués et bulles écartées, rien ne se superpose
+    ouvrirSession();
     lecteur.demarrer([{ carte: -1, texte: intro }]);
     lecteur.attendreSuite();
     const numero = (lancer.numero = (lancer.numero ?? 0) + 1);
@@ -125,7 +147,7 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
     suivant.hidden = true;
     stop.textContent = 'Fermer';
     sousTitre.textContent = 'Briefing terminé.';
-    avis.hidden = true;
+    avis.textContent = AIDE_SON;
     const aller = (route) => () => { fermer(); naviguer(route); };
     zoneCarte.replaceChildren(el('div', { class: 'jarvis-fin' },
       briefing?.retires?.length ? el('p', {}, `Non lu, pour tenir en une minute : ${briefing.retires.join(' ; ')}.`) : null,
