@@ -22,7 +22,7 @@ from . import synthese as S
 
 LOG = journal("agent-labo")
 RACINE = Path(__file__).resolve().parents[2]
-VERSION = "1.2"
+VERSION = "1.3"
 WORKFLOW = "agent-labo.yml"
 MARCHES = "marches"
 CONTINUS = {"BTC-USD"}  # cotés aussi le week-end : ramenés aux jours de semaine, pour compter comme les autres (252 séances par an)
@@ -120,6 +120,17 @@ def modeles(data: Path, jour: str, panier, options) -> dict | None:
         return None
 
 
+def ecarts(jour: str, avances: dict | None, sources) -> dict | None:
+    """Détecteur d'écarts. Jamais bloquant."""
+    try:
+        from . import ecarts as E
+        cours, resultats = sources(jour)
+        return E.composer(cours, jour, bool((((avances or {}).get("essais") or {}).get("garch") or {}).get("garde")), resultats)
+    except Exception as e:
+        LOG.warning("Écarts indisponibles : %s", str(e)[:200])
+        return None
+
+
 def options_yahoo(fonds: str) -> dict:
     """Options du fonds pour l'échéance la plus proche de 30 jours (20 à 45 jours)."""
     import yfinance as yf
@@ -130,7 +141,7 @@ def options_yahoo(fonds: str) -> dict:
     return {"echeance": e, "calls": c.calls, "puts": c.puts}
 
 
-def executer(data: Path, config: Path, maintenant: datetime, complet: bool, panier, options=options_yahoo) -> dict:
+def executer(data: Path, config: Path, maintenant: datetime, complet: bool, panier, options=options_yahoo, sources=None) -> dict:
     fichiers = univers(data, config, complet)
     symboles = sorted(set().union(*fichiers.values()))
     if not symboles:
@@ -141,9 +152,10 @@ def executer(data: Path, config: Path, maintenant: datetime, complet: bool, pani
     ecrire(data, fichiers, mesures, absents, complet, sante.iso(maintenant))
     jour = maintenant.date().isoformat()
     avances = modeles(data, jour, panier, options)
-    synthese = S.ecrire(data, jour, VERSION, avances)
+    synthese = S.ecrire(data, jour, VERSION, avances, ecarts(jour, avances, sources) if sources else None)
     LOG.info("Synthèse : %s", synthese["phrase"])
     LOG.info("Modèles : %s %s", (avances or {}).get("phrase"), (avances or {}).get("essais"))
+    LOG.info("Écarts : %s", [(c["cle"], c["etat"], c.get("rang_pct"), c.get("raison")) for c in (synthese.get("ecarts") or {}).get("cartes") or []])
     b = bilan(mesures)
     chemin = data / "journal" / "agent-labo.json"
     j = lire_json(chemin) or {"meta": {}, "donnees": []}
@@ -168,10 +180,12 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     data, maintenant = Path(a.data), datetime.now(timezone.utc).replace(microsecond=0)
     from ..precedents.sources import FournisseurReel
+    from . import ecarts as E
     f = FournisseurReel(RACINE / "agents" / ".cache" / "labo", maintenant)
     depuis = (maintenant - timedelta(days=3653)).date().isoformat()
     try:
-        executer(data, RACINE / "config", maintenant, a.mode == "complet", lambda s: f.panier(s, depuis, True))
+        executer(data, RACINE / "config", maintenant, a.mode == "complet", lambda s: f.panier(s, depuis, True),
+                 sources=lambda jour: E.lire_sources(lambda s: f.panier(s, E.DEPUIS, True), f.fred, jour))
     except Exception as e:
         LOG.exception("Échec")
         sante.noter_tentative(data / "journal" / "agent-labo.json", "echec", str(e)[:200], maintenant, a.mode)
