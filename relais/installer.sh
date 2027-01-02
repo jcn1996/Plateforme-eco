@@ -19,7 +19,8 @@ if [ -z "$sous" ]; then
   [ -n "$sous" ] || { echo "Adresse workers.dev impossible à créer : ouvrez une fois la page « Workers & Pages » sur Cloudflare, puis relancez."; exit 1; }
 fi
 
-npx --yes wrangler@4 deploy
+npm ci --ignore-scripts --no-audit --no-fund
+npx --yes wrangler@4 deploy # ne touche pas au secret ANTHROPIC_API_KEY, posé à la main dans Cloudflare
 jq -n '{GEMINI_API_KEY: env.GEMINI_API_KEY, JARVIS_CODE: env.JARVIS_CODE}' | npx --yes wrangler@4 secret bulk
 
 url="https://jarvis-relais.$sous.workers.dev"

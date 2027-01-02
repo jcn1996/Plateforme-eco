@@ -36,6 +36,30 @@ export function rubriquePrivee(question, index) {
   return / portefeuilles? /.test(q) || PERSONNEL.some((p) => p.test(q)) ? portefeuilles : null;
 }
 
+/** Demande d'analyse, de comparaison ou d'avis (confiée au modèle le plus fort). */
+const REFLEXION = / (?:analyse|analyser|compare|comparer|comparaison|versus|plutot|avis|penses?|pensez|conseilles?|conseillez|recommandes?|recommandez|faut il|dois je|devrais je|vaut il mieux|vaut mieux|pourquoi|strategie|scenario|anticiper?|objection|arguments?|convaincs|developpe|alleger|renforcer|equilibre|diversifier|inquieter|vendre|acheter|garder) /;
+export const demandeReflexion = (question) => REFLEXION.test(nu(question));
+/** Relance sans sujet propre (« et pourquoi ? », « développe ») : elle parle de l'échange précédent. */
+export const suiteDe = (question) => /^ (?:et|alors|mais|donc|pourquoi|comment ca|developpe|explique|continue|precise|dans ce cas|laquelle|lequel|pas d accord) | (?:ca|cela|celle|celui|celles|ceux) /.test(nu(question));
+
+/** « 10 000 euros » → « [montant] » : les montants dits par la personne ne partent pas avec ses positions. */
+export const sansMontants = (t) => String(t ?? '').replace(/\d[\d\s.,\u202f\u00a0]*\s*(?:k€|m€|€|k?euros?\b|eur\b|dollars?\b|\$)\s*/gi, '[montant] ').trim();
+
+/**
+ * Seule forme de portefeuille qui puisse sortir de l'appareil : [{ nom, poids en % }]. Tout autre champ (montant, quantité, compte,
+ * ISIN…) fait refuser l'ensemble : null. Les suites de chiffres (numéros de compte) sont retirées des noms.
+ */
+export function positionsPartageables(liste) {
+  if (!Array.isArray(liste) || !liste.length || liste.length > 60) return null;
+  const r = [];
+  for (const l of liste) {
+    if (!l || Object.keys(l).some((k) => k !== 'nom' && k !== 'poids') || typeof l.nom !== 'string' || typeof l.poids !== 'number' || !(l.poids >= 0 && l.poids <= 100)) return null;
+    const nom = sansMontants(l.nom.replace(/[A-Z]{2}[A-Z0-9]{9}\d/g, '')).replace(/\d[\d\s-]{4,}\d/g, '').replace(/[\r\n]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 60);
+    r.push({ nom: nom || 'Ligne sans nom', poids: Math.round(l.poids * 10) / 10 });
+  }
+  return r;
+}
+
 /* ------------------------------------------------------------------ ordre d'ouverture */
 
 const POLI = 'jarvis|ok|alors|bon|dis|et|maintenant|s il te plait|s il vous plait|stp|svp|merci|tu peux|peux tu|vous pouvez|pouvez vous|tu pourrais|pourrais tu|je veux|je voudrais|j aimerais|est ce que';

@@ -1,15 +1,30 @@
 /* ==========================================================================
    Jarvis : réponses aux questions personnelles, calculées sur l'appareil (testées avec node --test).
-   Rien d'ici n'est envoyé : pas de réseau, pas d'historique transmis ; voix du téléphone seulement.
+   `repondrePortefeuilles` : rien n'est envoyé. `positionsEnPourcent` : seule donnée qui puisse partir, vers Claude,
+   si « Partager avec Claude » est activé (noms et poids en %, aucun montant). Voix du téléphone seulement.
    La voix dit des pourcentages ; les montants sont affichés, jamais prononcés.
    ========================================================================== */
 
 import { construireReferences, enrichir } from './portefeuilles-analyse.js';
 import { cartePortefeuilles } from './jarvis-logique.js';
-import { nu } from './menu-index.js';
+import { nu, positionsPartageables } from './menu-index.js';
 import { variation } from './outils.js';
 
 const pct = (v) => `${v.toFixed(1).replace('.', ',')} %`;
+
+function enrichies(etat, publics) {
+  const toutes = { ...publics.series, ...(etat.series_synchro ?? {}) }, fx = toutes['EURUSD=X'];
+  const refs = construireReferences({ entreprises: publics.entreprises ?? [], pays: publics.pays ?? [], chef: publics.chef ?? null, series: toutes, eurusd: fx?.length ? fx.at(-1)[1] : null });
+  return enrichir(etat.portefeuilles.flatMap((p) => p.lignes ?? []), refs);
+}
+
+/** Noms et poids en % des lignes (40 plus grosses), ou null. Ni montant, ni quantité, ni nom de compte. */
+export function positionsEnPourcent(etat, publics = {}) {
+  if (!etat?.portefeuilles?.length) return null;
+  const poids = new Map();
+  for (const x of enrichies(etat, publics).lignes) if (x.valeur != null && x.poids > 0) poids.set(x.ligne.nom, (poids.get(x.ligne.nom) ?? 0) + x.poids);
+  return positionsPartageables([...poids].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([nom, p]) => ({ nom: String(nom), poids: Math.min(100, p) })));
+}
 
 /**
  * Réponse locale : { voix: [phrases], faits: [{ libelle, texte }], date }.
@@ -20,9 +35,7 @@ export function repondrePortefeuilles(question, etat, publics = {}) {
   const fin = (voix, faits = carte.faits) => ({ voix, faits, date: carte.date_donnee });
   if (!carte.disponible) return fin(carte.voix);
 
-  const toutes = { ...publics.series, ...(etat.series_synchro ?? {}) }, fx = toutes['EURUSD=X'];
-  const refs = construireReferences({ entreprises: publics.entreprises ?? [], pays: publics.pays ?? [], chef: publics.chef ?? null, series: toutes, eurusd: fx?.length ? fx.at(-1)[1] : null });
-  const { lignes } = enrichir(etat.portefeuilles.flatMap((p) => p.lignes ?? []), refs);
+  const { lignes } = enrichies(etat, publics);
   const gain = (x) => (x.cout > 0 && x.valeur != null ? (x.valeur / x.cout - 1) * 100 : null);
   const q = nu(question);
 

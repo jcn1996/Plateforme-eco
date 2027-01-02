@@ -50,6 +50,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Installer la bibliothèque du relais de Jarvis
+        run: npm ci --prefix relais --ignore-scripts --no-audit --no-fund
+
       # Logique de l'appli testée sans navigateur (planning, Mes portefeuilles avec un exemple fictif,
       # accueil « réseau d'agents » : infos des bulles, états, libellés jamais superposés)
       - name: Tests JavaScript

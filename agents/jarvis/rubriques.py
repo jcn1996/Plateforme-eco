@@ -126,8 +126,8 @@ def _resumes(data: Path, contexte: dict) -> dict:
     return {
         "accueil": lambda: {"briefing": c["briefing"], "climat": c["climat"]},
         "briefing": lambda: {"briefing": c["briefing"]},
-        "conseils": lambda: {"avertissement": "signaux non validés par le backtest", **c["recommandations"]},
-        "investir": lambda: {"climat": c["climat"], "verdicts": c["verdicts_du_chef"], "liste_du_mois": [_cles(x, "nom", "categorie", "secteur_nom", "conviction") for x in ((lu("chef.json") or {}).get("liste") or {}).get("lignes") or []]},
+        "conseils": lambda: {"avertissement": "signaux non validés par le backtest", **{k: [{a: b for a, b in x.items() if a not in ("avis", "doublon", "depuis")} for x in c["recommandations"][k]] for k in ("actions", "indices", "themes")}, "regle": c["recommandations"]["regle"], "ecartees": c["recommandations"]["ecartees"][:8]},
+        "investir": lambda: {"climat": c["climat"], "verdicts": {k: [f"{x.get('nom', '?')} : {x.get('score')}/100, {x.get('verdict')}, conviction {x.get('conviction')} ; pour : {', '.join(x.get('pour') or []) or 'rien'} ; contre : {', '.join(x.get('contre') or []) or 'rien'}" for x in l] for k, l in c["verdicts_du_chef"].items()}, "liste_du_mois": [_cles(x, "nom", "categorie", "secteur_nom", "conviction") for x in ((lu("chef.json") or {}).get("liste") or {}).get("lignes") or []]},
         "signaux-forts": lambda: c["signaux_achat_forts"],
         "marches": lambda: {"cotations": c["marches"], "nasdaq_face_a_son_sommet": [x for x in c["briefing"] if x["titre"].startswith("Nasdaq")]},
         "globe": lambda: de("pays.json", flux),
@@ -202,7 +202,7 @@ def generer(data: Path, contexte: dict, rubriques: dict = RUBRIQUES) -> dict:
             chemin = data / "jarvis" / f"{cle}.json"
             donnees = {"rubrique": r["nom"], "date": x["date"], "contenu": contenu if contenu else "donnée absente : l'agent n'a rien publié"}
             x["resume"] = f"data/jarvis/{cle}.json"
-            x["noms"] = _noms(contenu) if cle in AVEC_NOMS else []
+            x["noms"] = _noms(contexte.get("verdicts_du_chef") if cle == "investir" else contenu) if cle in AVEC_NOMS else []
             if (lire_json(chemin) or {}).get("donnees") != donnees:
                 ecrire_json(chemin, enveloppe(donnees, "agent-jarvis", version_agent="3.0"), compact=True)
         index.append(x)

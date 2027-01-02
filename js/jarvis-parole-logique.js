@@ -73,7 +73,7 @@ export function nombresInconnus(reponse, donnees) {
 /** D'où vient le temps de réflexion : modèle qui a répondu et, si c'était long, sort des autres essais. */
 export function origineReflexion(x, ms) {
   if (!x?.modele) return '';
-  const nom = (m) => String(m).replace(/^gemini-/, '');
+  const nom = (m) => String(m).replace(/^(?:gemini|claude)-/, '');
   const autres = ms > 6000 ? (x.essais ?? []).filter((e) => e.modele !== x.modele).map((e) => `${nom(e.modele)} : ${e.statut}`) : [];
   return ` par ${[nom(x.modele), ...autres].join(' ; ')}`;
 }
@@ -86,6 +86,47 @@ export function raisonEchec(x) {
 
 /** Réponse découpée en phrases, pour la voix du téléphone. */
 export const phrasesReponse = (t) => String(t).trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
+
+/** Événements d'une réponse en continu : un objet par ligne « data: ». */
+export async function* evenements(lecteur) {
+  const lettres = new TextDecoder();
+  let reste = '';
+  for (;;) {
+    const { done, value } = await lecteur.read();
+    const lignes = (reste + (done ? '\n' : lettres.decode(value, { stream: true }))).split('\n');
+    reste = lignes.pop();
+    for (const l of lignes) if (l.startsWith('data:')) { try { yield JSON.parse(l.slice(5)); } catch { /* ligne abîmée */ } }
+    if (done) return;
+  }
+}
+
+/**
+ * Réponse qui arrive petit à petit, découpée pour la voix : la première phrase part seule, au plus tôt ;
+ * chaque segment suivant réunit toutes les phrases arrivées entre-temps.
+ */
+export class TexteContinu {
+  constructor() { this.texte = ''; this.pris = 0; this.fini = false; this.segments = []; this.eveil = () => {}; }
+
+  ajouter(t) { this.texte += t; this.eveil(); }
+  finir() { this.fini = true; this.eveil(); }
+
+  pret() {
+    const reste = this.texte.slice(this.pris);
+    if (this.fini) return reste.length;
+    const fins = [...reste.matchAll(/[.!?…]\s+(?=\S)/g)].map((m) => m.index + m[0].length).filter((n) => n > 15); // « Oui. » seul : trop court
+    return (this.segments.length > 1 ? fins.at(-1) : fins[0]) ?? 0;
+  }
+
+  /** Segment n° i, dès qu'il est prêt ; null après le dernier. Plusieurs lecteurs peuvent demander le même. */
+  segment(i) {
+    return (this.segments[i] ??= (async () => {
+      if (i) await this.segments[i - 1];
+      while (!this.pret() && !this.fini) await new Promise((ok) => { this.eveil = ok; });
+      const t = this.texte.slice(this.pris, this.pris += this.pret()).trim();
+      return t || null;
+    })());
+  }
+}
 
 /** Flux SSE de la voix : extrait le son (PCM 16 bits) des morceaux de texte reçus, même coupés n'importe où. */
 export class FluxVoix {
