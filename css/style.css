@@ -2183,6 +2183,20 @@ body.mode-leger .synthese-agent { backdrop-filter: none; -webkit-backdrop-filter
 .jarvis-fin { display: grid; gap: 10px; font-size: 13.5px; color: var(--texte-2); }
 .jarvis-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .jarvis-actions .bouton { min-height: 44px; }
+/* Conversation : le fil défile, le micro reste en bas sous le pouce */
+.est-conversation :is(.jarvis-sous-titre, .jarvis-tete + .jarvis-sous-titre + .jarvis-avis) { display: none; }
+.parole { display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.parole-fil { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.parole-fil p { margin: 0; max-width: 88%; padding: 8px 12px; border-radius: 14px; font-size: 15px; line-height: 1.4; }
+.parole-fil small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--ambre); }
+.parole-moi { align-self: flex-end; background: var(--fond-3); color: var(--texte-2); }
+.parole-lui { align-self: flex-start; border: 1px solid var(--orange); color: #fff; }
+.parole-micro { flex: none; width: 100%; min-height: 56px; font-size: 17px; }
+.parole-micro.est-ecoute { background: var(--orange); border-color: var(--orange); color: #1a0d00; }
+.parole-form { display: grid; gap: 8px; font-size: 14px; }
+.parole-form[hidden], .parole-micro[hidden] { display: none; }
+.parole-form p { margin: 0; }
+.parole-code { min-height: 44px; padding: 0 12px; font-size: 16px; color: var(--texte); background: var(--fond-3); border: 1px solid var(--ligne-forte); border-radius: var(--rayon); }
 @media (prefers-reduced-motion: reduce) { .jarvis-carte, .jarvis-panneau { animation: none; } }
 @media (min-width: 960px) {
   .accueil { --jarvis-h: 38dvh; }

@@ -138,6 +138,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
 
   /** Raccourcis « Recommandations » et « Signaux d'achat forts » (absents si les données manquent). */
   async function ajouterRaccourcis() {
+    if (await jarvis.conversationPrete()) raccourcis.prepend(el('button', { class: 'bouton bouton--accent reseau-raccourci-parler', type: 'button', onclick: () => jarvis.converser() }, '🎙 Parler à Jarvis'));
     const lire = (f) => Promise.resolve().then(() => f?.()).catch(() => null);
     const [c, p] = await Promise.all([lire(conseils), lire(signauxForts)]);
     for (const [x, classe] of [[c, 'reseau-raccourci-conseils'], [p, 'reseau-raccourci-signaux']]) {

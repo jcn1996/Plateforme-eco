@@ -8,6 +8,7 @@
 
 import { construireReferences, enrichir, performance } from './portefeuilles-analyse.js';
 import { variation, euros } from './outils.js';
+import { sousTitres } from './jarvis-audio.js';
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 export function jourLong(iso) {
@@ -103,9 +104,9 @@ export function choisirVoix(voix, { locale = false } = {}) {
   return [...(voix ?? [])].filter((v) => /^fr\b|^fr_/i.test(v.lang) && (!locale || v.localService === true)).sort((a, b) => note(b) - note(a))[0] ?? null;
 }
 
-/** Suite des phrases du briefing : [{ carte (rang), texte, prive }]. */
-export function phrases(cartes) {
-  return cartes.flatMap((c, i) => c.voix.map((texte) => ({ carte: i, texte, prive: Boolean(c.prive) })));
+/** Suite des phrases du briefing : [{ carte (rang), texte, prive }] ; une carte enregistrée (`son`) est jouée d'un seul tenant. */
+export function phrases(cartes, enregistre = () => false) {
+  return cartes.flatMap((c, i) => !c.prive && enregistre(c.voix.join(' ')) ? [{ carte: i, texte: c.voix.join(' '), prive: false, son: true }] : c.voix.map((texte) => ({ carte: i, texte, prive: Boolean(c.prive) })));
 }
 
 /** iPhone, iPad, Mac : la synthèse vocale de Safari est toujours faite sur l'appareil. */
@@ -130,8 +131,8 @@ export const dureeLecture = (texte) => Math.max(1800, texte.split(/\s+/).length 
  * Si la voix ne démarre pas (iPhone : appel perdu après une annulation), un second essai est fait avant de passer en lecture muette.
  */
 export class Lecteur {
-  constructor({ synthese = globalThis.speechSynthesis, Enonce = globalThis.SpeechSynthesisUtterance, surPhrase = () => {}, surFin = () => {}, surMuet = () => {}, toujoursLocale = voixToujoursLocale(), delaiDepart = 2500 } = {}) {
-    Object.assign(this, { synthese: synthese && Enonce ? synthese : null, Enonce, surPhrase, surFin, surMuet, toujoursLocale, delaiDepart });
+  constructor({ synthese = globalThis.speechSynthesis, Enonce = globalThis.SpeechSynthesisUtterance, surPhrase = () => {}, surFin = () => {}, surMuet = () => {}, voixJarvis = null, toujoursLocale = voixToujoursLocale(), delaiDepart = 2500 } = {}) {
+    Object.assign(this, { synthese: synthese && Enonce ? synthese : null, Enonce, surPhrase, surFin, surMuet, voixJarvis, toujoursLocale, delaiDepart });
     this.actif = false;
     this.jeton = 0;
     this.file = [];
@@ -141,6 +142,7 @@ export class Lecteur {
     this.arreter();
     this.actif = true;
     this.file = [...liste];
+    this.#deverrouiller();
     this.#suivante();
   }
 
@@ -173,6 +175,16 @@ export class Lecteur {
     clearTimeout(this.veille);
     this.enonce = null;
     this.synthese?.cancel();
+    this.voixJarvis?.couper();
+  }
+
+  /** Dans le geste : autorise la voix du téléphone pour la suite, même si la première phrase est un enregistrement (iPhone). */
+  #deverrouiller() {
+    if (!this.synthese || !this.file[0]?.son) return;
+    const u = new this.Enonce(' ');
+    u.volume = 0;
+    u.lang = 'fr-FR';
+    this.synthese.speak(u);
   }
 
   #suivante() {
@@ -187,6 +199,20 @@ export class Lecteur {
     this.courante = p;
     const jeton = ++this.jeton;
     const continuer = () => { if (jeton !== this.jeton || !this.actif) return; clearTimeout(this.minuteur); clearTimeout(this.veille); this.enonce = null; this.#suivante(); };
+    if (p.son) {
+      // Enregistrement de Jarvis ; s'il ne démarre pas ou reste bloqué, la voix du téléphone lit les mêmes phrases
+      const secours = () => {
+        if (jeton !== this.jeton || !this.actif) return;
+        this.voixJarvis?.couper();
+        this.file.unshift(...sousTitres(p.texte, 1).map((x) => ({ carte: p.carte, texte: x.texte, prive: false })));
+        this.#suivante();
+      };
+      const depart = this.voixJarvis?.horloge ?? 0;
+      const lance = this.voixJarvis?.jouer(p.texte, { surLigne: (texte) => this.surPhrase({ ...p, texte }), surFin: continuer });
+      if (!lance) secours();
+      else this.veille = setTimeout(() => { if (this.voixJarvis.horloge - depart < 0.2) secours(); }, this.delaiDepart);
+      return;
+    }
     this.surPhrase(p);
     const muet = () => { this.surMuet(p); clearTimeout(this.minuteur); this.minuteur = setTimeout(continuer, dureeLecture(p.texte)); };
     const liste = this.synthese?.getVoices() ?? [];

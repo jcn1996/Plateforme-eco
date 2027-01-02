@@ -349,13 +349,15 @@ export function creerBuste(THREE, { additif, transparent }) {
   objet.add(visage, eclats);
 
   const cible = new THREE.Color(TEINTES.veille);
-  let etat = 'veille', accent = 0;
+  let etat = 'veille', accent = 0, lireVoix = () => null;
   const vers = (x, c, v) => { x.value += (c - x.value) * v; };
   return {
     objet,
     definirEtat(e) { etat = ETATS_JARVIS.includes(e) ? e : 'veille'; cible.setHex(TEINTES[etat]); },
     definirRatio(r) { u.uTaille.value = Math.max(1.4, r * 1.05); u.uTrait.value = Math.max(0.7, r * 0.45); },
     phrase() { accent = 1; },
+    /** Niveau réel de la voix de Jarvis (0 à 1), ou null : intensité simulée. */
+    ecouterVoix(f) { lireVoix = f ?? (() => null); },
     animer(t, s, lumiere) {
       const v = 1 - Math.exp(-s * 4);
       const parle = etat === 'parole';
@@ -364,9 +366,10 @@ export function creerBuste(THREE, { additif, transparent }) {
       vers(u.uBalayage, etat === 'reflexion' ? 1 : 0, v);
       vers(u.uOndes, etat === 'ecoute' ? 1 : 0, v);
       vers(u.uParole, parle ? 1 : 0, v);
-      // L'iPhone ne donne pas le volume de la voix : intensité simulée, en vagues lentes et lissées
+      // Voix de Jarvis : volume réel. Voix du téléphone : l'iPhone ne donne pas son volume, intensité simulée, en vagues lentes et lissées
       const voix = 0.5 + 0.26 * Math.sin(t * 5.1) + 0.18 * Math.sin(t * 3.2 + 1.3) + 0.14 * Math.sin(t * 7.7 + 0.4);
-      vers(u.uVoix, parle ? Math.max(0.1, voix) : 0, 1 - Math.exp(-s * 7));
+      const reel = parle ? lireVoix() : null;
+      vers(u.uVoix, parle ? Math.max(0.08, reel ?? voix) : 0, 1 - Math.exp(-s * (reel == null ? 7 : 14)));
       accent *= Math.exp(-s * 2);
       const souffle = 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 5);
       u.uForce.value = lumiere * (0.94 + 0.08 * souffle + 0.08 * accent);

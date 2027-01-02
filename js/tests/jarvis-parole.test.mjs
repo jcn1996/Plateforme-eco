@@ -1,0 +1,126 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { wav, enBase64, nombresInconnus, phrasesReponse } from '../jarvis-parole-logique.js';
+import { sousTitres, niveau, VoixJarvis } from '../jarvis-audio.js';
+import { Lecteur, phrases } from '../jarvis-logique.js';
+import { traiter, memeCode, CONSIGNE } from '../../relais/worker.js';
+
+test('WAV mono 16 kHz 16 bits et base64', () => {
+  const o = wav(new Float32Array([0, 1, -1, 2]));
+  const v = new DataView(o.buffer);
+  assert.equal(o.length, 52);
+  assert.equal(v.getUint32(24, true), 16000);
+  assert.equal(v.getInt16(46, true), 32767);
+  assert.equal(v.getInt16(50, true), 32767);
+  assert.deepEqual([...Buffer.from(enBase64(o), 'base64')], [...o]);
+});
+
+test('nombres absents des données : signalés ; arrondis et petits entiers acceptés', () => {
+  const d = 'Nasdaq −12,7 % ; 27 264.36 pts ; score 63.7';
+  assert.deepEqual(nombresInconnus('Le Nasdaq perd 12,7 %, score 64, à 27 264 points, 3 idées.', d), []);
+  assert.deepEqual(nombresInconnus('Il perd 15,2 %.', d), ['15,2']);
+  assert.deepEqual(nombresInconnus('Il perd 15,2 %.', ''), []);
+});
+
+test('sous-titres : dans l’ordre, du début à la fin, sans couper les décimales', () => {
+  const s = sousTitres('Le Nasdaq est 12.7 % sous son sommet. Voilà pour le calme. Ensuite, les actions.', 10);
+  assert.deepEqual(s.map((x) => x.texte), ['Le Nasdaq est 12.7 % sous son sommet.', 'Voilà pour le calme.', 'Ensuite, les actions.']);
+  assert.equal(s[0].debut, 0);
+  assert.ok(s[1].debut > 3 && s[2].debut < 10);
+  assert.equal(niveau(new Uint8Array(8).fill(128)), 0);
+  assert.equal(phrasesReponse('Un. Deux ? Trois').length, 3);
+});
+
+test('voix : seul le texte exact est préparé', async () => {
+  class Ctx { createAnalyser() { return { connect() {} }; } decodeAudioData(b, ok) { ok({ duration: 2 }); } }
+  const lus = [];
+  const v = new VoixJarvis({ Contexte: Ctx, charger: async (u) => { lus.push(u); return { ok: true, json: async () => ({ clips: [{ texte: 'A', fichier: `${'a'.repeat(20)}.mp3` }, { texte: 'B', fichier: '../x.mp3' }] }), arrayBuffer: async () => new ArrayBuffer(1) }; } });
+  await v.preparer(['A', 'B', 'C']);
+  assert.deepEqual([v.a('A'), v.a('B'), v.a('C')], [true, false, false]);
+  assert.equal(lus.length, 2);
+});
+
+test('lecteur : enregistrement joué d’un seul tenant, sinon phrases lues par le téléphone', () => {
+  class U { constructor(t) { this.text = t; } }
+  const dits = [], joues = [];
+  const synthese = { getVoices: () => [{ lang: 'fr-FR', localService: true, name: 'T' }], speak: (u) => { dits.push(u); u.onstart?.(); }, cancel() {} };
+  const cartes = [{ voix: ['Privé.'], prive: true }, { voix: ['Une phrase longue.', 'Une autre phrase.'] }];
+  let refuse = false;
+  const voixJarvis = { horloge: 0, couper() {}, jouer(t, o) { if (refuse) return false; joues.push(t); o.surLigne(t); this.fin = o.surFin; return true; } };
+  const vues = [];
+  const l = new Lecteur({ synthese, Enonce: U, voixJarvis, surPhrase: (p) => vues.push(p.texte) });
+  const liste = phrases(cartes, () => true);
+  assert.deepEqual(liste.map((p) => Boolean(p.son)), [false, true]); // la carte privée n'est jamais enregistrée
+  l.demarrer(liste);
+  dits.at(-1).onend();
+  assert.deepEqual(joues, ['Une phrase longue. Une autre phrase.']);
+  voixJarvis.fin();
+  assert.equal(l.actif, false);
+  refuse = true; dits.length = 0;
+  l.demarrer(liste.slice(1));
+  assert.equal(dits[0].volume, 0); // autorisation de la voix dans le geste
+  assert.equal(dits[1].text, 'Une phrase longue.');
+  l.arreter();
+});
+
+/* -------------------------------------------------------------------- relais */
+const ENV = () => ({ ORIGINE: 'https://site.test', SITE: 'https://site.test/app', GEMINI_API_KEY: 'cle-secrete', JARVIS_CODE: 'code-très-long', MODELES: 'a:low,b:minimal', MODELES_VOIX: 'v,w', VOIX: 'X', LIMITE: { limit: async () => ({ success: true }) } });
+const demande = (corps, { chemin = '/question', code = encodeURIComponent('code-très-long'), origine = 'https://site.test', method = 'POST' } = {}) => new Request(`https://relais.test${chemin}`, { method, headers: { Origin: origine, 'X-Jarvis-Code': code }, body: method === 'POST' ? JSON.stringify(corps) : undefined });
+
+test('relais : origine, code, limite, taille', async () => {
+  const jamais = { repondre: () => assert.fail('IA appelée'), parler: () => assert.fail('IA appelée') };
+  const statut = async (r, env = ENV()) => (await traiter(r, env, jamais)).status;
+  assert.equal(await statut(demande({ texte: 'x' }, { origine: 'https://autre.test' })), 403);
+  assert.equal(await statut(demande({ texte: 'x' }, { code: 'faux' })), 401);
+  assert.equal(await statut(demande({ texte: 'x' }, { code: '' })), 401);
+  assert.equal(await statut(demande({ texte: 'x' }), { ...ENV(), LIMITE: { limit: async () => ({ success: false }) } }), 429);
+  assert.equal(await statut(demande({ texte: 'x' }), { ...ENV(), JARVIS_CODE: undefined }), 503);
+  assert.equal(await statut(demande({ audio: 'A'.repeat(2_100_000) })), 413);
+  assert.equal(await statut(demande({})), 400);
+  assert.equal(await statut(demande({}, { chemin: '/ordre' })), 400);
+  assert.equal(await statut(demande(null, { method: 'OPTIONS' })), 204);
+  assert.equal(await memeCode('', undefined), false);
+});
+
+test('relais : question → Gemini, modèle suivant si quota, clé jamais renvoyée', async () => {
+  const vrai = globalThis.fetch, appels = [];
+  globalThis.fetch = async (u, o) => {
+    if (String(u).endsWith('jarvis_contexte.json')) return new Response('{"risque":64}');
+    const corps = JSON.parse(o.body);
+    appels.push({ ...corps, cle: o.headers['x-goog-api-key'] });
+    if (corps.model === 'a') return new Response('quota', { status: 429 });
+    return Response.json({ steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: '{"question":"Le risque ?","reponse":"64 sur 100."}' }] }] });
+  };
+  try {
+    const r = await traiter(demande({ audio: 'QUJD', historique: [{ q: 'avant', r: 'oui' }] }), ENV());
+    const t = await r.text();
+    assert.equal(r.status, 200);
+    assert.deepEqual(JSON.parse(t), { question: 'Le risque ?', reponse: '64 sur 100.' });
+    assert.ok(!t.includes('cle-secrete'));
+    assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://site.test');
+    assert.deepEqual(appels.map((a) => a.model), ['a', 'b']);
+    const a = appels[1];
+    assert.equal(a.cle, 'cle-secrete');
+    assert.equal(a.store, false);
+    assert.equal(a.generation_config.thinking_level, 'minimal');
+    assert.equal(a.system_instruction, CONSIGNE);
+    assert.deepEqual(a.input.at(-1), { type: 'audio', data: 'QUJD', mime_type: 'audio/wav' });
+    assert.ok(a.input[0].text.includes('"risque":64'));
+    const q = await traiter(demande({ texte: 'x' }), { ...ENV(), MODELES: 'a' });
+    assert.equal(q.status, 429);
+    assert.match((await q.json()).erreur, /quota/);
+  } finally { globalThis.fetch = vrai; }
+});
+
+test('relais : /voix transmet le son ; aucun code du relais n’écrit dans les journaux', async () => {
+  const vrai = globalThis.fetch, appels = [];
+  globalThis.fetch = async (u, o) => { const c = JSON.parse(o.body); appels.push(c); return c.model === 'v' ? new Response('', { status: 429 }) : new Response('{"steps":[]}'); };
+  try {
+    const r = await traiter(demande({ texte: 'Bonjour' }, { chemin: '/voix' }), ENV());
+    assert.equal(await r.text(), '{"steps":[]}');
+    assert.deepEqual(appels.map((a) => a.model), ['v', 'w']);
+    assert.equal(appels[1].input[0].content[0].text, 'Bonjour');
+  } finally { globalThis.fetch = vrai; }
+  assert.ok(!/console\./.test(readFileSync(new URL('../../relais/worker.js', import.meta.url), 'utf8')));
+});

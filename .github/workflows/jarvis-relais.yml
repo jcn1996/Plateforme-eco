@@ -1,0 +1,70 @@
+# Relais de conversation de Jarvis : installe (ou met à jour) le Worker Cloudflare et note son adresse dans config/jarvis_relais.json.
+# - à la main : onglet Actions → « Jarvis (relais de conversation) » → « Run workflow », une fois les trois secrets ajoutés ;
+# - puis tout seul quand le dossier relais/ change.
+# Secrets du dépôt : GEMINI_API_KEY, CLOUDFLARE_API_TOKEN, JARVIS_CODE (code personnel, 8 caractères au moins).
+name: Jarvis (relais de conversation)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["relais/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jarvis-relais
+  cancel-in-progress: false
+
+jobs:
+  relais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      JARVIS_CODE: ${{ secrets.JARVIS_CODE }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Vérifier les secrets
+        id: secrets
+        run: |
+          manque=""
+          for s in GEMINI_API_KEY CLOUDFLARE_API_TOKEN JARVIS_CODE; do [ -n "${!s}" ] || manque="$manque $s"; done
+          if [ -n "$manque" ]; then
+            echo "Secrets à ajouter (Settings → Secrets and variables → Actions) :$manque"
+            [ "$GITHUB_EVENT_NAME" = push ] && { echo "pret=non" >> "$GITHUB_OUTPUT"; exit 0; }
+            exit 1
+          fi
+          [ "${#JARVIS_CODE}" -ge 8 ] || { echo "JARVIS_CODE est trop court : 8 caractères au moins."; exit 1; }
+          echo "pret=oui" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          node-version: "22"
+
+      - name: Installer le relais et noter son adresse
+        if: steps.secrets.outputs.pret == 'oui'
+        run: bash relais/installer.sh
+
+      - name: Commiter l'adresse si elle a changé
+        if: steps.secrets.outputs.pret == 'oui'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/jarvis_relais.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Jarvis : adresse du relais de conversation"
+          for essai in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((essai * 5))
+          done
+          exit 1
