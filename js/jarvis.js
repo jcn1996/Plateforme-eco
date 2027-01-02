@@ -265,9 +265,9 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
 
   let partage = false;
-  /** Grand écran : tant que la conversation dure, Jarvis garde la moitié gauche (sauf devant le globe, qui prend tout). */
+  /** Grand écran : tant que la conversation dure, Jarvis garde la moitié gauche. */
   function majPartage() {
-    const oui = nomade && panneaux.grandEcran() && !adresse.startsWith('globe/');
+    const oui = nomade && panneaux.grandEcran();
     if (oui === partage) return;
     partage = oui;
     document.body.classList.toggle('jarvis-partage', oui);

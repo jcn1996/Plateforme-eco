@@ -18,12 +18,11 @@ export const SECTIONS_MENU = [
     { libelle: 'Recommandations de Jarvis', detail: 'actions, indices, thématiques : pour, contre, point d’entrée', route: { type: 'conseils' } },
     { libelle: 'Signaux d’achat forts', detail: 'les actifs où les signaux convergent (5 au plus)', route: { type: 'signaux-forts' } },
     { libelle: 'Brief du matin', detail: 'verdict, faits, agenda, signaux, pistes ; bilan le samedi', route: { type: 'brief' } },
-    { libelle: 'Briefing du chef d’orchestre', detail: 'synthèse complète du jour', action: 'briefing' },
+    { libelle: 'Briefing du chef d’orchestre', detail: 'synthèse complète et alertes du jour', route: { type: 'synthese' } },
   ] },
   { titre: 'Analyses', entrees: [
-    { libelle: 'Globe des pays', detail: 'notes, flux d’investissement, risques', route: { type: 'globe' } },
     { libelle: 'Vue macro', detail: 'cycle, récession, banques centrales', route: { type: 'macro' } },
-    { libelle: 'Pays · Classement', detail: 'notes des pays suivis', route: { type: 'classement' } },
+    { libelle: 'Pays · Classement', detail: 'notes et flux des ETF', route: { type: 'classement' } },
     { libelle: 'Pépites', detail: 'sociétés candidates', route: { type: 'pepites' } },
     { libelle: 'Matières premières', detail: 'faut-il s’exposer sur 3 à 12 mois ?', route: { type: 'matieres' } },
     { libelle: 'Géopolitique', detail: 'événements et risque par pays', route: { type: 'geopolitique' } },
@@ -52,7 +51,7 @@ export const SECTIONS_MENU = [
     { libelle: 'Santé des agents', detail: 'exécutions et sources', route: { type: 'sante' }, sante: true },
   ] },
   { titre: 'Affichage', entrees: [
-    { libelle: 'Légende des couleurs', detail: 'points des agents, ou couleurs du globe', action: 'legende' },
+    { libelle: 'Légende des couleurs', detail: 'points et couleurs des panneaux', action: 'legende' },
     { libelle: 'Mode léger', detail: 'économie de batterie', action: 'leger', bascule: true },
   ] },
 ];

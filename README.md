@@ -15,26 +15,10 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
   - **raccourcis** : « Briefing », « Quoi de neuf ? » (3 changements au plus depuis la dernière visite, `js/nouveautes.js` ; instantané de données publiques gardé sur l'appareil), « Où investir » ;
   - **« À retenir aujourd'hui »**, carte repliable sur téléphone, bande en bas sur grand écran : la liste d'investissement unique, les sorties du mois, l'alerte du jour (`liste` de `data/chef.json`) ;
   - **accessibilité** : chaque panneau est un vrai bouton ; Échap ferme le panneau complet et rend le focus au mini-panneau ;
-  - le **globe** reste accessible par le panneau « Pays » et par le Menu (`#/globe`).
-- **Globe 100 % vectoriel** (aucune image), net à tous les niveaux de zoom.
-  - L'océan est une sphère bleu nuit unie.
-  - Tous les pays sont des polygones 3D opaques :
-    - pays suivis en couleur pleine selon leur note : vert émeraude, ambre ou rouge corail ;
-    - pays non suivis en gris bleu ;
-    - le pays sélectionné est éclairci.
-  - Les frontières forment un seul trait jaune clair de 0,7 px (1,5 px autour du pays sélectionné).
-  - Côtes et frontières détaillées : Natural Earth au 1:110m au démarrage, puis au 1:50m quand on zoome de près (chargé à la demande).
-- **Flux d'investissement** (filtre « Flux d'investissement » du globe, agent pays) : flux nets de l'ETF pays coté aux États-Unis (EWJ, EWY, EWZ, INDA, MCHI, EWG, EWQ, ARGT, VNM, COLO… ; SPY pour les États-Unis).
-  - Couleur selon les flux nets en % de l'encours de l'ETF : vert = entrées, rouge = sorties, intensité selon l'ampleur.
-  - Sélecteur 1 semaine / 1 mois / 3 mois à côté des filtres ; une période dont l'historique est trop court apparaît « en constitution ».
-  - Ces flux ne couvrent que les ETF cotés aux États-Unis.
-- **Pulsations des flux d'investissement**, visibles sur la vue par défaut du globe (`js/pulsations.js`) :
-  - entrées nettes : halo vert qui s'étend ; sorties nettes : halo rouge qui se contracte vers le centre ;
-  - amplitude et vitesse proportionnelles aux flux nets en % de l'encours de l'ETF, sur la période du filtre « Flux d'investissement » (1 semaine tant que la période choisie est en cours de constitution) ;
-  - seuil minimal (0,3 % sur une semaine, 0,75 % sur un mois, 1,5 % sur 3 mois) et seulement les 10 flux les plus marqués, pour garder le globe lisible ;
-  - toucher un halo affiche une bulle (montant, % de l'encours, période, date) avec un bouton vers la fiche ;
-  - bouton « Flux ETF » pour les masquer (choix mémorisé) ; légende « Flux d'investissement (ETF) », avec le nombre de pays encore en cours de constitution ;
-  - désactivées en mode ⚡ et quand l'appareil demande de réduire les animations ; tant qu'elles sont actives, l'anneau habituel des pays reste immobile, pour ne pas les confondre.
+- **Flux d'investissement des ETF pays** : écran « Pays · Classement », tri « Flux 1 sem. / 1 mois / 3 mois » (agent pays).
+  - Flux nets de l'ETF pays coté aux États-Unis, en % de son encours, des plus fortes entrées aux plus fortes sorties ; montant et date affichés.
+  - « historique trop court » quand la période n'est pas encore couverte ; les pays sans ETF suivi sont en fin de liste.
+  - L'ancienne adresse `#/globe` mène à cet écran.
 - **Bandeau des marchés** (cours réels, différés d'environ 15 min) : Nasdaq 100, S&P 500, Or, Pétrole WTI, Bitcoin, EUR/USD, CAC 40, MSCI World (ETF URTH).
   - Chaque cotation porte une pastille « ouvert » ou « fermé ».
   - Il défile tout seul, se glisse au doigt ou à la souris avec inertie, et se met en pause au toucher (reprise 4 s après le relâchement) ou au survol.
@@ -66,23 +50,16 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
   - la lecture de l'agent ;
   - les sources et les dates exactes de chaque valeur.
 - **Tendances** : une flèche ↑ ↓ → indique l'évolution depuis la mise à jour précédente, sur chaque indicateur et chaque note (pays, secteur, entreprise). Le vert signale une note qui s'améliore, le rouge une note qui se dégrade.
-- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Signaux d'achat forts, Briefing), *Analyses* (Globe des pays, Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives, Anticipation), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
-- **Recherche** (loupe dans l'en-tête) : pays, secteurs et entreprises, par nom ou ticker, sans tenir compte des accents. Toucher un résultat ouvre la fiche et centre le globe.
+- **En-tête et Menu** : sur téléphone et tablette, l'en-tête ne garde que le titre, la pastille du palier de risque, la recherche, le portefeuille démo (avec sa performance) et le bouton **Menu**. Le Menu ouvre un panneau qui regroupe tous les écrans, classés : *Synthèse* (Accueil · réseau des agents, Où investir, Signaux d'achat forts, Briefing), *Analyses* (Vue macro, Pays · Classement, Pépites, Matières premières, Géopolitique, Risque, Initiés, Données alternatives, Anticipation), *Outils* (Analyser une entreprise, Mes analyses, Comparateur, Mes alertes), *Suivi* (Mes portefeuilles, Portefeuille démo, Fiabilité, Backtest, Signaux en observation, Santé des agents) et *Affichage* (Légende des couleurs, Mode léger). Une pastille rouge sur « Menu » signale un problème dans la santé des agents. Sur grand écran (à partir de 1 280 px), des raccourcis supplémentaires s'ajoutent à l'en-tête (icônes, libellé au survol), mais tout reste accessible par le Menu. Les bandeaux et onglets qui défilent horizontalement se font glisser au doigt.
+- **Recherche** (loupe dans l'en-tête) : pays, secteurs et entreprises, par nom ou ticker, sans tenir compte des accents. Toucher un résultat ouvre la fiche.
 - **Fraîcheur des données** : sous chaque fiche, « Mis à jour le … · Source : … », lu dans le bloc `meta` des JSON.
-- **Filtres du globe** (puces en bas de l'écran) : la note globale, les 6 indicateurs des pays, les flux d'investissement et les risques.
-  - Le globe se recolore en fondu, et les étiquettes affichent la valeur choisie.
-  - Le choix est mémorisé sur l'appareil.
-- **Gestes** :
-  - rotation au doigt avec inertie ; le globe tourne seul au repos ;
-  - zoom par pincement, molette ou double-tap ;
-  - toucher un pays ouvre sa fiche.
-- **Fiches** pays, secteur et entreprise, dans un panneau à trois hauteurs (réduit, normal, plein écran).
+- **Fiches** pays, secteur et entreprise, en plein écran.
 - **Comparateur** : le bouton « + Comparer » des fiches permet de sélectionner 2 ou 3 pays, ou 2 ou 3 entreprises.
   - Une barre flottante montre la sélection, avec le bouton « Voir la comparaison ».
   - L'écran de comparaison place les éléments côte à côte ; la meilleure valeur de chaque ligne est mise en évidence.
-- **Panneau « Synthèse »** (chef d'orchestre), repliable en bas du globe : palier de risque, phase du cycle, top 3 de la liste d'investissement, alertes du jour ; le déplier donne accès au briefing complet.
-- **Écran « Où investir »** (bouton boussole de l'en-tête) et filtre du globe **« Note de contexte »** : voir la section « Chef d'orchestre » plus bas.
-- **Mes alertes**, accessible depuis le panneau « Synthèse » : règles personnelles vérifiées à chaque chargement des données.
+- **Écran « Briefing du chef d'orchestre »** (Menu, `#/synthese`) : palier de risque, phase du cycle, top 3 de la liste d'investissement, briefing complet et alertes du jour.
+- **Écran « Où investir »** (bouton boussole de l'en-tête) : voir la section « Chef d'orchestre » plus bas.
+- **Mes alertes**, accessible depuis l'écran « Briefing du chef d'orchestre » : règles personnelles vérifiées à chaque chargement des données.
   - Les alertes déclenchées apparaissent en tête du bandeau, avec le badge « Mon alerte ».
 - **Classement** des pays et des 20 meilleures entreprises.
 - **Portefeuille démo** de 100 000 €.
@@ -258,7 +235,6 @@ Détails : [`agents/geopolitique/regles.md`](agents/geopolitique/regles.md).
 
 **Appli** :
 - bouton « Géopolitique » dans l'en-tête ;
-- filtre du globe « Risque géopolitique » (rouge = risque élevé) ;
 - rubrique « Géopolitique » dans la fiche pays.
 
 **Exécution** : le workflow `.github/workflows/agent-geopolitique.yml` est lancé chaque heure (minute 3) par le planificateur. Ses plannings GitHub restent en secours. Le créneau de 6 h 03 UTC est en mode « quotidien », pour la synthèse.
@@ -317,7 +293,6 @@ Détails : [`agents/risque/regles.md`](agents/risque/regles.md).
 
 **Appli** :
 - pastille permanente du palier dans l'en-tête, qui ouvre l'écran « Risque ». Cet écran affiche la jauge, le palier et l'explication (faits et interprétations), la confiance, « Ce qui pourrait me donner tort », les indicateurs (valeur, percentile, tendance), le graphique sur 12 mois, les pays les plus à risque et les dernières objections ;
-- filtre du globe « Risque » ;
 - rubrique « Agent risque » dans la fiche pays, avec la décomposition du score.
 
 **Exécution** : le workflow `.github/workflows/agent-risque.yml` est lancé par le planificateur. Il tourne toutes les heures à la minute 17, de 7 h à 21 h UTC en semaine (mode « horaire » : marchés, score, signaux, objections), et à 22 h 45 UTC (mode « complet » : toutes les sources et le récapitulatif). Le workflow ne lance que ses propres tests et ceux du module commun.
@@ -353,7 +328,7 @@ L'agent dit s'il est pertinent de s'exposer à chaque grande matière première 
 - `data/recap/matieres-premieres-AAAA-MM-JJ.md` ;
 - `data/journal/agent-matieres-premieres.json` : écran « Santé ».
 
-**Appli** : bouton « Matières » dans l'en-tête → écran « Matières premières » (synthèse par famille, une ligne par matière première avec cours, variations, mini-graphique, note, verdict et confiance) ; toucher une ligne ouvre sa fiche (sous-notes, courbe des prix à terme, positionnement CFTC, stocks, arguments, moyens de s'exposer, sources et dates). Le bouton « Voir les pays producteurs » met en surbrillance sur le globe les principaux producteurs parmi les pays suivis (liste statique dans la configuration) ; la puce « Producteurs : … ✕ » revient au filtre choisi.
+**Appli** : bouton « Matières » dans l'en-tête → écran « Matières premières » (synthèse par famille, une ligne par matière première avec cours, variations, mini-graphique, note, verdict et confiance) ; toucher une ligne ouvre sa fiche (sous-notes, courbe des prix à terme, positionnement CFTC, stocks, arguments, moyens de s'exposer, sources et dates). Les principaux producteurs suivis ouvrent leur fiche pays.
 
 **Clé EIA (facultative, gratuite)** : sans elle, les stocks de pétrole et de gaz ne sont pas notés (source « non configurée » dans l'écran Santé, sans alerte).
 1. Demander une clé sur [eia.gov/opendata/register.php](https://www.eia.gov/opendata/register.php) (nom et adresse e-mail) ; elle arrive par e-mail en quelques minutes.
@@ -385,7 +360,7 @@ L'activité réelle avant les statistiques officielles, à partir d'indicateurs 
 
 **Sorties** : `data/donnees_alternatives.json` ; `data/signaux/donnees_alternatives.json` (accélération ou ralentissement marqué, divergence avec l'officiel, attention en forte hausse) pour le chef d'orchestre ; `data/historique/donnees_alternatives/` ; `data/recap/donnees-alternatives-AAAA-MM-JJ.md` ; `data/journal/agent-donnees-alternatives.json` (écran « Santé »). L'agent pays reprend le score comme sous-note « Activité réelle » (pondération 0,10, seulement pour les pays qui en ont un).
 
-**Appli** : bouton « Données alternatives » en haut de l'écran « Vue macro » (tableau de bord mondial, activité par pays, attention du public) ; bloc « Activité réelle » de la fiche pays ; filtre du globe « Activité réelle ».
+**Appli** : bouton « Données alternatives » en haut de l'écran « Vue macro » (tableau de bord mondial, activité par pays, attention du public) ; bloc « Activité réelle » de la fiche pays.
 
 **Clés et adresses facultatives** (sans elles, la source est ignorée, sans alerte) : dans **Settings** → **Secrets and variables** → **Actions** :
 - secret `ENTSOE_API_KEY` : créer un compte sur [transparency.entsoe.eu](https://transparency.entsoe.eu/), puis écrire à transparency@entsoe.eu (objet « Restful API access », avec l'adresse du compte) ; le jeton apparaît ensuite dans **My Account Settings** → **Web API Security Token** ;
@@ -513,9 +488,8 @@ Le chef d'orchestre réunit les sorties de tous les agents. Méthode complète :
 **Sorties** : `data/chef.json`, `data/chef/` (briefings, suivi, état de l'hystérésis et du budget Gemini), `data/alertes.json`, `data/historique/chef/AAAA-MM-JJ.json`, `data/recap/chef-hebdo-AAAA-MM-JJ.md` (le samedi), `data/journal/agent-chef.json` (écran « Santé »).
 
 **Appli** :
-- le globe reste le premier écran ; le panneau « Synthèse » remplace le bandeau des alertes ;
+- écran « Briefing du chef d'orchestre » : synthèse et alertes du jour ;
 - écran « Où investir » à trois onglets : « Liste d'investissement » (une **fiche lisible en 5 blocs** par ligne, construite par règles à partir des données existantes, sans IA — `agents/chef/fiches.py` : 1. en-tête avec nom, symbole, conviction, poids dans le portefeuille démo et une phrase-verdict de 20 mots au plus ; 2. « Pourquoi investir », 3 points au plus, chacun avec un chiffre concret en langage courant (cash-flow rapporté à la valeur en Bourse, PER contre la médiane du secteur, F-score, M-score…, jamais un percentile seul) ; 3. « Pourquoi pas », 1 à 3 points (Z-score d'Altman, dilution, dette, alertes, avis de l'agent entreprises, contre-scénario) ; 4. momentum : favorable, neutre ou défavorable — « défavorable (retournement récent) » dès qu'une baisse dépasse 15 % sur 3 ou 6 mois, même si le 12 mois est positif —, performances à 3, 6 et 12 mois, et la contradiction avec le dossier dite explicitement ; 5. ce qui ferait sortir, en une phrase ; puis la base statistique du backtest, repliée. Matières premières : prix rapporté à son historique de 10 ans, positionnement des spéculateurs, tendance, coût de la courbe. Paris pays : tendance, PER de l'ETF contre la médiane, distance à la moyenne 200 jours, critères d'excès. Une donnée manquante est indiquée comme telle), « Entrées et sorties du mois » et « Contexte » (notes du chef d'orchestre par catégorie, sans verdict, « contexte, non prédictif d'après le backtest » ; fiches avec familles de signaux, sources et objections) ;
-- filtre du globe « Attractivité » ;
 - sous chaque recommandation : « Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle. »
 
 **Exécution** : `.github/workflows/agent-chef.yml`, lancé par le planificateur : analyse complète à 3 h 42 UTC en semaine, 7 h 15 le week-end (après les agents du matin ; le samedi, revue hebdomadaire) ; nouvelle tentative de rédaction du briefing par Gemini à 7 h 45 UTC si la première a échoué ; mise à jour légère toutes les heures (minute 50) de 8 h à 21 h UTC en semaine : alertes, et recalcul seulement des verdicts touchés par un changement de palier de risque, un choc de marché (variation du jour d'au moins 3 %) ou un événement géopolitique de gravité 4 ou plus. Le workflow ne lance que ses propres tests et ceux du module commun.
@@ -817,14 +791,12 @@ js/panneaux.js        panneaux des agents : mini (accueil), complet (briefing), 
 js/reseau.js          agents sans affichage : informations, états, carte « À retenir » (testé)
 config/reseau_agents.json  table de correspondance des agents de l'accueil (information, journal, poids, écran)
 js/donnees.js         chargement des JSON (seul fichier à modifier si les chemins changent)
-js/globe.js           globe 3D (Three.js r160), gestes, zoom, flux, étiquettes
-js/carte-vecteur.js   carte vectorielle : pays triangulés, trait de frontière, niveaux 110m / 50m
 js/interface.js       horloge, bandeau des marchés, alertes, mode léger
 js/sante.js           écran « Santé des agents »
 js/planning.js        planning cron des agents : statut (OK, en pause, en panne) et marge propre à chaque agent
 js/macro.js           écran « Vue macro » et rubrique « Agent macro » de la fiche pays
-js/risque.js          pastille et écran « Risque », rubrique « Agent risque » de la fiche pays, filtre du globe
-js/matieres-premieres.js  écran « Matières premières » (liste, fiches, pays producteurs sur le globe)
+js/risque.js          pastille et écran « Risque », rubrique « Agent risque » de la fiche pays
+js/matieres-premieres.js  écran « Matières premières » (liste, fiches, pays producteurs)
 js/chef.js            chef d'orchestre : panneau « Synthèse », écran « Où investir » (liste unique, entrées et sorties du mois, contexte), fiches, écran « Fiabilité du chef d'orchestre », filtre « Note de contexte »
 js/inities.js         écran « Initiés » (dirigeants, super-investisseurs, activistes, élus) et bloc de la fiche entreprise
 js/pepites.js         écran « Pépites »
@@ -861,7 +833,6 @@ data/portefeuille.json  portefeuille démo (agent trader, aucun ordre réel) ; d
 data/*.json           autres données
 agents/               agents Python (agents/commun : téléchargement, cache, journal, écriture ; agents/pays : agent pays ; agents/marches : agent marchés ; agents/macro : agent macro ; agents/rattrapage : relance des exécutions manquées ; agents/entreprises : agent entreprises, recommandation et suivi ; agents/analyse_demande : analyse à la demande ; agents/risque : agent risque et contradicteur ; agents/matieres_premieres : agent matières premières ; agents/inities : agent initiés ; agents/donnees_alternatives : agent données alternatives ; agents/anticipation : agent anticipation ; agents/chef : chef d'orchestre ; agents/trader : agent trader démo ; agents/backtest : backtest des règles de notation)
 .github/workflows/    exécution planifiée des agents (GitHub Actions)
-data/countries-110m.json, countries-50m.json  frontières des pays (voir data/LICENCE-countries-110m.txt)
 outils/generer_donnees_fictives.py  régénère les données fictives
 outils/synchro-portefeuilles/       synchronisation chiffrée des portefeuilles réels (à copier dans un dépôt PRIVÉ)
 ```
@@ -925,7 +896,7 @@ Le bloc `detail` contient `devise_3m`, `solde_courant` et `flux_etrangers`. `mar
 
 `detail.flux_etrangers` (flux de l'ETF pays) : `valeur` (flux nets sur 1 mois en % de l'encours, ou 1 semaine tant que le mois est en cours de constitution ; `periode_valeur`), `note`, `symbole`, `emetteur`, `date` (date de la VL), `periodes` (`1s`, `1m`, `3m` : `flux_musd`, `pct_encours`, `complet`, `statut`, `jours_disponibles`), `serie_consecutive`, `encours_musd`, `cumul` (flux cumulés en M$, jour par jour sur 3 mois), `tendance_flux`, `encombrement` (s'il y a lieu), `avertissement`, `sources` et `verification`.
 
-Chaque pays a aussi un champ `iso_num` : son code ISO numérique, qui le relie à sa forme dans `countries-110m.json`.
+Chaque pays a aussi un champ `iso_num` : son code ISO numérique.
 Singapour, trop petit pour l'échelle 1:110m, est dessiné comme un disque.
 
 Chaque indicateur porte **sa propre note sur 100**, et c'est elle qui fixe la couleur affichée.
@@ -967,9 +938,7 @@ Le serveur des agents pourra les relire telles quelles :
 
 ## Sources
 
-Les frontières (`data/countries-110m.json` et `data/countries-50m.json`) viennent de [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, dérivé de Natural Earth (domaine public).
-Three.js r160 est chargé depuis cdnjs ; ses modules de lignes épaisses (`examples/jsm/lines`) viennent de jsDelivr, dans la même version, via l'import map de `index.html`.
-La licence ISC de world-atlas est reproduite dans `data/LICENCE-countries-110m.txt`.
+Three.js r160 est chargé depuis cdnjs (visage de Jarvis sur l'accueil).
 
 ## Tester en local
 

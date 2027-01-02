@@ -5,7 +5,6 @@
      interprétations, indicateurs (valeur, percentile, tendance), graphique sur
      12 mois, pays les plus à risque, dernières objections du contradicteur ;
    - rubrique « Agent risque » de la fiche pays (décomposition du score) ;
-   - filtre du globe « Risque » (score /100 : plus il est haut, plus le risque est élevé).
    ========================================================================== */
 
 import { el, svg, nombre } from './outils.js';
@@ -55,17 +54,6 @@ export function niveauRisquePays(score) {
 
 function badgeScore(score) {
   return el('span', { class: `geo-score note--${niveauRisquePays(score)}` }, el('strong', { class: 'mono' }, nombre(score)), '/100');
-}
-
-/* ------------------------------------------------------------------ globe */
-
-export const METRIQUE_RISQUE_PAYS = { cle: 'risque_pays', libelle: 'Risque', court: 'Risque', source: 'risque' };
-
-/** Lecture de la métrique « Risque » pour un pays (format du globe). */
-export function lireRisquePays(risque, code) {
-  const s = risque?.pays?.[code];
-  if (!s || s.score == null) return null;
-  return { valeur: s.score, note: s.score, niveau: niveauRisquePays(s.score), texte: nombre(s.score), unite: '/100' };
 }
 
 /* ------------------------------------------------------------------ en-tête */
@@ -222,7 +210,7 @@ export function ecranRisque(r, { ouvrirPays } = {}) {
       el('p', { class: 'macro-source' }, `Seuils : ${(r.paliers ?? []).slice(1).map((p) => `${p} ≥ ${nombre(r.seuils[p], 1)}`).join(' · ')} (${r.seuils.methode}).`),
     ),
     eleves.length ? el('section', {},
-      el('h3', { class: 'section-titre' }, 'Pays les plus à risque', el('small', {}, '/100 · couleur du globe « Risque »')),
+      el('h3', { class: 'section-titre' }, 'Pays les plus à risque', el('small', {}, '/100')),
       el('ul', { class: 'geo-scores risque-pays' }, eleves.map(([code, p]) => el('li', {},
         ouvrirPays ? el('button', { type: 'button', class: 'lien', onclick: () => ouvrirPays(code) }, p.nom) : el('span', {}, p.nom),
         badgeScore(p.score), el('small', {}, variationTexte(p.variation_7j)))))) : null,

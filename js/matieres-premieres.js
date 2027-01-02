@@ -6,7 +6,7 @@
      note, verdict (badge de couleur), confiance ;
    - toucher une ligne ouvre sa fiche : sous-notes, courbe des prix à terme, positionnement CFTC,
      stocks par rapport à la moyenne sur 5 ans, arguments, moyens de s'exposer, sources et dates,
-     et le bouton « Voir les pays producteurs » (surbrillance sur le globe).
+     et les principaux pays producteurs (leur fiche au toucher).
    ========================================================================== */
 
 import { el, svg, nombre, variation } from './outils.js';
@@ -227,7 +227,6 @@ function blocSupports(m, nav) {
 function ficheMatiere(m, donnees, nav) {
   const s = m.sous_notes ?? {};
   const p = s.positionnement;
-  const suivis = (m.producteurs ?? []).filter((x) => x.suivi);
   return [
     el('header', {},
       el('div', { class: 'fiche-surtitre' }, `${donnees.familles.find((f) => f.cle === m.famille)?.nom ?? ''} · ${m.symbole}`),
@@ -244,8 +243,7 @@ function ficheMatiere(m, donnees, nav) {
       el('div', {}, el('small', {}, 'Verdict'), badgeVerdict(m.verdict), el('small', {}, `${m.horizon} · confiance ${m.confiance}`)),
     ),
     sparkline(m.serie, { L: 320, H: 60, classe: 'mp-spark mp-spark--grand' }),
-    suivis.length ? el('button', { class: 'bouton bouton--accent mp-producteurs-btn', type: 'button', onclick: () => nav.voirProducteurs(m) }, 'Voir les pays producteurs') : null,
-    el('p', { class: 'macro-source' }, 'Principaux producteurs : ', (m.producteurs ?? []).map((x) => `${x.rang}. ${x.nom}${x.suivi ? '' : ' (non suivi)'}`).join(', '),
+    el('p', { class: 'macro-source' }, 'Principaux producteurs : ', (m.producteurs ?? []).flatMap((x, i) => [`${i ? ', ' : ''}${x.rang}. `, x.suivi ? el('button', { class: 'lien', type: 'button', onclick: () => nav.ouvrirPays(x.code) }, x.nom) : `${x.nom} (non suivi)`]),
       m.note_producteurs ? ` — ${m.note_producteurs}` : ''),
 
     blocLabo(m.symbole, { fichier: 'marches', precision: m.unite }),
@@ -271,19 +269,4 @@ function ficheMatiere(m, donnees, nav) {
     el('p', { class: 'fraicheur' }, `Mis à jour le ${dateFr(donnees.meta?.genere_le)} · Agent matières premières (règles, sans IA)`),
     el('p', { class: 'mention-legale' }, donnees.avertissement ?? ''),
   ];
-}
-
-/** Métrique temporaire du globe : principaux producteurs suivis, plus intenses selon le rang. */
-export function metriqueProducteurs(m) {
-  const rangs = new Map((m.producteurs ?? []).filter((p) => p.suivi).map((p) => [p.code, p.rang]));
-  return {
-    cle: 'producteurs',
-    lire: (p) => {
-      const r = rangs.get(p.code);
-      if (!r) return null;
-      const intensite = Math.max(0.35, 1 - (r - 1) * 0.07);
-      const c = [0xff, 0xc0, 0x62].map((v, i) => Math.round(v * intensite + [0x0a, 0x14, 0x28][i] * (1 - intensite)));
-      return { note: 100 - r * 4, texte: `n° ${r}`, couleur: (c[0] << 16) | (c[1] << 8) | c[2] };
-    },
-  };
 }

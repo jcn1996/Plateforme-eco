@@ -5,7 +5,7 @@
      « Ce qui pourrait me donner tort », sources cliquables ;
    - filtres par région et par catégorie ;
    - indice mondial de risque géopolitique (GPR) sur 12 mois, en petit graphique.
-   Aussi : rubrique « Géopolitique » de la fiche pays et filtre du globe
+   Aussi : rubrique « Géopolitique » de la fiche pays
    « Risque géopolitique » (score /100 : plus il est haut, plus le risque est élevé).
    ========================================================================== */
 
@@ -27,23 +27,12 @@ export async function chargerGeopolitique() {
   }
 }
 
-/* ------------------------------------------------------------------ globe */
-
-/** Niveau de couleur du globe : rouge pour un risque élevé, vert pour un risque faible. */
+/** Couleur d'un score : rouge pour un risque élevé, vert pour un risque faible. */
 export function niveauRisque(score) {
   if (score >= SEUIL_RISQUE_ELEVE) return 'defavorable';
   if (score >= SEUIL_RISQUE_MODERE) return 'neutre';
   return 'attractif';
 }
-
-/** Lecture de la métrique « Risque géopolitique » pour un pays (format du globe). */
-export function lireRisque(geo, code) {
-  const s = geo?.pays?.[code];
-  if (!s || s.score == null) return null;
-  return { valeur: s.score, note: s.score, niveau: niveauRisque(s.score), texte: nombre(s.score), unite: '/100' };
-}
-
-export const METRIQUE_RISQUE = { cle: 'risque_geo', libelle: 'Risque géopolitique', court: 'Risque géo.', source: 'geopolitique' };
 
 /* ------------------------------------------------------------------ outils */
 
@@ -228,7 +217,7 @@ export function ecranGeopolitique(geo) {
       el('p', { class: 'macro-source' }, [gpr?.source, epu?.source].filter(Boolean).join(' · ')),
     ),
     eleves.length ? el('section', {},
-      el('h3', { class: 'section-titre' }, 'Scores de risque les plus élevés', el('small', {}, '/100 · couleur du globe « Risque géopolitique »')),
+      el('h3', { class: 'section-titre' }, 'Scores de risque les plus élevés', el('small', {}, '/100')),
       el('ul', { class: 'geo-scores' }, eleves.map((p) => el('li', {},
         el('span', {}, p.nom), badgeScore(p), el('small', {}, variationTexte(p.variation_7j))))),
     ) : null,
