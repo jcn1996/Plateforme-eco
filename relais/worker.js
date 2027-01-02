@@ -11,6 +11,7 @@ const TAILLE_MAX = 2_000_000; // environ 45 s de voix
 const MAX_REPONSE = 900;
 const RELANCE_MS = 2500; // sans réponse d'un modèle, le suivant est interrogé en parallèle
 const LIMITE_MS = 30000;
+const REPRISE_MS = 800; // tous les modèles en échec passager : un second essai de chacun
 
 export const CONSIGNE = `Tu es Jarvis, l'assistant vocal d'un investisseur particulier français. Tu réponds à l'oral.
 CARACTÈRE : vif, sûr de toi, ironie pince-sans-rire à la Tony Stark, jamais méchant. Une pique au plus par réponse. Aucune plaisanterie sur les guerres, les victimes ou une crise. Tu vouvoies.
@@ -39,7 +40,7 @@ export const GEMINI = {
    * Interroge les modèles de la liste (« nom:réflexion ») : le premier part seul ; s'il échoue, ou s'il n'a pas répondu
    * après `relance` ms, le suivant part aussi. La première bonne réponse gagne, les autres appels sont abandonnés.
    */
-  repondre(env, { audio, texte, contexte, historique }, { relance = RELANCE_MS, limite = LIMITE_MS } = {}) {
+  repondre(env, { audio, texte, contexte, historique }, { relance = RELANCE_MS, limite = LIMITE_MS, reprise = REPRISE_MS } = {}) {
     const entree = [{ type: 'text', text: `DONNÉES (synthèse publique des agents) :\n${contexte}\nFIN DES DONNÉES` }];
     if (historique.length) entree.push({ type: 'text', text: `Échanges précédents :\n${historique.map((h) => `Lui : ${h.q}\nToi : ${h.r}`).join('\n')}` });
     entree.push(audio ? { type: 'audio', data: audio, mime_type: 'audio/wav' } : { type: 'text', text: `Question : ${texte}` });
@@ -59,15 +60,22 @@ export const GEMINI = {
     };
 
     return new Promise((rendre) => {
-      const file = String(env.MODELES).split(',').map((m) => m.trim().split(':')), arret = new AbortController();
-      let enCours = 0, statut = 502, fini = false, minuteur;
+      const modeles = String(env.MODELES).split(',').map((m) => m.trim().split(':')), file = [...modeles], arret = new AbortController();
+      let repris = false, enCours = 0, statut = 502, fini = false, minuteur;
       const essais = []; // pour savoir d'où vient une lenteur : modèle, durée, résultat (aucun contenu)
       const finir = (x) => { if (fini) return; fini = true; clearTimeout(minuteur); clearTimeout(butoir); arret.abort(); rendre({ ...x, essais }); };
       const butoir = setTimeout(() => finir({ statut }), limite);
       const lancer = () => {
         clearTimeout(minuteur);
         if (fini) return;
-        if (!file.length) { if (!enCours) finir({ statut }); return; }
+        if (!file.length) {
+          if (enCours) return;
+          if (repris || essais.some((e) => e.statut < 500)) { finir({ statut }); return; } // quota ou refus : insister ne sert à rien
+          repris = true;
+          file.push(...modeles);
+          minuteur = setTimeout(lancer, reprise);
+          return;
+        }
         const [model, reflexion] = file.shift(), depart = Date.now(), essai = { modele: model, ms: null, statut: 'en cours' };
         essais.push(essai);
         enCours++;
@@ -166,7 +174,8 @@ export async function traiter(requete, env, ia = GEMINI) {
   if (!c.ok) return erreur(502, 'donnees');
   const x = await ia.repondre(env, { audio, texte, historique, contexte: compact(await c.text()) });
   if (x.reponse) return json(x);
-  return erreur(x.statut === 429 ? 429 : 502, x.statut === 429 ? 'quota' : [401, 403].includes(x.statut) ? 'cle' : 502);
+  const cle = x.statut === 429 ? 'quota' : [401, 403].includes(x.statut) ? 'cle' : 502;
+  return json({ erreur: MESSAGES[cle], essais: x.essais }, x.statut === 429 ? 429 : 502); // `essais` : modèles et codes d'erreur, aucun contenu
 }
 
 export default { fetch: (requete, env) => traiter(requete, env).catch(() => new Response(JSON.stringify({ erreur: MESSAGES[502] }), { status: 502, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': env.ORIGINE } })) };

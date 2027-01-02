@@ -2439,3 +2439,21 @@ body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 140px); }
   /* Détail d'un agent ouvert sur l'accueil : la barre se met de l'autre côté */
   body.accueil-actif:not(:has(.pn-detail.est-a-droite)) .jarvis-panneau.est-nomade { left: auto; right: 28px; }
 }
+
+/* Grand écran : Jarvis à gauche, l'écran ouvert à droite (js/jarvis.js, majPartage) */
+@media (min-width: 960px) {
+  body.jarvis-partage { --part: 40vw; }
+  body.jarvis-partage :is(#globe, .etiquettes, .filtres, .alertes, .bandeau-marches, .mention-differe) { display: none !important; }
+  body.jarvis-partage .accueil { top: var(--haut-entete, 60px); right: auto; width: var(--part); }
+  body.jarvis-partage .accueil-plateau > :not(.visage-zone), body.jarvis-partage .accueil :is(.a-retenir, .pn-filet) { display: none; }
+  body.jarvis-partage .accueil-defilement { overflow: hidden; }
+  body.jarvis-partage .accueil-plateau { min-height: 0; padding-bottom: 150px; }
+  body.jarvis-partage .visage-zone { width: 100%; }
+  body.jarvis-partage .ecran { top: var(--haut-entete, 60px); left: var(--part); padding-top: 0; border-left: 1px solid var(--ligne-forte); }
+  body.jarvis-partage .ecran-contenu { max-width: 1180px; padding-inline: 28px; }
+  body.jarvis-partage :is(.panneau, .pn-detail.est-ancre) { top: var(--haut-entete, 60px) !important; right: 16px; bottom: 16px; left: var(--part); width: auto; max-width: none; max-height: none; }
+  body.jarvis-partage :is(.ecran-contenu, .panneau-contenu, .pn-detail) { padding-bottom: 28px; }
+  body.jarvis-partage .barre-comparaison { left: calc(var(--part) + 16px); right: 32px; width: auto; bottom: 26px; }
+  body.jarvis-partage.jarvis-nomade .jarvis-panneau.est-nomade { left: 16px; right: auto; width: calc(var(--part) - 32px); bottom: 16px; }
+  body.jarvis-partage .est-nomade .jarvis-mini { display: none; }
+}

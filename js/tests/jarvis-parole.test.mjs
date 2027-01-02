@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur, origineReflexion } from '../jarvis-parole-logique.js';
+import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur, origineReflexion, raisonEchec } from '../jarvis-parole-logique.js';
 import { sousTitres, enveloppe, VoixJarvis } from '../jarvis-audio.js';
 import { Lecteur, phrases } from '../jarvis-logique.js';
 import { traiter, memeCode, compact, CONSIGNE, GEMINI } from '../../relais/worker.js';
@@ -237,6 +237,10 @@ test('relais : un modèle lent est doublé, la première bonne réponse gagne, l
     assert.ok(echecs.x.reponse === 'c' && echecs.ms < 60);
     assert.equal((await essai({ a: [5, 503], b: [5, 503], c: [5, 429] })).x.statut, 429);
     assert.deepEqual((await essai({ a: [5, 401] })).appels, ['a']);
+    const panne = await essai({ a: [5, 503], b: [5, 503], c: [5, 503] }, { reprise: 20 });
+    assert.deepEqual([panne.appels, panne.x.statut], [['a', 'b', 'c', 'a', 'b', 'c'], 503]); // panne passagère : un second tour, pas plus
+    assert.equal(raisonEchec(panne.x), ' (a : 503 ; b : 503 ; c : 503)');
+    assert.equal(raisonEchec(null), '');
     assert.equal((await essai({ a: [9e3, 200], b: [9e3, 200], c: [9e3, 200] })).x.reponse, undefined); // butoir
   } finally { globalThis.fetch = vrai; }
   assert.equal(origineReflexion({ modele: 'gemini-b', essais: [{ modele: 'gemini-a', statut: 503 }] }, 7000), ' par b ; a : 503');
