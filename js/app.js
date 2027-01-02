@@ -4,7 +4,7 @@
    - charge les données (data/*.json)
    - démarre le globe, l'horloge, le bandeau des marchés et les alertes
    - premier écran : l'accueil « réseau d'agents » (#/, js/accueil.js) ; le globe
-     est en #/globe (bulle « Pays » de l'accueil, ou Menu)
+     est en #/globe (panneau « Pays » de l'accueil, ou Menu)
    - gère la navigation : Accueil, Globe › Pays › Secteur › Entreprise, Portefeuille et Classement
      L'adresse de la page reflète l'écran affiché (#/pays/FR…), ce qui fait
      fonctionner le bouton « retour » du téléphone.
@@ -118,7 +118,7 @@ async function majSante() {
   bouton.title = probleme ? 'Santé des agents : problème détecté' : 'Santé des agents';
   $('#btn-sante .visuellement-cache').textContent = bouton.title;
   if (routeActuelle?.type === 'sante') $('#sante-contenu').replaceChildren(...ecranSante(agentsSante));
-  accueil?.majSante(agentsSante); // états des bulles du réseau (en panne, dégradé…)
+  accueil?.majSante(agentsSante); // états des panneaux de l'accueil (en panne, dégradé…)
 }
 
 /**
@@ -246,6 +246,7 @@ async function demarrer() {
     chargeurs: {
       'data/inities.json': () => chargerInities(),
       'data/donnees_alternatives.json': () => chargerAlternatives().then((a) => { d.alternatives = a; return a; }),
+      'data/signaux_forts.json': () => chargerSignauxForts(),
       'data/backtest/resultats.json': () => chargerBacktest().then((r) => { if (backtest === undefined) backtest = r; return r; }),
     },
     contexte: () => ({ chef, alertes: d.alertes, entrepriseExiste: (t) => d.entrepriseParTicker.has(t), paysExiste: (c) => d.paysParCode.has(c) }),
@@ -283,7 +284,7 @@ async function demarrer() {
     briefing: () => { if (routeActuelle.type !== 'globe') allerVers({ type: 'globe' }); setTimeout(() => alertes.ouvrirBriefing(), 0); },
     analyser: () => ouvrirDialogue(),
     legende: () => {
-      if (routeActuelle.type !== 'globe') allerVers({ type: 'globe' });
+      if (!['globe', 'accueil'].includes(routeActuelle.type)) allerVers({ type: 'accueil' });
       // Après la fermeture du menu (le toucher qui l'a fermé ne doit pas refermer la légende)
       setTimeout(() => { if (dom.legende.hidden) dom.btnLegende.click(); }, 0);
     },
@@ -871,6 +872,10 @@ function brancherLegende() {
   dom.btnLegende.addEventListener('click', (e) => {
     e.stopPropagation();
     const ouvrir = dom.legende.hidden;
+    // Accueil : points d'état et couleurs des panneaux ; ailleurs : couleurs du globe
+    const surAccueil = routeActuelle.type === 'accueil';
+    $('#legende-accueil').hidden = !surAccueil;
+    $('#legende-globe').hidden = surAccueil;
     dom.legende.hidden = !ouvrir;
     dom.btnLegende.setAttribute('aria-expanded', String(ouvrir));
   });

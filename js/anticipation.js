@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agent anticipation : écran « Anticipation » (Menu → Analyses, bulle du réseau)
+   Agent anticipation : écran « Anticipation » (Menu → Analyses, panneau de l'accueil)
    et badge « point d'entrée » des fiches pays, entreprise et matière première.
    Les signaux sont AFFICHÉS avec un poids de 0 dans la note du chef d'orchestre
    tant que le suivi à 3, 6 et 12 mois ne les a pas validés. Écran : signaux forts

@@ -3,8 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  lireChemin, lireInfo, fichiersReseau, etatAgent, calculerReseau, texteAccessible, disposition,
-  separerEtiquettes, chevauchements, aRetenir,
+  lireChemin, lireInfo, fichiersReseau, etatAgent, calculerReseau, aRetenir,
 } from '../reseau.js';
 
 const CONFIG = {
@@ -116,35 +115,6 @@ test('calculerReseau : infos lues dans les données, états, poids et sens des l
   const avant = calculerReseau(CONFIG, { sources: {} });
   assert.equal(avant.agents[0].info, '…');
   assert.equal(avant.agents[0].chargee, false);
-});
-
-test('texteAccessible : nom, information, poids et état en toutes lettres', () => {
-  const r = calculerReseau(CONFIG, { sources: { 'data/risque.json': { mondial: { palier: 'Tension' } } }, sante: { risque: { statut: 'degrade' } } });
-  const t = texteAccessible(r.agents[0]);
-  assert.match(t, /Risque · Palier Tension · pèse dans la décision · état : Dégradé/);
-  assert.match(texteAccessible(r.centre), /Où investir, Chef d’orchestre/);
-});
-
-test('disposition : 11 agents sur une ellipse, le premier en haut, profondeur alternée', () => {
-  const p = disposition(11);
-  assert.equal(p.length, 11);
-  assert.ok(Math.abs(p[0].x) < 1e-9 && Math.abs(p[0].y - 1) < 1e-9);
-  p.forEach((q) => assert.ok(Math.abs(Math.hypot(q.x, q.y) - 1) < 1e-9));
-  assert.ok(p.some((q) => q.z > 0) && p.some((q) => q.z < 0));
-});
-
-test('separerEtiquettes : aucun libellé superposé, bulles évitées, cadre de 390 px respecté', () => {
-  // 12 libellés de 94 × 56 px serrés au centre d'une scène de 390 × 500 px (pire cas)
-  const libelles = Array.from({ length: 12 }, (_, i) => ({ cle: `n${i}`, x: 150 + (i % 3) * 8, y: 200 + (i % 4) * 6, l: 94, h: 56 }));
-  const bulles = [{ proprietaire: 'n0', x: 180, y: 120, l: 30, h: 30 }, { proprietaire: 'autre', x: 40, y: 40, l: 30, h: 30 }];
-  separerEtiquettes(libelles, bulles, { l: 390, h: 500 });
-  assert.deepEqual(chevauchements(libelles), []);
-  libelles.forEach((e) => assert.ok(e.x >= 2 && e.x + e.l <= 388 && e.y >= 2 && e.y + e.h <= 498, `${e.cle} hors du cadre`));
-  // Disposition réelle : ellipse de la scène, libellés sous leur bulle
-  const pos = disposition(11);
-  const reel = [{ cle: 'chef', x: 195 - 59, y: 260 + 40, l: 118, h: 45 }, ...pos.map((q, i) => ({ cle: `a${i}`, x: 195 + q.x * 145 - 47, y: 230 - q.y * 200 + 20, l: 94, h: 56 }))];
-  separerEtiquettes(reel, [], { l: 390, h: 520 });
-  assert.deepEqual(chevauchements(reel), []);
 });
 
 test('aRetenir (ancienne sortie, sans liste unique) : sélections par score, paris pays, à revendre, alerte du jour', () => {
