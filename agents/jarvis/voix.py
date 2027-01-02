@@ -57,6 +57,11 @@ def fidele(voulu: str, entendu: str, seuil: float) -> bool:
     return difflib.SequenceMatcher(None, colle(a), colle(b), autojunk=False).ratio() >= seuil and nombres(a) == nombres(b)
 
 
+def debit(texte: str, duree: float) -> float:
+    """Signes dits par seconde, nombres en toutes lettres : « 0,5 % » se dit « zéro virgule cinq pour cent »."""
+    return len(a_dire(texte)) / duree
+
+
 def ecart(mesure: tuple[float, float], reglages: dict = REGLAGES) -> float:
     """Écart à la voix de référence : 0 = dans la tolérance. `mesure` = (hauteur en Hz, variation en demi-tons)."""
     hauteur, variation = mesure
@@ -129,7 +134,7 @@ def enregistrer(jarvis: dict, dossier: Path, outils=fabrique, encoder=encoder, r
                 duree = len(son) / hz
                 encoder(son, hz, essai_f)
                 entendu = entendre(essai_f)
-                if duree > 1 and len(t) / duree >= reglages["signes_par_seconde_min"] and fidele(t, entendu, reglages["fidelite_min"]):
+                if duree > 1 and debit(t, duree) >= reglages["signes_par_seconde_min"] and fidele(t, entendu, reglages["fidelite_min"]):
                     m = mesurer(essai_f)
                     e = ecart(m, reglages)
                     LOG.info("Essai fidèle (%.1f s, %.0f Hz, variation %.1f, écart %.1f) : %s", duree, *m, e, t[:50])
