@@ -1,377 +1,352 @@
 /* ==========================================================================
-   Visage de Jarvis : silhouette humaine originale et futuriste, entièrement calculée (aucun modèle
-   importé). Tête sans traits dessinés par des lignes de niveau, contour bleu lumineux d'où se
-   détachent des particules, ondes circulaires derrière. Quand il parle, un halo orange s'allume au
-   centre du visage, fait onduler les lignes et envoie des filaments dorés dans le cou.
-   Tête et épaules sont deux surfaces faites de coupes horizontales. La même géométrie sert à :
-   - la version 3D ;
-   - la version à plat (traits SVG), en mode léger.
-   Repère : x à droite, y vers le haut, z vers l'avant ; le buste tient dans une sphère de rayon 1.
+   Visage de Jarvis : silhouette de face, entièrement calculée (aucune image importée).
+   Contour bleu lumineux, lignes de niveau dans la tête, courbes qui tournent autour des épaules,
+   particules qui s'échappent du contour, ondes circulaires derrière. Quand il parle, une lumière orange
+   se déplace dans le visage, fait onduler les lignes et descend dans le cou.
+   Netteté : tout est tracé par la carte graphique à partir de distances au contour (champBuste), donc
+   à la résolution exacte de l'écran, quelle que soit la taille.
+   Repère : x à droite, y vers le haut ; 1 = sommet du crâne, −1,1 = bas des épaules. Symétrique en x.
    ========================================================================== */
 
 export const ETATS_JARVIS = ['veille', 'ecoute', 'reflexion', 'parole'];
-const TEINTES = { veille: 0x1f8fff, ecoute: 0x35c6ff, reflexion: 0x5f7bff, parole: 0x1f8fff };
+const TEINTES = { veille: 0x0a7dff, ecoute: 0x12a8ff, reflexion: 0x4a62ff, parole: 0x0a7dff };
+const PARTICULES = 1900;
+const LIGNES_TETE = 38, LIGNES_TORSE = 15;
+/** Lumière de la voix : centre et rayons, au milieu du visage. */
+export const HALO = { x: 0, y: 0.27, rx: 0.3, ry: 0.3 };
 
-const COLONNES = 112;       // points par coupe
-const ECHELLE = 0.66, DECALAGE_Y = 0.36;
-const ECLATS = 1500;        // particules qui se détachent du contour
-/** Centre du halo de la voix, au milieu du visage (repère du buste). */
-export const HALO = { x: 0, y: -0.2 * ECHELLE + DECALAGE_Y, rx: 0.4 * ECHELLE, ry: 0.5 * ECHELLE };
+// Moitié droite du contour (x ≥ 0) : tête du sommet au menton, puis cou et épaule
+const TETE = [[0, 1], [0.1, 0.988], [0.195, 0.95], [0.277, 0.885], [0.34, 0.795], [0.382, 0.685], [0.403, 0.565], [0.409, 0.49], [0.411, 0.462], [0.424, 0.455], [0.423, 0.4], [0.416, 0.31], [0.39, 0.19], [0.338, 0.075], [0.27, -0.03], [0.19, -0.115], [0.1, -0.168], [0, -0.185]];
+const TORSE = [[0.285, 0.04], [0.276, -0.06], [0.272, -0.15], [0.29, -0.235], [0.345, -0.315], [0.45, -0.385], [0.6, -0.45], [0.75, -0.515], [0.88, -0.605], [0.98, -0.73], [1.045, -0.87], [1.085, -1.02], [1.1, -1.26]];
 
-/** Interpolation douce (Hermite monotone simplifiée) dans une table [[y, valeur]…] triée par y décroissant. */
-function profil(table, y) {
-  if (y >= table[0][0]) return table[0][1];
-  for (let i = 1; i < table.length; i++) {
-    const [y1, v1] = table[i];
-    if (y >= y1) {
-      const [y0, v0] = table[i - 1];
-      const t = (y0 - y) / (y0 - y1);
-      const pente = (a, b) => (b[1] - a[1]) / (b[0] - a[0] || 1);
-      const m0 = i > 1 ? (pente(table[i - 2], table[i - 1]) + pente(table[i - 1], table[i])) / 2 : pente(table[0], table[1]);
-      const m1 = i < table.length - 1 ? (pente(table[i - 1], table[i]) + pente(table[i], table[i + 1])) / 2 : pente(table[i - 1], table[i]);
-      const h = y1 - y0, t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * v0 + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * v1 + (t3 - t2) * h * m1;
+/** Courbe lisse (Catmull-Rom) passant par les points : [[x, y]…]. */
+function lisser(pts, n = 8) {
+  const res = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [a, b, c, d] = [pts[i - 1] ?? pts[i], pts[i], pts[i + 1], pts[i + 2] ?? pts[i + 1]];
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      res.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t2 + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t3)));
     }
   }
-  return table[table.length - 1][1];
-}
-
-// Tête : demi-largeur, profondeur avant, profondeur arrière selon la hauteur (1 = sommet du crâne, −1 = dessous du menton)
-const LARGEUR = [[1, 0.01], [0.96, 0.24], [0.86, 0.42], [0.68, 0.57], [0.42, 0.655], [0.15, 0.665], [-0.1, 0.64], [-0.35, 0.6], [-0.6, 0.52], [-0.8, 0.4], [-0.93, 0.26], [-1, 0.03]];
-const AVANT = [[1, 0.01], [0.96, 0.28], [0.86, 0.49], [0.68, 0.64], [0.42, 0.72], [0.15, 0.72], [-0.1, 0.69], [-0.35, 0.685], [-0.6, 0.68], [-0.8, 0.64], [-0.93, 0.52], [-1, 0.3]];
-const ARRIERE = [[1, 0.01], [0.96, 0.3], [0.86, 0.55], [0.68, 0.74], [0.42, 0.85], [0.15, 0.86], [-0.1, 0.78], [-0.35, 0.6], [-0.6, 0.4], [-0.8, 0.2], [-0.93, 0.05], [-1, -0.1]];
-// Cou et épaules
-const L_COU = [[-0.55, 0.36], [-1.0, 0.36], [-1.15, 0.42], [-1.28, 0.62], [-1.4, 0.95], [-1.54, 1.2], [-1.75, 1.37], [-2.1, 1.46]];
-const P_COU = [[-0.55, 0.3], [-1.05, 0.31], [-1.3, 0.34], [-1.5, 0.42], [-1.7, 0.48], [-2.1, 0.54]];
-
-const g = (d, s) => Math.exp(-(d * d) / (2 * s * s));
-const g2 = (x, y, x0, y0, sx, sy) => g(x - x0, sx) * g(y - y0, sy);
-
-/** Relief très adouci du visage (arête du nez, orbites, menton) : une présence, pas un portrait. */
-function relief(x, y) {
-  const a = Math.abs(x);
-  return 0.085 * g2(x, y, 0, -0.2, 0.09, 0.2) - 0.05 * g2(a, y, 0.25, 0.04, 0.14, 0.1)
-    + 0.03 * g2(x, y, 0, -0.62, 0.16, 0.07) + 0.035 * g2(x, y, 0, -0.87, 0.14, 0.08);
-}
-
-/** Hauteurs des coupes de la tête : plus serrées sur le visage (yeux, nez, bouche). */
-function coupesTete() {
-  const res = [];
-  let y = 1;
-  while (y > -1) { res.push(y); y -= y > 0.94 ? 0.02 : 0.034; }
-  res.push(-1);
+  res.push(pts[pts.length - 1]);
+  res[0] = pts[0];
   return res;
 }
 
-let memoire = null;
-/** { positions, normales, fondu, index (triangles), lignes (segments), coupes, colonnes }. */
-export function geometrieBuste() {
-  if (memoire) return memoire;
-  const positions = [], fondu = [], index = [], lignes = [], coupes = [];
-  // Azimut : 0 = face ; plus de points à l'avant qu'à l'arrière
-  const azimuts = Array.from({ length: COLONNES }, (_, j) => { const u = (j / COLONNES) * 2 - 1; return Math.PI * (0.55 * u + 0.45 * u ** 3); });
-  const surface = (ys, point) => {
-    const debut = coupes.length;
-    ys.forEach((y) => {
-      coupes.push(positions.length / 3);
-      for (const phi of azimuts) {
-        const p = point(y, phi);
-        positions.push(p.x * ECHELLE, p.y * ECHELLE + DECALAGE_Y, p.z * ECHELLE);
-        fondu.push(p.fondu ?? 1);
-      }
-    });
-    for (let i = 0; i < ys.length; i++) {
-      const a = coupes[debut + i], b = coupes[debut + i + 1];
-      for (let j = 0; j < COLONNES; j++) {
-        const k = (j + 1) % COLONNES;
-        lignes.push(a + j, a + k);
-        if (i < ys.length - 1) index.push(a + j, b + j, a + k, a + k, b + j, b + k);
-      }
-    }
-  };
-  surface(coupesTete(), (y, phi) => {
-    const s = Math.sin(phi), c = Math.cos(phi);
-    const l = profil(LARGEUR, y);
-    let x = l * Math.sign(s) * Math.abs(s) ** 0.92;
-    let z = (c > 0 ? profil(AVANT, y) : profil(ARRIERE, y)) * Math.sign(c) * Math.abs(c) ** 0.92;
-    const face = Math.max(0, c) ** 0.5;
-    z += relief(x, y) * face;
-    // Oreilles
-    const o = g(Math.abs(phi) - 1.75, 0.13) * g(y + 0.08, 0.13);
-    x += Math.sign(s) * 0.085 * o;
-    return { x, y, z: z + 0.04 };
-  });
-  const ysCou = Array.from({ length: 34 }, (_, i) => -0.6 - i * 0.045);
-  surface(ysCou, (y, phi) => {
-    const s = Math.sin(phi), c = Math.cos(phi);
-    const l = profil(L_COU, y), p = profil(P_COU, y);
-    const z = p * c + -0.12;
-    return { x: l * s, y, z, fondu: Math.min(1, Math.max(0, (2.05 + y) / 0.5)) };
-  });
+let courbes = null;
+/** { tete, torse } : contours lissés, moitié droite. */
+export const contours = () => (courbes ??= { tete: lisser(TETE), torse: lisser(TORSE) });
 
-  // Normales : moyenne des triangles voisins
-  const n = new Float32Array(positions.length);
-  for (let i = 0; i < index.length; i += 3) {
-    const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
-    const ux = positions[b] - positions[a], uy = positions[b + 1] - positions[a + 1], uz = positions[b + 2] - positions[a + 2];
-    const vx = positions[c] - positions[a], vy = positions[c + 1] - positions[a + 1], vz = positions[c + 2] - positions[a + 2];
-    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    for (const k of [a, b, c]) { n[k] += nx; n[k + 1] += ny; n[k + 2] += nz; }
+function distance(courbe, x, y) {
+  let m = Infinity;
+  for (let i = 1; i < courbe.length; i++) {
+    const [ax, ay] = courbe[i - 1], dx = courbe[i][0] - ax, dy = courbe[i][1] - ay;
+    const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    m = Math.min(m, (ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2);
   }
-  for (let i = 0; i < n.length; i += 3) {
-    const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1;
-    n[i] /= l; n[i + 1] /= l; n[i + 2] /= l;
-  }
-  memoire = { positions, normales: n, fondu, index, lignes, coupes, colonnes: COLONNES };
-  return memoire;
+  return Math.sqrt(m);
 }
 
-/** Version à plat : tracés SVG (repère de la sphère de rayon 1, y vers le bas) des lignes tournées vers l'avant. */
+/** Abscisse de la courbe à la hauteur y (y décroît le long de la courbe) ; −1 hors de la courbe. */
+function largeur(courbe, y) {
+  for (let i = 1; i < courbe.length; i++) {
+    const [ax, ay] = courbe[i - 1], [bx, by] = courbe[i];
+    if (y <= ay && y >= by) return ay === by ? ax : ax + ((ay - y) / (ay - by)) * (bx - ax);
+  }
+  return -1;
+}
+
+/** Hauteurs du haut et du bas de la tête à l'abscisse x. */
+function hauteurs(tete, x) {
+  let haut = null, bas = null;
+  for (let i = 1; i < tete.length; i++) {
+    const [ax, ay] = tete[i - 1], [bx, by] = tete[i];
+    if ((ax - x) * (bx - x) > 0 || ax === bx) continue;
+    const y = ay + ((x - ax) / (bx - ax)) * (by - ay);
+    haut ??= y;
+    bas = y;
+  }
+  return haut == null ? [0.43, 0.43] : [haut, bas];
+}
+
+export const CHAMP_BUSTE = { nx: 112, ny: 200, x1: 1.3, y0: -1.2, y1: 1.2 };
+let champ = null;
+/**
+ * Grille (moitié droite) lue par la carte graphique, 4 valeurs par point :
+ * distance signée à la tête, niveau de ligne dans la tête (0 menton, 1 sommet), distance signée au torse, niveau de ligne dans le torse.
+ */
+export function champBuste() {
+  if (champ) return champ;
+  const { nx, ny, x1, y0, y1 } = CHAMP_BUSTE;
+  const { tete, torse } = contours();
+  const donnees = new Float32Array(nx * ny * 4);
+  const px = x1 / (nx - 1), py = (y1 - y0) / (ny - 1);
+  const dedans = new Uint8Array(nx * ny);
+  const limites = Array.from({ length: nx }, (_, i) => hauteurs(tete, Math.min(0.4235, i * px)));
+  for (let j = 0; j < ny; j++) {
+    const y = y0 + j * py, lTete = largeur(tete, y), lTorse = largeur(torse, y);
+    for (let i = 0; i < nx; i++) {
+      const x = i * px, k = (j * nx + i) * 4;
+      const [haut, bas] = limites[i];
+      donnees[k] = distance(tete, x, y) * (x < lTete ? -1 : 1);
+      donnees[k + 1] = Math.min(1.2, Math.max(-0.2, (y - bas) / Math.max(0.05, haut - bas)));
+      donnees[k + 2] = distance(torse, x, y) * (x < lTorse ? -1 : 1);
+      dedans[j * nx + i] = i > 0 && x < lTorse ? 1 : 0;
+    }
+  }
+  // Torse : membrane tendue entre le contour et l'axe du corps ; ses niveaux tournent autour de chaque épaule
+  const m = new Float32Array(nx * ny);
+  const rx = 1 / (px * px), ry = 1 / (py * py), total = 2 * (rx + ry);
+  for (let tour = 0; tour < 260; tour++) {
+    for (let j = 0; j < ny - 1; j++) {
+      for (let i = 1; i < nx - 1; i++) {
+        const k = j * nx + i;
+        if (!dedans[k]) continue;
+        const bas = j ? m[k - nx] : m[k + nx]; // bord du bas libre : les courbes y arrivent d'aplomb
+        m[k] += 1.88 * ((rx * (m[k - 1] + m[k + 1]) + ry * (bas + m[k + nx]) + 1) / total - m[k]);
+      }
+    }
+  }
+  const max = m.reduce((a, b) => Math.max(a, b), 1e-9);
+  for (let k = 0; k < m.length; k++) donnees[4 * k + 3] = Math.max(0, m[k] / max) ** 0.55;
+  champ = donnees;
+  return champ;
+}
+
+const inter = (a, b, t) => a + (b - a) * t;
+/** Version à plat : chemins SVG (y vers le bas), contours d'abord. */
 export function traitsBuste() {
-  const b = geometrieBuste();
-  const res = [];
-  b.coupes.forEach((debut, i) => {
-    let d = '', leve = true;
-    for (let j = 0; j < b.colonnes; j++) {
-      const k = (debut + j) * 3;
-      if (b.normales[k + 2] < 0.04 || b.fondu[debut + j] < 0.15) { leve = true; continue; }
-      // Légère plongée : les lignes de niveau épousent le relief
-      const y = b.positions[k + 1] * 0.97 - b.positions[k + 2] * 0.24 + 0.08;
-      d += `${leve ? 'M' : 'L'}${b.positions[k].toFixed(3)} ${(-y).toFixed(3)}`;
-      leve = false;
-    }
-    if (d.includes('L')) res.push(d);
-  });
+  const { tete, torse } = contours();
+  const f = (n) => n.toFixed(3);
+  const chemin = (pts) => `M${pts.map(([x, y]) => `${f(x)} ${f(-y)}`).join('L')}`;
+  const symetrique = (pts) => [...pts].reverse().map(([x, y]) => [-x, y]);
+  const visible = torse.filter(([x, y]) => x > largeur(tete, y) && y > -1.06);
+  const res = [chemin([...symetrique(visible), ...visible]), `${chemin([...tete, ...symetrique(tete)])}Z`]; // torse, puis tête par-dessus
+  for (let n = 1; n < 20; n++) {
+    const pts = [];
+    for (let i = -20; i <= 20; i++) { const x = (i / 20) * 0.415; const [h, b] = hauteurs(tete, Math.abs(x)); pts.push([x, inter(b, h, n / 20)]); }
+    res.push(chemin(pts));
+  }
+  const epaule = visible.filter(([, y]) => y < -0.36);
+  for (const t of [0.84, 0.68, 0.52, 0.36, 0.2]) for (const s of [1, -1]) res.push(chemin(epaule.map(([x, y]) => [s * inter(0.56, x, t), inter(-1.06, y, t)])));
   return res;
 }
 
-/* ------------------------------------------------------------------ version 3D */
+/* ------------------------------------------------------------------ version animée */
 
-/** Déformation commune : le halo de la voix fait onduler les lignes du visage. */
-const DEFORMER = /* glsl */`
-  uniform float uTemps;
-  uniform float uVoix;      // 0..1 : intensité simulée de la voix
-  uniform vec4 uHalo;       // centre (x, y) et rayons du halo
-  float chaleur(vec3 p, float nz) {
-    vec2 d = (p.xy - uHalo.xy) / uHalo.zw;
-    return exp(-dot(d, d) * 1.5) * smoothstep(0.0, 0.5, nz);
-  }
-  vec3 deformer(vec3 p, float h) {
-    p.y += h * uVoix * 0.026 * (sin(p.x * 26.0 + uTemps * 9.0) + 0.6 * sin(p.x * 47.0 - uTemps * 13.0));
-    p.z += h * uVoix * 0.05;
-    return p;
-  }`;
+const CADRE = { l: 2.7, h: 2.75, y: 0.12 }; // plan qui porte le dessin
 
-const VS = /* glsl */`
-  attribute float aFondu;
-  uniform float uTaille;
-  uniform float uGonfle;
-  varying vec3 vN;
-  varying vec3 vV;
-  varying vec3 vP;
-  varying float vFondu;
-  varying float vH;
-  ${DEFORMER}
-  void main() {
-    vH = chaleur(position, normal.z);
-    vec3 p = deformer(position, vH) + normal * uGonfle;
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    vN = normalize(normalMatrix * normal);
-    vV = normalize(-mv.xyz);
-    vP = position;
-    vFondu = aFondu;
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = uTaille * (1.0 + vH * uVoix * 0.8);
-  }`;
+const VS_VISAGE = /* glsl */`
+  varying vec2 vP;
+  void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
-const COMMUN = /* glsl */`
+const FS_VISAGE = /* glsl */`
+  uniform sampler2D tChamp;
   uniform vec3 uTeinte;
-  uniform float uTemps;
+  uniform float uPhase;     // avance plus vite quand il parle
   uniform float uBalayage;  // réflexion : une bande de lumière monte et descend
-  uniform float uOndes;     // écoute : ondes qui parcourent la silhouette
-  uniform float uParole;    // 0..1 : présence du halo orange
-  uniform float uVoix;
+  uniform float uOndes;     // écoute : ondes qui convergent
+  uniform float uParole;    // 0..1 : présence de la lumière orange
+  uniform float uVoix;      // 0..1 : intensité de la voix
   uniform float uForce;
-  varying vec3 vN;
-  varying vec3 vV;
-  varying vec3 vP;
-  varying float vFondu;
-  varying float vH;
-  float incidence() { return dot(normalize(vN), normalize(vV)); }
-  float anime() {
-    float bande = exp(-pow((vP.y - sin(uTemps * 2.1) * 0.85) * 8.0, 2.0)) * uBalayage;
-    float ondes = pow(0.5 + 0.5 * sin(length(vP.xy - vec2(0.0, 0.25)) * 18.0 + uTemps * 6.0), 5.0) * uOndes;
-    return 1.3 * bande + 0.8 * ondes;
+  uniform float uTrait;     // épaisseur des lignes (pixels physiques)
+  uniform vec2 uTour;       // léger mouvement de tête
+  varying vec2 vP;
+
+  vec4 lire(vec2 p) {
+    vec2 n = vec2(${CHAMP_BUSTE.nx}.0, ${CHAMP_BUSTE.ny}.0);
+    vec2 q = vec2(abs(p.x) / ${CHAMP_BUSTE.x1}, (p.y - (${CHAMP_BUSTE.y0})) / ${(CHAMP_BUSTE.y1 - CHAMP_BUSTE.y0).toFixed(2)});
+    return texture2D(tChamp, (clamp(q, 0.0, 1.0) * (n - 1.0) + 0.5) / n);
   }
-  /** Lumière orange de la voix : cœur jaune, bord orange. */
-  vec3 voix() {
-    vec3 c = mix(vec3(1.0, 0.24, 0.01), vec3(1.0, 0.72, 0.18), smoothstep(0.45, 1.0, vH));
-    return c * smoothstep(0.1, 0.75, vH) * uParole * (0.75 + 0.6 * uVoix);
+  /** Ligne nette au pixel près ; les lignes trop serrées se fondent en une lueur continue. */
+  float ligne(float k) {
+    float w = fwidth(k);
+    float a = 1.0 - smoothstep(uTrait * 0.5, uTrait * 0.5 + 1.0, abs(fract(k) - 0.5) / max(w, 1e-5));
+    return mix(a, 0.3, smoothstep(0.22, 0.5, w));
   }
-  /** Filaments dorés continus dans le cou et le haut du torse, parcourus par la voix. */
-  vec3 filaments() {
-    float zone = smoothstep(-0.28, -0.36, vP.y) * smoothstep(-0.95, -0.62, vP.y) * smoothstep(0.0, 0.2, vN.z);
-    float e = 0.15 * smoothstep(-0.74, -0.3, vP.y) + 0.012 * sin(vP.y * 42.0) + 0.008 * sin(vP.y * 95.0);
-    float x = abs(vP.x);
-    float coeur = exp(-pow((x - e) * 95.0, 2.0)) + 0.5 * exp(-pow((x - e * 1.7 - 0.006) * 120.0, 2.0)) + 0.4 * exp(-pow((x - e * 0.45) * 120.0, 2.0));
-    float lueur = exp(-pow((x - e) * 20.0, 2.0)) * 0.22;
-    float flux = 0.6 + 0.4 * sin(vP.y * 22.0 + uTemps * 9.0);
-    return (vec3(1.0, 0.62, 0.16) * coeur * 1.3 + vec3(1.0, 0.35, 0.03) * lueur) * zone * flux * uParole;
-  }`;
+  float contour(float d) {
+    float a = abs(d);
+    return 1.25 * exp(-pow(a / 0.0165, 2.0)) + 0.5 * exp(-a / 0.034) + 0.15 * exp(-a / 0.11);
+  }
+  /** Deux nappes de lumière qui glissent l'une dans l'autre : le mouvement est continu, sans à-coup. */
+  float chaleur(vec2 p) {
+    vec2 q = (p - vec2(${HALO.x.toFixed(2)}, ${HALO.y.toFixed(2)})) / vec2(${HALO.rx.toFixed(2)}, ${HALO.ry.toFixed(2)});
+    q += 0.16 * sin(vec2(q.y * 2.6 + uPhase * 0.9, q.x * 2.3 - uPhase * 0.7));
+    q += 0.07 * sin(vec2(q.y * 5.3 - uPhase * 1.5, q.x * 4.7 + uPhase * 1.2));
+    vec2 a = q - 0.3 * vec2(sin(uPhase * 0.62), cos(uPhase * 0.47));
+    vec2 b = q - 0.42 * vec2(cos(uPhase * 0.53 + 1.0), sin(uPhase * 0.71 + 2.0));
+    float taille = 1.0 + 0.22 * uVoix;
+    return min(1.0, 0.72 * exp(-dot(a, a) * 1.15 / taille) + 0.42 * exp(-dot(b, b) * 2.0 / taille));
+  }
+  vec3 feu(float h) {
+    vec3 c = mix(vec3(0.75, 0.07, 0.0), vec3(1.0, 0.24, 0.01), smoothstep(0.08, 0.45, h));
+    return mix(c, vec3(1.0, 0.56, 0.07), smoothstep(0.5, 1.0, h));
+  }
 
-/** Volume sombre : cache l'arrière, liseré bleu intense sur le contour. */
-const FS_VOLUME = /* glsl */`${COMMUN}
   void main() {
-    float bord = 1.0 - clamp(incidence(), 0.0, 1.0);
-    vec3 c = vec3(0.006, 0.016, 0.04) + uTeinte * (0.95 * pow(bord, 3.2) + 0.05 * anime()) * uForce;
-    c += mix(uTeinte, vec3(1.0), 0.55) * pow(bord, 9.0) * 0.9 * uForce;
-    c += voix() * 0.6 + filaments();
-    gl_FragColor = vec4(c * vFondu, 0.95 * vFondu);
+    vec2 p = vP;
+    vec4 F = lire(p);
+    float dh = F.r, dt = F.b;
+    float aa = fwidth(p.x);
+    float tete = 1.0 - smoothstep(-aa, aa, dh);
+    float torse = (1.0 - smoothstep(-aa, aa, dt)) * (1.0 - tete);
+    float bas = smoothstep(-1.12, -0.72, p.y);
+    float anime = 1.4 * uBalayage * exp(-pow((p.y - 0.15 - 0.8 * sin(uPhase * 1.4)) * 7.0, 2.0))
+      + 0.9 * uOndes * pow(0.5 + 0.5 * sin(length(p - vec2(0.0, 0.27)) * 15.0 + uPhase * 4.0), 4.0);
+    vec3 clair = mix(uTeinte, vec3(0.3, 0.86, 1.0), 0.6);
+    vec3 c = vec3(0.0);
+
+    // Ondes circulaires, derrière la silhouette
+    float dehors = (1.0 - tete) * (1.0 - torse);
+    float r = length(p - vec2(0.0, 0.33));
+    float k = (r - 0.57) / 0.135;
+    float n = floor(k + 0.5);
+    if (n > -0.5 && n < 4.5) {
+      float e = abs(k - n) * 0.135;
+      float fin = 1.0 - smoothstep(0.6, 1.8, abs(e - 0.0085) / fwidth(r));
+      float angle = atan(p.y - 0.33, p.x);
+      float points = n > 3.5 ? smoothstep(0.2, 0.5, abs(fract(angle * 46.0) - 0.5) * 2.0) : 1.0;
+      float vague = 0.5 + 0.5 * sin(r * 11.0 - uPhase * (2.0 * uParole - 3.0 * uOndes + 0.5));
+      c += uTeinte * fin * points * dehors * (0.2 + (0.18 + 0.4 * uParole * uVoix + 0.5 * uOndes) * vague) * (1.0 - 0.13 * n) * smoothstep(-0.75, -0.2, p.y);
+    }
+
+    // Tête : lignes de niveau, ondulées par la voix
+    float fond = smoothstep(0.0, -0.3, dh);
+    vec2 pv = p + uTour * fond;
+    float h = chaleur(pv) * smoothstep(-0.01, -0.17, dh);
+    float onde = sin(pv.x * 10.0 + uPhase * 1.9) + 0.55 * sin(pv.x * 19.0 - uPhase * 2.7) + 0.3 * sin(pv.x * 31.0 + uPhase * 3.4);
+    float v = F.g + uTour.y * 0.8 * fond + h * uParole * (0.007 + 0.017 * uVoix) * onde;
+    float kt = v * ${LIGNES_TETE}.0;
+    float grain = 0.66 + 0.34 * sin(pv.x * 260.0 + floor(kt) * 2.4);
+    float lt = ligne(kt) * tete;
+    float bord = exp(dh / 0.075);
+    float eteint = 1.0 - 0.92 * uParole * smoothstep(0.06, 0.4, h);
+    c += mix(uTeinte, clair, 0.35 + 0.5 * bord) * lt * grain * (0.34 + 0.75 * bord + anime) * eteint;
+    vec3 f = feu(h) * uParole * smoothstep(0.02, 0.4, h) * (0.78 + 0.42 * uVoix) * tete;
+    c += f * (0.36 + 0.34 * h) + (f + vec3(0.25, 0.2, 0.05) * h * h * uParole) * lt * 1.3;
+
+    // Torse : courbes autour des épaules, dorées près du cou quand il parle
+    float ks = F.a * ${LIGNES_TORSE}.0;
+    float ls = ligne(ks + 0.35) * torse;
+    float grainS = 0.62 + 0.38 * sin((p.x + p.y) * 190.0 + floor(ks) * 1.9) * sin((p.x - p.y) * 190.0);
+    float bordS = exp(dt / 0.08);
+    vec3 cs = mix(mix(uTeinte, clair, 0.4), vec3(1.0, 0.5, 0.14), uParole * 0.6 * exp(-pow(p.x / 0.3, 2.0)));
+    c += cs * ls * grainS * (0.3 + 0.8 * bordS + anime) * bas;
+
+    // Filaments dorés : deux paires qui descendent du cou et se rejoignent
+    float x = abs(p.x);
+    float y = p.y;
+    float haut = smoothstep(-0.56, -0.2, y);
+    float zigzag = haut * (0.010 * sin(y * 47.0 + 1.0) + 0.007 * sin(y * 83.0) + 0.003 * sin(y * 171.0));
+    float e1 = abs(x - (0.012 + 0.125 * pow(haut, 0.85) + zigzag));
+    float e2 = abs(x - (0.012 + 0.175 * pow(smoothstep(-0.66, -0.22, y), 1.1) - zigzag * 0.9));
+    float zone = torse * smoothstep(-1.05, -0.55, y) * smoothstep(-0.2, -0.27, y);
+    float flux = 0.62 + 0.38 * sin(y * 13.0 + uPhase * 3.2);
+    float coeur = exp(-pow(e1 / 0.0065, 2.0)) + 0.6 * exp(-pow(e2 / 0.005, 2.0));
+    float lueur = exp(-e1 / 0.024) + 0.5 * exp(-e2 / 0.02);
+    c += (vec3(1.0, 0.56, 0.12) * coeur + vec3(1.0, 0.25, 0.015) * lueur * 0.28) * zone * flux * uParole * (0.75 + 0.45 * uVoix);
+
+    // Contour lumineux, d'un seul trait de la tête aux épaules
+    float cT = contour(dh), cS = contour(dt) * smoothstep(-0.01, 0.03, dh) * bas;
+    float trait = max(cT, cS);
+    c += mix(uTeinte, clair, smoothstep(0.25, 1.2, trait)) * trait * (0.92 + 0.3 * anime);
+
+    float opaque = max(tete, torse * bas) * 0.94;
+    c += vec3(0.0015, 0.005, 0.014) * opaque;
+    float bordure = smoothstep(1.35, 1.12, abs(p.x)) * smoothstep(1.49, 1.25, p.y); // aucune coupure nette au bord du plan
+    gl_FragColor = vec4(c * uForce * max(bordure, opaque), opaque);
     #include <colorspace_fragment>
   }`;
 
-/** Halo autour de la silhouette (coque gonflée, face arrière) : visible même sans flou lumineux. */
-const FS_AURA = /* glsl */`${COMMUN}
-  void main() {
-    float d = clamp(-incidence(), 0.0, 1.0);
-    gl_FragColor = vec4(uTeinte * pow(d, 2.2) * 1.5 * uForce * vFondu, 1.0);
-    #include <colorspace_fragment>
-  }`;
-
-const FS_LIGNES = /* glsl */`${COMMUN}
-  void main() {
-    float i = incidence();
-    float bord = pow(1.0 - clamp(i, 0.0, 1.0), 2.0);
-    vec3 c = uTeinte * (0.3 + 0.9 * bord + anime()) * (1.0 - 0.85 * smoothstep(0.1, 0.5, vH) * uParole);
-    c += voix() * 1.5;
-    gl_FragColor = vec4(c * uForce * smoothstep(-0.05, 0.1, i) * vFondu, 1.0);
-    #include <colorspace_fragment>
-  }`;
-
-const FS_POINTS = /* glsl */`${COMMUN}
-  void main() {
-    float a = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
-    float bord = pow(1.0 - clamp(incidence(), 0.0, 1.0), 2.5);
-    vec3 c = mix(uTeinte, vec3(1.0), 0.35 * bord) * (0.08 + 1.1 * bord + 0.6 * anime()) + voix() * 0.9;
-    gl_FragColor = vec4(c * a * uForce * vFondu, 1.0);
-    #include <colorspace_fragment>
-  }`;
-
-/** Éclats : naissent sur le contour, s'éloignent et s'éteignent. */
+/** Particules : naissent sur le contour, s'éloignent et s'éteignent ; gerbe au sommet du crâne. */
 const VS_ECLATS = /* glsl */`
-  attribute vec3 aSens;
-  attribute vec3 aHasard;   // phase, vitesse, portée
-  uniform float uTemps;
+  attribute vec2 aSens;
+  attribute vec4 aHasard;   // phase, vitesse, portée, taille
+  uniform float uPhase;
   uniform float uTaille;
   uniform float uVoix;
   varying float vVie;
+  varying float vGros;
   void main() {
-    float vie = fract(aHasard.x + uTemps * (0.05 + 0.09 * aHasard.y));
-    float loin = (0.02 + 0.3 * aHasard.z * aHasard.z) * (1.0 + 0.5 * uVoix);
-    vec3 p = position + aSens * vie * loin;
-    p.y += vie * vie * 0.06;
-    p.x += sin(uTemps * 0.9 + aHasard.x * 40.0) * 0.012 * vie;
-    vVie = (1.0 - vie) * smoothstep(0.0, 0.08, vie);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-    gl_PointSize = uTaille * (0.8 + 1.1 * aHasard.y);
+    float vie = fract(aHasard.x + uPhase * (0.025 + 0.05 * aHasard.y));
+    float loin = aHasard.z * (1.0 + 0.35 * uVoix);
+    vec2 p = position.xy + aSens * loin * (1.0 - (1.0 - vie) * (1.0 - vie));
+    p += vec2(sin(uPhase * 0.7 + aHasard.x * 50.0), cos(uPhase * 0.6 + aHasard.y * 40.0)) * 0.012 * vie;
+    vGros = aHasard.w;
+    vVie = (1.0 - vie) * smoothstep(0.0, 0.06, vie) * (0.7 + 0.3 * sin(uPhase * 2.0 + aHasard.x * 90.0));
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0.02, 1.0);
+    gl_PointSize = uTaille * (0.9 + 2.3 * aHasard.w * aHasard.w);
   }`;
 const FS_ECLATS = /* glsl */`
   uniform vec3 uTeinte;
   uniform float uForce;
   varying float vVie;
+  varying float vGros;
   void main() {
-    float a = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
-    gl_FragColor = vec4(mix(uTeinte, vec3(0.75, 0.93, 1.0), 0.4 * vVie) * a * vVie * 1.3 * uForce, 1.0);
+    float a = smoothstep(0.5, 0.22, length(gl_PointCoord - 0.5));
+    gl_FragColor = vec4(mix(uTeinte, vec3(0.45, 0.88, 1.0), 0.3 + 0.5 * vGros) * a * vVie * 1.25 * uForce, 1.0);
     #include <colorspace_fragment>
   }`;
 
-/** Ondes circulaires derrière la silhouette ; elles convergent à l'écoute, s'élargissent avec la voix. */
-const VS_ONDES = /* glsl */`
-  varying vec2 vUv;
-  void main() { vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const FS_ONDES = /* glsl */`
-  uniform vec3 uTeinte;
-  uniform float uTemps;
-  uniform float uOndes;
-  uniform float uParole;
-  uniform float uVoix;
-  uniform float uForce;
-  varying vec2 vUv;
-  void main() {
-    float r = length(vUv);
-    float k = r * 9.0 + uTemps * (uOndes * 0.9 - uParole * 0.7);
-    float d = abs(fract(k) - 0.5) / fwidth(r * 9.0);
-    float trait = 1.0 - smoothstep(0.3, 1.4, d);
-    float n = floor(k);
-    float tirets = mix(1.0, step(0.35, fract(atan(vUv.y, vUv.x) * 14.0 / 6.2832 * (1.0 + mod(n, 3.0)) + uTemps * 0.03 * (mod(n, 2.0) * 2.0 - 1.0))), step(0.5, mod(n, 2.0)));
-    float fondu = smoothstep(0.35, 0.55, r) * smoothstep(1.0, 0.72, r);
-    gl_FragColor = vec4(uTeinte * trait * tirets * fondu * (0.3 + 0.4 * uOndes + 0.3 * uVoix) * uForce, 1.0);
-    #include <colorspace_fragment>
-  }`;
-
-/** Points de départ et directions des éclats : tirés sur le contour (normale de profil), tirage reproductible. */
-function semerEclats(b) {
+/** Départs et directions des particules, tirage reproductible. */
+function semer() {
+  const { tete, torse } = contours();
   const bords = [];
-  for (let i = 0; i < b.fondu.length; i++) if (Math.abs(b.normales[i * 3 + 2]) < 0.3 && b.fondu[i] > 0.25) bords.push(i);
+  for (const [courbe, garder] of [[tete, ([, y]) => y > 0.02], [torse, ([x, y]) => x > largeur(tete, y) && y > -1.02]]) {
+    for (let i = 1; i < courbe.length; i++) {
+      const a = courbe[i - 1], b = courbe[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (l && garder(a)) for (let k = 0; k < Math.ceil(l / 0.01); k++) bords.push([a, b, [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]]);
+    }
+  }
   let graine = 11;
   const hasard = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
-  const position = new Float32Array(ECLATS * 3), sens = new Float32Array(ECLATS * 3), alea = new Float32Array(ECLATS * 3);
-  for (let i = 0; i < ECLATS; i++) {
-    const k = bords[Math.floor(hasard() * bords.length)] * 3;
-    for (let c = 0; c < 3; c++) {
-      position[3 * i + c] = b.positions[k + c] + (hasard() - 0.5) * 0.015;
-      sens[3 * i + c] = b.normales[k + c] + (hasard() - 0.5) * 0.7;
-      alea[3 * i + c] = hasard();
+  const position = new Float32Array(PARTICULES * 3), sens = new Float32Array(PARTICULES * 2), alea = new Float32Array(PARTICULES * 4);
+  for (let i = 0; i < PARTICULES; i++) {
+    const gerbe = i < PARTICULES * 0.2;
+    const s = hasard() < 0.5 ? -1 : 1;
+    let x, y, nx, ny, portee;
+    if (gerbe) { // au sommet : plus haut vers le milieu
+      x = (hasard() + hasard() - 1) * 0.24; y = 0.985 - x * x * 0.9;
+      nx = -x * 0.5 + (hasard() - 0.5) * 0.2; ny = 1; portee = 0.3 * hasard() * Math.exp(-((x / 0.12) ** 2)) + 0.07 * hasard();
+    } else {
+      const [a, b, n] = bords[Math.floor(hasard() * bords.length)], t = hasard();
+      x = s * inter(a[0], b[0], t); y = inter(a[1], b[1], t);
+      nx = s * n[0] + (hasard() - 0.5) * 0.5; ny = n[1] + (hasard() - 0.5) * 0.5 + 0.1; portee = 0.03 + 0.17 * hasard() ** 2;
     }
+    position.set([x, y, 0], 3 * i); sens.set([nx, ny], 2 * i);
+    alea.set([hasard(), hasard(), portee, hasard() ** 3], 4 * i);
   }
   return { position, sens, alea };
 }
 
 /**
- * Buste 3D à ajouter au groupe de la bulle centrale. `additif` et `transparent` : mélanges de la scène du réseau ;
- * `couche` : calque des objets qui reçoivent le flou lumineux.
- * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), phrase() }.
+ * Visage animé à ajouter au centre du réseau. `additif` et `transparent` : mélanges de la scène.
+ * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), phrase() } ; `objet` doit rester face à l'écran.
  */
-export function creerBuste(THREE, { additif, transparent, couche = null }) {
-  const b = geometrieBuste();
-  const attributs = { position: [b.positions, 3], normal: [b.normales, 3], aFondu: [b.fondu, 1] };
-  const tampons = Object.fromEntries(Object.entries(attributs).map(([k, [v, n]]) => [k, new THREE.Float32BufferAttribute(v, n)]));
-  const geometrie = (index) => {
-    const geo = new THREE.BufferGeometry();
-    for (const [k, t] of Object.entries(tampons)) geo.setAttribute(k, t);
-    if (index) geo.setIndex(index);
-    return geo;
-  };
+export function creerBuste(THREE, { additif, transparent }) {
+  const source = champBuste();
+  const demi = new Uint16Array(source.length);
+  for (let i = 0; i < source.length; i++) demi[i] = THREE.DataUtils.toHalfFloat(source[i]);
+  const texture = new THREE.DataTexture(demi, CHAMP_BUSTE.nx, CHAMP_BUSTE.ny, THREE.RGBAFormat, THREE.HalfFloatType);
+  texture.minFilter = texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
   const u = {
-    uTeinte: { value: new THREE.Color(TEINTES.veille) }, uTemps: { value: 0 }, uBalayage: { value: 0 }, uOndes: { value: 0 },
-    uParole: { value: 0 }, uVoix: { value: 0 }, uForce: { value: 1 }, uTaille: { value: 2 },
-    uHalo: { value: new THREE.Vector4(HALO.x, HALO.y, HALO.rx, HALO.ry) },
+    tChamp: { value: texture }, uTeinte: { value: new THREE.Color(TEINTES.veille) }, uPhase: { value: 0 }, uBalayage: { value: 0 }, uOndes: { value: 0 },
+    uParole: { value: 0 }, uVoix: { value: 0 }, uForce: { value: 1 }, uTaille: { value: 2 }, uTrait: { value: 1 }, uTour: { value: new THREE.Vector2() },
   };
-  const materiau = (fragmentShader, { vertexShader = VS, gonfle = 0, ...reste } = {}) => new THREE.ShaderMaterial({
-    vertexShader, fragmentShader, uniforms: { ...u, uGonfle: { value: gonfle } }, extensions: { derivatives: true }, ...reste,
-  });
-  const geoVolume = geometrie(b.index);
-  const volume = new THREE.Mesh(geoVolume, transparent(THREE, materiau(FS_VOLUME)));
-  Object.assign(volume.material, { depthWrite: true, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 });
-  const aura = new THREE.Mesh(geoVolume, additif(THREE, materiau(FS_AURA, { gonfle: 0.1, side: THREE.BackSide })));
-  const lignes = new THREE.LineSegments(geometrie(b.lignes), additif(THREE, materiau(FS_LIGNES)));
-  const points = new THREE.Points(geometrie(null), additif(THREE, materiau(FS_POINTS)));
-  const semis = semerEclats(b);
+  const geometrie = new THREE.PlaneGeometry(CADRE.l, CADRE.h).translate(0, CADRE.y, 0);
+  const visage = new THREE.Mesh(geometrie, transparent(THREE, new THREE.ShaderMaterial({ vertexShader: VS_VISAGE, fragmentShader: FS_VISAGE, uniforms: u, extensions: { derivatives: true } })));
+  const semis = semer();
   const geoEclats = new THREE.BufferGeometry();
   geoEclats.setAttribute('position', new THREE.BufferAttribute(semis.position, 3));
-  geoEclats.setAttribute('aSens', new THREE.BufferAttribute(semis.sens, 3));
-  geoEclats.setAttribute('aHasard', new THREE.BufferAttribute(semis.alea, 3));
-  const eclats = new THREE.Points(geoEclats, additif(THREE, materiau(FS_ECLATS, { vertexShader: VS_ECLATS })));
+  geoEclats.setAttribute('aSens', new THREE.BufferAttribute(semis.sens, 2));
+  geoEclats.setAttribute('aHasard', new THREE.BufferAttribute(semis.alea, 4));
+  const eclats = new THREE.Points(geoEclats, additif(THREE, new THREE.ShaderMaterial({ vertexShader: VS_ECLATS, fragmentShader: FS_ECLATS, uniforms: u })));
   eclats.frustumCulled = false;
-  const ondes = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.1), additif(THREE, materiau(FS_ONDES, { vertexShader: VS_ONDES })));
-  ondes.position.set(0, 0.15, -0.6);
-
-  ondes.renderOrder = 2; aura.renderOrder = 3; volume.renderOrder = 4; lignes.renderOrder = 5; points.renderOrder = 6; eclats.renderOrder = 7;
-  if (couche != null) for (const o of [lignes, eclats]) o.layers.enable(couche);
-  const silhouette = new THREE.Group(); // tourne doucement ; les ondes restent de face
-  silhouette.add(aura, volume, lignes, points, eclats);
+  visage.renderOrder = 3; eclats.renderOrder = 4;
   const objet = new THREE.Group();
-  objet.add(ondes, silhouette);
+  objet.add(visage, eclats);
 
   const cible = new THREE.Color(TEINTES.veille);
   let etat = 'veille', accent = 0;
@@ -379,25 +354,25 @@ export function creerBuste(THREE, { additif, transparent, couche = null }) {
   return {
     objet,
     definirEtat(e) { etat = ETATS_JARVIS.includes(e) ? e : 'veille'; cible.setHex(TEINTES[etat]); },
-    definirRatio(r) { u.uTaille.value = Math.max(1.2, r * 0.8); },
+    definirRatio(r) { u.uTaille.value = Math.max(1.4, r * 1.05); u.uTrait.value = Math.max(0.7, r * 0.45); },
     phrase() { accent = 1; },
     animer(t, s, lumiere) {
-      const v = 1 - Math.exp(-s * 5);
+      const v = 1 - Math.exp(-s * 4);
       const parle = etat === 'parole';
       u.uTeinte.value.lerp(cible, v);
-      u.uTemps.value = t;
+      u.uPhase.value += s * (1 + 0.9 * u.uParole.value + 0.5 * u.uVoix.value);
       vers(u.uBalayage, etat === 'reflexion' ? 1 : 0, v);
       vers(u.uOndes, etat === 'ecoute' ? 1 : 0, v);
       vers(u.uParole, parle ? 1 : 0, v);
-      // Syllabes irrégulières : l'iPhone ne donne pas le volume de la voix, le mouvement est donc simulé
-      const syllabe = Math.max(0, Math.sin(t * 15.5) * 0.55 + Math.sin(t * 9.3 + 1.3) * 0.45 + Math.sin(t * 3.1) * 0.25);
-      vers(u.uVoix, parle ? Math.min(1, 0.2 + syllabe) : 0, 1 - Math.exp(-s * 16));
-      accent *= Math.exp(-s * 2.5);
-      const souffle = 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 4.5);
-      u.uForce.value = lumiere * (0.88 + 0.14 * souffle + 0.2 * accent);
-      silhouette.rotation.y = Math.sin(t * 0.42) * 0.16;
-      silhouette.rotation.x = Math.sin(t * 0.31) * 0.03 + (etat === 'reflexion' ? -0.06 : 0);
-      objet.scale.setScalar(1 + 0.008 * souffle);
+      // L'iPhone ne donne pas le volume de la voix : intensité simulée, en vagues lentes et lissées
+      const voix = 0.5 + 0.26 * Math.sin(t * 5.1) + 0.18 * Math.sin(t * 3.2 + 1.3) + 0.14 * Math.sin(t * 7.7 + 0.4);
+      vers(u.uVoix, parle ? Math.max(0.1, voix) : 0, 1 - Math.exp(-s * 7));
+      accent *= Math.exp(-s * 2);
+      const souffle = 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 5);
+      u.uForce.value = lumiere * (0.94 + 0.08 * souffle + 0.08 * accent);
+      u.uTour.value.set(Math.sin(t * 0.43) * 0.022, Math.sin(t * 0.31 + 1) * 0.014);
+      objet.scale.setScalar(1 + 0.006 * souffle);
     },
+    liberer() { texture.dispose(); },
   };
 }

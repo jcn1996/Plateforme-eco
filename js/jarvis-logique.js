@@ -108,16 +108,30 @@ export function phrases(cartes) {
   return cartes.flatMap((c, i) => c.voix.map((texte) => ({ carte: i, texte, prive: Boolean(c.prive) })));
 }
 
+/** iPhone, iPad, Mac : la synthèse vocale de Safari est toujours faite sur l'appareil. */
+export const voixToujoursLocale = (nav = globalThis.navigator) => /iPhone|iPad|iPod|Macintosh/.test(nav?.userAgent ?? '') && /Apple/.test(nav?.vendor ?? '');
+
+/** Petit son muet (WAV, 1 s) : joué en boucle pendant le briefing, il place l'iPhone en mode « lecture ». */
+export function sonMuet() {
+  const n = 8000, o = new Uint8Array(44 + n).fill(128), v = new DataView(o.buffer);
+  const texte = (p, t) => [...t].forEach((c, i) => { o[p + i] = c.charCodeAt(0); });
+  texte(0, 'RIFF'); v.setUint32(4, 36 + n, true); texte(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); texte(36, 'data'); v.setUint32(40, n, true);
+  return o;
+}
+
 /** Temps de lecture d'une phrase sans voix (ms). */
 export const dureeLecture = (texte) => Math.max(1800, texte.split(/\s+/).length * 400);
 
 /**
  * Lecteur : enchaîne les phrases. La première est prononcée dans le geste de l'utilisateur (exigé par l'iPhone).
- * surPhrase(phrase), surFin(raison : 'fini' | 'arret'), surMuet() si une phrase n'a pas pu être lue à voix haute.
+ * surPhrase(phrase), surFin(raison : 'fini' | 'arret'), surMuet(phrase) si une phrase n'a pas pu être lue à voix haute.
+ * Si la voix ne démarre pas (iPhone : appel perdu après une annulation), un second essai est fait avant de passer en lecture muette.
  */
 export class Lecteur {
-  constructor({ synthese = globalThis.speechSynthesis, Enonce = globalThis.SpeechSynthesisUtterance, surPhrase = () => {}, surFin = () => {}, surMuet = () => {} } = {}) {
-    Object.assign(this, { synthese: synthese && Enonce ? synthese : null, Enonce, surPhrase, surFin, surMuet });
+  constructor({ synthese = globalThis.speechSynthesis, Enonce = globalThis.SpeechSynthesisUtterance, surPhrase = () => {}, surFin = () => {}, surMuet = () => {}, toujoursLocale = voixToujoursLocale(), delaiDepart = 2500 } = {}) {
+    Object.assign(this, { synthese: synthese && Enonce ? synthese : null, Enonce, surPhrase, surFin, surMuet, toujoursLocale, delaiDepart });
     this.actif = false;
     this.jeton = 0;
     this.file = [];
@@ -156,6 +170,7 @@ export class Lecteur {
   #couper() {
     this.jeton++;
     clearTimeout(this.minuteur);
+    clearTimeout(this.veille);
     this.enonce = null;
     this.synthese?.cancel();
   }
@@ -171,21 +186,36 @@ export class Lecteur {
     }
     this.courante = p;
     const jeton = ++this.jeton;
-    const continuer = () => { if (jeton !== this.jeton || !this.actif) return; clearTimeout(this.minuteur); this.enonce = null; this.#suivante(); };
+    const continuer = () => { if (jeton !== this.jeton || !this.actif) return; clearTimeout(this.minuteur); clearTimeout(this.veille); this.enonce = null; this.#suivante(); };
     this.surPhrase(p);
     const muet = () => { this.surMuet(p); clearTimeout(this.minuteur); this.minuteur = setTimeout(continuer, dureeLecture(p.texte)); };
     const liste = this.synthese?.getVoices() ?? [];
-    const voix = choisirVoix(liste, { locale: p.prive });
+    const prive = p.prive && !this.toujoursLocale;
+    const voix = choisirVoix(liste, { locale: prive });
     // Liste encore vide au premier appel (iPhone) : voix par défaut en français, sauf pour une phrase privée
-    if (!this.synthese || (!voix && (p.prive || liste.length))) { muet(); return; }
-    const u = new this.Enonce(pourVoix(p.texte));
-    u.lang = voix?.lang ?? 'fr-FR';
-    if (voix) u.voice = voix;
-    u.rate = 1.05;
-    u.onend = continuer;
-    u.onerror = () => { if (jeton === this.jeton && this.actif) muet(); };
-    this.enonce = u; // référence gardée : sinon Safari peut la libérer et ne jamais signaler la fin
-    this.synthese.speak(u);
+    if (!this.synthese || (!voix && (prive || liste.length))) { muet(); return; }
+    const parler = (essai) => {
+      let parti = false;
+      const u = new this.Enonce(pourVoix(p.texte));
+      const courant = () => jeton === this.jeton && this.actif && this.enonce === u;
+      u.lang = voix?.lang ?? 'fr-FR';
+      if (voix) u.voice = voix;
+      u.rate = 1.02;
+      u.volume = 1;
+      u.onstart = () => { parti = true; clearTimeout(this.veille); };
+      u.onend = () => { if (courant()) continuer(); };
+      const echec = () => {
+        if (!courant()) return;
+        clearTimeout(this.veille);
+        if (essai === 1) { this.enonce = null; this.synthese.cancel(); this.veille = setTimeout(() => { if (jeton === this.jeton && this.actif) parler(2); }, 120); } else { this.enonce = null; this.synthese.cancel(); muet(); }
+      };
+      u.onerror = echec;
+      this.enonce = u; // référence gardée : sinon Safari peut la libérer et ne jamais signaler la fin
+      if (this.synthese.paused) this.synthese.resume?.();
+      this.synthese.speak(u);
+      this.veille = setTimeout(() => { if (!parti && !this.synthese.speaking) echec(); }, this.delaiDepart);
+    };
+    parler(1);
     // Filet de sécurité : fin jamais signalée par le navigateur
     this.minuteur = setTimeout(() => { if (jeton === this.jeton) { this.synthese.cancel(); continuer(); } }, dureeLecture(p.texte) * 2 + 5000);
   }

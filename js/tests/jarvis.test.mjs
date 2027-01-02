@@ -1,9 +1,9 @@
 /* Jarvis : carte des portefeuilles, texte lu, choix de la voix, lecteur (node --test). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cartePortefeuilles, pourVoix, choisirVoix, phrases, Lecteur } from '../jarvis-logique.js';
+import { cartePortefeuilles, pourVoix, choisirVoix, phrases, Lecteur, sonMuet, voixToujoursLocale } from '../jarvis-logique.js';
 import { portefeuillesExemple } from '../portefeuilles-exemple.js';
-import { traitsBuste, geometrieBuste } from '../jarvis-buste.js';
+import { traitsBuste, champBuste, CHAMP_BUSTE } from '../jarvis-buste.js';
 
 const ligne = (x) => ({ id: 'l', nom: 'X', type: 'action', quantite: 10, prix_revient: 100, devise: 'EUR', valeur: 1200, date_valeur: '2026-12-30', ...x });
 const etat = (...lignes) => ({ portefeuilles: [{ id: 'p', nom: 'PEA', lignes, reference: { date: '2026-11-01', valeur: 1000 }, historique: [] }] });
@@ -104,9 +104,40 @@ test('lecteur : une phrase privée n’est jamais confiée à une voix distante'
 });
 
 test('buste : géométrie saine et version à plat', () => {
-  const g = geometrieBuste();
-  assert.ok(g.positions.every(Number.isFinite) && g.normales.every(Number.isFinite));
-  assert.ok(Math.max(...g.index) < g.positions.length / 3);
+  const c = champBuste();
+  assert.equal(c.length, CHAMP_BUSTE.nx * CHAMP_BUSTE.ny * 4);
+  assert.ok(c.every(Number.isFinite));
+  const en = (y) => Math.round((y - CHAMP_BUSTE.y0) / (CHAMP_BUSTE.y1 - CHAMP_BUSTE.y0) * (CHAMP_BUSTE.ny - 1)) * CHAMP_BUSTE.nx * 4;
+  assert.ok(c[en(0.4)] < -0.2, 'milieu du visage dans la tête');
+  assert.ok(c[en(-0.7) + 2] < -0.2 && c[en(-0.7)] > 0, 'poitrine dans le torse, hors de la tête');
   const t = traitsBuste();
   assert.ok(t.length > 20 && t.every((d) => /^M[-\d.]/.test(d) && !/NaN/.test(d)));
+});
+
+test('lecteur : voix qui ne démarre pas, second essai puis lecture muette', async () => {
+  const s = fausse(); let muets = 0;
+  const l = new Lecteur({ synthese: s, Enonce, surMuet: () => { muets++; }, delaiDepart: 10 });
+  l.demarrer([{ carte: 0, texte: 'bonjour' }]);
+  await new Promise((r) => { setTimeout(r, 60); });
+  assert.equal(s.dits.length, 1, 'pause après l’annulation avant de réessayer');
+  await new Promise((r) => { setTimeout(r, 200); });
+  assert.equal(s.dits.length, 2);
+  assert.equal(muets, 1);
+  l.arreter();
+});
+
+test('lecteur : sur iPhone, la voix est locale même si la liste est vide', () => {
+  const s = fausse([]);
+  const l = new Lecteur({ synthese: s, Enonce, toujoursLocale: true });
+  l.demarrer([{ carte: 0, texte: 'privé', prive: true }]);
+  assert.equal(s.dits.length, 1);
+  l.arreter();
+  assert.equal(voixToujoursLocale({ userAgent: 'Mozilla/5.0 (iPhone)', vendor: 'Apple Computer, Inc.' }), true);
+  assert.equal(voixToujoursLocale({ userAgent: 'Linux Android', vendor: 'Google Inc.' }), false);
+});
+
+test('son muet : WAV valide', () => {
+  const o = sonMuet();
+  assert.equal(String.fromCharCode(...o.slice(0, 4)), 'RIFF');
+  assert.ok(o.slice(44).every((x) => x === 128));
 });
