@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-01T23:02:56Z",
+    "genere_le": "2027-01-02T02:57:10Z",
     "source": "agent-risque",
     "fictif": false,
     "version_agent": "1.0",
@@ -9,15 +9,15 @@
   },
   "donnees": [
     {
-      "id": "geopolitique|hausse_score|TR|2027-01-01",
-      "revu_le": "2027-01-01T09:31:45Z",
+      "id": "geopolitique|hausse_score|CA|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
       "signal": {
         "agent": "geopolitique",
         "type": "hausse_score",
-        "cle": "TR",
-        "date": "2027-01-01",
+        "cle": "CA",
+        "date": "2027-01-02",
         "importance": "moyenne",
-        "titre": "Turquie : score de risque géopolitique 44/100, +10 pts sur 7 jours"
+        "titre": "Canada : score de risque géopolitique 40/100, +20 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -26,6 +26,183 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|BR|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "BR",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Brésil : score de risque géopolitique 37/100, +17 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|AR|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "AR",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Argentine : score de risque géopolitique 29/100, +11 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|KR|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "KR",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Corée du Sud : score de risque géopolitique 46/100, +27 pts sur 7 jours"
+      },
+      "objection": "Malgré un score de risque géopolitique en hausse, la Corée du Sud dispose de réserves de 6,5 mois et d'une dette limitée à 46 % du PIB [F1].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 46 % du PIB",
+          "source": "FMI, Banque mondiale"
+        }
+      ],
+      "ajustement": "maintenir",
+      "specifique": true,
+      "methode": "gemini",
+      "par_entite": {
+        "KR": {
+          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 46 % du PIB) [F1].",
+          "ajustement": "maintenir"
+        }
+      },
+      "confiance": "faible",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1"
+      ],
+      "modele": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "geopolitique|hausse_score|ES|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "ES",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Espagne : score de risque géopolitique 26/100, +19 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|TW|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "TW",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Taïwan : score de risque géopolitique 32/100, +20 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "geopolitique|hausse_score|CO|2027-01-02",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "geopolitique",
+        "type": "hausse_score",
+        "cle": "CO",
+        "date": "2027-01-02",
+        "importance": "moyenne",
+        "titre": "Colombie : score de risque géopolitique 34/100, +17 pts sur 7 jours"
+      },
+      "objection": "Pas d'objection spécifique.",
+      "faits": [],
+      "ajustement": "maintenir",
+      "specifique": false,
+      "methode": "règles",
+      "confiance": "moyen",
+      "version_regles": 3
+    },
+    {
+      "id": "entreprises|nouvelle_pepite|MTN.JO|2027-01-01",
+      "revu_le": "2027-01-02T02:56:36Z",
+      "signal": {
+        "agent": "entreprises",
+        "type": "nouvelle_pepite",
+        "cle": "MTN.JO",
+        "date": "2027-01-01",
+        "importance": "moyenne",
+        "titre": "MTN Group Limited entre dans la liste « Qualité à prix raisonnable »"
+      },
+      "objection": "Malgré une croissance du bénéfice de +316,3 % et une couverture des intérêts de 3,2× [F1, F2], MTN Group Limited subit le contexte d'un pays dont la devise baisse de 7,1 % contre le dollar sur 3 mois et dont le score de risque atteint 48/100 [F3, F4].",
+      "faits": [
+        {
+          "id": "F1",
+          "texte": "MTN Group Limited : couverture des intérêts de 3,2×",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F2",
+          "texte": "MTN Group Limited : croissance du bénéfice +316,3 %",
+          "source": "agent entreprises (data/entreprises.json)"
+        },
+        {
+          "id": "F3",
+          "texte": "Afrique du Sud : ZAR : volatilité à 1 mois de 9,2 %, −7,1 % contre le dollar sur 3 mois",
+          "source": "Yahoo Finance via yfinance, ZAR=X (devise suivie par l'agent pays)"
+        },
+        {
+          "id": "F4",
+          "texte": "Afrique du Sud : score de risque 48/100",
+          "source": "agent risque (data/risque.json)"
+        }
+      ],
+      "ajustement": "signal fragile",
+      "specifique": true,
+      "methode": "gemini",
+      "confiance": "moyen",
+      "version_regles": 3,
+      "faits_cites": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "geopolitique|evenement_grave|evt-e782f6e9338b|2027-01-01",
@@ -139,25 +316,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|CA|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "CA",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Canada : score de risque géopolitique 44/100, +27 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|MX|2027-01-01",
       "revu_le": "2027-01-01T03:16:32Z",
       "signal": {
@@ -177,44 +335,6 @@
       "version_regles": 3
     },
     {
-      "id": "geopolitique|hausse_score|BR|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "BR",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Brésil : score de risque géopolitique 41/100, +26 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|AR|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "AR",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Argentine : score de risque géopolitique 36/100, +18 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
       "id": "geopolitique|hausse_score|CN|2027-01-01",
       "revu_le": "2027-01-01T03:16:32Z",
       "signal": {
@@ -224,79 +344,6 @@
         "date": "2027-01-01",
         "importance": "moyenne",
         "titre": "Chine : score de risque géopolitique 63/100, +11 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|KR|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "KR",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Corée du Sud : score de risque géopolitique 34/100, +14 pts sur 7 jours"
-      },
-      "objection": "La hausse du score géopolitique à 34/100 n'annule pas les fondamentaux macroéconomiques, notamment une dette de 46 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Corée du Sud : réserves de 6,5 mois, dette de 46 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "KR": {
-          "objection": "Objections spécifiques : Corée du Sud dispose d'amortisseurs (réserves de 6,5 mois d'importations, dette publique de 46 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "geopolitique|hausse_score|ES|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "ES",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Espagne : score de risque géopolitique 27/100, +14 pts sur 7 jours"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|TW|2027-01-01",
-      "revu_le": "2027-01-01T03:16:32Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "TW",
-        "date": "2027-01-01",
-        "importance": "moyenne",
-        "titre": "Taïwan : score de risque géopolitique 20/100, +10 pts sur 7 jours"
       },
       "objection": "Pas d'objection spécifique.",
       "faits": [],
@@ -430,41 +477,6 @@
       "modele": "gemini-3.5-flash-lite"
     },
     {
-      "id": "geopolitique|hausse_score|SA|2026-12-31",
-      "revu_le": "2026-12-31T07:32:23Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "SA",
-        "date": "2026-12-31",
-        "importance": "moyenne",
-        "titre": "Arabie saoudite : score de risque géopolitique 47/100, +10 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score de risque, la situation demeure encadrée par des réserves de 15,6 mois et un ratio de dette publique limité à 35 % du PIB [F1].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Arabie saoudite : réserves de 15,6 mois, dette de 35 % du PIB",
-          "source": "FMI, Banque mondiale"
-        }
-      ],
-      "ajustement": "maintenir",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "SA": {
-          "objection": "Objections spécifiques : Arabie saoudite dispose d'amortisseurs (réserves de 15,6 mois d'importations, dette publique de 35 % du PIB) [F1].",
-          "ajustement": "maintenir"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "entreprises|nouvelle_pepite|2628.HK|2026-12-31",
       "revu_le": "2026-12-31T07:32:23Z",
       "signal": {
@@ -548,41 +560,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "geopolitique|hausse_score|JP|2026-12-30",
-      "revu_le": "2026-12-31T23:02:00Z",
-      "signal": {
-        "agent": "geopolitique",
-        "type": "hausse_score",
-        "cle": "JP",
-        "date": "2026-12-30",
-        "importance": "moyenne",
-        "titre": "Japon : score de risque géopolitique 40/100, +12 pts sur 7 jours"
-      },
-      "objection": "Malgré la hausse du score de risque géopolitique, l'ETF EWJ affiche une variation quasi neutre de −0,2 % depuis la veille du signal [F1]. Cette stabilité des marchés invite à relativiser l'impact immédiat de cette transition.",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "ETF EWJ (Japon) : −0,2 % depuis la veille du signal",
-          "source": "Yahoo Finance via yfinance, EWJ"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "JP": {
-          "objection": "Objections spécifiques : le marché ne confirme pas pour Japon (ETF EWJ à −0,2 % depuis la veille du signal) [F1].",
-          "ajustement": "abaisser"
-        }
-      },
-      "confiance": "faible",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     },
     {
       "id": "macro|changement_de_phase|japon|2026-12-30",
@@ -887,107 +864,6 @@
       "methode": "règles",
       "confiance": "moyen",
       "version_regles": 3
-    },
-    {
-      "id": "entreprises|alerte_comptable|LGEN.L|2026-12-26",
-      "revu_le": "2026-12-26T23:02:15Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "alerte_comptable",
-        "cle": "LGEN.L",
-        "date": "2026-12-26",
-        "importance": "moyenne",
-        "titre": "Legal & General Group Plc : hausse anormale des stocks"
-      },
-      "objection": "Pas d'objection spécifique.",
-      "faits": [],
-      "ajustement": "maintenir",
-      "specifique": false,
-      "methode": "règles",
-      "confiance": "moyen",
-      "version_regles": 3
-    },
-    {
-      "id": "entreprises|nouvelle_pepite|1651.HK|2026-12-26",
-      "revu_le": "2026-12-26T23:02:15Z",
-      "signal": {
-        "agent": "entreprises",
-        "type": "nouvelle_pepite",
-        "cle": "1651.HK",
-        "date": "2026-12-26",
-        "importance": "moyenne",
-        "titre": "Precision Tsugami (China) Corporation Limited entre dans la liste « Pépites »"
-      },
-      "objection": "Malgré l'absence de charges d'intérêts, le cours affiche une baisse de −7,3 % sur 3 mois et −27,9 % sur 6 mois [F1]. Cette contraction boursière intervient dans une zone Chine marquée par une phase de ralentissement inflationniste [F2].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "Precision Tsugami (China) Corporation Limited : cours −7,3 % sur 3 mois, −27,9 % sur 6 mois, +35,0 % sur 12 mois",
-          "source": "agent entreprises (fiche)"
-        },
-        {
-          "id": "F2",
-          "texte": "Zone Chine : phase « Ralentissement inflationniste » (agent macro)",
-          "source": "agent macro (data/macro.json)"
-        }
-      ],
-      "ajustement": "abaisser",
-      "specifique": true,
-      "methode": "gemini",
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2"
-      ],
-      "modele": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "donnees_alternatives|activite_ralentissement|US|2026-12-26",
-      "revu_le": "2026-12-26T23:02:15Z",
-      "signal": {
-        "agent": "donnees_alternatives",
-        "type": "activite_ralentissement",
-        "cle": "US",
-        "date": "2026-12-26",
-        "importance": "moyenne",
-        "titre": "États-Unis : activité réelle en ralentissement marqué (score 24/100)"
-      },
-      "objection": "L'activité réelle en ralentissement marqué s'accompagne d'une dette publique s'élevant à 127 % du PIB [F1] ainsi que d'un solde courant négatif à −3,9 % du PIB [F2]. De plus, les réserves se limitent à 2,8 mois d'importations [F3].",
-      "faits": [
-        {
-          "id": "F1",
-          "texte": "États-Unis : dette publique de 127 % du PIB",
-          "source": "FMI (GGXWDG_NGDP)"
-        },
-        {
-          "id": "F2",
-          "texte": "États-Unis : solde courant de −3,9 % du PIB",
-          "source": "FMI (BCA_NGDPD)"
-        },
-        {
-          "id": "F3",
-          "texte": "États-Unis : réserves de 2,8 mois d'importations",
-          "source": "Banque mondiale (FI.RES.TOTL.MO)"
-        }
-      ],
-      "ajustement": "signal fragile",
-      "specifique": true,
-      "methode": "gemini",
-      "par_entite": {
-        "US": {
-          "objection": "Objections spécifiques : États-Unis : dette publique de 127 % du PIB [F1] ; déficit courant de 3,9 % du PIB [F2] ; réserves de change de 2,8 mois d'importations seulement [F3].",
-          "ajustement": "signal fragile"
-        }
-      },
-      "confiance": "moyen",
-      "version_regles": 3,
-      "faits_cites": [
-        "F1",
-        "F2",
-        "F3"
-      ],
-      "modele": "gemini-3.5-flash-lite"
     }
   ]
 }
