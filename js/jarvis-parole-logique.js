@@ -37,6 +37,14 @@ export function garder(echantillons, debut, fin = Infinity, hz = HZ) {
   return echantillons.subarray(Math.max(0, Math.floor((debut - 0.5) * hz)), Math.min(echantillons.length, fin === Infinity ? echantillons.length : Math.ceil((fin + 0.3) * hz)));
 }
 
+/** Ordre dit pendant le brief : 'passe', 'developpe', 'stop' ou null. */
+export function ordreBrief(t) {
+  const n = String(t).toLowerCase().replace(/[.,!?…]+/g, '').replace(/\s+/g, ' ').trim().replace(/^(ok |allez )?jarvis /, '').replace(/ (jarvis|s[’' ]il (te|vous) pla[iî]t|merci)$/, '');
+  if (/^(passe|passez|suivant|la suite|passe (à )?la suite|passe au suivant)$/.test(n)) return 'passe';
+  if (/^(d[ée]velopp(e|es|er|ez)|d[ée]taille|plus de d[ée]tails?|dis-m[’' ]en plus)$/.test(n)) return 'developpe';
+  return demandeArret(n) ? 'stop' : null;
+}
+
 /** « Stop », « au revoir »… : Jarvis cesse d'écouter. */
 export const demandeArret = (t) => /^(ok |merci |bon |allez )*(jarvis )?(stop|arr[êe]te(-toi)?|au revoir|c[’']est tout|c[’']est bon merci|bonne (nuit|soir[ée]e|journ[ée]e)|[àa] plus( tard)?|tais-toi)( merci)?( jarvis)?$/i.test(String(t).replace(/[.,!?…]+/g, '').replace(/\s+/g, ' ').trim());
 

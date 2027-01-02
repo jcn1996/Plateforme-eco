@@ -1,17 +1,17 @@
 # Agent données alternatives (sans IA) : indicateurs avancés de l'activité réelle (camions, fret, ciment,
 # électricité, exportations, offres d'emploi, aéroports, satellites ; attention du public pour les sociétés
 # suivies), puis commit du résultat sur main.
-# - chaque jour à 5 h 40 UTC : indicateurs quotidiens et hebdomadaires (camions allemands, TSA, fret, offres
+# - chaque jour à 2 h 12 UTC : indicateurs quotidiens et hebdomadaires (camions allemands, TSA, fret, offres
 #   d'emploi, Google Trends) ; les publications mensuelles (FRED, DBnomics, USGS) sont prises en compte à
 #   l'exécution qui suit leur parution ;
-# - avant l'agent pays (6 h 11 UTC), qui reprend le score d'activité comme sous-note « Activité réelle » ;
+# - avant l'agent pays (2 h 41 UTC), qui reprend le score d'activité comme sous-note « Activité réelle » ;
 # - lancé par le planificateur (réveil externe) ; ce planning GitHub reste en secours ;
 # - à la main : onglet Actions → « Agent données alternatives » → « Run workflow ».
 name: Agent données alternatives
 
 on:
   schedule:
-    - cron: "40 5 * * *"
+    - cron: "12 2 * * *"
   workflow_dispatch:
 
 permissions:

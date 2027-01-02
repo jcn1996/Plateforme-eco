@@ -125,7 +125,7 @@ utilisée que si `elus.senat_actif` est mis à `true` dans la config. **Aucun ef
 
 ## 6. Rythme
 
-Du mardi au samedi à 6 h 35 UTC (mode « complet ») : formulaires 4 et 13D de la veille, AMF, BaFin,
+Du mardi au samedi à 3 h 12 UTC (mode « complet ») : formulaires 4 et 13D de la veille, AMF, BaFin,
 franchissements de seuil hors États-Unis, 13F, élus. Dimanche et lundi (mode « leger ») : vérification des
 nouveaux 13F et des élus. Les 13F sont vérifiés chaque jour (ils arrivent surtout dans les 45 jours après
 chaque fin de trimestre).

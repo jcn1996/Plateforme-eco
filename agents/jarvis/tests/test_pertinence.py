@@ -5,7 +5,6 @@ import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from agents.jarvis import matin as M
 from agents.jarvis import pertinence as P
 
 JOUR = "2027-01-04"
@@ -131,14 +130,6 @@ class TestAgents(unittest.TestCase):
         self.assertEqual([e["agent"] for e in r["erreurs"]], ["risque"])
         self.assertNotIn("risque", r["panneaux"])
         self.assertTrue(r["panneaux"]["matieres"])
-
-    def test_briefing_cite_la_mieux_notee(self):
-        self.matieres()
-        p = self.calculer()
-        s = M.s_essentiel(p, JOUR)
-        self.assertIn("Cuivre", s[0]["secours"])
-        self.assertEqual(s[0]["faits"], [], "aucun appel à l'IA")
-        self.assertEqual(M.s_essentiel(p, j(-1)), [], "notes d'un autre jour")
 
 
 if __name__ == "__main__":

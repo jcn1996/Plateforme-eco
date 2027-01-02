@@ -1,5 +1,5 @@
 # Chef d'orchestre : réunit les sorties de tous les agents (« Où investir maintenant, et avec quelle conviction ? »).
-# - chaque jour à 7 h 15 UTC : analyse complète, après les agents du matin (briefing, allocation, suivi de performance ;
+# - chaque jour (3 h 42 UTC en semaine, 7 h 15 le week-end) : analyse complète, après les agents du matin (briefing, allocation, suivi de performance ;
 #   le samedi, revue hebdomadaire data/recap/chef-hebdo-AAAA-MM-JJ.md) ;
 # - à 7 h 45 UTC : nouvelle tentative de rédaction du briefing par Gemini si la première a échoué (rien d'autre ne
 #   change ; Gemini ne sert qu'à la rédaction : son échec est une information, pas une dégradation) ;
@@ -11,7 +11,8 @@ name: Chef d'orchestre
 
 on:
   schedule:
-    - cron: "15 7 * * *"               # analyse complète quotidienne
+    - cron: "42 3 * * 1-5"             # analyse complète, en semaine : avant le brief de Jarvis
+    - cron: "15 7 * * 0,6"             # analyse complète du week-end (le samedi, après la révision des entreprises)
     - cron: "45 7 * * *"               # nouvelle tentative de rédaction du briefing par Gemini (si la première a échoué)
     - cron: "50 8-21 * * 1-5"          # mise à jour légère pendant les marchés
   workflow_dispatch:
@@ -74,7 +75,7 @@ jobs:
           MODE="${{ inputs.mode }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              "15 7 * * *") MODE=complet ;;
+              "42 3 * * 1-5"|"15 7 * * 0,6") MODE=complet ;;
               "45 7 * * *") MODE=redaction ;;
               *) MODE=leger ;;
             esac

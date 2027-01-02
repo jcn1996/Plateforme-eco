@@ -1,7 +1,7 @@
 # Labo maths, base (sans IA, lecture seule) : tendance, volatilité, excès et fourchette à 1 mois dans la fiche de chaque actif.
 # Règles : agents/labo/regles.md. Aucun effet sur les signaux, les notes ou les sélections.
 # - complet le samedi à 4 h 23 UTC (toutes les entreprises, pays, matières premières) ;
-# - quotidien du mardi au vendredi à 5 h 51 UTC (pays, matières premières, entreprises citées dans l'appli) ;
+# - quotidien du mardi au vendredi à 2 h 28 UTC (pays, matières premières, entreprises citées dans l'appli) ;
 # - lancé par le planificateur (réveil externe) ; ce planning GitHub reste en secours ;
 # - à la main : onglet Actions → « Labo maths » → « Run workflow » (complet la première fois).
 name: Labo maths
@@ -9,7 +9,7 @@ name: Labo maths
 on:
   schedule:
     - cron: "23 4 * * 6"     # complet
-    - cron: "51 5 * * 2-5"   # quotidien
+    - cron: "28 2 * * 2-5"   # quotidien
   workflow_dispatch:
     inputs:
       mode:

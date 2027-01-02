@@ -186,7 +186,8 @@ class TestExecution(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.data = Path(self.tmp.name)
+        self.data = Path(self.tmp.name) / "data"
+        self.data.mkdir()
         l = lus([soc(k) for k in "ABC"], [fort(k) for k in "ABC"], [fonds("AE")], [fonds("monde:Energy", secteur="Energy")])
         for nom, o in {"chef.json": l["chef"], "signaux_forts.json": l["signaux_forts"], "anticipation.json": l["anticipation"], "inities.json": l["inities"],
                        **{f"entreprises/fiches/{k}.json": fiche(k, s) for k, s in zip("ABC", ("Energy", "Materials", "Financials"))}, "risque.json": RISQUE,
@@ -210,7 +211,7 @@ class TestExecution(unittest.TestCase):
         self.assertTrue(all(c["date_donnee"] for c in d["cartes"] if c["disponible"]), "chaque donnée est datée")
         for f, contenu in avant.items():
             self.assertEqual(f.read_bytes(), contenu, f"{f.name} ne doit pas être modifié")
-        self.assertEqual({f.relative_to(self.data).as_posix() for f in set(self.data.rglob("*.json")) - set(avant)}, {"jarvis.json", "jarvis_matin.json", "pertinence.json", "registre.json", "menu-index.json", "journal/agent-jarvis.json", "journal/index.json"} | {f"jarvis/{k}.json" for k, r in R.RUBRIQUES.items() if r["type"] == R.PUBLIC})
+        self.assertEqual({f.relative_to(self.data).as_posix() for f in set(self.data.rglob("*.json")) - set(avant)}, {"jarvis.json", "jarvis_matin.json", "pertinence.json", "registre.json", "pistes.json", "menu-index.json", "journal/agent-jarvis.json", "journal/index.json"} | {f"jarvis/{k}.json" for k, r in R.RUBRIQUES.items() if r["type"] == R.PUBLIC})
         for f in (self.data / "jarvis.json", self.data / "menu-index.json", *(self.data / "jarvis").glob("*.json")):
             self.assertNotIn("NE-PAS-LIRE", f.read_text(encoding="utf-8"), f.name)
         lu = lambda k: json.loads((self.data / "jarvis" / f"{k}.json").read_text(encoding="utf-8"))["donnees"]

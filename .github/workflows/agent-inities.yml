@@ -1,9 +1,9 @@
 # Agent initiés (sans IA) : achats des dirigeants (formulaires 4 de la SEC, AMF, BaFin), activistes (13D),
 # super-investisseurs (13F et franchissements de seuil hors États-Unis), élus du Congrès (information seulement),
 # puis commit du résultat sur main.
-# - du mardi au samedi à 6 h 35 UTC (mode « complet ») : formulaires 4, 13D et déclarations AMF / BaFin de la
+# - du mardi au samedi à 3 h 12 UTC (mode « complet ») : formulaires 4, 13D et déclarations AMF / BaFin de la
 #   veille (jours ouvrés américains), nouveaux 13F, élus ;
-# - le dimanche et le lundi à 6 h 35 UTC (mode « leger ») : vérification quotidienne des nouveaux 13F et des élus ;
+# - le dimanche et le lundi à 3 h 12 UTC (mode « leger ») : vérification quotidienne des nouveaux 13F et des élus ;
 # - avant l'agent entreprises (22 h 30 UTC) : ses deux signaux « achats d'initiés » et « super-investisseurs » sont à jour ;
 # - lancé par le planificateur (réveil externe) ; ce planning GitHub reste en secours ;
 # - à la main : onglet Actions → « Agent initiés » → « Run workflow ».
@@ -11,8 +11,8 @@ name: Agent initiés
 
 on:
   schedule:
-    - cron: "35 6 * * 2-6"   # complet
-    - cron: "35 6 * * 0,1"   # léger (13F et élus)
+    - cron: "12 3 * * 2-6"   # complet
+    - cron: "12 3 * * 0,1"   # léger (13F et élus)
   workflow_dispatch:
     inputs:
       mode:
@@ -67,7 +67,7 @@ jobs:
         run: |
           MODE="$MODE_DEMANDE"
           if [ -z "$MODE" ]; then
-            if [ "$PLANNING" = "35 6 * * 0,1" ]; then MODE=leger; else MODE=complet; fi
+            if [ "$PLANNING" = "12 3 * * 0,1" ]; then MODE=leger; else MODE=complet; fi
           fi
           python -m agents.inities --mode "$MODE"
 

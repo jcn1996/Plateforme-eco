@@ -8,8 +8,8 @@ name: Agent géopolitique
 
 on:
   schedule:
-    - cron: "3 6 * * *"                # synthèse quotidienne (6 h UTC)
-    - cron: "3 0-5,7-23 * * *"         # toutes les heures
+    - cron: "3 3 * * *"                # synthèse quotidienne (3 h UTC)
+    - cron: "3 0-2,4-23 * * *"         # toutes les heures
   workflow_dispatch:
     inputs:
       mode:
@@ -61,7 +61,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           MODE="${{ inputs.mode }}"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "3 6 * * *" ]; then MODE=quotidien; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "3 3 * * *" ]; then MODE=quotidien; fi
           if [ "${{ inputs.essai }}" = "true" ]; then
             # Essai : copie des données de main, rien n'est commité
             git fetch --depth 1 origin main && mkdir -p "$RUNNER_TEMP/essai" && git archive origin/main data | tar -x -C "$RUNNER_TEMP/essai"

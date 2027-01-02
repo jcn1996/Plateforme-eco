@@ -30,7 +30,8 @@ RUBRIQUES = {
     "investir": _r("Où investir", "chef d'orchestre : verdicts et allocation", ["où investir", "chef d'orchestre", "allocation", "verdicts", "secteurs", "entreprises", "obligations", "liste du mois", "immobilier"], _ecran("investir"), fichier="data/chef.json", type_=PUBLIC),
     "conseils": _r("Recommandations de Jarvis", "actions, indices, thématiques : pour, contre, point d'entrée", ["recommandations", "recommandation", "conseils", "conseil", "que faire", "que acheter", "quoi acheter", "acheter", "action", "actions", "pistes", "idées", "thématiques", "regarder en premier"], _ecran("conseils"), fichier="data/jarvis.json", type_=PUBLIC),
     "signaux-forts": _r("Signaux d'achat forts", "les actifs où les signaux convergent", ["signaux d'achat", "signal d'achat", "signaux forts", "convergence"], _ecran("signaux-forts"), fichier="data/signaux_forts.json", type_=PUBLIC),
-    "briefing": _r("Briefing", "briefing du jour", ["briefing", "brief", "point du matin"], action="briefing", fichier="data/jarvis_matin.json", type_=PUBLIC),
+    "briefing": _r("Brief du matin", "verdict, faits d'hier, agenda, signaux, pistes ; bilan le samedi", ["brief du matin", "briefing", "brief", "point du matin", "bilan de la semaine"], _ecran("brief"), fichier="data/jarvis_matin.json", type_=PUBLIC),
+    "briefing-chef": _r("Briefing du chef d'orchestre", "synthèse complète du jour", ["briefing du chef", "synthèse du chef"], action="briefing", fichier="data/chef.json", type_=PUBLIC),
     "marches": _r("Marchés", "indices, devises, or, pétrole : dernières cotations", ["marchés", "marché", "bourse", "nasdaq", "s&p", "cac 40", "dow jones", "indices", "indice", "bitcoin", "euro dollar", "cours du jour", "séance"], _ecran("accueil", "marches"), fichier="data/marches.json", type_=PUBLIC),
     "globe": _r("Globe des pays", "notes, flux d'investissement, risques", ["globe", "carte du monde", "flux d'investissement", "flux etf"], _ecran("globe"), fichier="data/pays.json", type_=PUBLIC),
     "macro": _r("Vue macro", "cycle, récession, banques centrales", ["macro", "économie", "économique", "inflation", "récession", "banque centrale", "banques centrales", "taux", "fed", "bce", "croissance", "cycle", "chômage"], _ecran("macro"), fichier="data/macro.json", type_=PUBLIC),
@@ -128,6 +129,7 @@ def _resumes(data: Path, contexte: dict) -> dict:
     return {
         "accueil": lambda: {"briefing": c["briefing"], "climat": c["climat"]},
         "briefing": lambda: c.get("briefing_lu"),
+        "briefing-chef": lambda: {"climat": c["climat"], "verdicts_du_chef": {k: v[:3] for k, v in c["verdicts_du_chef"].items()}},
         "conseils": lambda: {"avertissement": "signaux non validés par le backtest", **{k: [{a: b for a, b in x.items() if a not in ("avis", "doublon", "depuis")} for x in c["recommandations"][k]] for k in ("actions", "indices", "themes")}, "regle": c["recommandations"]["regle"], "ecartees": c["recommandations"]["ecartees"][:8]},
         "investir": lambda: {"climat": c["climat"], "verdicts": {k: [f"{x.get('nom', '?')} : {x.get('score')}/100, {x.get('verdict')}, conviction {x.get('conviction')} ; pour : {', '.join(x.get('pour') or []) or 'rien'} ; contre : {', '.join(x.get('contre') or []) or 'rien'}" for x in l] for k, l in c["verdicts_du_chef"].items()}, "liste_du_mois": [_cles(x, "nom", "categorie", "secteur_nom", "conviction") for x in ((lu("chef.json") or {}).get("liste") or {}).get("lignes") or []]},
         "signaux-forts": lambda: c["signaux_achat_forts"],

@@ -1,8 +1,8 @@
 """
-Jarvis (lecture seule) : écrit data/jarvis.json (synthèse et recommandations, sans IA) et, une fois par jour de semaine, data/jarvis_matin.json (briefing lu par l'accueil, voir matin.py).
+Jarvis (lecture seule) : écrit data/jarvis.json (synthèse et recommandations, sans IA) et, une fois par jour de semaine, data/jarvis_matin.json (brief lu par l'accueil, voir matin.py), data/pistes.json et brief/*.md.
 
 Lit les sorties publiques des agents (chef, signaux d'achat forts, entreprises, anticipation, initiés, géopolitique, risque) et l'historique du Nasdaq 100
-(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pertinence.json, data/registre.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
+(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pistes.json, brief/, data/pertinence.json, data/registre.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
 ni signal, ni sélection, ni ordre. Ne lit aucun portefeuille.
 """
 from __future__ import annotations
@@ -20,6 +20,7 @@ from agents.commun.sortie import ecrire_json, enveloppe, lire_json
 from . import briefing as B
 from . import conseils as C
 from . import contexte as X
+from . import economie as E
 from . import matin as M
 from . import pertinence as P
 from . import registre as G
@@ -72,7 +73,7 @@ def lire_fiche(data: Path, ticker: str) -> dict | None:
     return d.get("donnees", d) or None
 
 
-def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=historique_yahoo, rediger=M.demander, forcer: bool = False, cours=None) -> dict:
+def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=historique_yahoo, rediger=M.demander, forcer: bool = False, cours=None, economie=lambda *_: None) -> dict:
     lus = {k: lire_json(data / f) for k, f in FICHIERS.items()}
     sources = [{"nom": f"data/{FICHIERS[k]}", "etat": "ok" if v else "échec", "derniere_donnee_valide": ((v or {}).get("meta") or {}).get("genere_le")} for k, v in lus.items()]
     precedents = lire_json(data / "precedents.json")
@@ -114,9 +115,11 @@ def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=histo
         sources.append({"nom": "Pertinence", "etat": "échec", "detail": type(e).__name__})
     # Briefing du matin : une panne ici ne doit pas priver l'application des recommandations
     try:
-        matin = M.executer(data, lus, conseils, lambda t: lire_fiche(data, t), maintenant, rediger, forcer)
+        matin = M.executer(data, lus, conseils, lambda t: lire_fiche(data, t), maintenant, rediger, forcer, cours, economie)
         if matin:
-            ecrire_json(data / "jarvis_matin.json", enveloppe(matin, "agent-jarvis", version_agent="3.0"))
+            ecrire_json(data / "pistes.json", enveloppe(matin.pop("pistes"), "agent-jarvis", version_agent="1.0"))
+            M.publier(matin, data.parent)
+            ecrire_json(data / "jarvis_matin.json", enveloppe(matin, "agent-jarvis", version_agent="4.0"))
             LOG.info("Briefing du matin : rédaction %s, %s s, %s texte(s) refusé(s), coût %s $", matin["redaction"], matin["secondes_estimees"], matin["textes_refuses"], matin["cout_usd"])
             sources.append({"nom": "Relais de Jarvis (rédaction)", "etat": "ok" if matin["redaction"] == "claude" else "secours"})
     except Exception as e:
@@ -142,7 +145,7 @@ def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=histo
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Jarvis : briefing en lecture seule")
     p.add_argument("--data", default=str(RACINE / "data"), help="dossier des données (copie pour un essai)")
-    p.add_argument("--briefing", action="store_true", help="réécrit le briefing du matin maintenant, même le week-end (essai à la main)")
+    p.add_argument("--briefing", action="store_true", help="réécrit le briefing du matin maintenant, même le dimanche (essai à la main)")
     a = p.parse_args(argv)
-    executer(Path(a.data), datetime.now(timezone.utc).replace(microsecond=0), forcer=a.briefing, cours=G.cours_yahoo)
+    executer(Path(a.data), datetime.now(timezone.utc).replace(microsecond=0), forcer=a.briefing, cours=G.cours_yahoo, economie=E.relever)
     return 0

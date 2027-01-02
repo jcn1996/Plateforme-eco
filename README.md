@@ -92,12 +92,15 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
 
 ## Jarvis (briefing de l'accueil, lecture seule)
 
-Au centre de l'accueil, une silhouette de face entièrement calculée par la carte graphique (`js/jarvis-buste.js`) : contour bleu lumineux, lignes de niveau, particules, et lumière orange qui se déplace dans le visage quand elle parle ; états « écoute » et « réflexion » prêts pour la conversation vocale. Version à plat en mode léger ou si l'appareil demande de réduire les animations. Le toucher ouvre la conversation. Le bouton « Briefing » (ou « Jarvis, briefing ») lance le briefing du matin, une minute et demie au plus, avec sous-titres, boutons « Suivant » et « Stop », une seule carte à la fois ; la bulle de l'agent cité s'illumine. « Où investir », les recommandations et les signaux d'achat forts sont juste sous la scène.
+Au centre de l'accueil, une silhouette de face entièrement calculée par la carte graphique (`js/jarvis-buste.js`) : contour bleu lumineux, lignes de niveau, particules, et lumière orange qui se déplace dans le visage quand elle parle ; états « écoute » et « réflexion » prêts pour la conversation vocale. Version à plat en mode léger ou si l'appareil demande de réduire les animations. Le toucher ouvre la conversation. Le bouton « Briefing » (ou « Jarvis, briefing ») lance le brief du matin, deux minutes visées, trois au plus, avec sous-titres, boutons « Passe », « Développe » et « Stop » (aussi à la voix sur ordinateur, micro déjà autorisé), une seule carte à la fois ; la bulle de l'agent cité s'illumine. « Où investir », les recommandations et les signaux d'achat forts sont juste sous la scène.
 
 - **Pertinence** (`agents/jarvis/pertinence.py`, `data/pertinence.json`) : une seule note sur 100, calculée sans IA, choisit le fait clé des 12 panneaux, « À retenir » du briefing et « Quoi de neuf ? ». Nouveauté 30, rareté face à son historique 25, confirmation par un autre agent 25, encore exploitable 20 ; un critère non mesurable est exclu, son poids réparti (3 critères au moins). Une information n'est remplacée que par une autre à +10 points, ou si elle est périmée ; sous 50 : « Rien de notable ». Le détail de la note s'ouvre avec « Pourquoi cette info ? ».
-- **Briefing du matin** (`agents/jarvis/matin.py`, `relais/briefing.js`, `data/jarvis_matin.json`) : rédigé une fois par jour, du lundi au vendredi avant 8 h (heure de Paris), puis gardé ; le réécouter ne coûte rien.
-  - *Contenu* : ce matin en deux phrases ; 2 à 4 pistes (regarder, patienter, alléger) avec raison et objection, ou « rien à faire aujourd'hui » ; 3 entreprises de pays et de secteurs différents, jamais citées dans les 60 briefings précédents, avec un point de vigilance ; 2 anecdotes tirées des actualités déjà collectées, avec lien ; la phrase sur les portefeuilles, calculée sur l'appareil ; le risque du jour. À la fin : fiches et articles cités.
-  - *Rédaction* : le script choisit les sujets et les chiffres, et écrit un texte de secours pour chacun. Claude Sonnet 5.6 les met en français simple, par le relais et dans le plafond de 0,10 $ du jour. Le script relit ensuite : tout chiffre doit être dans les données, dans le bon sens et sur le bon sujet, sans jargon, score ni ordre d'achat. Un texte refusé est remplacé par celui du script ; relais en panne ou plafond atteint : tout est écrit par le script, et l'écran le dit.
+- **Brief du matin** (`agents/jarvis/matin.py`, `economie.py`, `pistes.py`, `relais/briefing.js`, `data/jarvis_matin.json`, écran `#/brief`, `js/brief.js`) : rédigé une fois par jour, prêt avant 7 h 30 à Paris du lundi au vendredi, bilan le samedi ; le réécouter ne coûte rien.
+  - Parties : verdict (règle fixe : alléger si le risque mondial est tendu ou en crise ; agir si un signal fort a moins de 7 jours ; sinon patienter), hier, aujourd'hui, signaux forts, pistes ; alertes, précédents et labo seulement si la note de pertinence dépasse 50 ou si l'état a changé. Samedi : semaine, précédents, labo, performance de chaque piste face au S&P 500, retirées comprises.
+  - Chiffres économiques : FRED (États-Unis seulement, secret `FRED_API_KEY`), à leur vraie date de publication. Aucune prévision d'économistes gratuite et fiable : comparaison au chiffre précédent, et le brief le dit.
+  - Pistes (`data/pistes.json`) : 5 à 8 idées tirées des sélections existantes, sans les signaux forts ; deux changements par jour au plus, sauf invalidation atteinte (moyenne 200 séances, ou 15 % sous le cours, fixée le jour d'entrée).
+  - Chaque texte rédigé par Claude est vérifié (chiffres, sens, jargon, geste) ; refusé, il est remplacé par celui des règles. Version écrite sans IA : `brief/dernier.md` (adresse fixe) et `brief/AAAA-MM-JJ.md`.
+  - Sur l'appareil seulement : positions touchées, poids copiés avec « Copier pour Claude », avis « Utile / Pas utile ».
   - Ni portefeuille ni fiche de profil ne sont transmis : le fichier est public. Essai à la main : Actions → « Jarvis (briefing) » → cocher « Réécrire le briefing du matin ».
 - **Portefeuilles** : carte calculée sur l'appareil (`js/jarvis-logique.js`), jamais écrite ni envoyée, sans requête par titre. La voix ne dit que des pourcentages, et seulement avec une voix installée sur l'appareil ; les montants sont affichés.
 - **Panneaux des agents** (`js/panneaux.js`, `js/panneaux-logique.js`) : un composant unique (titre, chiffre clé, courbe, une phrase, date ; détail complet au toucher), ouvert en cascade depuis Jarvis pendant le briefing ou en touchant une bulle. Téléphone : un panneau à la fois, balayage ; grand écran : arc. Le panneau de l'agent cité par la voix est agrandi, les autres estompés. Pour l'instant : Marchés et Risque ; ajouter un agent = une entrée dans `AGENTS_PANNEAUX`. Donnée absente ou de plus de 7 jours : signalée.
@@ -119,7 +122,7 @@ Au centre de l'accueil, une silhouette de face entièrement calculée par la car
   - Claude Sonnet 5.6 : seulement si la question contient « analyse approfondie ». Deux outils : lire une rubrique publique, ouvrir une page.
   - Dépense plafonnée à 0,10 $ par jour (`PLAFOND_JOUR`), réservée par le relais (`relais/memoire.js`) avant chaque appel ; plafond atteint ou panne : Gemini répond, sans portefeuille, et Jarvis le signale. Le coût de la réponse et le total du jour s'affichent sous Jarvis ; le toucher donne le détail par usage (nombre, tokens, coût).
   - Gemini garde la transcription et la voix. « Partager avec Claude » (désactivé par défaut) : noms et poids en % des positions, pour Claude seul, sans montant ni numéro de compte ; la réponse est alors lue par la voix du téléphone. La fiche de profil est gardée dans la mémoire privée du relais, jamais dans ce dépôt.
-- **Synthèse** (recommandations, panneaux, questions posées à Jarvis) : `data/jarvis.json`, écrit sans IA par `agents/jarvis/` (réglages : `agents/jarvis/config.json`) ; workflow `.github/workflows/agent-jarvis.yml`, à 4 h 40 UTC du lundi au vendredi (briefing du matin), chaque jour à 7 h 58 UTC, puis à 9 h 28, 13 h 28, 17 h 28 et 21 h 28 UTC. Au-delà de 140 mots, la seconde actualité puis les dernières actions sont retirées et listés à la fin.
+- **Synthèse** (recommandations, panneaux, questions posées à Jarvis) : `data/jarvis.json`, écrit sans IA par `agents/jarvis/` (réglages : `agents/jarvis/config.json`) ; workflow `.github/workflows/agent-jarvis.yml`, à 3 h 57 UTC du lundi au vendredi (brief du matin), chaque jour à 7 h 58 UTC, puis à 9 h 28, 13 h 28, 17 h 28 et 21 h 28 UTC. Au-delà de 140 mots, la seconde actualité puis les dernières actions sont retirées et listés à la fin.
 
 ```
 python -m agents.jarvis                          # écrit data/jarvis.json (et le briefing du matin s'il est dû)
@@ -135,7 +138,7 @@ L'agent pays se trouve dans `agents/`, en Python 3.12.
 - Il écrit des textes factuels et met à jour `data/pays.json`.
 - Les règles de notation et de conduite sont décrites dans [`agents/pays/regles.md`](agents/pays/regles.md). Les pondérations se modifient dans `agents/pays/config.json`.
 
-**Exécution** : le workflow `.github/workflows/agent-pays.yml` lance l'agent chaque jour à 6 h 11 UTC, et en mode « flux » du mardi au samedi à 2 h 07 UTC (soirée à New York) ; on peut aussi le lancer à la main.
+**Exécution** : le workflow `.github/workflows/agent-pays.yml` lance l'agent chaque jour à 2 h 41 UTC, et en mode « flux » du mardi au samedi à 2 h 07 UTC (soirée à New York) ; on peut aussi le lancer à la main.
 - Il commite sur `main` avec le message « Agent pays : mise à jour du JJ/MM/AAAA ». Même quand les données n'ont pas changé, la date de dernière exécution est enregistrée dans son journal (pour l'écran « Santé des agents »).
 - Chaque jour, il garde ses notes dans `data/historique/pays/AAAA-MM-JJ.json`.
 - Il écrit un récapitulatif factuel dans `data/recap/pays-AAAA-MM-JJ.md` : ce qui a changé, les divergences entre sources, les données manquantes et les mouvements de notes.
@@ -214,7 +217,7 @@ Les règles sont détaillées dans [`agents/macro/regles.md`](agents/macro/regle
 - `data/recap/macro-AAAA-MM-JJ.md` ;
 - `data/journal/agent-macro.json`.
 
-**Exécution** : le workflow `.github/workflows/agent-macro.yml` tourne chaque jour à 6 h 41 UTC. On peut aussi le lancer à la main : onglet **Actions** → **Agent macro** → **Run workflow**.
+**Exécution** : le workflow `.github/workflows/agent-macro.yml` tourne chaque jour à 2 h 57 UTC. On peut aussi le lancer à la main : onglet **Actions** → **Agent macro** → **Run workflow**.
 
 ```
 python -m agents.macro             # vraies sources
@@ -389,7 +392,7 @@ L'activité réelle avant les statistiques officielles, à partir d'indicateurs 
 - secret `EIA_API_KEY` : déjà utilisé par l'agent matières premières (voir ci-dessus) ;
 - variables (onglet **Variables**) `SATELLITES_URL`, `COREE_EXPORTS_20J_URL`, `TAIWAN_COMMANDES_URL` : adresses de CSV « date,pays,indicateur,valeur ».
 
-**Exécution** : `.github/workflows/agent-donnees-alternatives.yml`, lancé par le planificateur chaque jour à 5 h 40 UTC (avant l'agent pays) ; les publications mensuelles sont prises en compte à l'exécution qui suit leur parution. Le workflow ne lance que ses propres tests et ceux du module commun.
+**Exécution** : `.github/workflows/agent-donnees-alternatives.yml`, lancé par le planificateur chaque jour à 2 h 12 UTC (avant l'agent pays) ; les publications mensuelles sont prises en compte à l'exécution qui suit leur parution. Le workflow ne lance que ses propres tests et ceux du module commun.
 
 ```
 python -m agents.donnees_alternatives                          # vraies sources
@@ -413,7 +416,7 @@ Repérer les mouvements haussiers **avant** qu'ils soient installés, au lieu de
 
 **Sorties** : `data/anticipation.json` ; `data/signaux/anticipation.json` ; `data/anticipation/suivi.json` ; `data/historique/anticipation/` ; `data/recap/anticipation-AAAA-MM-JJ.md` ; `data/journal/agent-anticipation.json`. Écran « Anticipation » (Menu → Analyses, bulle du réseau d'agents).
 
-**Exécution** : `.github/workflows/agent-anticipation.yml`, lancé par le planificateur : complet le lundi à 6 h 53 UTC, point d'entrée (mode `entree`, léger) du mardi au vendredi à 6 h 53 UTC.
+**Exécution** : `.github/workflows/agent-anticipation.yml`, lancé par le planificateur : complet le lundi à 3 h 26 UTC, point d'entrée (mode `entree`, léger) du mardi au vendredi à 3 h 26 UTC.
 
 ```bash
 python -m agents.anticipation                                   # complet, vraies sources
@@ -427,7 +430,7 @@ Que s'est-il passé après des situations comparables ? 32 situations (chutes, s
 
 - Sources : Yahoo Finance, FRED, composition du S&P 500 (fonds iShares IVV). Source absente : situation marquée indisponible.
 - Sorties : `data/precedents.json`, `data/precedents/largeur.json` (historique depuis 1990, refait tous les 3 mois). Écran `#/precedents` (Menu → Analyses) et carte du briefing de Jarvis.
-- Exécution : `.github/workflows/agent-precedents.yml`, du mardi au samedi à 5 h 41 UTC. Aucun effet sur les signaux, les sélections ou le trader démo.
+- Exécution : `.github/workflows/agent-precedents.yml`, du mardi au samedi à 2 h 27 UTC. Aucun effet sur les signaux, les sélections ou le trader démo.
 
 ```bash
 python -m agents.precedents --data /tmp/essai
@@ -438,7 +441,7 @@ python -m agents.precedents --data /tmp/essai
 Bloc « Labo maths » dans la fiche de chaque entreprise, pays (fonds coté) et matière première : tendance rapportée à la volatilité, volatilité et son rang sur 5 ans, écart à la moyenne 200 jours et baisse depuis le sommet en rang historique, fourchette à 1 mois (zones 50 % et 90 %) par rééchantillonnage, avec le taux de réussite des fourchettes passées. « Probabilité, pas prévision. » Règles : [`agents/labo/regles.md`](agents/labo/regles.md).
 
 - Sorties : `data/labo/<initiale>.json` (entreprises), `data/labo/marches.json` (pays, matières premières), `data/journal/agent-labo.json`.
-- Exécution : `.github/workflows/agent-labo.yml`, complet le samedi à 4 h 23 UTC, quotidien (actifs cités dans l'appli) du mardi au vendredi à 5 h 51 UTC. Aucun effet sur les signaux, les notes ou les sélections.
+- Exécution : `.github/workflows/agent-labo.yml`, complet le samedi à 4 h 23 UTC, quotidien (actifs cités dans l'appli) du mardi au vendredi à 2 h 28 UTC. Aucun effet sur les signaux, les notes ou les sélections.
 
 ```bash
 python -m agents.labo --mode complet --data /tmp/essai   # copier d'abord data/pays.json, matieres_premieres.json, entreprises.json
@@ -468,7 +471,7 @@ L'agent suit les achats des dirigeants, les activistes et les super-investisseur
 
 **Appli** : bouton « Initiés » dans l'en-tête → écran « Initiés » avec quatre onglets : « Dirigeants » (scores, achats récents, ventes massives), « Super-investisseurs » (une page par investisseur : dernières opérations, principales positions, positions hors États-Unis ; conviction par société), « Activistes » (13D), « Élus » (opération, déclaration, retard). La fiche entreprise affiche un bloc « Initiés » (achats récents des dirigeants, super-investisseurs présents, 13D éventuel).
 
-**Exécution** : `.github/workflows/agent-inities.yml`, lancé par le planificateur : du mardi au samedi à 6 h 35 UTC (mode « complet » : formulaires 4, 13D, AMF, BaFin de la veille, 13F, élus) ; dimanche et lundi (mode « leger » : 13F et élus). Le workflow ne lance que ses propres tests et ceux du module commun.
+**Exécution** : `.github/workflows/agent-inities.yml`, lancé par le planificateur : du mardi au samedi à 3 h 12 UTC (mode « complet » : formulaires 4, 13D, AMF, BaFin de la veille, 13F, élus) ; dimanche et lundi (mode « leger » : 13F et élus). Le workflow ne lance que ses propres tests et ceux du module commun.
 
 ```
 python -m agents.inities                                  # vraies sources (EDGAR si SEC_USER_AGENT existe)
@@ -515,7 +518,7 @@ Le chef d'orchestre réunit les sorties de tous les agents. Méthode complète :
 - filtre du globe « Attractivité » ;
 - sous chaque recommandation : « Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle. »
 
-**Exécution** : `.github/workflows/agent-chef.yml`, lancé par le planificateur : analyse complète chaque jour à 7 h 15 UTC (après les agents du matin ; le samedi, revue hebdomadaire) ; nouvelle tentative de rédaction du briefing par Gemini à 7 h 45 UTC si la première a échoué ; mise à jour légère toutes les heures (minute 50) de 8 h à 21 h UTC en semaine : alertes, et recalcul seulement des verdicts touchés par un changement de palier de risque, un choc de marché (variation du jour d'au moins 3 %) ou un événement géopolitique de gravité 4 ou plus. Le workflow ne lance que ses propres tests et ceux du module commun.
+**Exécution** : `.github/workflows/agent-chef.yml`, lancé par le planificateur : analyse complète à 3 h 42 UTC en semaine, 7 h 15 le week-end (après les agents du matin ; le samedi, revue hebdomadaire) ; nouvelle tentative de rédaction du briefing par Gemini à 7 h 45 UTC si la première a échoué ; mise à jour légère toutes les heures (minute 50) de 8 h à 21 h UTC en semaine : alertes, et recalcul seulement des verdicts touchés par un changement de palier de risque, un choc de marché (variation du jour d'au moins 3 %) ou un événement géopolitique de gravité 4 ou plus. Le workflow ne lance que ses propres tests et ceux du module commun.
 
 ```
 python -m agents.chef                                   # analyse complète (Gemini si GEMINI_API_KEY existe)

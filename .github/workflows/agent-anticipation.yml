@@ -2,17 +2,17 @@
 # banques centrales, flux des ETF or, commerciaux CFTC, révisions de bénéfices sous la MM200, rachats d'actions,
 # achats groupés d'initiés, retournement des indicateurs avancés, compression de volatilité) et « point d'entrée »
 # de chaque pays, entreprise et matière première suivis, puis commit du résultat sur main.
-# - le lundi à 6 h 53 UTC (mode « complet ») : toutes les sources et tous les signaux ;
-# - du mardi au vendredi à 6 h 53 UTC (mode « entree », léger) : cours et parts des ETF or, point d'entrée, compression et convergence ;
-# - après les agents pays (6 h 11), initiés (6 h 35) et macro (6 h 41), avant le chef d'orchestre (7 h 15) ;
+# - le lundi à 3 h 26 UTC (mode « complet ») : toutes les sources et tous les signaux ;
+# - du mardi au vendredi à 3 h 26 UTC (mode « entree », léger) : cours et parts des ETF or, point d'entrée, compression et convergence ;
+# - après les agents pays (2 h 41), initiés (3 h 12) et macro (2 h 57), avant le chef d'orchestre (3 h 42 en semaine) ;
 # - lancé par le planificateur (réveil externe) ; ce planning GitHub reste en secours ;
 # - à la main : onglet Actions → « Agent anticipation » → « Run workflow ».
 name: Agent anticipation
 
 on:
   schedule:
-    - cron: "53 6 * * 1"     # complet
-    - cron: "53 6 * * 2-5"   # point d'entrée (léger)
+    - cron: "26 3 * * 1"     # complet
+    - cron: "26 3 * * 2-5"   # point d'entrée (léger)
   workflow_dispatch:
     inputs:
       mode:
@@ -62,7 +62,7 @@ jobs:
         run: |
           MODE="$MODE_DEMANDE"
           if [ -z "$MODE" ]; then
-            if [ "$PLANNING" = "53 6 * * 2-5" ]; then MODE=entree; else MODE=complet; fi
+            if [ "$PLANNING" = "26 3 * * 2-5" ]; then MODE=entree; else MODE=complet; fi
           fi
           python -m agents.anticipation --mode "$MODE"
 
