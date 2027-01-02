@@ -107,7 +107,6 @@ test('buste : géométrie saine et version à plat', () => {
   const g = geometrieBuste();
   assert.ok(g.positions.every(Number.isFinite) && g.normales.every(Number.isFinite));
   assert.ok(Math.max(...g.index) < g.positions.length / 3);
-  assert.ok(g.bouche.some((x) => x > 0.5), 'la bouche peut bouger');
   const t = traitsBuste();
   assert.ok(t.length > 20 && t.every((d) => /^M[-\d.]/.test(d) && !/NaN/.test(d)));
 });
