@@ -131,7 +131,7 @@ def enregistrer(jarvis: dict, dossier: Path, outils=fabrique, encoder=encoder, r
                     if meilleur is None or e < meilleur[0]:
                         meilleur = (e, duree)
                         essai_f.replace(f)
-                    if e == 0:
+                    if e < 1:  # au-delà d'un demi-ton hors tolérance seulement, un nouvel essai vaut son temps
                         break
                     continue
                 LOG.warning("À refaire (%.1f s) : « %s » entendu « %s »", duree, t[:80], entendu[:120])
