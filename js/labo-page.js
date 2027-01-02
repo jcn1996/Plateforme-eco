@@ -18,6 +18,24 @@ export function chargerSyntheseLabo() {
   return promesse;
 }
 
+const jourCourt = (d) => String(d).slice(5, 10).split('-').reverse().join('/');
+
+/** Lignes des modèles d'un actif : [nom, valeur, explication]. Un modèle masqué n'apparaît pas. */
+export function lignesModeles(a) {
+  const o = a.option;
+  return [
+    ['Mouvement attendu en 1 mois', `±${nombre(a.mois_pct)} %`, `Dépassé environ 1 mois sur 3. Méthode : ${a.methode === 'garch' ? 'GARCH' : 'volatilité récente'}.`],
+    a.agite_pct == null ? null : ['Marché agité', `${nombre(a.agite_pct, 0)} % de probabilité`, 'D’après les seules séances déjà passées.'],
+    ['Perte moyenne des pires séances', pct(a.es_pct), `Moyenne des séances les plus basses : 1 sur 20. Méthode : ${a.es_methode === 'garch' ? 'historique corrigé par GARCH' : 'historique des 2 dernières années'}.`],
+    o ? ['Ce que les options attendent', `${nombre(o.implicite_pct)} % par an`, `Option d’achat ${o.fonds} à ${nombre(o.exercice)} $, échéance ${jourFr(o.echeance)} : ${nombre(o.prix, 2)} $ sur le marché le ${jourCourt(o.date)}, ${nombre(o.prix_modele, 2)} $ avec la volatilité prévue (${nombre(a.volatilite_pct)} % par an).`]
+      : ['Ce que les options attendent', 'n. d.', 'Prix des options absents ou périmés.'],
+    a.kelly_pct == null ? null : ['Part maximale (un quart de Kelly)', `${nombre(a.kelly_pct, 0)} %`, 'Plafond théorique, pas un conseil.'],
+  ].filter(Boolean);
+}
+
+/** Modèles masqués, dits en clair. */
+export const modelesMasques = (essais) => Object.values(essais ?? {}).filter((e) => !e.garde).map((e) => `${e.nom} : ${e.t == null ? 'pas assez d’essais' : e.t <= 0 ? 'fait moins bien que la méthode simple' : 'gain trop faible, peut-être dû au hasard'}${e.essais ? ` (${nombre(e.essais, 0)} essais passés)` : ''}.`);
+
 const borne = (x) => Math.max(0, Math.min(100, x));
 const jourFr = (d) => String(d).slice(0, 10).split('-').reverse().join('/');
 
@@ -48,6 +66,13 @@ const FORMULES = [
   ['Volatilité', 'Écart-type des 20 dernières variations quotidiennes × √252. La jauge montre son rang sur 5 ans : 80 veut dire « plus agité que 80 % du temps ».'],
   ['Excès', 'Cours ÷ moyenne des 200 dernières séances − 1. La jauge montre son rang sur 10 ans au plus : tendu dans les 5 % extrêmes.'],
   ['Fourchette à 1 mois', '1 000 mois fictifs, faits de morceaux de 5 séances tirés dans les 2 dernières années. 9 mois fictifs sur 10 finissent dans la zone affichée.'],
+  ['GARCH(1,1)', 'Variance de demain = ω + α × (dernière variation)² + β × (variance du jour). Réglé sur le passé, prolongé sur 21 séances.'],
+  ['Régimes de Hamilton', 'Deux états, calme et agité, chacun avec sa volatilité. Probabilité filtrée : mise à jour après chaque séance, jamais corrigée après coup.'],
+  ['Pires séances (Expected Shortfall 95 %)', 'Moyenne des 5 % de séances les plus basses, sur 504 séances.'],
+  ['Black-Scholes', 'Volatilité implicite : celle qui redonne le prix de l’option la plus proche du cours, à 30 jours environ.'],
+  ['Kelly', '(Gain annuel moyen passé − taux sans risque) ÷ variance annuelle, divisé par 4, entre 0 et 100 %.'],
+  ['Sharpe dégonflé', 'Probabilité que le meilleur résultat du backtest dépasse ce que la chance seule aurait donné, vu le nombre d’essais.'],
+  ['Modèle affiché ou masqué', 'Chaque prévision est rejouée dans le passé, sans donnée future, face à une ou deux méthodes simples. Masquée si le gain n’est pas net (test de Diebold et Mariano, t > 1,28).'],
   ['Actifs les plus tendus', 'Écart à la moyenne 200 jours dans les 5 % extrêmes de l’historique, classé par écart ÷ volatilité d’un an.'],
 ];
 
@@ -69,6 +94,18 @@ function repliable(resume, fichier, symbole, pied) {
     charger(fichier).then((x) => zone.replaceChildren(...(x ? contenu(x[symbole]) : [el('p', { class: 'sante-ligne' }, 'Données absentes.')]), ...(pied ? [pied] : [])));
   });
   return d;
+}
+
+function sectionModeles(m) {
+  if (!m) return null;
+  const jours = (Date.now() - Date.parse(m.date)) / 864e5, masques = modelesMasques(m.essais), sh = m.sharpe;
+  return el('section', {}, el('h3', { class: 'section-titre' }, 'Modèles avancés'),
+    el('p', { class: 'carte lp-synthese' }, m.phrase, jours > 5 ? el('small', {}, ` Calcul du ${jourFr(m.date)} : ancien.`) : null),
+    el('div', { class: 'lp-liste' }, m.actifs.map((a) => el('details', { class: 'lp-detail' },
+      el('summary', {}, el('span', { class: 'lp-nom' }, a.nom, el('small', {}, `cours du ${jourFr(a.date)}`)), el('b', { class: 'mono' }, `±${nombre(a.mois_pct)} % / mois`)),
+      el('dl', { class: 'lp-modeles' }, lignesModeles(a).map(([n, v, t]) => el('div', {}, el('dt', {}, n), el('dd', { class: 'mono' }, v), el('small', {}, t))))))),
+    sh ? el('p', { class: 'lp-note' }, `Meilleure des ${nombre(sh.essais, 0)} méthodes du backtest (${sh.nom}) : Sharpe de ${nombre(sh.sharpe, 2)}. La chance seule pouvait donner ${nombre(sh.chance, 2)}. ${nombre(sh.probabilite_pct, 0)} % de probabilité qu’elle soit vraiment bonne${sh.probabilite_pct < 95 ? ' : pas assez pour s’y fier' : ''}.`) : null,
+    masques.length ? el('details', { class: 'lp-detail lp-formules' }, el('summary', {}, `Modèles masqués (${masques.length})`), el('ul', { class: 'lp-note' }, masques.map((t) => el('li', {}, t)))) : null);
 }
 
 export function ecranLabo(s, nav) {
@@ -93,7 +130,8 @@ export function ecranLabo(s, nav) {
     el('input', { class: 'lp-recherche', type: 'search', placeholder: 'Entreprise, pays, matière…', 'aria-label': 'Chercher un actif', autocomplete: 'off', oninput: (e) => lancer(e.target) }), resultats,
     ...s.grands.map((g) => el('section', { class: 'carte lp-actif' }, el('h3', {}, g.nom, g.mesure ? el('small', {}, jourFr(g.mesure.date)) : null),
       ...(g.mesure ? [...jauges(g).map(jauge), repliable('Détail', 'marches', g.symbole)] : [el('p', { class: 'sante-ligne' }, 'Pas de mesure récente.')]))),
+    sectionModeles(s.modeles),
     tendus('Les plus tendus à la hausse', s.hausse, 'hausse'), tendus('Les plus tendus à la baisse', s.baisse, 'baisse'),
     el('p', { class: 'lp-note' }, `Écart avec la moyenne des 200 dernières séances. ${nombre(s.compares)} actifs comparés. Tendu ne veut dire ni « acheter » ni « vendre ».`),
-    el('details', { class: 'lp-detail lp-formules' }, el('summary', {}, 'Formules'), el('dl', {}, FORMULES.flatMap(([n, t]) => [el('dt', {}, n), el('dd', {}, t)])))];
+    el('details', { class: 'lp-detail lp-formules' }, el('summary', {}, 'Formules'), el('dl', {}, FORMULES.flatMap(([n, t]) => [el('dt', {}, n), el('dd', {}, t)])))].filter(Boolean);
 }

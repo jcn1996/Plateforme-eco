@@ -93,8 +93,10 @@ def composer(data: Path, jour: str) -> tuple[dict, list]:
             [[s, *nom[s], tout[s][0]] for s in sorted(tout) if s in nom])
 
 
-def ecrire(data: Path, jour: str, version: str) -> dict:
+def ecrire(data: Path, jour: str, version: str, modeles: dict | None = None) -> dict:
     synthese, index = composer(data, jour)
+    # Modèles en échec : les derniers calculs restent, avec leur date (la page dit quand ils sont anciens)
+    synthese["modeles"] = modeles or ((lire_json(data / "labo" / "synthese.json") or {}).get("donnees") or {}).get("modeles")
     for f, contenu in (("synthese", synthese), ("index", index)):
         chemin = data / "labo" / f"{f}.json"
         if (lire_json(chemin) or {}).get("donnees") != contenu:
