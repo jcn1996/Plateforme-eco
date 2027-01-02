@@ -9,8 +9,8 @@ le cours n'a pas encore suivies, retournement d'un indicateur avancé, compressi
 
 | Mode | Quand | Ce qui est fait |
 |---|---|---|
-| `complet` | chaque lundi, 6 h 53 UTC | toutes les sources ; tous les signaux ; convergence (signaux forts) ; point d'entrée ; suivi |
-| `entree` (léger) | du mardi au vendredi, 6 h 53 UTC | cours et parts des ETF or chez les émetteurs (historique d'IAU) : point d'entrée, signal « compression » et convergence recalculée ; les autres signaux de la dernière exécution complète sont repris tels quels (exécution complète forcée si les règles ont changé) |
+| `complet` | chaque lundi, 3 h 26 UTC | toutes les sources ; tous les signaux ; convergence (signaux forts) ; point d'entrée ; suivi |
+| `entree` (léger) | du mardi au vendredi, 3 h 26 UTC | cours et parts des ETF or chez les émetteurs (historique d'IAU) : point d'entrée, signal « compression » et convergence recalculée ; les autres signaux de la dernière exécution complète sont repris tels quels (exécution complète forcée si les règles ont changé) |
 
 Sans exécution complète précédente, le mode léger passe en mode complet.
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-02T18:01:38Z",
+    "genere_le": "2027-01-02T18:20:42Z",
     "source": "agent-jarvis",
     "fictif": false,
     "version_agent": "3.0"
@@ -170,18 +170,38 @@
     },
     {
       "id": "briefing",
-      "nom": "Briefing",
+      "nom": "Brief du matin",
       "synonymes": [
+        "brief du matin",
         "briefing",
         "brief",
-        "point du matin"
+        "point du matin",
+        "bilan de la semaine"
       ],
-      "description": "briefing du jour",
-      "route": null,
-      "action": "briefing",
+      "description": "verdict, faits d'hier, agenda, signaux, pistes ; bilan le samedi",
+      "route": {
+        "type": "brief"
+      },
+      "action": null,
       "noms": [],
       "fichier": "data/jarvis_matin.json",
       "resume": "data/jarvis/briefing.json",
+      "date": "2027-01-02",
+      "type": "public"
+    },
+    {
+      "id": "briefing-chef",
+      "nom": "Briefing du chef d'orchestre",
+      "synonymes": [
+        "briefing du chef",
+        "synthèse du chef"
+      ],
+      "description": "synthèse complète du jour",
+      "route": null,
+      "action": "briefing",
+      "noms": [],
+      "fichier": "data/chef.json",
+      "resume": "data/jarvis/briefing-chef.json",
       "date": "2027-01-02",
       "type": "public"
     },

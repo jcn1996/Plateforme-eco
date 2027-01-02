@@ -256,6 +256,8 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       demarrage.then(() => { if (cle) ouvrirPanneau(cle); else fermerPanneau(); if (actif) jarvis.situer(!agentOuvert); });
     },
     agentExiste: (cle) => !config || Boolean(config.agents.some((a) => a.cle === cle)),
+    /** Lecture du brief, demandée depuis sa version écrite (dans le geste de l'utilisateur). */
+    ecouterBrief: () => jarvis.lancer(),
     definirActif(a) {
       actif = a;
       if (!a) { jarvis.situer(false); fermerPanneau({ doux: false }); }

@@ -221,7 +221,7 @@ Le chef d'orchestre ne publie plus qu'**une seule liste d'investissement**, filt
 
 - **Contenu** : sélections ci-dessus (dernier recalibrage validé). **15 lignes au plus**, classées : entreprises, puis matières premières (5 au plus), puis paris pays (3 au plus) ; les entreprises gardent au moins 9 lignes quand il y en a (la poche entreprises du trader : 70 % à 8 % par ligne). Dans chaque catégorie : conviction (nombre de combinaisons), puis score de sélection.
 - **Chaque ligne affiche** : la ou les combinaisons qui l'ont retenue ; leur **résultat au backtest**, hors échantillon (écart annuel contre l'indice ; part des actifs retenus qui ont battu l'indice à 6 mois), lu dans `data/backtest/resultats.json` — pour un pari pays, la poche « tendance » du lot de suivi de tendance (écart contre l'ACWI) et la part du premier tiers en tendance positive qui a battu sa catégorie à 3 mois ; sa **date d'entrée** ; **ce qui la ferait sortir**.
-- **Stabilité** : la liste n'est **révisée qu'une fois par mois**, à la première analyse complète du mois (7 h 15 UTC), juste avant le rééquilibrage mensuel du trader (7 h 33 UTC). À la révision, les lignes encore retenues restent, puis celles que le portefeuille démo détient déjà, puis les meilleures nouvelles. **Aucune entrée en cours de mois.** Entre deux révisions, seules sorties possibles :
+- **Stabilité** : la liste n'est **révisée qu'une fois par mois**, à la première analyse complète du mois (3 h 42 UTC en semaine, 7 h 15 le week-end), juste avant le rééquilibrage mensuel du trader (7 h 33 UTC). À la révision, les lignes encore retenues restent, puis celles que le portefeuille démo détient déjà, puis les meilleures nouvelles. **Aucune entrée en cours de mois.** Entre deux révisions, seules sorties possibles :
   - pari pays : **dès qu'un excès se déclenche ou que la tendance casse** (même règle que les sélections) ;
   - entreprise ou matière première : **sortie de sa combinaison confirmée 5 jours de suite** (jours distincts ; un retour dans la combinaison remet le compteur à zéro ; l'avertissement « hors de sa combinaison depuis N jour(s) sur 5 » est affiché).
 - **Conviction**, fondée sur le backtest et non sur la note : **forte** = retenue par 3 combinaisons, **moyenne** = par 2, **faible** = par 1 (matières premières et paris pays : une seule combinaison, donc faible).
@@ -298,7 +298,7 @@ Réussite : « Renforcer » et « Renforcer fortement » si la performance relat
 
 ## 7. Rythme
 
-- **Analyse complète** chaque jour à 7 h 15 UTC, après les agents du matin (pays 6 h 11, géopolitique 6 h 03, inities 6 h 35, macro 6 h 41).
+- **Analyse complète** à 3 h 42 UTC en semaine, 7 h 15 le week-end, après les agents du matin (pays 2 h 41, macro 2 h 57, géopolitique 3 h 03, initiés 3 h 12).
 - **Mise à jour légère** toutes les heures (minute 50) de 8 h à 21 h UTC en semaine : alertes à chaque fois ; recalcul des verdicts touchés seulement en cas de changement de palier de risque (tous), de choc de marché (variation du jour d'au moins 3 % d'un indice suivi : actions et matières premières) ou d'événement géopolitique de gravité ≥ 4 (pays concernés et matières premières).
 - **Revue hebdomadaire** le samedi, avec l'analyse complète : `data/recap/chef-hebdo-AAAA-MM-JJ.md` (verdicts modifiés, verdicts positifs, performance, évolution de l'allocation).
 

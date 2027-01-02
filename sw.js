@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v90';
+const VERSION = 'salle-controle-v91';
 
 const FICHIERS_APPLI = [
   './',
@@ -81,7 +81,7 @@ const FICHIERS_APPLI = [
   'js/labo-page.js',
   'js/anticipation.js',
   'js/conseils.js',
-  'js/registre.js',
+  'js/brief.js', 'js/registre.js',
   'js/signaux-forts.js',
   'js/bilan.js',
   'js/chef.js',

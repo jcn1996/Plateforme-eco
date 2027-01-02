@@ -44,6 +44,7 @@ import { ecranPrecedents, chargerPrecedents } from './precedents.js';
 import { ecranAnticipation, chargerAnticipation, anticipationChargee } from './anticipation.js';
 import { ecranConseils, chargerConseils, conseilsCharges, texteRaccourci } from './conseils.js';
 import { ecranLabo, chargerSyntheseLabo, syntheseLaboChargee } from './labo-page.js';
+import { briefCharge, chargerBrief, ecranBrief } from './brief.js';
 import { ecranRegistre, chargerRegistre, registreCharge } from './registre.js';
 import { ecranSignauxForts, chargerSignauxForts, signauxFortsCharges, textePastille } from './signaux-forts.js';
 import { ecranBilan, chargerBilan } from './bilan.js';
@@ -603,6 +604,7 @@ function filAriane(route) {
     case 'observation': return [racine, { libelle: 'Signaux en observation', route }];
     case 'anticipation': return [racine, { libelle: 'Anticipation', route }];
     case 'labo': return [racine, { libelle: 'Labo maths', route }];
+    case 'brief': return [racine, { libelle: 'Brief du matin', route }];
     case 'registre': return [racine, { libelle: 'Registre des propositions d’achat', route }];
     case 'conseils': return [racine, { libelle: 'Recommandations de Jarvis', route }];
     case 'signaux-forts': return [racine, { libelle: 'Signaux d’achat forts', route }];
@@ -633,7 +635,7 @@ function routeValide(route) {
   switch (route.type) {
     case 'accueil': return !route.id || (accueil?.agentExiste(route.id) ?? false);
     case 'globe': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
-    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'registre': case 'labo': case 'signaux-forts': return true;
+    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'brief': case 'registre': case 'labo': case 'signaux-forts': return true;
     case 'analyse': return Boolean(route.id);
     case 'pays': return d.paysParCode.has(route.id);
     case 'secteur': return d.secteurParId.has(route.id);
@@ -741,6 +743,7 @@ function afficher(route) {
     bilan: { section: '#ecran-bilan', contenu: '#bilan-contenu', titre: 'Bilan du mois', rendu: () => ecranBilan(bilan, navigateurPanneau) },
     anticipation: { section: '#ecran-anticipation', contenu: '#anticipation-contenu', titre: 'Anticipation', rendu: () => ecranAnticipation(anticipationChargee(), navigateurPanneau) },
     labo: { section: '#ecran-labo', contenu: '#labo-contenu', titre: 'Labo maths', rendu: () => ecranLabo(syntheseLaboChargee(), navigateurPanneau) },
+    brief: { section: '#ecran-brief', contenu: '#brief-contenu', titre: 'Brief du matin', rendu: () => ecranBrief(briefCharge(), { ouvrir: naviguer, ecouter: () => { allerVers({ type: 'accueil' }); accueil.ecouterBrief(); }, publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }) }) },
     registre: { section: '#ecran-registre', contenu: '#registre-contenu', titre: 'Registre des propositions d’achat', rendu: () => ecranRegistre(registreCharge(), navigateurPanneau) },
     conseils: { section: '#ecran-conseils', contenu: '#conseils-contenu', titre: 'Recommandations de Jarvis', rendu: () => ecranConseils(conseilsCharges(), navigateurPanneau) },
     'signaux-forts': { section: '#ecran-signaux-forts', contenu: '#signaux-forts-contenu', titre: 'Signaux d’achat forts', rendu: () => ecranSignauxForts(signauxFortsCharges(), navigateurPanneau) },
@@ -748,6 +751,10 @@ function afficher(route) {
   if (route.type === 'labo') {
     const avant = syntheseLaboChargee();
     chargerSyntheseLabo().then((s) => { if (s !== avant && routeActuelle.type === 'labo') afficher(routeActuelle); });
+  }
+  if (route.type === 'brief') {
+    const avant = briefCharge();
+    chargerBrief().then((b) => { if (b !== avant && routeActuelle.type === 'brief') afficher(routeActuelle); });
   }
   if (route.type === 'registre') {
     const avant = registreCharge();
@@ -879,7 +886,7 @@ function afficher(route) {
 
 /** Le globe ne se dessine que s'il est visible (économie de batterie). */
 function majActiviteGlobe() {
-  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'registre', 'labo', 'signaux-forts'].includes(routeActuelle.type)
+  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'brief', 'registre', 'labo', 'signaux-forts'].includes(routeActuelle.type)
     || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
   globe?.definirActif(!masque && !document.body.classList.contains('jarvis-partage'));
 }

@@ -2084,7 +2084,7 @@ body.accueil-actif .alertes { display: none !important; }
 .jarvis-panneau[hidden] { display: none; }
 .jarvis-tete { display: flex; align-items: center; gap: 8px; }
 .jarvis-nom { font-family: var(--police-titre); color: var(--orange); letter-spacing: 0.08em; }
-.jarvis-compteur { flex: 1; font-size: 12px; color: var(--texte-2); }
+.jarvis-compteur { flex: 1; white-space: nowrap; font-size: 12px; color: var(--texte-2); }
 .jarvis-tete .bouton { min-height: 44px; padding-inline: 14px; }
 .jarvis-stop { border-color: var(--orange); color: var(--orange); }
 .jarvis-sous-titre { margin: 8px 0 0; min-height: 2.7em; font-size: 17px; line-height: 1.35; color: #fff; }
@@ -2527,3 +2527,25 @@ body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 195px); }
 .lp-note, .lp-formules dd { font-size: 13px; line-height: 1.45; color: var(--texte-2); }
 .lp-formules dt { font-size: 14px; }
 .lp-formules dd { margin: 2px 0 12px; }
+
+/* Brief du matin, version écrite (js/brief.js) */
+.br-actions { display: flex; gap: 10px; margin: 12px 0 4px; }
+.br-actions .bouton { flex: 1; min-height: 44px; }
+.br-poids { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--texte-2); }
+.br-poids input { width: 20px; height: 20px; }
+.br-etat { margin: 0; font-size: 13px; color: var(--cyan); }
+.br-ancien { padding: 10px 12px; border-left: 3px solid var(--orange); font-size: 14px; }
+.br-partie { margin: 12px 0; padding: 14px; }
+.br-partie h3 { margin: 0 0 6px; font-size: 17px; }
+.br-partie > ul { list-style: none; margin: 0; padding: 0; }
+.br-partie > ul > li { padding: 10px 0 4px; border-top: 1px solid var(--ligne); font-size: 15px; line-height: 1.4; }
+.br-partie > ul > li:first-child { border-top: 0; }
+.br-partie p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--texte-2); overflow-wrap: anywhere; }
+.br-partie .lien { text-align: left; font-size: 15px; }
+.br-partie--verdict strong { font-size: 22px; color: var(--cyan); }
+.br-partie summary { display: flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--cyan); cursor: pointer; }
+.br-partie details ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; color: var(--texte-2); }
+.br-source, .br-partie .br-source { font-size: 12px; color: var(--texte-3); }
+.br-avis { display: flex; gap: 8px; margin-top: 8px; }
+.br-avis button { min-height: 44px; padding: 0 14px; border: 1px solid var(--ligne); border-radius: 22px; background: none; color: var(--texte-2); font-size: 13px; }
+.br-avis .est-actif { border-color: var(--cyan); color: var(--cyan); }

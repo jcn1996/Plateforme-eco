@@ -39,9 +39,9 @@ def briefing_lu(data: Path) -> dict:
     return next(x for f in ("jarvis_matin.json", "jarvis.json") if (x := (lire_json(data / f) or {}).get("donnees")))
 
 
-def textes(jarvis: dict) -> list[str]:
-    """Textes à enregistrer, tels que le téléphone les cherchera : l'introduction, puis un texte par carte."""
-    return list(dict.fromkeys([f"Bonjour. {jarvis['intro']}", *[" ".join(c["voix"]) for c in jarvis["cartes"]]]))
+def textes(jarvis: dict, developpe: bool = True) -> list[str]:
+    """Textes à enregistrer, tels que le téléphone les cherchera : l'introduction, un texte par carte, puis les phrases de « développe »."""
+    return list(dict.fromkeys([f"Bonjour. {jarvis['intro']}", *[" ".join(c["voix"]) for c in jarvis["cartes"]], *[t for c in jarvis["cartes"] if developpe for t in c.get("developpe") or []]]))
 
 
 def cle(texte: str, reglages: dict = REGLAGES) -> str:
@@ -65,14 +65,14 @@ def ecart(mesure: tuple[float, float], reglages: dict = REGLAGES) -> float:
     return max(0.0, trop) + max(0.0, plat)
 
 
-def plan(jarvis: dict, ancien: dict, dossier: Path) -> tuple[list[dict], list[str]]:
+def plan(jarvis: dict, ancien: dict, dossier: Path, developpe: bool = True) -> tuple[list[dict], list[str]]:
     """(enregistrements du jour, textes à fabriquer). Un son déjà fait est réutilisé."""
     clips, a_faire = [], []
     for t in textes(jarvis):
         connu = next((c for c in ancien.get("clips") or [] if c["texte"] == t and c["fichier"] == f"{cle(t)}.mp3" and (dossier / c["fichier"]).is_file()), None)
         if connu:
             clips.append(connu)
-        else:
+        elif developpe or t in textes(jarvis, False):
             a_faire.append(t)
     return clips, a_faire
 
@@ -115,10 +115,10 @@ def encoder(son, hz, sortie: Path) -> None:  # pragma: no cover - ffmpeg
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f.name, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "24000", "-ac", "1", "-b:a", "64k", str(sortie)], check=True)
 
 
-def enregistrer(jarvis: dict, dossier: Path, outils=fabrique, encoder=encoder, reglages: dict = REGLAGES) -> dict:
+def enregistrer(jarvis: dict, dossier: Path, outils=fabrique, encoder=encoder, reglages: dict = REGLAGES, developpe: bool = True) -> dict:
     dossier.mkdir(parents=True, exist_ok=True)
     ancien = lire_json(dossier / "index.json") or {}
-    clips, a_faire = plan(jarvis, ancien, dossier)
+    clips, a_faire = plan(jarvis, ancien, dossier, developpe)
     echecs = []
     if a_faire:
         dire, entendre, mesurer = outils()
@@ -148,11 +148,12 @@ def enregistrer(jarvis: dict, dossier: Path, outils=fabrique, encoder=encoder, r
     ordre = {t: i for i, t in enumerate(textes(jarvis))}
     clips.sort(key=lambda c: ordre[c["texte"]])
     # Les sons du passage précédent restent un tour : un téléphone peut encore avoir l'ancien briefing
-    garder = {c["fichier"] for c in clips} | {c["fichier"] for c in ancien.get("clips") or []}
+    veille = ancien.get("veille") or [] if ancien.get("date") == jarvis["date"] else [c["fichier"] for c in ancien.get("clips") or []]
+    garder = {c["fichier"] for c in clips} | {c["fichier"] for c in ancien.get("clips") or []} | set(veille)
     for f in dossier.glob("*.mp3"):
         if f.name not in garder:
             f.unlink()
-    index = {"genere_le": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "date": jarvis["date"], "version": reglages["version"], "clips": clips, "echecs": len(echecs)}
+    index = {"genere_le": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "date": jarvis["date"], "version": reglages["version"], "clips": clips, "veille": veille, "echecs": len(echecs)}
     (dossier / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     LOG.info("Voix : %d enregistrement(s), %d fabriqué(s), %d abandonné(s)", len(clips), len(a_faire) - len(echecs), len(echecs))
     return index
@@ -162,8 +163,9 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Voix de Jarvis")
     p.add_argument("--data", default=str(RACINE / "data"))
     p.add_argument("--sortie", required=True, help="dossier de la branche jarvis-voix")
+    p.add_argument("--essentiel", action="store_true", help="le brief seul, sans les phrases de « développe »")
     a = p.parse_args(argv)
-    enregistrer(briefing_lu(Path(a.data)), Path(a.sortie))
+    enregistrer(briefing_lu(Path(a.data)), Path(a.sortie), developpe=not a.essentiel)
     return 0
 
 

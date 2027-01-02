@@ -14,7 +14,7 @@ Chef d'orchestre : « Où investir maintenant, et avec quelle conviction ? »
    revue hebdomadaire du samedi (synthese.py) ; dépôt facultatif sur Google Drive (drive.py) ;
 6. suivi de performance des verdicts et calibration de la conviction (suivi.py).
 
-Modes : « complet » (7 h 15 UTC, après les agents du matin) ; « leger » (toutes les heures pendant les marchés :
+Modes : « complet » (3 h 42 UTC en semaine, 7 h 15 le week-end, après les agents du matin) ; « leger » (toutes les heures pendant les marchés :
 alertes, et verdicts touchés par un changement de palier de risque, un choc de marché ou un événement
 géopolitique de gravité ≥ 4).
 """

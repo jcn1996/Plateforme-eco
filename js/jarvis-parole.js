@@ -13,7 +13,7 @@ import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
 import { cibleOrdre, positionsPartageables, rubriquePrivee, sansMontants, suiteDe } from './menu-index.js';
-import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, evenements, FluxVoix, Decoupeur, TexteContinu, ligneCout, raisonEchec } from './jarvis-parole-logique.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, ordreBrief, evenements, FluxVoix, Decoupeur, TexteContinu, ligneCout, raisonEchec } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
@@ -383,9 +383,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
    * Ordinateur : pendant qu'il parle, une phrase dite par-dessus est transcrite ; seuls « ouvre… » et « stop » ont un effet
    * (sa propre voix, captée par le micro, ne déclenche donc rien). Pas sur iPhone : ouvrir le micro y baisse le volume.
    */
-  async function surveiller(j) {
-    if (ecrit || iOS()) return;
-    const la = () => j === jeton && etat === 'parole';
+  async function surveiller(la, surPhrase, ordres = ORDRES_MAX) {
+    if (iOS()) return;
     let flux, contexte, suivi;
     const fermer = () => { clearInterval(suivi); flux?.getTracks().forEach((t) => t.stop()); contexte?.close?.().catch?.(() => {}); };
     try {
@@ -395,7 +394,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       const analyse = contexte.createAnalyser(), ondes = new Float32Array(1024);
       analyse.fftSize = 1024;
       contexte.createMediaStreamSource(flux).connect(analyse);
-      let reste = ORDRES_MAX, enregistreur, morceaux, oreille, depart;
+      let reste = ordres, enregistreur, morceaux, oreille, depart;
       const armer = () => {
         const m = morceaux = [];
         oreille = new Oreille({ mini: 0.03, confirmation: 0.25, silence: 0.7 });
@@ -411,8 +410,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
             const son = await decoder(await new Blob(m, { type: e.mimeType }).arrayBuffer());
             const { question } = await (await demander('/question', { audio: enBase64(wav(garder(son.getChannelData(0), debut, Infinity, son.sampleRate), son.sampleRate)), ordres: true })).json();
             if (!la() || !question) return;
-            if (demandeArret(question)) { arreter(); return; }
-            if (cibleOrdre(question)) await surLocal(question);
+            await surPhrase(question);
           } catch { /* écoute d'appoint : la réponse continue */ }
         };
         e.stop();
@@ -467,7 +465,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
         parti = true;
         changer('parole', `${TEXTES.parole[1]} (réflexion ${reflexion}, voix ${secondes(performance.now() - debut)})`);
         surDebut();
-        surveiller(j);
+        if (!ecrit) surveiller(() => j === jeton && etat === 'parole', (q) => { if (demandeArret(q)) arreter(); else if (cibleOrdre(q)) return surLocal(q); return null; });
       }
       const libre = () => voixJarvis.liberer(son.url);
       if (!voixJarvis.jouer(son, { texte: '.', surLigne: () => scene()?.accentuer(), surFin: () => { libre(); suivant(); }, surEchec: () => { libre(); telephone('son refusé par l’appareil'); } })) { telephone('son illisible'); return; }
@@ -532,6 +530,11 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     ecrire: () => { if (etat === 'ecoute') { couper(); changer('repos', 'Écrivez votre question.'); } },
     /** Visage touché pendant la conversation : il se tait et écoute ; touché pendant qu'il écoute : stop. */
     toucherVisage: () => { if (etat === 'repos' || etat === 'parole') commencer(); else if (etat === 'ecoute' && micro?.manuel) micro.finir(); else arreter(); },
+    /** Pendant le brief, sur ordinateur et seulement si le micro est déjà autorisé : « passe », « développe », « stop ». */
+    ecouterBrief: async (la, surOrdre) => {
+      if (!code() || (await navigator.permissions?.query({ name: 'microphone' }).catch(() => null))?.state !== 'granted' || !la()) return;
+      surveiller(la, (q) => { const o = ordreBrief(q); if (o) surOrdre(o); }, 8);
+    },
     fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; },
   };
 }

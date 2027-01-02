@@ -58,7 +58,7 @@ Chaque jour, l'agent **enregistre sans les utiliser** trois familles de signaux 
 
 ## 6. Rythme
 
-- Décision chaque jour de semaine à 7 h 33 UTC (workflow `agent-trader.yml`, lancé par le planificateur), après l'analyse complète du chef d'orchestre (7 h 15) : rééquilibrage le premier jour de décision du mois, vérification les autres jours.
+- Décision chaque jour de semaine à 7 h 33 UTC (workflow `agent-trader.yml`, lancé par le planificateur), après l'analyse complète du chef d'orchestre (3 h 42) : rééquilibrage le premier jour de décision du mois, vérification les autres jours.
 - Toutes les heures (minute 5) de 8 h à 21 h UTC en semaine : exécution des ordres, valorisation, contrôle des paris pays, signaux en observation (une fois par jour) ; décision du jour si elle n'a pas pu être prise à 7 h 33.
 - **Aucune décision sur données périmées ou incomplètes** : sortie du chef d'orchestre de moins de 26 h avec l'analyse complète du jour, ses sélections et ses lignes pays, agent risque de moins de 30 h. Sinon, l'agent attend, note les raisons et réessaie à l'exécution horaire suivante.
 

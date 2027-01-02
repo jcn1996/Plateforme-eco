@@ -17,7 +17,8 @@ export const SECTIONS_MENU = [
     { libelle: 'Où investir', detail: 'chef d’orchestre : verdicts et allocation', route: { type: 'investir' } },
     { libelle: 'Recommandations de Jarvis', detail: 'actions, indices, thématiques : pour, contre, point d’entrée', route: { type: 'conseils' } },
     { libelle: 'Signaux d’achat forts', detail: 'les actifs où les signaux convergent (5 au plus)', route: { type: 'signaux-forts' } },
-    { libelle: 'Briefing', detail: 'briefing complet du jour', action: 'briefing' },
+    { libelle: 'Brief du matin', detail: 'verdict, faits, agenda, signaux, pistes ; bilan le samedi', route: { type: 'brief' } },
+    { libelle: 'Briefing du chef d’orchestre', detail: 'synthèse complète du jour', action: 'briefing' },
   ] },
   { titre: 'Analyses', entrees: [
     { libelle: 'Globe des pays', detail: 'notes, flux d’investissement, risques', route: { type: 'globe' } },

@@ -1,6 +1,6 @@
 # Précédents historiques (sans IA, lecture seule) : ce qui a suivi des situations comparables sur le S&P 500 et le Nasdaq,
 # et largeur du marché. Règles fixées avant les résultats : agents/precedents/regles.md.
-# - du mardi au samedi à 5 h 41 UTC, après la clôture de New York et avant le briefing de Jarvis (7 h 58) ;
+# - du mardi au samedi à 2 h 27 UTC, après la clôture de New York et avant le brief de Jarvis (3 h 57) ;
 # - lancé par le planificateur (réveil externe) ; ce planning GitHub reste en secours ;
 # - à la main : onglet Actions → « Précédents historiques » → « Run workflow ».
 # N'écrit que data/precedents.json, data/precedents/ et son journal. Aucun effet sur les signaux.
@@ -8,7 +8,7 @@ name: Précédents historiques
 
 on:
   schedule:
-    - cron: "41 5 * * 2-6"
+    - cron: "27 2 * * 2-6"
   workflow_dispatch:
 
 permissions:

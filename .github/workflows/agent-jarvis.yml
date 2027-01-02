@@ -1,16 +1,17 @@
 # Jarvis (lecture seule) : synthèse data/jarvis.json (sans IA) et briefing du matin data/jarvis_matin.json.
-# - du lundi au vendredi à 4 h 40 UTC (5 h 40 ou 6 h 40 à Paris, selon la saison) : le briefing est rédigé une fois par Claude,
-#   par le relais de Jarvis et dans son plafond du jour, puis gardé jusqu'au lendemain ; si ce passage échoue, le suivant le fait ;
-# - chaque jour à 7 h 58 UTC, après le chef d'orchestre ; puis quatre fois dans la journée pour suivre ses mises à jour ;
+# - du lundi au vendredi à 3 h 57 UTC, après les agents du matin : le brief est rédigé une fois par Claude, par le relais de Jarvis
+#   et dans son plafond du jour, puis enregistré à voix haute (30 à 50 min) : prêt avant 7 h 30 à Paris, été comme hiver ;
+#   si ce passage échoue, le suivant le fait ; le samedi, le bilan de la semaine est écrit au passage de 7 h 58 ;
+# - chaque jour à 7 h 58 UTC, puis quatre fois dans la journée pour suivre les mises à jour du chef d'orchestre ;
 # - lancé par le planificateur (réveil externe) ; ces plannings GitHub restent en secours ;
 # - à la main : onglet Actions → « Jarvis (briefing) » → « Run workflow ».
-# N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pertinence.json, data/registre.json, data/jarvis/, data/menu-index.json et son journal. Aucune donnée de portefeuille.
-# Seul secret lu : JARVIS_CODE (accès au relais), par la seule étape « Composer le briefing ».
+# N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pistes.json, brief/, data/pertinence.json, data/registre.json, data/jarvis/, data/menu-index.json et son journal. Aucune donnée de portefeuille.
+# Secrets lus par la seule étape « Composer le briefing » : JARVIS_CODE (accès au relais) et FRED_API_KEY (chiffres économiques, clé gratuite).
 name: Jarvis (briefing)
 
 on:
   schedule:
-    - cron: "40 4 * * 1-5"
+    - cron: "57 3 * * 1-5"
     - cron: "58 7 * * *"
     - cron: "28 9,13,17,21 * * *"
   workflow_dispatch:
@@ -55,12 +56,14 @@ jobs:
         run: python -m agents.jarvis ${{ inputs.briefing && '--briefing' || '' }}
         env:
           JARVIS_CODE: ${{ secrets.JARVIS_CODE }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
 
       - name: Commiter le briefing s'il a changé
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/jarvis_matin.json ]; then git add data/jarvis_matin.json; fi
+          if [ -f data/pistes.json ]; then git add data/pistes.json brief; fi
           if [ -f data/pertinence.json ]; then git add data/pertinence.json; fi
           if [ -f data/registre.json ]; then git add data/registre.json; fi
           git add data/jarvis.json data/jarvis data/menu-index.json data/journal/agent-jarvis.json data/journal/index.json

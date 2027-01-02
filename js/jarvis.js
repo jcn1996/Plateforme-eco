@@ -18,6 +18,8 @@ import { traitsBuste } from './jarvis-buste.js';
 import { ficheNommee, indexNoms, moments, supportsReponse } from './jarvis-supports.js';
 import { cibleOrdre, demandeReflexion, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
 import { positionsEnPourcent, repondrePortefeuilles } from './jarvis-prive.js';
+import { enrichies } from './jarvis-prive.js';
+import { phraseTouchees, positionsTouchees } from './brief.js';
 import { dollars } from './jarvis-parole-logique.js';
 import { Lecteur, cartePortefeuilles, ordonner, phrases, redactionDe, jourLong, sonMuet } from './jarvis-logique.js';
 
@@ -60,7 +62,8 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   const AIDE_SON = 'Pas de son ? Coupez le mode silencieux de l’iPhone.';
   const compteur = el('span', { class: 'jarvis-compteur mono' });
   const zoneCarte = el('div', { class: 'jarvis-zone-carte' });
-  const suivant = el('button', { class: 'bouton', type: 'button', onclick: () => lecteur.passer() }, 'Suivant');
+  const suivant = el('button', { class: 'bouton', type: 'button', onclick: () => lecteur.passer() }, 'Passe');
+  const developpe = el('button', { class: 'bouton', type: 'button', hidden: true, onclick: () => developper() }, 'Développe');
   const stop = el('button', { class: 'bouton jarvis-stop', type: 'button', onclick: () => arreter() }, '■ Stop');
 
   const transcrire = el('button', { class: 'bouton', type: 'button', hidden: true, onclick: () => {
@@ -144,7 +147,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
   matchMedia('(min-width: 960px)').addEventListener?.('change', () => arreter()); // rotation d'une tablette : disposition à refaire
 
-  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), zoneSupports, ecrire, jauge, reglages, sousTitre, avis, zoneCarte);
+  panneau.append(el('div', { class: 'jarvis-tete' }, mini, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, developpe, suivant, transcrire, stop), zoneSupports, ecrire, jauge, reglages, sousTitre, avis, zoneCarte);
 
   const voixJarvis = new VoixJarvis();
   const lecteur = new Lecteur({
@@ -298,7 +301,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     section.classList.add('jarvis-actif');
     panneau.hidden = false;
     panneau.classList.add('est-conversation');
-    suivant.hidden = true;
+    suivant.hidden = developpe.hidden = true;
     stop.textContent = 'Fermer';
     compteur.textContent = '';
     transcrire.hidden = false;
@@ -334,7 +337,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     globalThis.speechSynthesis?.getVoices();
     charge = chargerBriefing().then((b) => {
       briefing = b ?? briefing;
-      if (briefing) sons = voixJarvis.preparer([introduction(briefing), ...briefing.cartes.map((c) => c.voix.join(' '))]);
+      if (briefing) sons = voixJarvis.preparer([introduction(briefing), ...briefing.cartes.map((c) => c.voix.join(' ')), ...briefing.cartes.flatMap((c) => c.developpe ?? [])]);
     });
     return charge;
   }
@@ -358,12 +361,15 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     rang = i;
     const c = cartes[i];
     compteur.textContent = c ? `${i + 1} / ${cartes.length}` : '';
+    developpe.hidden = !c?.developpe?.length;
     const avecPanneau = Boolean(c) && panneaux.a(c.agent) && !['conseil', 'piste', 'entreprise'].includes(c.type) && !c.liens?.length; // une carte avec lien ou fiche reste visible
     if (avecPanneau) poserPanneaux();
     if (!avecPanneau || panneaux.grandEcran()) zoneCarte.replaceChildren(...(c ? [dessinerCarte(c)] : []));
     panneaux.activer(avecPanneau ? c.agent : panneaux.grandEcran() ? c?.agent ?? null : null);
     zoneCarte.scrollTop = 0;
   }
+
+  const developper = () => { developpe.hidden = true; lecteur.developper(cartes[rang]?.developpe); };
 
   /** Appelé dans le geste de l'utilisateur : la première phrase doit partir tout de suite (règle de l'iPhone). */
   function lancer() {
@@ -380,6 +386,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     lecteur.demarrer(pret ? [{ carte: -1, texte: intro, son: true }] : []);
     if (!pret) sousTitre.textContent = 'Un instant…';
     const numero = (lancer.numero = (lancer.numero ?? 0) + 1);
+    parole.ecouterBrief(() => lecteur.actif && numero === lancer.numero, (o) => { if (o === 'passe') lecteur.passer(); else if (o === 'developpe') developper(); else arreter(); });
     Promise.all([portefeuilles(), attente]).then(([c]) => {
       if (!lecteur.actif || numero !== lancer.numero) return; // arrêté pendant le calcul
       cartes = ordonner(b, c);
@@ -424,7 +431,10 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   async function portefeuilles() {
     try {
       const [etat, series] = await Promise.all([lireEtat(), chargerSeriesPubliques()]);
-      return cartePortefeuilles(etat, { ...publics(), series });
+      const carte = cartePortefeuilles(etat, { ...publics(), series });
+      if (!carte.disponible || !briefing?.parties) return carte;
+      const touchees = positionsTouchees(enrichies(etat, { ...publics(), series }).lignes, briefing.parties);
+      return { ...carte, voix: [...carte.voix, phraseTouchees(touchees)], faits: [...touchees.map((t) => ({ libelle: t.nom, texte: `${t.partie} : ${t.texte}` })), ...carte.faits] };
     } catch {
       return { ...cartePortefeuilles(null), voix: ['Portefeuilles : stockage de l’appareil illisible.'] };
     }
@@ -455,9 +465,10 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
       aLire(aller),
       el('div', { class: 'jarvis-actions' },
         relaisPret ? el('button', { class: 'bouton', type: 'button', onclick: converser }, '🎙 Lui parler') : null,
-        el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'conseils' }) }, 'Recommandations'),
+        el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'brief' }) }, 'Lire le brief'),
+        el('button', { class: 'bouton', type: 'button', onclick: aller({ type: 'conseils' }) }, 'Recommandations'),
         el('button', { class: 'bouton', type: 'button', onclick: aller({ type: 'mes-portefeuilles' }) }, 'Mes portefeuilles')),
-      el('p', { class: 'jarvis-source' }, [redactionDe(briefing), briefing?.mention].filter(Boolean).join(' '))));
+      el('p', { class: 'jarvis-source' }, [redactionDe(briefing), briefing?.parties ? null : briefing?.mention].filter(Boolean).join(' '))));
   }
 
   function fermer() {

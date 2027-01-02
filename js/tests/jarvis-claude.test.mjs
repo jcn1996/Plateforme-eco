@@ -334,6 +334,7 @@ test('briefing : la phrase sur les portefeuilles est ajoutée sur l’appareil, 
   assert.deepEqual(types(c('matin', 'piste', 'risque')), ['matin', 'piste', 'portefeuilles', 'risque']);
   assert.deepEqual(types(c('nasdaq', 'risque')), ['portefeuilles', 'nasdaq', 'risque']);
   assert.deepEqual(types(null), ['portefeuilles']);
+  assert.deepEqual(types(c('verdict', 'hier', 'pistes', 'alertes')), ['verdict', 'hier', 'pistes', 'portefeuilles', 'alertes']);
   assert.match(redactionDe({ redaction: 'claude', cartes: [] }), /Claude/);
   assert.match(redactionDe({ redaction: 'règles', ...c('matin') }), /sans IA/);
 });

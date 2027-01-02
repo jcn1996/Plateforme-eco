@@ -106,12 +106,14 @@ export function choisirVoix(voix, { locale = false } = {}) {
 
 /** Briefing du matin : la phrase sur les portefeuilles, calculée ici, se place juste avant le risque du jour ; ancienne synthèse : en tête. */
 export function ordonner(briefing, portefeuilles) {
-  const cartes = briefing?.cartes ?? [], i = cartes.findIndex((c) => c.type === 'matin') < 0 ? 0 : cartes.findIndex((c) => c.type === 'risque');
+  const cartes = briefing?.cartes ?? [], apres = cartes.findIndex((c) => c.type === 'pistes' || c.type === 'performance');
+  if (apres >= 0) return [...cartes.slice(0, apres + 1), portefeuilles, ...cartes.slice(apres + 1)];
+  const i = cartes.findIndex((c) => c.type === 'matin') < 0 ? 0 : cartes.findIndex((c) => c.type === 'risque');
   return i < 0 ? [...cartes, portefeuilles] : [...cartes.slice(0, i), portefeuilles, ...cartes.slice(i)];
 }
 
 /** Qui a écrit le briefing. */
-export const redactionDe = (b) => (b?.redaction === 'claude' ? 'Écrit par Claude ce jour-là, chiffres vérifiés par script.' : b?.cartes?.some((c) => c.type === 'matin') ? 'Écrit sans IA ce jour-là.' : '');
+export const redactionDe = (b) => (b?.redaction === 'claude' ? 'Écrit par Claude ce jour-là, chiffres vérifiés par script.' : (b?.parties || b?.cartes?.some((c) => c.type === 'matin')) ? 'Écrit sans IA ce jour-là.' : '');
 
 /** Suite des phrases du briefing : [{ carte (rang), texte, prive }] ; une carte enregistrée (`son`) est jouée d'un seul tenant. */
 export function phrases(cartes, enregistre = () => false) {
@@ -176,6 +178,17 @@ export class Lecteur {
     while (this.file.length && this.file[0].carte === c) this.file.shift();
     this.#couper();
     this.#suivante();
+  }
+
+  /** « Développe » : remplace la fin de la carte en cours par son détail. Renvoie false s'il n'y en a pas. */
+  developper(textes) {
+    const c = this.courante?.carte;
+    if (!this.actif || !textes?.length || c == null || c < 0) return false;
+    while (this.file.length && this.file[0].carte === c) this.file.shift();
+    this.#couper();
+    this.file.unshift(...textes.map((texte) => ({ carte: c, texte, prive: false, son: Boolean(this.voixJarvis?.a?.(texte)) })));
+    this.#suivante();
+    return true;
   }
 
   #couper() {

@@ -171,16 +171,16 @@ class TestGeopolitique(Base):
         self.appel("2026-11-03T14:21:00Z")
         self.assertEqual(len(self.geo()), 1)  # fait : pas de second lancement
 
-    def test_synthese_de_six_heures(self):
-        self.journal("agent-geopolitique.yml", "2026-11-03T05:04:00Z")
-        self.appel("2026-11-03T06:06:00Z")
+    def test_synthese_de_trois_heures(self):
+        self.journal("agent-geopolitique.yml", "2026-11-03T02:04:00Z")
+        self.appel("2026-11-03T03:06:00Z")
         self.assertEqual(self.geo(), [("agent-geopolitique.yml", {"mode": "quotidien"})])
 
-    def test_six_heures_manquee_rattrapee_en_quotidien(self):
-        # Exécution de 5 h faite ; 6 h 03 et 7 h 03 manquées : le créneau le plus récent (horaire) est lancé,
-        # l'agent écrit quand même la synthèse du jour, qui manque après 6 h UTC
-        self.journal("agent-geopolitique.yml", "2026-11-03T05:04:00Z")
-        self.appel("2026-11-03T07:10:00Z")
+    def test_trois_heures_manquees_rattrapee_en_quotidien(self):
+        # Exécution de 2 h faite ; 3 h 03 et 4 h 03 manquées : le créneau le plus récent (horaire) est lancé,
+        # l'agent écrit quand même la synthèse du jour, si elle manque après 6 h UTC
+        self.journal("agent-geopolitique.yml", "2026-11-03T02:04:00Z")
+        self.appel("2026-11-03T04:10:00Z")
         self.assertEqual(self.geo(), [("agent-geopolitique.yml", {"mode": "horaire"})])
 
 

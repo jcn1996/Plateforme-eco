@@ -12,7 +12,7 @@ import { variation } from './outils.js';
 
 const pct = (v) => `${v.toFixed(1).replace('.', ',')} %`;
 
-function enrichies(etat, publics) {
+export function enrichies(etat, publics) {
   const toutes = { ...publics.series, ...(etat.series_synchro ?? {}) }, fx = toutes['EURUSD=X'];
   const refs = construireReferences({ entreprises: publics.entreprises ?? [], pays: publics.pays ?? [], chef: publics.chef ?? null, series: toutes, eurusd: fx?.length ? fx.at(-1)[1] : null });
   return enrichir(etat.portefeuilles.flatMap((p) => p.lignes ?? []), refs);

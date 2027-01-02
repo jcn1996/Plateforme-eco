@@ -2,7 +2,7 @@
 # (instituts nationaux, banques centrales, FMI, OCDE, BRI, Banque mondiale, Eurostat,
 # BCE, Yahoo Finance), avec vérification croisée, puis commite le résultat sur main
 # (données, journal des sources et récapitulatif du jour).
-# - automatiquement chaque jour à 6 h 11 UTC (minute décalée : GitHub retarde ou saute
+# - automatiquement chaque jour à 2 h 41 UTC (minute décalée : GitHub retarde ou saute
 #   souvent les tâches aux minutes rondes ; le workflow « Rattrapage » relance si besoin) ;
 # - mode « flux » du mardi au samedi à 2 h 07 UTC (22 h 07 à New York en heure d'été, 21 h 07 en
 #   hiver), après la publication des parts en circulation et des VL par les émetteurs d'ETF :
@@ -13,7 +13,7 @@ name: Agent pays
 
 on:
   schedule:
-    - cron: "11 6 * * *"               # exécution complète
+    - cron: "41 2 * * *"               # exécution complète
     - cron: "7 2 * * 2-6"              # flux des ETF pays, en soirée (heure de New York)
   workflow_dispatch:
     inputs:
