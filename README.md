@@ -8,7 +8,7 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
 ## Ce que fait le prototype
 
 - **Accueil : Jarvis et les agents** (premier écran, `#/` ; `js/accueil.js`, `js/jarvis-scene.js`, `js/panneaux.js`). Sous l'en-tête et le bandeau des marchés, inchangés :
-  - **visage de Jarvis** (Three.js ; toucher = il écoute aussitôt, le micro se coupe après 6 s de silence ; le toucher pendant qu'il parle l'arrête ; transcription à la demande ; la tête suit la souris) ; version SVG à plat en mode léger, avec « réduire les animations » ou sans WebGL ;
+  - **visage de Jarvis** (Three.js ; toucher = il écoute aussitôt, le micro se coupe après 6 s de silence ; le toucher pendant qu'il parle l'arrête ; transcription à la demande ; les lignes du visage se déforment sous la souris) ; version SVG à plat en mode léger, avec « réduire les animations » ou sans WebGL ;
   - **12 mini-panneaux**, un par agent : nom, chiffre clé et courbe de la même donnée, ce qu'il mesure et son évolution (grand écran), fait clé, point d'état vert (à jour), orange (une source secondaire manque) ou rouge (en panne). Chiffre orange : donnée de plus de 7 jours. Téléphone : grille de 2 colonnes sous le visage ; grand écran : deux colonnes courbes de chaque côté ;
   - **toucher** un mini-panneau l'agrandit en panneau complet (`#/accueil/<agent>` : courbe, détails, état et raisons, rôle, bouton vers son écran) ; les autres s'estompent et un filet le relie à Jarvis (rouge si l'agent est en panne). C'est le même composant que pendant le briefing ;
   - le contenu de chaque panneau est défini dans `js/panneaux-logique.js` (`AGENTS_PANNEAUX`) ; noms, couleurs, poids et écrans dans [`config/reseau_agents.json`](config/reseau_agents.json) ;

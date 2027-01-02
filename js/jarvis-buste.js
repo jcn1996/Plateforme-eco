@@ -137,11 +137,23 @@ export function traitsBuste() {
 
 const CADRE = { l: 2.7, h: 2.75, y: 0.12 }; // plan qui porte le dessin
 
+/** Souris : autour d'elle, la matière gonfle et se laisse entraîner. `deplace` : sens direct (particules) ; `source` : sens inverse (dessin). */
+const SOURIS = /* glsl */`
+  uniform vec3 uSouris;     // position, et présence (0 à 1)
+  uniform vec2 uElan;       // retard de la matière sur la souris
+  uniform float uRide;      // avance des rides qui partent de la souris
+  vec2 deplace(vec2 p) {
+    vec2 e = p - uSouris.xy;
+    float d = length(e);
+    return (uElan + 0.5 * e + 0.014 * smoothstep(0.0, 0.16, d) * e / max(d, 0.02) * sin(d * 24.0 - uRide)) * uSouris.z * exp(-d * d / 0.1);
+  }
+  vec2 source(vec2 p) { return p - deplace(p); }`;
+
 const VS_VISAGE = /* glsl */`
   varying vec2 vP;
   void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
-const FS_VISAGE = /* glsl */`
+const FS_VISAGE = /* glsl */`${SOURIS}
   uniform sampler2D tChamp;
   uniform vec3 uTeinte;
   uniform float uPhase;     // avance plus vite quand il parle
@@ -151,7 +163,7 @@ const FS_VISAGE = /* glsl */`
   uniform float uVoix;      // 0..1 : intensité de la voix
   uniform float uForce;
   uniform float uTrait;     // épaisseur des lignes (pixels physiques)
-  uniform vec2 uTour;       // mouvement de tête : léger balancement, et suivi de la souris
+  uniform vec2 uTour;       // léger mouvement de tête
   varying vec2 vP;
 
   vec4 lire(vec2 p) {
@@ -185,14 +197,15 @@ const FS_VISAGE = /* glsl */`
   }
 
   void main() {
-    vec2 p = vP;
+    vec2 p = source(vP);
     vec4 F = lire(p);
     float dh = F.r, dt = F.b;
     float aa = fwidth(p.x);
     float tete = 1.0 - smoothstep(-aa, aa, dh);
     float torse = (1.0 - smoothstep(-aa, aa, dt)) * (1.0 - tete);
     float bas = smoothstep(-1.12, -0.72, p.y);
-    float anime = 1.4 * uBalayage * exp(-pow((p.y - 0.15 - 0.8 * sin(uPhase * 1.4)) * 7.0, 2.0))
+    float pres = uSouris.z * exp(-dot(vP - uSouris.xy, vP - uSouris.xy) / 0.1);
+    float anime = 0.7 * pres + 1.4 * uBalayage * exp(-pow((p.y - 0.15 - 0.8 * sin(uPhase * 1.4)) * 7.0, 2.0))
       + 0.9 * uOndes * pow(0.5 + 0.5 * sin(length(p - vec2(0.0, 0.27)) * 15.0 + uPhase * 4.0), 4.0);
     vec3 clair = mix(uTeinte, vec3(0.3, 0.86, 1.0), 0.6);
     vec3 c = vec3(0.0);
@@ -240,13 +253,13 @@ const FS_VISAGE = /* glsl */`
 
     float opaque = max(tete, torse * bas) * 0.94;
     c += vec3(0.0015, 0.005, 0.014) * opaque;
-    float bordure = smoothstep(1.35, 1.12, abs(p.x)) * smoothstep(1.49, 1.25, p.y); // aucune coupure nette au bord du plan
+    float bordure = smoothstep(1.35, 1.12, abs(vP.x)) * smoothstep(1.49, 1.25, vP.y); // aucune coupure nette au bord du plan
     gl_FragColor = vec4(c * uForce * max(bordure, opaque), opaque);
     #include <colorspace_fragment>
   }`;
 
 /** Particules : naissent sur le contour, s'éloignent et s'éteignent ; gerbe au sommet du crâne. */
-const VS_ECLATS = /* glsl */`
+const VS_ECLATS = /* glsl */`${SOURIS}
   attribute vec2 aSens;
   attribute vec4 aHasard;   // phase, vitesse, portée, taille
   uniform float uPhase;
@@ -259,6 +272,7 @@ const VS_ECLATS = /* glsl */`
     float loin = aHasard.z * (1.0 + 0.35 * uVoix);
     vec2 p = position.xy + aSens * loin * (1.0 - (1.0 - vie) * (1.0 - vie));
     p += vec2(sin(uPhase * 0.7 + aHasard.x * 50.0), cos(uPhase * 0.6 + aHasard.y * 40.0)) * 0.012 * vie;
+    p += deplace(p);
     vGros = aHasard.w;
     vVie = (1.0 - vie) * smoothstep(0.0, 0.06, vie) * (0.7 + 0.3 * sin(uPhase * 2.0 + aHasard.x * 90.0));
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0.02, 1.0);
@@ -308,7 +322,7 @@ function semer() {
 
 /**
  * Visage animé à ajouter au centre du réseau. `additif` et `transparent` : mélanges de la scène.
- * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), regarder(x, y), phrase() }.
+ * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), survoler(x, y), quitter(), phrase() }.
  */
 export function creerBuste(THREE, { additif, transparent }) {
   const source = champBuste();
@@ -320,6 +334,7 @@ export function creerBuste(THREE, { additif, transparent }) {
   const u = {
     tChamp: { value: texture }, uTeinte: { value: new THREE.Color(TEINTES.veille) }, uPhase: { value: 0 }, uBalayage: { value: 0 }, uOndes: { value: 0 },
     uParole: { value: 0 }, uVoix: { value: 0 }, uForce: { value: 1 }, uTaille: { value: 2 }, uTrait: { value: 1 }, uTour: { value: new THREE.Vector2() },
+    uSouris: { value: new THREE.Vector3() }, uElan: { value: new THREE.Vector2() }, uRide: { value: 0 },
   };
   const geometrie = new THREE.PlaneGeometry(CADRE.l, CADRE.h).translate(0, CADRE.y, 0);
   const visage = new THREE.Mesh(geometrie, transparent(THREE, new THREE.ShaderMaterial({ vertexShader: VS_VISAGE, fragmentShader: FS_VISAGE, uniforms: u, extensions: { derivatives: true } })));
@@ -335,7 +350,7 @@ export function creerBuste(THREE, { additif, transparent }) {
   objet.add(visage, eclats);
 
   const cible = new THREE.Color(TEINTES.veille);
-  const regard = { x: 0, y: 0, cx: 0, cy: 0 }; // direction suivie, de −1 à 1, et sa cible
+  const souris = { x: 0, y: 0, la: false }, traine = { x: 0, y: 0 }; // `traine` : la matière, qui rattrape la souris avec un temps de retard
   let etat = 'veille', accent = 0, lireVoix = () => null;
   const vers = (x, c, v) => { x.value += (c - x.value) * v; };
   return {
@@ -343,8 +358,13 @@ export function creerBuste(THREE, { additif, transparent }) {
     definirEtat(e) { etat = ETATS_JARVIS.includes(e) ? e : 'veille'; cible.setHex(TEINTES[etat]); },
     definirRatio(r) { u.uTaille.value = Math.max(1.4, r * 1.05); u.uTrait.value = Math.max(0.7, r * 0.45); },
     phrase() { accent = 1; },
-    /** Tourne doucement la tête vers un point (−1 à 1 ; 0, 0 : de face). */
-    regarder(x, y) { regard.cx = Math.max(-1, Math.min(1, x)); regard.cy = Math.max(-1, Math.min(1, y)); },
+    /** Souris au-dessus du dessin, dans son repère : la structure se déforme autour d'elle et la suit. */
+    survoler(x, y) {
+      if (u.uSouris.value.z < 0.02) { u.uSouris.value.set(x, y, 0.02); traine.x = x; traine.y = y; } // arrivée : pas de traînée depuis l'ancienne place
+      souris.x = x; souris.y = y; souris.la = true;
+    },
+    /** Souris partie : la structure reprend sa forme. */
+    quitter() { souris.la = false; },
     /** Niveau réel de la voix de Jarvis (0 à 1), ou null : intensité simulée. */
     ecouterVoix(f) { lireVoix = f ?? (() => null); },
     animer(t, s, lumiere) {
@@ -362,11 +382,16 @@ export function creerBuste(THREE, { additif, transparent }) {
       accent *= Math.exp(-s * 2);
       const souffle = 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 5);
       u.uForce.value = lumiere * (0.94 + 0.08 * souffle + 0.08 * accent);
-      const suivi = 1 - Math.exp(-s * 5);
-      regard.x += (regard.cx - regard.x) * suivi;
-      regard.y += (regard.cy - regard.y) * suivi;
-      u.uTour.value.set(Math.sin(t * 0.43) * 0.022 - regard.x * 0.1, Math.sin(t * 0.31 + 1) * 0.014 - regard.y * 0.07);
-      objet.rotation.set(-regard.y * 0.1, regard.x * 0.2, 0);
+      u.uTour.value.set(Math.sin(t * 0.43) * 0.022, Math.sin(t * 0.31 + 1) * 0.014);
+      const m = u.uSouris.value, suit = 1 - Math.exp(-s * 16), rattrape = 1 - Math.exp(-s * 3.2);
+      m.x += (souris.x - m.x) * suit;
+      m.y += (souris.y - m.y) * suit;
+      m.z += ((souris.la ? 1 : 0) - m.z) * (1 - Math.exp(-s * (souris.la ? 8 : 3.5)));
+      traine.x += (m.x - traine.x) * rattrape;
+      traine.y += (m.y - traine.y) * rattrape;
+      const ex = m.x - traine.x, ey = m.y - traine.y, k = 0.22 / Math.max(0.22, Math.hypot(ex, ey)); // étirement borné : les lignes ne se croisent pas
+      u.uRide.value = (t * 5) % (2 * Math.PI);
+      u.uElan.value.set(ex * k, ey * k);
       objet.scale.setScalar(1 + 0.006 * souffle);
     },
     liberer() { texture.dispose(); },
