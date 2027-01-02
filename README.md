@@ -90,6 +90,20 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
 - **Mode léger** (⚡) : densité de pixels limitée à 2, sans halo, 30 images/s ; graphiques simples à la place des widgets TradingView.
 - **PWA** : l'appli s'installe sur l'écran d'accueil. Le service worker charge l'appli « réseau d'abord », donc la dernière version s'affiche dès l'ouverture ; elle reste utilisable hors ligne.
 
+## Jarvis (briefing de l'accueil, lecture seule)
+
+Au centre de l'accueil, un buste en particules et lignes 3D, entièrement calculé (`js/jarvis-buste.js`) : bleu en veille, orange quand il parle ; états « écoute » et « réflexion » prêts pour la conversation vocale. Version à plat en mode léger ou si l'appareil demande de réduire les animations. Le toucher lance un briefing d'environ une minute, lu par la voix française du téléphone, avec sous-titres, boutons « Suivant » et « Stop », une seule carte à la fois ; la bulle de l'agent cité s'illumine. « Où investir » et les signaux d'achat forts sont juste sous la scène.
+
+- **Ordre** : portefeuilles, baisse du Nasdaq 100 depuis son sommet, 1 à 3 signaux, précédent historique (« pas encore disponible » avant l'étape 2), 1 ou 2 actualités, risque du jour. Chaque carte est datée ; une donnée absente ou trop ancienne est signalée.
+- **Portefeuilles** : carte calculée sur l'appareil (`js/jarvis-logique.js`), jamais écrite ni envoyée, sans requête par titre. La voix ne dit que des pourcentages, et seulement avec une voix installée sur l'appareil ; les montants sont affichés.
+- **Signaux** : lignes de la liste du chef d'orchestre à conviction forte, sans alerte de sortie, dont le point d'entrée (agent anticipation) est « Début de retournement » ou « Délaissé à surveiller » et date de 5 jours au plus. Aucune : « rien à faire aujourd'hui ». Jarvis ne change ni les signaux, ni les sélections, ni le portefeuille démo.
+- **Source** : `data/jarvis.json`, écrit par `agents/jarvis/` (réglages : `agents/jarvis/config.json`) ; workflow `.github/workflows/agent-jarvis.yml`, chaque jour à 7 h 58 UTC, puis à 9 h 28, 13 h 28, 17 h 28 et 21 h 28 UTC. Au-delà de 165 mots, la seconde actualité puis les derniers signaux sont retirés et listés à la fin.
+
+```
+python -m agents.jarvis                          # écrit data/jarvis.json
+python -m agents.jarvis --data /tmp/essai/data   # sur une copie des données
+```
+
 ## Agent pays (données réelles)
 
 L'agent pays se trouve dans `agents/`, en Python 3.12.

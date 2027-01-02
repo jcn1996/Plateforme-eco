@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "version": 1,
+    "genere_le": "2027-01-01T21:35:23Z",
+    "source": "agent-jarvis",
+    "fictif": false,
+    "version_agent": "1.0"
+  },
+  "donnees": {
+    "date": "2027-01-01",
+    "date_courte": "01/01",
+    "redaction": "règles",
+    "intro": "Briefing du 1er janvier.",
+    "cartes": [
+      {
+        "id": "nasdaq",
+        "type": "nasdaq",
+        "agent": "marches",
+        "titre": "Nasdaq 100",
+        "voix": [
+          "Le Nasdaq 100 est 12,7 % sous son sommet historique du 6 octobre."
+        ],
+        "faits": [
+          {
+            "libelle": "Depuis le sommet",
+            "texte": "−12,7 %"
+          },
+          {
+            "libelle": "Sommet (clôture)",
+            "texte": "31 224 pts, le 6 octobre 2026"
+          },
+          {
+            "libelle": "Dernière clôture",
+            "texte": "27 264 pts, le 31 décembre 2026"
+          }
+        ],
+        "date_donnee": "2026-12-31",
+        "source": "Yahoo Finance, clôtures depuis le 1er octobre 1985",
+        "route": null,
+        "disponible": true
+      },
+      {
+        "id": "signal-PTON",
+        "type": "signal",
+        "agent": "entreprises",
+        "titre": "Peloton Interactive, Inc.",
+        "voix": [
+          "Peloton Interactive, Inc. : début de retournement.",
+          "Pour : le cash-flow disponible représente 16,0 % de la valeur en Bourse par an.",
+          "Contre : Z-score d'Altman de −1,03 : zone de détresse financière (sous 1,8).",
+          "Le résultat de ces règles au backtest n'est pas disponible."
+        ],
+        "faits": [
+          {
+            "libelle": "Pourquoi",
+            "texte": "Le cash-flow disponible représente 16,0 % de la valeur en Bourse par an."
+          },
+          {
+            "libelle": "Pourquoi pas",
+            "texte": "Z-score d'Altman de −1,03 : zone de détresse financière (sous 1,8)."
+          },
+          {
+            "libelle": "Point d'entrée",
+            "texte": "Début de retournement : cours repassé au-dessus de sa MM200 il y a 11 séance(s) (+1,4 %) ; valorisation au percentile 31 de ses 5 ans · cours 5,48 le 31 décembre"
+          },
+          {
+            "libelle": "Backtest",
+            "texte": "résultat non disponible pour cette règle"
+          }
+        ],
+        "date_donnee": "2026-12-31",
+        "source": "Chef d'orchestre et agent anticipation",
+        "route": {
+          "type": "entreprise",
+          "id": "PTON"
+        },
+        "disponible": true,
+        "rang": 1
+      },
+      {
+        "id": "signal-TTD",
+        "type": "signal",
+        "agent": "entreprises",
+        "titre": "The Trade Desk, Inc.",
+        "voix": [
+          "The Trade Desk, Inc. : à surveiller, encore 15 % sous sa moyenne à 200 jours.",
+          "Pour : le cash-flow disponible représente 12,5 % de la valeur en Bourse par an.",
+          "Contre : l'agent entreprises, sur l'ensemble de ses critères, recommande « Attendre » à 12 mois (note 70/100)."
+        ],
+        "faits": [
+          {
+            "libelle": "Pourquoi",
+            "texte": "Le cash-flow disponible représente 12,5 % de la valeur en Bourse par an."
+          },
+          {
+            "libelle": "Pourquoi pas",
+            "texte": "L'agent entreprises, sur l'ensemble de ses critères, recommande « Attendre » à 12 mois (note 70/100)."
+          },
+          {
+            "libelle": "Point d'entrée",
+            "texte": "Délaissé à surveiller : cours −15,4 % sous sa MM200, valorisation au percentile 6 de ses 5 ans · cours 14,53 le 31 décembre"
+          },
+          {
+            "libelle": "Backtest",
+            "texte": "résultat non disponible pour cette règle"
+          }
+        ],
+        "date_donnee": "2026-12-31",
+        "source": "Chef d'orchestre et agent anticipation",
+        "route": {
+          "type": "entreprise",
+          "id": "TTD"
+        },
+        "disponible": true,
+        "rang": 2
+      },
+      {
+        "id": "precedent",
+        "type": "precedent",
+        "agent": "backtest",
+        "titre": "Précédent historique",
+        "voix": [
+          "Précédent historique : pas encore disponible."
+        ],
+        "faits": [
+          {
+            "libelle": "État",
+            "texte": "Cette rubrique arrivera avec l'étape 2."
+          }
+        ],
+        "date_donnee": null,
+        "source": "",
+        "route": null,
+        "disponible": false
+      },
+      {
+        "id": "actualite-1",
+        "type": "actualite",
+        "agent": "geopolitique",
+        "titre": "Tensions militaires et blocus maritime dans le détroit d'Hormuz",
+        "voix": [
+          "Actualité : Tensions militaires et blocus maritime dans le détroit d'Hormuz."
+        ],
+        "faits": [
+          {
+            "libelle": "En bref",
+            "texte": "Des frappes aériennes américaines ont visé l'île de Qeshm en Iran, entraînant des menaces de riposte des autorités iraniennes et des incidents dans le détroit d'Ormuz."
+          },
+          {
+            "libelle": "Scénario contraire",
+            "texte": "Un accord diplomatique rapide ou une sécurisation militaire efficace de la route maritime pourrait stabiliser les cours."
+          },
+          {
+            "libelle": "Gravité",
+            "texte": "5 sur 5 · 7 sources indépendantes"
+          }
+        ],
+        "date_donnee": "2027-01-01",
+        "source": "Agent géopolitique",
+        "route": {
+          "type": "geopolitique"
+        },
+        "disponible": true,
+        "liens": [
+          {
+            "titre": "Guerre au Moyen-Orient: les États-Unis menacent l’Iran de nouvelles frappes, le Royaume-Uni annonce le retrait de son personnel diplomatique à Téhéran",
+            "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOZFRfY3daWFpaWHA1LXdBVm5YVk9CblVWZXlOcDhpc3JxcWRBVkJjX0ZqZzRTcVVQdzNWTm5QNjBuNHctUHdWcURraTFBRWZHQmxHNjVMSWFoZy1qbmpwZDNrM1ZFWEIzOFhOMDdTcWtEVmRZcEtRSGpWVWtjVWpyS0o3Mm9ETmZoUm94V0hLNFl1b2pjRm1aX3FWQjFZRVk5SUpYV2RzcGxOUXU1dFpXVXlEZXJYa3VQdDc1WFAxRzQzbWZXZ3A0TndjU0dBR1UxX0FqZ1ZBT3NiOVB4N3VOVTFSUVJCV0VMOWU2VzRpU3RLaGVwdDBLN2Y0YTlrdHBjYkZ6VUJMRDREdWM3TG1SMk5EZWFuWWlwbEhRRHpkWWloZDdVLUZSc1Y1bG8?oc=5"
+          },
+          {
+            "titre": "La Türkiye condamne les attaques israéliennes contre Gaza malgré le cessez-le-feu",
+            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNR0lVa1U1cTZ3R09ZRUtkRFZVWmpSaU03RFlXY0U1WUFObUNIOHd2dU83N2luRUFxUnhCdWtwdU5zb0t6b1U0bGFFUDhmTFFqNWZweElkYmF5a1VHaWgzRjRKb2NvVk5qaXhlZVdvcFRLYXY4Q21EM3F2dG1vUXdfdnl2anZsYnRQb01JOVB5X2haSlNQTlo0MGZTWUJ2RmVSQ0hBTndlOW9CYkJSOFZSSEVYckpicVllZjlFdW9UZk1SNUtPeHVfRTYxeko?oc=5"
+          }
+        ]
+      },
+      {
+        "id": "risque",
+        "type": "risque",
+        "agent": "risque",
+        "titre": "Risque du jour",
+        "voix": [
+          "Risque du jour : palier Vigilance, stress financier à 64 sur 100.",
+          "Point de tension : le coût du crédit des entreprises américaines fragiles, plus tendu que 93 % du temps sur 3 ans."
+        ],
+        "faits": [
+          {
+            "libelle": "Palier",
+            "texte": "Vigilance · 64/100"
+          },
+          {
+            "libelle": "Point de tension",
+            "texte": "Le coût du crédit des entreprises américaines fragiles : plus tendu que 93 % du temps sur 3 ans"
+          },
+          {
+            "libelle": "Scénario contraire",
+            "texte": "Les écarts de crédit sont tendus mais la volatilité reste contenue : les marchés d'actions ne valident pas (encore) ce stress."
+          }
+        ],
+        "date_donnee": "2026-12-31",
+        "source": "Agent risque",
+        "route": {
+          "type": "risque"
+        },
+        "disponible": true
+      }
+    ],
+    "retires": [
+      "Frappes américaines à Cuba et réactions internationales",
+      "Dana Incorporated"
+    ],
+    "mots": 158,
+    "mention": "Avis indicatif généré automatiquement, sans prise en compte de votre situation personnelle. Aucun ordre n'est passé."
+  }
+}

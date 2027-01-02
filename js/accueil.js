@@ -2,8 +2,9 @@
    Accueil : réseau des agents (premier écran)
    --------------------------------------------------------------------------
    Sous l'en-tête et le bandeau des marchés (inchangés) :
-   - la scène du réseau (js/reseau-scene.js) : le chef d'orchestre au centre,
+   - la scène du réseau (js/reseau-scene.js) : Jarvis au centre (toucher = briefing, js/jarvis.js),
      12 agents autour, une information par bulle (config/reseau_agents.json) ;
+   - juste dessous, les raccourcis « Où investir » et « Signaux d'achat forts » ;
    - une légende discrète des liens ;
    - la carte repliable « À retenir aujourd'hui » (liste unique du chef d'orchestre, révisée chaque mois) ;
    - le panneau de synthèse d'un agent, ouvert en touchant sa bulle (#/accueil/<agent>).
@@ -15,6 +16,7 @@ import { lirePreference, memoriserPreference } from './interface.js';
 import { statutAgent } from './sante.js';
 import { CONFIG_RESEAU, ETATS_RESEAU, calculerReseau, fichiersReseau, aRetenir } from './reseau.js';
 import { SceneReseau } from './reseau-scene.js';
+import { creerJarvis } from './jarvis.js';
 
 const CLE_CARTE = 'salle-controle:a-retenir';
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,9 +49,11 @@ async function lireDonnees(fichier) {
  * - sources : données déjà chargées par l'appli { 'data/chef.json': chef, … } ;
  * - chargeurs : lecteurs à utiliser pour les autres fichiers { 'data/inities.json': () => … } ;
  * - contexte() : { chef, alertes, entrepriseExiste(ticker), paysExiste(code) } ;
+ * - publics() : données publiques utiles à la carte des portefeuilles de Jarvis { entreprises, pays, chef } ;
+ * - signauxForts() : promesse de { texte, route } pour le raccourci (null si indisponible) ;
  * - naviguer(route), fermer() : navigation de l'appli.
  */
-export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, naviguer, fermer, leger = false, pastilleCentre = null }) {
+export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, leger = false, signauxForts = null }) {
   let config = null;
   let scene = null;
   let reseau = null;
@@ -68,12 +72,18 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     el('li', {}, trait('decision', 'panne'), 'anneau et lien rouges, bulle éteinte, sans impulsion : en panne (✕)'),
     el('li', {}, el('span', { class: 'reseau-etat reseau-pastille-degrade', 'aria-hidden': 'true' }, '●'), ' sous le nom et anneau orange : dégradé, une source secondaire manque'),
   );
+  const raccourcis = el('div', { class: 'reseau-raccourcis' },
+    el('button', { class: 'bouton bouton--accent', type: 'button', onclick: () => naviguer({ type: 'investir' }) }, 'Où investir'));
   const etatScene = el('p', { class: 'reseau-mode', 'aria-live': 'polite' });
   const carte = el('section', { class: 'carte a-retenir', 'aria-labelledby': 'a-retenir-titre' });
   const defilement = el('div', { class: 'accueil-defilement' },
-    el('h2', { class: 'visuellement-cache' }, 'Réseau des agents'), zone, legende, etatScene, carte);
+    el('h2', { class: 'visuellement-cache' }, 'Réseau des agents'), zone, raccourcis, legende, etatScene, carte);
   const panneau = el('aside', { class: 'synthese-agent', id: 'synthese-agent', hidden: true, 'aria-labelledby': 'synthese-agent-titre' });
   section.replaceChildren(defilement, panneau);
+  const jarvis = creerJarvis({
+    section, scene: () => scene, publics, naviguer,
+    avantDebut: () => { if (agentOuvert) fermer(); defilement.scrollTo?.({ top: 0 }); },
+  });
 
   /* ---------------------------------------------------------------- données */
 
@@ -100,7 +110,9 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       return;
     }
     reconstruire();
+    jarvis.preparer();
     await lancerScene();
+    ajouterSignauxForts();
     remplirCarte();
     chargerManquants();
   }
@@ -113,31 +125,24 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       reseau, mode: modeVoulu(),
       // Téléphone : la bulle au-dessus du panneau de synthèse (en bas) ; grand écran : panneau à droite
       focus: () => (matchMedia('(min-width: 960px)').matches ? 0.42 : 0.3),
-      surChoix: (cle) => naviguer({ type: 'accueil', id: cle }),
-      surCentre: () => naviguer({ type: 'investir' }),
+      surChoix: (cle) => { jarvis.arreter(); naviguer({ type: 'accueil', id: cle }); },
+      surCentre: () => jarvis.lancer(),
     });
     const mode = await scene.demarrer();
-    poserPastille();
     etatScene.textContent = mode === '2d'
-      ? (modeLeger ? 'Version à plat (mode léger), sans impulsions.' : mouvementReduit.matches ? 'Version à plat : l’appareil demande de réduire les animations.' : 'Version à plat : la 3D n’est pas disponible sur cet appareil.')
-      : 'Faites tourner le réseau du doigt, pincez pour zoomer, touchez une bulle pour sa synthèse.';
+      ? (modeLeger ? 'Touchez Jarvis pour le briefing. Version à plat (mode léger), sans impulsions.' : mouvementReduit.matches ? 'Touchez Jarvis pour le briefing. Version à plat : l’appareil demande de réduire les animations.' : 'Touchez Jarvis pour le briefing. Version à plat : la 3D n’est pas disponible sur cet appareil.')
+      : 'Touchez Jarvis pour le briefing, une bulle pour sa synthèse. Pas de son ? Désactivez le mode silencieux.';
     scene.focaliser(agentOuvert);
     scene.definirActif(actif);
   }
 
-  // Pastille sous la bulle centrale (chargée une fois, sans bloquer la scène ; absente si les données manquent)
-  let pastille;
-  function poserPastille() {
-    if (!pastilleCentre) return;
-    pastille ??= Promise.resolve().then(pastilleCentre).catch(() => null);
-    const s = scene;
-    pastille.then((p) => {
-      if (!p || s !== scene) return;
-      s.definirPastille({ texte: p.texte, surClic: () => naviguer(p.route) });
-    });
+  /** Raccourci « Signaux d'achat forts » (absent si les données manquent). */
+  async function ajouterSignauxForts() {
+    const p = await Promise.resolve().then(() => signauxForts?.()).catch(() => null);
+    if (p?.texte) raccourcis.append(el('button', { class: 'bouton reseau-raccourci-signaux', type: 'button', onclick: () => naviguer(p.route) }, p.texte));
   }
 
-  mouvementReduit.addEventListener?.('change', () => { if (scene) lancerScene(); });
+  mouvementReduit.addEventListener?.('change', () => { if (scene) { jarvis.arreter(); lancerScene(); } });
 
   /* ---------------------------------------------------------------- carte « À retenir aujourd'hui » */
 
@@ -273,12 +278,13 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     definirActif(a) {
       actif = a;
       section.hidden = !a;
+      if (!a) jarvis.arreter();
       scene?.definirActif(a);
     },
     definirLeger(l) {
       if (l === modeLeger) return;
       modeLeger = l;
-      if (scene) lancerScene();
+      if (scene) { jarvis.arreter(); lancerScene(); }
     },
     /** Journaux des agents (écran « Santé des agents ») : états recalculés. */
     majSante(agents) {

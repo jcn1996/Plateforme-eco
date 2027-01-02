@@ -153,7 +153,7 @@ export function texteAccessible(n) {
   const parties = [n.centre ? `${n.nom}, ${n.role ?? 'chef d’orchestre'}` : n.nom, n.info];
   if (!n.centre) parties.push(n.poids === 'decision' ? 'pèse dans la décision' : 'contexte');
   parties.push(`état : ${ETATS_RESEAU[n.etat]?.libelle ?? n.etat}`);
-  return `${parties.filter(Boolean).join(' · ')}. ${n.centre ? 'Ouvrir « Où investir »' : 'Ouvrir la synthèse de l’agent'}.`;
+  return `${parties.filter(Boolean).join(' · ')}. ${n.centre ? 'Écouter le briefing' : 'Ouvrir la synthèse de l’agent'}.`;
 }
 
 /* ------------------------------------------------------------------ disposition */
