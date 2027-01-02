@@ -18,6 +18,7 @@ import { traitsBuste } from './jarvis-buste.js';
 import { ficheNommee, indexNoms, moments, supportsReponse } from './jarvis-supports.js';
 import { cibleOrdre, demandeReflexion, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
 import { positionsEnPourcent, repondrePortefeuilles } from './jarvis-prive.js';
+import { dollars } from './jarvis-parole-logique.js';
 import { Lecteur, cartePortefeuilles, ordonner, phrases, redactionDe, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIERS = ['data/jarvis_matin.json', 'data/jarvis.json']; // briefing du matin ; à défaut (avant le tout premier), la synthèse
@@ -82,18 +83,28 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   const jauge = el('button', { class: 'jarvis-jauge', type: 'button', 'aria-expanded': 'false', onclick: () => { reglages.hidden = !reglages.hidden; jauge.setAttribute('aria-expanded', String(!reglages.hidden)); if (!reglages.hidden) ouvrirReglages(); } }, 'Claude');
   const coche = el('input', { type: 'checkbox', onchange: () => memoriserPreference(CLE_PARTAGE, coche.checked ? '1' : '0') });
   const fiche = el('textarea', { rows: '5', maxlength: '2000', 'aria-label': 'Ma fiche de profil', placeholder: 'Mon objectif, ma façon de réagir, ce que j’attends de vous…' });
-  const etatFiche = el('small', { 'aria-live': 'polite' }), moyennes = el('p', {});
+  const etatFiche = el('small', { 'aria-live': 'polite' }), moyennes = el('p', {}), detail = el('ul', { class: 'jarvis-usage', hidden: true, 'aria-label': 'Détail de la dépense du jour' });
   const reglages = el('form', { class: 'jarvis-reglages', hidden: true, onsubmit: (e) => { e.preventDefault(); etatFiche.textContent = 'Enregistrement…'; parole.relais('/profil', { texte: fiche.value }).then((x) => { etatFiche.textContent = x ? 'Enregistrée.' : 'Code personnel requis.'; }, (x) => { etatFiche.textContent = x.pourMoi ? x.message : 'Pas de connexion.'; }); } },
-    moyennes,
+    moyennes, detail,
     el('label', { class: 'jarvis-partager' }, coche, el('span', {}, el('strong', {}, 'Partager avec Claude'), el('small', {}, 'Noms et poids en % de vos positions, seulement quand vous demandez un avis dessus. Jamais de montant ni de numéro de compte, jamais à Google.'))),
     el('label', {}, el('strong', {}, 'Ma fiche de profil'), fiche),
     el('div', { class: 'jarvis-actions' }, el('button', { class: 'bouton', type: 'submit' }, 'Enregistrer la fiche'), etatFiche));
 
-  const dollars = (v, d = 3) => `${v.toFixed(d).replace('.', ',')} $`;
+  let dernierCout = null, usage = null;
   function montrerBudget(x) {
     if (!x?.plafond) return;
-    jauge.textContent = x.claude === false ? 'Claude : pas branché ▾' : `Claude : ${dollars(x.depense, 4)} sur ${dollars(x.plafond, 2)} aujourd’hui ▾`;
+    if ('usage' in x) usage = x.usage;
+    if (x.cout != null) dernierCout = x.cout;
+    jauge.textContent = x.claude === false ? 'Claude : pas branché ▾' : `${dernierCout == null ? '' : `Réponse : ${dollars(dernierCout)} · `}Aujourd’hui : ${dollars(x.depense)} sur ${dollars(x.plafond, 2)} ▾`;
     jauge.classList.toggle('est-plein', x.depense > x.plafond * 0.9);
+    montrerUsage(x.depense);
+  }
+  /** Détail du jour : réponses, tokens et coût par usage (compteurs du relais, tous appareils confondus). */
+  function montrerUsage(depense) {
+    const lignes = Object.entries(usage?.lignes ?? {}), reste = depense - lignes.reduce((s, [, l]) => s + l.cout, 0) / 1e6;
+    detail.replaceChildren(...lignes.map(([nom, l]) => el('li', {}, `${nom} : ${l.n} · ${l.entree ? `${(l.entree + l.sortie).toLocaleString('fr-FR')} tokens · ` : ''}${dollars(l.cout / 1e6)}`)),
+      ...(reste > 0.00005 ? [el('li', {}, `Sans détail (avant la mise à jour, ou réponse coupée) : ${dollars(reste)}`)] : []));
+    detail.hidden = !detail.children.length;
   }
   function mesures() {
     let m = null;
@@ -102,7 +113,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
   function montrerMoyennes() {
     const m = mesures();
-    moyennes.textContent = m.n ? `Aujourd’hui sur cet appareil : ${m.n} réponse${m.n > 1 ? 's' : ''}, en moyenne ${dollars(m.cout / m.n, 4)} et ${(m.delai / m.n / 1000).toFixed(1).replace('.', ',')} s avant les premiers mots.` : 'Pas encore de réponse aujourd’hui sur cet appareil.';
+    moyennes.textContent = m.n ? `Aujourd’hui sur cet appareil : ${m.n} réponse${m.n > 1 ? 's' : ''}, en moyenne ${dollars(m.cout / m.n)} et ${(m.delai / m.n / 1000).toFixed(1).replace('.', ',')} s avant les premiers mots.` : 'Pas encore de réponse aujourd’hui sur cet appareil.';
   }
   function noterMesure(x) {
     montrerBudget(x);
@@ -114,6 +125,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   function ouvrirReglages() {
     coche.checked = partageActif();
     montrerMoyennes();
+    parole.relais('/etat').then(montrerBudget).catch(() => {});
     parole.relais('/profil').then((x) => { if (x && document.activeElement !== fiche) fiche.value = x.profil; }).catch(() => { etatFiche.textContent = 'Fiche illisible pour le moment.'; });
   }
 

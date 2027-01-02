@@ -4,7 +4,7 @@
    Le micro est coupé pendant qu'il réfléchit et qu'il parle : il ne s'entend pas lui-même, et l'iPhone
    garde le plein volume. Sur ordinateur, il entend quand même « ouvre… » et « stop » pendant qu'il parle.
    La question (le son) part vers le relais, qui la fait transcrire par Google ; rien n'est envoyé tant que personne ne parle.
-   Claude répond, au fil de l'eau ; Gemini le remplace si le plafond du jour est atteint ou en cas de panne.
+   Le relais choisit qui répond, du moins cher au plus cher : script, Gemini, Claude Haiku, puis Sonnet sur « analyse approfondie ».
    Ordres d'ouverture et questions personnelles : traités sur l'appareil (`surLocal`), sans réponse de l'IA.
    Seule exception, si « Partager avec Claude » est activé : noms et poids en % des positions, pour Claude seul (réponse lue par le téléphone).
    ========================================================================== */
@@ -13,7 +13,7 @@ import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
 import { cibleOrdre, positionsPartageables, rubriquePrivee, sansMontants, suiteDe } from './menu-index.js';
-import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, evenements, FluxVoix, Decoupeur, TexteContinu, raisonEchec } from './jarvis-parole-logique.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, evenements, FluxVoix, Decoupeur, TexteContinu, ligneCout, raisonEchec } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
@@ -360,13 +360,14 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     if (j !== jeton) return;
     const inconnus = nombresInconnus(reponse, `${sources} ${JSON.stringify(positions ?? '')} ${question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
     const notes = [
-      fin?.signal ? `${MOTIFS[fin.signal] ?? MOTIFS.panne} : Gemini a répondu, sans vos portefeuilles.` : '',
+      fin?.signal === 'gemini' ? 'Gemini indisponible : Claude a répondu.' : fin?.signal ? `${MOTIFS[fin.signal] ?? MOTIFS.panne} : Gemini a répondu, sans vos portefeuilles.` : '',
       rate || fin?.coupe ? 'Réponse interrompue.' : '',
       inconnus.length ? `À vérifier, absent des données : ${inconnus.join(', ')}.` : '',
       prive ? 'Noms et poids en % partagés avec Claude, aucun montant.' : ''].filter(Boolean);
     reserve = notes.slice(0, prive ? -1 : undefined).join(' ');
     if (reserve && etat === 'parole') annoncer(aide.textContent);
     if (notes.length) bulle.append(el('small', {}, notes.join(' ')));
+    bulle.append(el('small', { class: 'parole-cout' }, ligneCout(fin)));
     fil.scrollTop = bulle.offsetTop - fil.offsetTop;
     historique.push({ q: prive ? sansMontants(question) : question, r: reponse, ...(prive ? { p: true } : {}) });
     while (historique.length > 8) historique.shift();

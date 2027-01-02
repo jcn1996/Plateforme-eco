@@ -5,7 +5,7 @@
    ========================================================================== */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { MODELES_CLAUDE, cout, coutMaximal } from './claude.js';
+import { MODELES_CLAUDE, cout, coutMaximal, usageDe } from './claude.js';
 
 const MAX = 3000; // tokens de la réponse
 const CONSIGNE = `Tu es Jarvis, l'assistant vocal d'un investisseur particulier français. Tu écris le briefing du matin, lu à voix haute. Tu vouvoies.
@@ -36,13 +36,8 @@ export async function redigerBriefing(env, { sujets, memoire, jour, plafond }, f
   const messages = [{ role: 'user', content: `SUJETS :\n${JSON.stringify(sujets)}` }];
   const schema = { type: 'object', properties: Object.fromEntries(sujets.map((s) => [s.id, { type: 'string' }])), required: sujets.map((s) => s.id), additionalProperties: false };
   const taille = JSON.stringify([CONSIGNE, messages, schema]).length;
-  let m, reserve, r;
-  for (const cle of ['sonnet', 'haiku']) { // un avis : Sonnet ; plus assez dans le plafond : Haiku
-    m = { ...MODELES_CLAUDE[cle], max: MAX };
-    reserve = coutMaximal(m, taille);
-    r = await memoire.reserver(jour, reserve, plafond);
-    if (r.ok) break;
-  }
+  const m = { ...MODELES_CLAUDE.haiku, max: MAX }; // Sonnet : seulement sur « analyse approfondie », jamais ici
+  const reserve = coutMaximal(m, taille), r = await memoire.reserver(jour, reserve, plafond);
   if (!r.ok) return { textes: null, signal: 'plafond', depense: r.depense };
   const client = fabrique({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 60_000 });
   let message;
@@ -52,7 +47,7 @@ export async function redigerBriefing(env, { sujets, memoire, jour, plafond }, f
     const depense = e instanceof Anthropic.APIError && e.status ? (await memoire.regler(jour, reserve, 0)).depense : r.depense;
     return { textes: null, signal: 'panne', depense };
   }
-  const reel = cout(m, message.usage), { depense } = await memoire.regler(jour, reserve, reel);
+  const reel = cout(m, message.usage), { depense } = await memoire.regler(jour, reserve, reel, usageDe('Briefing (Haiku)', message.usage));
   try {
     if (message.stop_reason !== 'end_turn') throw new Error('réponse incomplète');
     const x = JSON.parse(message.content.filter((b) => b.type === 'text').map((b) => b.text).join(''));

@@ -142,7 +142,7 @@ test('relais : question → Gemini, modèle suivant si quota, clé jamais renvoy
     const t = await r.text();
     assert.equal(r.status, 200);
     const { essais, ...x } = JSON.parse(t);
-    assert.deepEqual(x, { question: 'Le risque ?', reponse: '64 sur 100.', modele: 'b', rubriques: ['risque'], cout: 0, signal: 'indisponible' });
+    assert.deepEqual(x, { question: 'Le risque ?', reponse: '64 sur 100.', modele: 'b', rubriques: ['risque'], cout: 0 });
     assert.deepEqual(essais.map((e) => [e.modele, e.statut]), [['a', 429], ['b', 200]]);
     assert.ok(!t.includes('cle-secrete'));
     assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://site.test');
@@ -170,7 +170,7 @@ test('relais : /voix transmet le son ; aucun code du relais n’écrit dans les 
     assert.deepEqual(appels.map((a) => a.model), ['v', 'w']);
     assert.equal(appels[1].input[0].content[0].text, 'Bonjour');
   } finally { globalThis.fetch = vrai; }
-  for (const f of ['worker', 'claude', 'memoire']) assert.ok(!/console\./.test(readFileSync(new URL(`../../relais/${f}.js`, import.meta.url), 'utf8')), f);
+  for (const f of ['worker', 'claude', 'memoire', 'briefing', 'chiffres', 'condense']) assert.ok(!/console\./.test(readFileSync(new URL(`../../relais/${f}.js`, import.meta.url), 'utf8')), f);
 });
 
 test('flux de la voix : son reconstitué même coupé au milieu d’un octet ou d’une ligne', () => {

@@ -3,21 +3,25 @@
    Le téléphone envoie la question (audio ou texte) ; le relais la transcrit, puis ajoute 1 à 3 résumés PUBLICS du Menu et interroge l'IA.
    - VERROU (js/menu-index.js) : une question personnelle (portefeuilles, historique, réglages) ou un ordre d'ouverture n'a pas de réponse
      de l'IA ; elle est rendue au téléphone, qui répond lui-même. Seules les rubriques « public » de data/menu-index.json sont lues ;
-   - Claude répond (relais/claude.js), dans la limite de PLAFOND_JOUR dollars par jour ; plafond atteint ou panne : Gemini, en le signalant ;
+   - du moins cher au plus cher : chiffre simple sans IA (relais/chiffres.js) ; réponse identique du jour déjà donnée ; Gemini (gratuit) pour une
+     question simple sur des données publiques ; Haiku pour un avis, une analyse, un portefeuille partagé ou si Gemini est en panne ; Sonnet
+     seulement sur « analyse approfondie » (relais/claude.js) ; PLAFOND_JOUR dollars par jour chez Claude, ensuite Gemini, en le signalant ;
    - Gemini transcrit la voix et fabrique le son. Il ne reçoit JAMAIS de portefeuille, ni d'échange qui en parle ;
    - les clés restent ici, en secret (GEMINI_API_KEY, ANTHROPIC_API_KEY) ; accès par code personnel (JARVIS_CODE) ;
    - origine limitée au site, nombre de requêtes limité, rien n'est enregistré ni écrit dans les journaux ;
    - aucune action possible : le relais ne sait que répondre par du texte ou du son.
    ========================================================================== */
 
-import { cibleOrdre, estPublique, positionsPartageables, rubriquePrivee, rubriquesUtiles, sansMontants, suiteDe } from '../js/menu-index.js';
+import { cibleOrdre, demandeDeveloppe, estPublique, nu, positionsPartageables, quiRepond, rubriquePrivee, rubriquesUtiles, sansMontants, suiteDe } from '../js/menu-index.js';
 import { redigerBriefing, sujetsValides } from './briefing.js';
+import { reponseChiffre } from './chiffres.js';
 import { demanderClaude } from './claude.js';
 import { jourParis, memoire as ouvrirMemoire } from './memoire.js';
 
 const TAILLE_MAX = 2_000_000; // environ 45 s de voix
 const MAX_REPONSE = 900;
 const RELANCE_MS = 2500; // sans réponse d'un modèle, le suivant est interrogé en parallèle
+const REPONSES_MAX = 60; // réponses publiques du jour gardées pour être réutilisées
 const PLAFOND_DEFAUT = 0.1; // dollars par jour
 const LIMITE_MS = 30000;
 const REPRISE_MS = 800; // tous les modèles en échec passager : un second essai de chacun
@@ -139,6 +143,8 @@ export const GEMINI = {
   },
 };
 
+const empreinte = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((o) => o.toString(16).padStart(2, '0')).join('');
+
 /** Comparaison sans fuite de durée. */
 export async function memeCode(a, b) {
   const h = async (t) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(t))));
@@ -180,7 +186,10 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
   const memoire = ouvrirMemoire(env), jour = jourParis(), plafond = Math.round((Number(env.PLAFOND_JOUR) || PLAFOND_DEFAUT) * 1e6);
   const claudePret = Boolean(env.ANTHROPIC_API_KEY && memoire);
   const budget = (depense) => ({ depense: depense / 1e6, plafond: plafond / 1e6 });
-  if (chemin === '/etat') return json({ claude: claudePret, ...budget(claudePret ? await memoire.depense(jour) : 0) });
+  if (chemin === '/etat') {
+    const u = memoire ? await memoire.lire('usage').catch(() => null) : null;
+    return json({ claude: claudePret, ...budget(claudePret ? await memoire.depense(jour) : 0), usage: u?.jour === jour ? u : null });
+  }
   if (chemin === '/profil') {
     if (!memoire) return erreur(503);
     if (typeof corps?.texte === 'string') await memoire.ecrire('profil', corps.texte.trim().slice(0, 2000));
@@ -238,27 +247,68 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
   const resume = (r) => lire(r.resume).then((t) => { try { return JSON.parse(t).donnees; } catch { return null; } });
   const resumes = await Promise.all(choix.map(resume));
   if (!resumes.some(Boolean)) return erreur(502, 'donnees');
-  const contexte = JSON.stringify(resumes.map((d, i) => d ?? { rubrique: choix[i].nom, contenu: 'donnée absente' }));
+  const fiches = resumes.map((d, i) => d ?? { rubrique: choix[i].nom, contenu: 'donnée absente' });
+  const qui = quiRepond(question, { positions: Boolean(positions) }), developper = demandeDeveloppe(question);
+  const ids = choix.map((r) => r.id), profil = claudePret ? await memoire.lire('profil').catch(() => null) : null;
+  // Même question, mêmes données, même suite de conversation : même empreinte. Jamais pour un portefeuille.
+  const cle = memoire && !positions ? await empreinte(JSON.stringify([qui, nu(question), fiches, profil, suite || developper ? passe.at(-1) ?? null : null])) : null;
+  const gardees = cle ? await memoire.lire('reponses').catch(() => null) : null;
 
-  /** Claude, puis Gemini s'il n'a rien pu dire. `dire` reçoit { texte }, { ouvrir }, puis le bilan { fin: … } ou { erreur }. */
+  /** `dire` reçoit { texte }, { ouvrir }, puis le bilan { fin: … } ou { erreur }. */
   const repondre = async (dire) => {
-    let signal = claudePret ? null : 'indisponible', c = null;
-    if (claudePret) {
-      c = await claude(env, {
-        question: positions ? sansMontants(question) : question, contexte, index, consigne: CONSIGNE, memoire, jour, plafond, portefeuille: positions,
-        historique: positions ? historique.map((h) => ({ q: sansMontants(h.q), r: h.r })) : passe, profil: await memoire.lire('profil').catch(() => null),
-      }, { lire: resume, surTexte: (texte) => dire({ texte }), surOuvrir: (ouvrir) => dire({ ouvrir }) }).catch(() => ({ texte: '', arret: 'panne', cout: 0, depense: null, lues: [] }));
-      if (c.texte.trim()) {
-        dire({ fin: { modele: c.modele, cout: c.cout / 1e6, ...budget(c.depense), rubriques: [...new Set([...choix.map((r) => r.id), ...c.lues])], prive: Boolean(positions), coupe: Boolean(c.arret) } });
-        return;
-      }
-      signal = c.arret;
+    const total = async (d) => (claudePret ? budget(d ?? await memoire.depense(jour)) : {});
+    const noter = (nom) => memoire?.noter(jour, nom).catch(() => {});
+    const chiffre = positions ? null : await reponseChiffre(question, (id) => { const r = index.find((x) => x.id === id); return estPublique(r) ? resume(r) : null; });
+    if (chiffre) {
+      dire({ texte: chiffre.texte });
+      await noter('Chiffre simple (sans IA)');
+      dire({ fin: { modele: 'script', cout: 0, ...await total(), rubriques: chiffre.rubriques } });
+      return;
     }
-    if (positions) { dire({ fin: { locale: 'prive', signal, ...(c?.depense == null ? {} : budget(c.depense)) } }); return; } // jamais à Gemini
-    const x = await ia.repondre(env, { texte: question, historique: passe, contexte });
-    if (!x.reponse) { dire({ erreur: await echec(x).json() }); return; }
-    dire({ texte: x.reponse });
-    dire({ fin: { modele: x.modele, essais: x.essais, cout: 0, signal, ...(c?.depense == null ? {} : budget(c.depense)), rubriques: choix.map((r) => r.id) } });
+    const deja = gardees?.jour === jour ? gardees.liste[cle] : null;
+    if (deja) {
+      dire({ texte: deja.texte });
+      await noter('Réponse réutilisée');
+      dire({ fin: { modele: deja.modele, reprise: true, cout: 0, ...await total(), rubriques: deja.rubriques } });
+      return;
+    }
+    const garder = async (texte, modele, rubriques) => {
+      if (!cle) return;
+      const g = await memoire.lire('reponses').catch(() => null), liste = g?.jour === jour ? g.liste : {};
+      await memoire.ecrire('reponses', { jour, liste: Object.fromEntries([...Object.entries(liste), [cle, { texte, modele, rubriques }]].slice(-REPONSES_MAX)) }).catch(() => {});
+    };
+
+    const parClaude = async (signal) => {
+      const c = await claude(env, {
+        question: positions ? sansMontants(question) : question, resumes: fiches, index, consigne: CONSIGNE, memoire, jour, plafond, portefeuille: positions, modele: qui === 'sonnet' ? 'sonnet' : 'haiku', developper,
+        historique: positions ? historique.map((h) => ({ q: sansMontants(h.q), r: h.r })) : passe, profil,
+      }, { lire: resume, surTexte: (texte) => dire({ texte }), surOuvrir: (ouvrir) => dire({ ouvrir }) }).catch(() => ({ texte: '', arret: 'panne', cout: 0, depense: null, lues: [] }));
+      if (!c.texte.trim()) return c;
+      const rubriques = [...new Set([...ids, ...c.lues])];
+      if (!c.arret) await garder(c.texte, c.modele, rubriques);
+      dire({ fin: { modele: c.modele, ...(signal ? { signal } : {}), cout: c.cout / 1e6, ...budget(c.depense), rubriques, prive: Boolean(positions), coupe: Boolean(c.arret) } });
+      return null;
+    };
+    const parGemini = async (signal, depense) => {
+      const x = await ia.repondre(env, { texte: question, historique: passe, contexte: JSON.stringify(fiches) });
+      if (!x.reponse) return x;
+      dire({ texte: x.reponse });
+      await noter('Gemini (gratuit)');
+      if (!signal) await garder(x.reponse, x.modele, ids);
+      dire({ fin: { modele: x.modele, essais: x.essais, cout: 0, ...(signal ? { signal } : {}), ...await total(depense), rubriques: ids } });
+      return null;
+    };
+
+    if (qui === 'gemini') {
+      const x = await parGemini();
+      if (x && (!claudePret || await parClaude('gemini'))) dire({ erreur: await echec(x).json() });
+      return;
+    }
+    const c = claudePret ? await parClaude() : { arret: 'indisponible' };
+    if (!c) return;
+    if (positions) { dire({ fin: { locale: 'prive', signal: c.arret, ...(c.depense == null ? {} : budget(c.depense)) } }); return; } // jamais à Gemini
+    const x = await parGemini(c.arret, c.depense);
+    if (x) dire({ erreur: await echec(x).json() });
   };
 
   if (corps.flux !== true) {

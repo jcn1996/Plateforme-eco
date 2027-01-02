@@ -23,7 +23,7 @@ import { ficheEntreprise, chargerFiche } from './panneau-entreprise.js';
 import { ecranPortefeuille, performanceEnTete } from './portefeuille.js';
 import { ecranMesPortefeuilles } from './mes-portefeuilles.js';
 import { ecranClassement } from './classement.js';
-import { chargerSante, ecranSante, problemeDetecte } from './sante.js';
+import { alertesActuelles, chargerSante, ecranSante, problemeDetecte } from './sante.js';
 import { chargerMacro, ecranMacro } from './macro.js';
 import { chargerGeopolitique, ecranGeopolitique, lireRisque, METRIQUE_RISQUE } from './geopolitique.js';
 import { chargerRisque, ecranRisque, lireRisquePays, majPastilleRisque, METRIQUE_RISQUE_PAYS } from './risque.js';
@@ -121,6 +121,7 @@ async function majSante() {
   bouton.title = probleme ? 'Santé des agents : problème détecté' : 'Santé des agents';
   $('#btn-sante .visuellement-cache').textContent = bouton.title;
   if (routeActuelle?.type === 'sante') $('#sante-contenu').replaceChildren(...ecranSante(agentsSante));
+  if (alertes && d) majAlertes(); // panne réparée depuis le passage du chef d'orchestre : alerte retirée
   accueil?.majSante(agentsSante); // états des panneaux de l'accueil (en panne, dégradé…)
 }
 
@@ -252,7 +253,7 @@ async function demarrer() {
       'data/signaux_forts.json': () => chargerSignauxForts(),
       'data/backtest/resultats.json': () => chargerBacktest().then((r) => { if (backtest === undefined) backtest = r; return r; }),
     },
-    contexte: () => ({ chef, alertes: d.alertes, entrepriseExiste: (t) => d.entrepriseParTicker.has(t), paysExiste: (c) => d.paysParCode.has(c) }),
+    contexte: () => ({ chef, alertes: alertesActuelles(d.alertes, agentsSante), entrepriseExiste: (t) => d.entrepriseParTicker.has(t), paysExiste: (c) => d.paysParCode.has(c) }),
     naviguer,
     fermer: () => allerVers({ type: 'accueil' }),
     surPartage: () => { majActiviteGlobe(); majCadrage(); },
@@ -381,7 +382,8 @@ function objetMetrique(cle) {
 /** Bandeau des alertes : « Qualité des données » et mes alertes en tête, puis celles des agents. */
 function majAlertes() {
   const recal = alerteRecalibrage(recalibrages, etatsPR);
-  alertes.afficher(recal ? [{ ...recal, rang: 0 }, ...d.alertes] : d.alertes, evaluerRegles(d), alertesQualite());
+  const actuelles = alertesActuelles(d.alertes, agentsSante);
+  alertes.afficher(recal ? [{ ...recal, rang: 0 }, ...actuelles] : actuelles, evaluerRegles(d), alertesQualite());
 }
 
 /** Historique des recalibrages ; état des pull requests en attente vérifié sur GitHub (fusionnée → plus d'alerte). */

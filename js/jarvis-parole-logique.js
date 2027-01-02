@@ -84,6 +84,14 @@ export function raisonEchec(x) {
   return m.size ? ` (${[...m].map(([nom, statut]) => `${nom} : ${statut}`).join(' ; ')})` : '';
 }
 
+export const dollars = (v, d = 4) => `${v.toFixed(d).replace('.', ',')} $`;
+/** « Haiku · 0,0003 $ · aujourd'hui 0,0120 $ » : qui a répondu et ce que cela a coûté. */
+export function ligneCout(fin) {
+  if (!fin?.modele) return '';
+  const nom = fin.modele === 'script' ? 'Sans IA' : /haiku/.test(fin.modele) ? 'Haiku' : /sonnet/.test(fin.modele) ? 'Sonnet' : 'Gemini';
+  return [nom, fin.reprise ? 'réponse réutilisée' : null, dollars(fin.cout ?? 0), fin.depense == null ? null : `aujourd’hui ${dollars(fin.depense)}`].filter(Boolean).join(' · ');
+}
+
 /** Réponse découpée en phrases, pour la voix du téléphone. */
 export const phrasesReponse = (t) => String(t).trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
 
