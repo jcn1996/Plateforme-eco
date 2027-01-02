@@ -37,9 +37,10 @@ export async function adresseRelais() {
 /**
  * - scene() : état du visage ; voixJarvis : lecteur de sons (js/jarvis-audio.js) ;
  * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone ;
- * - sansMicro(message) : micro refusé ou indisponible ; sansQuestion() : personne n'a parlé à la première écoute.
+ * - sansMicro(message) : micro refusé ou indisponible ; sansQuestion() : personne n'a parlé à la première écoute ;
+ * - surMessage(texte, codeDemande) : ligne d'état, affichée même sans la transcription.
  */
-export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion }) {
+export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion, surMessage = () => {} }) {
   const historique = [];
   let etat = 'repos'; // repos, ecoute, reflexion, parole
   let micro = null; // { flux, enregistreur, contexte, suivi, finir }
@@ -61,14 +62,19 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
   };
   const VISAGE = { repos: 'veille', ecoute: 'ecoute', reflexion: 'reflexion', parole: 'parole' };
 
+  /** Ligne d'état ; `reserve` : chiffres de la réponse absents des données, à signaler même sans transcription. */
+  let reserve = '';
+  function annoncer(texte) { aide.textContent = texte; surMessage([reserve, texte].filter(Boolean).join(' '), !formulaire.hidden); }
+
   function changer(e, message) {
+    if (e === 'ecoute' || e === 'reflexion') reserve = '';
     etat = e;
     const sansCode = e === 'repos' && !code();
     formulaire.hidden = !sansCode;
     bouton.hidden = sansCode;
     bouton.textContent = TEXTES[e][0];
     bouton.classList.toggle('est-ecoute', e === 'ecoute');
-    aide.textContent = message ?? TEXTES[e][1];
+    annoncer(message ?? TEXTES[e][1]);
     scene()?.definirEtatJarvis(VISAGE[e]);
     if (e === 'repos') { veilleEcran?.release?.().catch?.(() => {}); veilleEcran = null; }
   }
@@ -182,10 +188,10 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
         }
         if (v > 0) entendu = true;
         // Aucun volume mesurable : on garde la parole au bouton plutôt que de ne jamais répondre
-        if (!entendu && t > 2 && !m.manuel) { m.manuel = true; bouton.textContent = '■ J’ai fini de parler'; aide.textContent = 'Parlez, puis touchez le bouton.'; }
+        if (!entendu && t > 2 && !m.manuel) { m.manuel = true; bouton.textContent = '■ J’ai fini de parler'; annoncer('Parlez, puis touchez Jarvis.'); }
         if (m.manuel) { if (t > PAROLE_MAX_S) m.finir(); return; }
         const signe = oreille.mesurer(v, t);
-        if (signe === 'debut') { debut = oreille.debut; aide.textContent = 'Je vous entends…'; }
+        if (signe === 'debut') { debut = oreille.debut; annoncer('Je vous entends…'); }
         if (signe === 'fin' || (oreille.parle && t - debut > PAROLE_MAX_S)) m.finir();
         else if (!oreille.parle && t > SILENCE_MAX_S) arreter();
       }, 50);
@@ -226,6 +232,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       ajouter('moi', x.question);
       if (demandeArret(x.question)) { changer('repos', 'À plus tard. ' + RESUME); return; }
       const inconnus = nombresInconnus(x.reponse, `${await contexte} ${x.question} ${historique.map((h) => `${h.q} ${h.r}`).join(' ')}`);
+      reserve = inconnus.length ? `À vérifier, absent des données : ${inconnus.join(', ')}.` : '';
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
       historique.push({ q: x.question, r: x.reponse });
       clearTimeout(delai);
@@ -253,7 +260,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       requete?.abort();
       voixJarvis.couper();
       changer('parole', `Voix du téléphone (${pourquoi}).`);
-      dire(phrasesReponse(texte), fini, () => { aide.textContent = 'L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'; });
+      dire(phrasesReponse(texte), fini, () => { annoncer('L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'); });
     };
     const suivant = () => {
       if (!actif()) return;
@@ -313,7 +320,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     /** Ouvre et écoute aussitôt (appelé dans le geste). */
     ouvrir: () => commencer(),
     /** Visage touché pendant la conversation : stop, ou nouvelle écoute si Jarvis est au repos. */
-    toucherVisage: () => { if (etat === 'repos') commencer(); else arreter(); },
+    toucherVisage: () => { if (etat === 'repos') commencer(); else if (etat === 'ecoute' && micro?.manuel) micro.finir(); else arreter(); },
     fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; contexte = null; },
   };
 }

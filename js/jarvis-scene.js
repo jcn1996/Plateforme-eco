@@ -8,7 +8,7 @@
 
 import { creerBuste, traitsBuste, HALO } from './jarvis-buste.js';
 
-const CADRE = { l: 2.5, h: 2.66, y: 0.11 }; // place occupée par le dessin, en rayons du visage
+const CADRE = { l: 2.5, h: 2.4, y: 0.07 }; // place occupée par le dessin, en rayons du visage
 const DISTANCE = 10, CHAMP = 40;            // caméra : distance au visage, champ vertical (degrés)
 const DENSITES = [3, 2, 1.5];               // pixels physiques par pixel CSS, du plus net au plus léger
 const RAYON_MAX = 260;
@@ -68,6 +68,13 @@ export class SceneJarvis {
     this.observateur.observe(conteneur);
     this.surVisibilite = () => this.#relancer();
     document.addEventListener('visibilitychange', this.surVisibilite);
+    // Souris au-dessus du visage : la tête la suit ; elle revient de face quand la souris s'éloigne
+    conteneur.addEventListener('pointermove', this.surSouris = (e) => {
+      if (e.pointerType !== 'mouse' || !this.trois) return;
+      const r = conteneur.getBoundingClientRect();
+      this.trois.buste.regarder((e.clientX - r.left - r.width / 2) / (this.rayon * 1.1), (r.top + this.centre - this.rayon * 0.4 - e.clientY) / (this.rayon * 1.1));
+    });
+    conteneur.addEventListener('pointerleave', this.surSortie = () => this.trois?.buste.regarder(0, 0));
   }
 
   /** Démarre la scène (3D si possible). Renvoie le mode effectif. */
@@ -208,6 +215,8 @@ export class SceneJarvis {
   detruire() {
     this.definirActif(false);
     this.observateur.disconnect();
+    this.conteneur.removeEventListener('pointermove', this.surSouris);
+    this.conteneur.removeEventListener('pointerleave', this.surSortie);
     document.removeEventListener('visibilitychange', this.surVisibilite);
     if (this.trois) {
       const { rendu, scene, ecran, cible, buste } = this.trois;
