@@ -123,7 +123,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   async function nouveautes() {
     await Promise.race([lecture, new Promise((r) => { setTimeout(r, 6000); })]);
     const v = memoriser();
-    return comparer(v.base, v.courant);
+    return comparer(v.base, v.courant, new Date().toLocaleDateString('sv-SE'));
   }
 
   /** Fichiers que l'appli n'a pas encore lus : chargés après le premier affichage. */

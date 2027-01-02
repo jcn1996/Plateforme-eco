@@ -10,6 +10,7 @@ import { nomCourt } from './panneaux-logique.js';
 const PAUSE_MS = 30 * 60e3; // au-delà de 30 minutes sans ouvrir l'appli, c'est une nouvelle visite
 const MAX = 3;
 const SEUIL_BOURSE = 2; // en %
+const TITRES = { marches: 'Marchés', risque: 'Risque', macro: 'Économie', geopolitique: 'Géopolitique', matieres: 'Matières premières', trader: 'Trader démo', entreprises: 'Entreprises', pays: 'Pays', inities: 'Dirigeants', anticipation: 'Point d’entrée', alternatives: 'Activité réelle', backtest: 'Backtest' };
 
 const noms = (liste, cle) => (Array.isArray(liste) ? Object.fromEntries(liste.map((x) => [x[cle], x.nom])) : null);
 
@@ -29,6 +30,7 @@ export function instantane(sources, agents = []) {
     anticipation: noms(s('anticipation')?.retenus, 'cle'),
     sp: sp?.valeur > 0 ? { valeur: sp.valeur, date: String(sp.heure ?? '').slice(0, 10) } : null,
     evenement: s('geopolitique') ? { id: grave?.id ?? null, titre: grave?.titre ?? '' } : null,
+    faits: s('pertinence')?.faits ? Object.fromEntries(s('pertinence').faits.map((f) => [f.id, { agent: f.agent, texte: f.texte, note: f.note, date: f.date, fin: f.perime_le, neuf: f.criteres.nouveaute.points > 0 }])) : null,
     pannes: connus.length ? Object.fromEntries(connus.filter((a) => a.etat === 'panne').map((a) => [a.cle, a.nom])) : null,
   };
 }
@@ -44,8 +46,12 @@ export function visite(memo, maintenant, t) {
 
 const citer = (l) => (l.length === 1 ? nomCourt(l[0]) : `${nomCourt(l[0])} et ${l.length - 1} autre${l.length > 2 ? 's' : ''}`);
 
-/** Trois changements au plus, du plus important au moins important : { agent, titre, texte, date }. */
-export function comparer(avant, apres) {
+/**
+ * Trois changements au plus : { agent, titre, texte, date }. `jour` : AAAA-MM-JJ.
+ * Informations notées par agents/jarvis/pertinence.py : les mieux notées d'abord, une par agent ; une panne garde toujours sa place.
+ * Sans ces notes (première visite après la mise à jour, fichier absent) : ordre fixe ci-dessous.
+ */
+export function comparer(avant, apres, jour = '') {
   if (!avant) return [];
   const r = [];
   const deux = (k) => avant[k] != null && apres[k] != null;
@@ -56,6 +62,11 @@ export function comparer(avant, apres) {
   if (deux('palier') && avant.palier.nom !== apres.palier.nom) r.push({ agent: 'risque', titre: 'Risque', texte: `Le risque passe de ${avant.palier.nom} à ${apres.palier.nom}.`, date: apres.palier.date });
   const pannes = ajouts('pannes');
   if (pannes.length) r.push({ agent: pannes[0].id, titre: 'Panne', texte: pannes.length > 1 ? `${pannes.length} agents sont tombés en panne.` : `L’agent ${pannes[0].nom} est en panne.` });
+  if (deux('faits')) {
+    const panne = r.filter((x) => x.titre === 'Panne'), vus = new Set();
+    const neufs = Object.entries(apres.faits).filter(([id, f]) => !(id in avant.faits) && f.neuf && f.fin >= jour).map(([, f]) => f).sort((a, b) => b.note - a.note).filter((f) => !vus.has(f.agent) && vus.add(f.agent));
+    return [...neufs.slice(0, MAX - panne.length).map((f) => ({ agent: f.agent, titre: TITRES[f.agent] ?? '', texte: f.texte, date: f.date })), ...panne];
+  }
   const entrees = ajouts('liste'), sorties = retraits('liste');
   if (entrees.length) r.push({ agent: agentListe(entrees, apres), titre: 'Liste d’investissement', texte: `Dans la liste : ${citer(entrees.map((x) => x.nom))}.` });
   if (sorties.length) r.push({ agent: agentListe(sorties, avant), titre: 'Liste d’investissement', texte: `Sortie de la liste : ${citer(sorties.map((x) => x.nom))}.` });

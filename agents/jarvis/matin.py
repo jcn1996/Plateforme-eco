@@ -101,6 +101,14 @@ def s_matin(marches, geo: list, maintenant: datetime) -> dict:
                  secours, agent="marches", date_donnee=jour, source="Agent marchés", route=None)
 
 
+def s_essentiel(pertinence: dict, jour: str) -> list[dict]:
+    """L'information la mieux notée du jour (pertinence.py), hors cours de Bourse, déjà dits. Écrite par les règles, sans IA."""
+    if pertinence.get("date") != jour:
+        return []
+    f = next((x for x in pertinence.get("faits") or [] if x["agent"] not in ("marches", "trader", "backtest") and x["perime_le"] >= jour and not JARGON.search(x["texte"]) and not ORDRE.search(x["texte"])), None)
+    return [sujet("essentiel", "essentiel", "À retenir", [], f"L'information du jour. {f['texte']}", agent=f["agent"], date_donnee=f["date"], source=f["source"])] if f else []
+
+
 def _simple(avis: list[dict], sens: int) -> str | None:
     return next((SIMPLE[a["nom"]][0 if sens > 0 else 1] for a in avis if a["sens"] == sens and a["nom"] in SIMPLE), None)
 
@@ -232,7 +240,7 @@ def sujets(data: Path, lus: dict, conseils: dict, lire_fiche, vus: dict, jour: s
     pistes = s_pistes(conseils, lus.get("chef"), maintenant)
     if not pistes:
         pistes = [sujet("rien", "rien", RIEN, [], f"{RIEN} Aucune piste n'est assez solide.", agent="chef", date_donnee=_d(lus.get("chef")).get("date"), source="Synthèse des agents", route={"type": "conseils"})]
-    return [s_matin(lus.get("marches"), graves, maintenant), *pistes, *s_entreprises(lire_json(data / "entreprises.json"), noms, lire_fiche, vus.get("entreprises") or [], jour),
+    return [s_matin(lus.get("marches"), graves, maintenant), *s_essentiel(_d(lire_json(data / "pertinence.json")), jour), *pistes, *s_entreprises(lire_json(data / "entreprises.json"), noms, lire_fiche, vus.get("entreprises") or [], jour),
             *s_anecdotes(evts, vus.get("anecdotes") or [], maintenant), s_risque(lus.get("risque"), graves, maintenant)]
 
 

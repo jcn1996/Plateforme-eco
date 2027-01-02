@@ -91,27 +91,33 @@ test('trader : jours sans valeur signalés', () => {
 const texte = (l) => (l ?? []).filter(Boolean).map((x) => (typeof x === 'string' ? x : x.texte)).join(' ');
 const un = (cle, s, jour = '2027-01-02') => fichesPanneaux([{ cle, nom: cle, etat: 'ok' }], s, jour)[0];
 
-test('lignes 3 et 4 : mesure, évolution et fait clé ; masquées sans donnée', () => {
+const info = (k = {}) => ({ id: 'x', court: ['S&P 500, séance', { texte: '−0,9 %', sens: -1 }], texte: 'S&P 500 : −0,9 %.', note: 80, perime_le: '2027-01-05', criteres: {}, ...k });
+const notes = (cle, f, date = '2027-01-02') => ({ 'data/pertinence.json': { date, panneaux: { [cle]: f } } });
+
+test('fait clé : information la mieux notée ; « Rien de notable » sinon ; rien si le tri manque', () => {
   const s = sources();
-  s['data/marches.json'].push({ symbole: '^GSPC', valeur: 7265, variation: -0.9 });
-  const { marches } = fiches(s);
-  assert.equal(texte(marches.fait), 'S&P 500, séance −0,9 %');
-  assert.equal(marches.fait[1].sens, -1);
-  assert.ok(Math.abs(marches.serie.at(-1)[1] + 10) < 1e-9); // la courbe porte sur l'écart au sommet
-  assert.equal(fiches(sources()).marches.fait, null);
-  assert.equal(un('backtest', { 'data/backtest/resultats.json': { verdicts: { Garder: 2, Supprimer: 66 } } }).fait, null);
+  assert.equal(fiches(s).marches.fait, null);
+  assert.equal(texte(fiches({ ...s, ...notes('marches', info()) }).marches.fait), 'S&P 500, séance −0,9 %');
+  assert.equal(texte(fiches({ ...s, ...notes('marches', null) }).marches.fait), 'Rien de notable');
+  assert.equal(texte(fiches({ ...s, ...notes('marches', info({ perime_le: '2027-01-01' })) }).marches.fait), 'Rien de notable'); // périmée depuis le calcul
+  assert.equal(fiches({ ...s, ...notes('marches', info(), '2026-12-20') }).marches.fait, null); // tri trop ancien
+  assert.ok(Math.abs(fiches(s).marches.serie.at(-1)[1] + 10) < 1e-9); // la courbe porte sur l'écart au sommet
+});
+
+test('matières : chiffre et courbe de la matière dont on parle', () => {
+  const carte = { chiffre: '6,00', unite: '$/livre', legende: 'Cuivre, dernier cours', serie: [['2026-12-24', 5.9], ['2026-12-31', 6]], decimales: 2, libelle_serie: 'Cuivre', date_cours: '2026-12-31', variation_1m: 1.2 };
+  const f = un('matieres', notes('matieres', info({ id: 'matieres:cuivre:verdict:2026-12-31', court: ['Cuivre : surpondérer'], carte })));
+  assert.deepEqual([f.chiffre, f.unite, f.serie.length, f.date, texte(f.mesure)], ['6,00', '$/livre', 2, '2026-12-31', 'Cuivre, 1 mois +1,2 %']);
 });
 
 test('matières premières : même prix que le bandeau, courbe comprise, clôture précisée', () => {
   const f = un('matieres', {
     'data/marches.json': [{ symbole: 'CL=F', valeur: 80.64, variation: 5.61, heure: '2026-12-31T21:59:58Z' }],
     'data/cours/marches.json': { 'CL=F': [['2026-12-30', 76.36], ['2026-12-31', 80.87]] },
-    'data/matieres_premieres.json': { matieres: [{ nom: 'Or', variation_1m: -0.9 }, { nom: 'Platine', variation_1m: 13.18 }] },
   });
   assert.equal(f.chiffre, '80,64');
   assert.deepEqual(f.serie.at(-1), ['2026-12-31', 80.64]);
   assert.match(f.details[0].texte, /80,87/);
-  assert.equal(texte(f.fait), 'Platine, 1 mois +13,2 %');
 });
 
 test('trader : écart au S&P 500 converti en euros ; absent si un cours manque', () => {
@@ -121,13 +127,6 @@ test('trader : écart au S&P 500 converti en euros ; absent si un cours manque',
   });
   assert.equal(texte(un('trader', s(true)).mesure), 'écart au S&P 500 −12,0 pt');
   assert.equal(texte(un('trader', s(false)).mesure), 'depuis le départ');
-  assert.equal(texte(un('trader', s(true)).fait), '2 positions');
-});
-
-test('initiés : plus gros achat récent, date à venir écartée', () => {
-  const a = (societe, date, montant, devise = 'USD') => ({ societe, date, montant, devise, declarant: 'X' });
-  const f = un('inities', { 'data/inities.json': { date: '2027-01-02', societes: {}, dirigeants: { achats: [a('FUTUR', '2027-11-25', 9e9), a('VIEUX', '2026-10-01', 8e9), a('DELTA AIR LINES, INC.', '2026-12-16', 308.4e6), a('EURO', '2026-12-16', 5e9, 'EUR')] } } });
-  assert.equal(texte(f.fait), 'Delta Air Lines 308 M$');
 });
 
 test('noms courts', () => {

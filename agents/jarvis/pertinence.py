@@ -126,9 +126,10 @@ def noter(f: dict, jour: str) -> dict:
 
 def choisir(candidats: list[dict], ancien: str | None) -> dict | None:
     """Information affichée : la mieux notée, sauf si l'actuelle est encore candidate et à moins de 10 points."""
-    bons = [c for c in candidats if c["note"] is not None and c["note"] > SEUIL and c["mesurables"] >= CRITERES_MIN]
+    bons = [c for c in candidats if c["note"] is not None and c["note"] > SEUIL and c["mesurables"] >= CRITERES_MIN and not c.get("hors_panneau")]
     if not bons:
         return None
+    bons = [c for c in bons if c.get("prioritaire")] or bons
     meilleur = max(bons, key=lambda c: (c["note"], c["id"]))
     actuel = next((c for c in bons if c["id"] == ancien), None)
     return actuel if actuel and meilleur["note"] < actuel["note"] + ECART else meilleur
@@ -159,7 +160,10 @@ class Donnees:
         return a is not None and 0 <= a <= validite
 
     def chef(self, famille: str, cle: str) -> dict | None:
-        return next((x for x in self.lire("chef.json").get(famille) or [] if x.get("cle") == cle), None) if self.frais(self.lire("chef.json").get("date"), 3) else None
+        d = self.lire("chef.json")
+        if not self.frais(d.get("date"), 3):
+            return None
+        return d.get("or") if (famille, cle) == ("matieres", "or") else next((x for x in d.get(famille) or [] if x.get("cle") == cle), None)
 
     def premiere_vue(self, id_: str) -> str | None:
         """Jour où l'information a été vue pour la première fois (None au tout premier calcul : on ne sait pas)."""
@@ -318,6 +322,14 @@ def _mouvement(s: Donnees, x: dict, depuis: str, sens: int, cours: list[tuple[st
     return (cours[-1][1] / base - 1) * 100 * sens / vol if vol and base and cours else None
 
 
+def _geo_matiere(s: Donnees, cle: str) -> dict:
+    """Sens que les événements graves et récents donnent au pétrole ou à l'or."""
+    actif = {"wti": "pétrole", "brent": "pétrole", "or": "or"}.get(cle)
+    sens = [{"hausse": 1, "baisse": -1}.get(a.get("sens"), 0) for e in s.lire("geopolitique.json").get("evenements") or [] if (e.get("gravite") or 0) >= 4 and s.frais(e.get("dernier"), 3)
+            for a in e.get("actifs") or [] if actif and str(a.get("actif")).lower() == actif]
+    return {"geopolitique": (sum(sens) > 0) - (sum(sens) < 0)} if sens else {}
+
+
 SENS_VERDICT = {"Surpondérer": 2, "Neutre (biais positif)": 1, "Neutre": 0, "Neutre (biais négatif)": -1, "Sous-pondérer": -2}
 
 
@@ -330,7 +342,7 @@ def i_matieres(s: Donnees) -> list[dict]:
             continue
         cle, nom, suite, q = m["cle"], m["nom"], suites[m["cle"]], m.get("sous_notes") or {}
         ch = s.chef("matieres", cle)
-        autres = avis(ch, sauf=("matieres_premieres",))
+        autres = {**avis(ch, sauf=("matieres_premieres",)), **_geo_matiere(s, cle)}
         cours = [(j, n["cours"]) for j, n in suite if n.get("cours")]
         semaines = [(j, v) for j, v in m.get("serie") or [] if j <= s.jour and v]
         carte = {"chiffre": B.nombre(m["cours"], 2 if m["cours"] < 1000 else 0), "unite": m.get("unite") or "", "legende": f"{nom}, dernier cours", "serie": semaines, "decimales": 2 if m["cours"] < 1000 else 0,
@@ -358,7 +370,8 @@ def i_matieres(s: Donnees) -> list[dict]:
             rare = part_moins_marquee(r[-1], r[:-1])
             if rare is None or rare < 0.7:
                 continue
-            ajouter(f"stocks-{x.get('cle')}", v[-1][0], f"{nom} : stocks {pct(r[-1])}", f"{x['libelle'][0].upper() + x['libelle'][1:]} : {pct(r[-1])} en une semaine, au {B.jour_fr(v[-1][0])}.", -1 if r[-1] > 0 else 1, rare,
+            court = re.sub(r"\s*\(.*?\)|\b(commerciaux|américains|américain)\b", "", x["libelle"])
+            ajouter(f"stocks-{x.get('cle')}", v[-1][0], f"{' '.join(court.split()).capitalize()} {pct(r[-1])}", f"{x['libelle'][0].upper() + x['libelle'][1:]} : {pct(r[-1])} en une semaine, au {B.jour_fr(v[-1][0])}.", -1 if r[-1] > 0 else 1, rare,
                     f"variation plus forte que {round(rare * 100)} % de celles de l'année", v[-1][0], 14)
         if len(semaines) >= HISTORIQUE_MIN + 17:
             r4 = [(semaines[i][1] / semaines[i - 4][1] - 1) * 100 for i in range(4, len(semaines))]
@@ -388,7 +401,8 @@ def _liste(s: Donnees, categorie: str) -> list[dict]:
         sens = 1 if entre else -1
         x = s.chef(famille, cle)
         res.append(info(f"{categorie}:liste:{m['id']}:{m['sens']}:{m['date']}", [f"{nom_court(m['nom'])} {'entre dans' if entre else 'sort de'} la liste"], f"{nom_court(m['nom'])} {'entre dans' if entre else 'sort de'} la liste d'investissement le {B.jour_fr(m['date'])}.",
-                        m["date"], 31, "Chef d'orchestre", depuis=m["date"], sens=sens, autres=avis(x) or _societe(s, cle) if categorie == "entreprises" else avis(x), rarete=None))
+                        m["date"], 31, "Chef d'orchestre", depuis=m["date"], sens=sens, autres=avis(x) or _societe(s, cle) if categorie == "entreprises" else avis(x), rarete=None,
+                        hors_panneau=categorie == "matieres"))  # panneau des matières : retournement, stocks, CFTC ou verdict modifié seulement
     return res
 
 
@@ -477,7 +491,7 @@ def i_anticipation(s: Donnees) -> list[dict]:
         id_ = f"anticipation:{x['categorie']}:{x['cle']}"
         depuis = (date.fromisoformat(d["date"]) - timedelta(days=round(int(m.group(1)) * 7 / 5))).isoformat() if m else s.premiere_vue(id_)
         autres = _societe(s, x["cle"], sauf=("anticipation",)) if x["categorie"] == "entreprises" else avis(s.chef(x["categorie"], x["cle"]), sauf=("anticipation",))
-        res.append(info(id_, [f"{nom_court(x['nom'])} : point d'entrée"], f"{nom_court(x['nom'])} : bon point d'entrée ({x['raison'].split(' ; ')[0]}).", d["date"], 14, "Agent anticipation", depuis=depuis, sens=1, autres=autres, rarete=None))
+        res.append(info(id_, [f"{nom_court(x['nom'])} : point d'entrée"], f"{nom_court(x['nom'])} : bon point d'entrée ({x['raison'].split(' ; ')[0].replace('sa MM200', 'sa moyenne de 200 jours').replace('séance(s)', 'séances')}).", d["date"], 14, "Agent anticipation", depuis=depuis, sens=1, autres=autres, rarete=None))
     return res
 
 
@@ -506,13 +520,14 @@ def i_alternatives(s: Donnees) -> list[dict]:
         rare = abs(i["percentile_12m"] - 50) / 50 if i.get("percentile_12m") is not None else None
         v = i.get("variation_12m") if i.get("variation_12m") is not None else i.get("variation_1m")
         duree = "12 mois" if i.get("variation_12m") is not None else "1 mois"
+        dit = lambda x: pct(x, 0 if abs(x) >= 1 else 1)
         nom = COURTS_ALT.get(i["cle"], "offres d'emploi" if i["cle"].startswith("offres") else i["nom"])
         ecart = f" Les chiffres officiels disent {'moins bien' if i['note'] > officiel else 'mieux'} : {B.nombre(officiel, 0)}/100 contre {B.nombre(i['note'], 0)}/100." if p else ""
-        res.append(info(f"alternatives:{i['cle']}:{i['date']}", [f"{p['nom']} : {nom}" if p else nom, *([{"texte": pct(v, 0), "sens": 1 if v > 0 else -1}] if v is not None else [])],
-                        f"{p['nom'] + ' : ' if p else ''}{i['nom'][0].lower() + i['nom'][1:] if p else i['nom']}{f', {pct(v, 0)} sur {duree}' if v is not None else ''} ({B.jour_fr(i['date'])}).{ecart}",
+        res.append(info(f"alternatives:{i['cle']}:{i['date']}", [f"{p['nom']} : {nom}" if p else nom, *([{"texte": dit(v), "sens": 1 if v > 0 else -1}] if v is not None else [])],
+                        f"{p['nom'] + ' : ' if p else ''}{i['nom'][0].lower() + i['nom'][1:] if p else i['nom']}{f', {dit(v)} sur {duree}' if v is not None else ''} ({B.jour_fr(i['date'])}).{ecart}",
                         depuis if depuis and depuis > i["date"] else i["date"], {"quotidienne": 21, "hebdomadaire": 21}.get(i.get("frequence"), 45), "Agent données alternatives", depuis=depuis, sens=sens,
                         autres=avis(next((x for x in s.lire("chef.json").get("pays") or [] if x.get("cle") == i["pays"]), None), sauf=("donnees_alternatives",)) if p else {},
-                        rarete=rare, rarete_texte=f"niveau plus inhabituel que {round((rare or 0) * 100)} % de l'année"))
+                        prioritaire=bool(p), rarete=rare, rarete_texte=f"niveau plus inhabituel que {round((rare or 0) * 100)} % de l'année"))
     return res
 
 
@@ -547,7 +562,7 @@ def i_backtest(s: Donnees) -> list[dict]:
 
 CANDIDATS = {"marches": i_marches, "risque": i_risque, "macro": i_macro, "geopolitique": i_geopolitique, "matieres": i_matieres, "trader": i_trader, "entreprises": i_entreprises, "pays": i_pays,
              "inities": i_inities, "anticipation": i_anticipation, "alternatives": i_alternatives, "backtest": i_backtest}
-INTERNES = ("validite", "autres", "sens", "rarete", "rarete_texte", "fait_du_mouvement", "mesurables")
+INTERNES = ("validite", "autres", "sens", "rarete", "rarete_texte", "fait_du_mouvement", "mesurables", "hors_panneau", "prioritaire")
 
 
 def calculer(data: Path, maintenant: datetime, jour: str) -> dict:
@@ -567,11 +582,17 @@ def calculer(data: Path, maintenant: datetime, jour: str) -> dict:
         candidats = [c for c in candidats if c["perime_le"] >= jour]
         panneaux[agent] = choisir(candidats, ((ancien.get("panneaux") or {}).get(agent) or {}).get("id"))
         tous += candidats
+    vus, uniques = set(), []
+    for c in tous:  # les mêmes stocks servent au WTI et au Brent : une seule fois
+        if c["texte"] not in vus:
+            vus.add(c["texte"])
+            uniques.append(c)
+    tous = uniques
     retenus = sorted((c for c in tous if c["note"] is not None and c["note"] > SEUIL and c["mesurables"] >= CRITERES_MIN), key=lambda c: (-c["note"], c["id"]))
     vues = ancien.get("premieres_vues") or {}
     # Au tout premier calcul, on ignore depuis quand une information existe : elle est marquée None, jamais « nouvelle »
     premieres = {c["id"]: vues.get(c["id"], jour if ancien else None) for c in tous if c["agent"] == "anticipation"}
     net = lambda c, carte: {k: v for k, v in c.items() if k not in INTERNES and (carte or k != "carte")} if c else None
-    return {"date": jour, "seuil": SEUIL, "ecart": ECART, "panneaux": {a: net(c, True) for a, c in panneaux.items()}, "faits": [net(c, False) for c in retenus[:40]],
+    return {"date": jour, "seuil": SEUIL, "ecart": ECART, "panneaux": {a: net(c, True) for a, c in panneaux.items()}, "faits": [net(c, False) for c in retenus[:120]],
             "examinees": len(tous), "retenues": len(retenus), "erreurs": erreurs, "premieres_vues": premieres,
             "methode": "Note sur 100 : nouveauté 30, rareté face à son historique 25, confirmation par un autre agent 25, encore exploitable 20. Un critère non mesurable est exclu et son poids réparti ; il en faut 3 au moins. Sous 50 : rien de notable."}
