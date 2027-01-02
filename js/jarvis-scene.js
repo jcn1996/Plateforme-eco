@@ -11,7 +11,7 @@ import { creerBuste, traitsBuste, HALO } from './jarvis-buste.js';
 const CADRE = { l: 2.5, h: 2.66, y: 0.11 }; // place occupée par le dessin, en rayons du visage
 const DISTANCE = 10, CHAMP = 40;            // caméra : distance au visage, champ vertical (degrés)
 const DENSITES = [3, 2, 1.5];               // pixels physiques par pixel CSS, du plus net au plus léger
-const RAYON_MAX = 190;
+const RAYON_MAX = 260;
 
 /** Mélange additif qui laisse l'alpha intact (le canevas reste transparent, la lumière s'ajoute). */
 function additif(THREE, m) {
@@ -61,7 +61,7 @@ export class SceneJarvis {
     this.boucle = (t) => this.#image(t);
     this.fond = Object.assign(document.createElement('div'), { className: 'visage-fond' });
     this.bouton = Object.assign(document.createElement('button'), { className: 'visage-bouton', type: 'button' });
-    this.bouton.setAttribute('aria-label', 'Jarvis : écouter le briefing');
+    this.bouton.setAttribute('aria-label', 'Parler à Jarvis');
     this.bouton.addEventListener('click', surCentre);
     conteneur.replaceChildren(this.fond, this.bouton);
     this.observateur = new ResizeObserver(() => this.redimensionner());

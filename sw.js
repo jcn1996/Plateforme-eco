@@ -39,7 +39,7 @@ const FICHIERS_APPLI = [
   'js/reseau.js',
   'js/jarvis-scene.js',
   'js/jarvis.js',
-  'js/jarvis-logique.js',
+  'js/jarvis-logique.js', 'js/nouveautes.js',
   'js/panneaux.js',
   'js/panneaux-logique.js',
   'js/jarvis-audio.js',

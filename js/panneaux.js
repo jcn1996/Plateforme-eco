@@ -1,7 +1,7 @@
 /* ==========================================================================
    Panneaux des agents : composant unique (js/panneaux-logique.js prépare les fiches).
    La même carte a deux tailles, réglées par la feuille de style :
-   - mini (accueil) : grille de 3 colonnes sur téléphone, deux colonnes courbes autour de Jarvis sur grand écran ;
+   - mini (accueil) : nom, chiffre et courbe, mesure, fait clé ; grille de 2 colonnes sur téléphone (sans la mesure), deux colonnes courbes autour de Jarvis sur grand écran ;
    - complète : panneau de l'agent cité par la voix (sur téléphone : un à la fois, balayage).
    Toucher un mini-panneau l'agrandit en détail complet ; il reprend sa place à la fermeture.
    Un filet relie Jarvis à l'agent actif seulement ; il est rouge si l'agent est en panne.
@@ -18,12 +18,17 @@ const sansAnimation = () => mouvementReduit.matches || document.body.classList.c
 const texteDate = (f) => (f.date ? `Données du ${jourLong(f.date)}${f.ancienne ? ' · ancienne' : ''}` : 'Sans date');
 /** Espaces insécables : « % » et guillemets ne passent jamais seuls à la ligne. */
 const insecable = (t) => String(t ?? '').replace(/ (?=[%»:;?!])/g, '\u00a0').replace(/« /g, '«\u00a0');
+/** Ligne 3 ou 4 du mini-panneau : textes et variations ; masquée sans donnée. */
+const ligneMini = (classe, morceaux) => {
+  const m = (morceaux ?? []).filter(Boolean);
+  return m.length ? el('span', { class: classe }, m.flatMap((x, i) => [i ? ' ' : '', typeof x === 'string' ? x : el('b', { class: x.sens > 0 ? 'est-hausse' : x.sens < 0 ? 'est-baisse' : '' }, insecable(x.texte))])) : null;
+};
 const classeDate = (f) => `pn-date${f.ancienne ? ' est-ancienne' : ''}`;
 
 /** Courbe ; à défaut jauge ; à défaut rien (le chiffre suffit). */
 function dessin(f) {
   const c = courbe(f.serie, f.repere?.valeur);
-  if (!c && f.jauge) return el('span', { class: 'pn-jauge' }, el('i', { style: { width: `${Math.max(2, Math.min(100, f.jauge.part * 100)).toFixed(1)}%` } }));
+  if (!c && f.jauge) return el('span', { class: 'pn-jauge' }, el('i', { style: { width: `${Math.max(2, Math.min(100, f.jauge.part * 100)).toFixed(1)}%` } }), f.jauge.repere ? el('b', { style: { left: `${f.jauge.repere * 100}%` } }) : null);
   if (!c) return null;
   const [x, y] = c.points.at(-1);
   return el('span', { class: 'pn-courbe' },
@@ -178,7 +183,7 @@ export function creerPanneaux({ hote, visage, naviguer, surChoix, surFermer, sur
 
   const contenu = (f) => [
     el('span', { class: 'pn-tete' },
-      el('span', { class: 'pn-nom' }, f.nom), el('span', { class: 'pn-nom-court' }, f.court),
+      el('span', { class: 'pn-nom' }, f.nom),
       el('span', { class: 'pn-ouvrir', 'aria-hidden': 'true' }, 'Détail ›'),
       el('i', { class: `pn-pastille pn-pastille--${f.etat}`, 'aria-hidden': 'true' })),
     el('span', { class: 'pn-milieu' },
@@ -186,6 +191,8 @@ export function creerPanneaux({ hote, visage, naviguer, surChoix, surFermer, sur
         el('span', { class: `pn-chiffre mono${f.ancienne ? ' est-ancienne' : ''}` }, f.chiffre ?? (f.attente ? '…' : 'n. d.'), f.disponible ? el('small', {}, f.unite) : null),
         el('span', { class: 'pn-legende' }, insecable(f.legende))),
       dessin(f)),
+    f.disponible ? ligneMini('pn-mesure', f.mesure) : null,
+    f.disponible ? ligneMini('pn-fait', f.fait) : null,
     el('span', { class: 'pn-phrase' }, insecable(f.phrase)),
     el('span', { class: classeDate(f) }, texteDate(f)),
   ];
@@ -276,17 +283,19 @@ export function creerPanneaux({ hote, visage, naviguer, surChoix, surFermer, sur
     const cartes = [...boutons.values()];
     if (!grand || !noeud.clientWidth) return;
     const [largeur, hauteur] = [noeud.clientWidth, noeud.clientHeight];
-    const l = Math.round(Math.max(190, Math.min(330, largeur * 0.19))), creux = Math.round(Math.min(150, largeur * 0.07));
+    const l = Math.round(Math.max(190, Math.min(560, largeur * 0.2))), creux = Math.round(Math.min(150, largeur * 0.06));
+    const places = arc(cartes.length, { largeur, hauteur, l, creux });
+    noeud.style.setProperty('--m', Math.max(0.74, Math.min(1.9, l / 280, places[0]?.h / 100)).toFixed(3)); // écran large : textes agrandis
     hote.style.setProperty('--mini-l', `${l}px`);
-    hote.style.setProperty('--cote', `${l + creux + 28}px`); // place prise de chaque côté de la colonne centrale
-    arc(cartes.length, { largeur, hauteur, l, creux }).forEach((p, i) => {
+    hote.style.setProperty('--cote', `${l + creux + 40}px`); // place prise de chaque côté de la colonne centrale
+    places.forEach((p, i) => {
       const s = cartes[i].style;
       s.setProperty('--h', `${Math.round(p.h)}px`);
       s.setProperty('--angle', `${p.angle}deg`);
       let { x, y } = p;
       if (cartes[i].classList.contains('est-active')) { // panneau complet : reste dans l'écran, contre son bord
         const [cl, ch] = [cartes[i].offsetWidth, cartes[i].offsetHeight];
-        x = p.angle > 0 ? 16 : largeur - 16 - cl;
+        x = p.angle > 0 ? 28 : largeur - 28 - cl;
         y = Math.max(12, Math.min(p.y + p.h / 2 - ch / 2, hauteur - ch - 12));
       }
       s.left = `${Math.round(x)}px`;

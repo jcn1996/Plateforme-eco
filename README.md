@@ -8,11 +8,12 @@ Prototype d'une application personnelle de suivi économique mondial, pensée d'
 ## Ce que fait le prototype
 
 - **Accueil : Jarvis et les agents** (premier écran, `#/` ; `js/accueil.js`, `js/jarvis-scene.js`, `js/panneaux.js`). Sous l'en-tête et le bandeau des marchés, inchangés :
-  - **visage de Jarvis** (Three.js ; toucher = briefing) ; version SVG à plat en mode léger, avec « réduire les animations » ou sans WebGL ;
-  - **12 mini-panneaux**, un par agent : nom, chiffre clé, mini-courbe (à défaut jauge, ou chiffre seul), point d'état vert (à jour), orange (une source secondaire manque) ou rouge (en panne). Chiffre orange : donnée de plus de 7 jours. Téléphone : grille de 3 colonnes sous le visage ; grand écran : deux colonnes courbes de chaque côté ;
+  - **visage de Jarvis** (Three.js ; toucher = il écoute aussitôt, le micro se coupe après 6 s de silence ; le toucher pendant qu'il parle l'arrête) ; version SVG à plat en mode léger, avec « réduire les animations » ou sans WebGL ;
+  - **12 mini-panneaux**, un par agent : nom, chiffre clé et courbe de la même donnée, ce qu'il mesure et son évolution (grand écran), fait clé, point d'état vert (à jour), orange (une source secondaire manque) ou rouge (en panne). Chiffre orange : donnée de plus de 7 jours. Téléphone : grille de 2 colonnes sous le visage ; grand écran : deux colonnes courbes de chaque côté ;
   - **toucher** un mini-panneau l'agrandit en panneau complet (`#/accueil/<agent>` : courbe, détails, état et raisons, rôle, bouton vers son écran) ; les autres s'estompent et un filet le relie à Jarvis (rouge si l'agent est en panne). C'est le même composant que pendant le briefing ;
   - le contenu de chaque panneau est défini dans `js/panneaux-logique.js` (`AGENTS_PANNEAUX`) ; noms, couleurs, poids et écrans dans [`config/reseau_agents.json`](config/reseau_agents.json) ;
-  - **carte « À retenir aujourd'hui »**, repliable (choix mémorisé) : la liste d'investissement unique, les sorties du mois, l'alerte du jour (`liste` de `data/chef.json`) ;
+  - **raccourcis** : « Briefing », « Quoi de neuf ? » (3 changements au plus depuis la dernière visite, `js/nouveautes.js` ; instantané de données publiques gardé sur l'appareil), « Où investir » ;
+  - **« À retenir aujourd'hui »**, carte repliable sur téléphone, bande en bas sur grand écran : la liste d'investissement unique, les sorties du mois, l'alerte du jour (`liste` de `data/chef.json`) ;
   - **accessibilité** : chaque panneau est un vrai bouton ; Échap ferme le panneau complet et rend le focus au mini-panneau ;
   - le **globe** reste accessible par le panneau « Pays » et par le Menu (`#/globe`).
 - **Globe 100 % vectoriel** (aucune image), net à tous les niveaux de zoom.

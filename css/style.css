@@ -1979,7 +1979,7 @@ body.menu-ouvert { overflow: hidden; }
 .mpf-apercu td { white-space: nowrap; padding: 5px 6px; }
 
 /* ==========================================================================
-   Accueil : réseau des agents (js/accueil.js, js/reseau-scene.js)
+   Accueil : Jarvis et ses agents (js/accueil.js, js/jarvis-scene.js, js/panneaux.js)
    Premier écran, sous l'en-tête et le bandeau des marchés ; le globe est en #/globe.
    ========================================================================== */
 .accueil {
@@ -1996,20 +1996,20 @@ body.accueil-actif .alertes { display: none !important; }
   width: 100%; max-width: 860px; margin: 0 auto;
   padding: 0 var(--marge) calc(var(--bas-sur) + 24px);
 }
+@media (max-width: 959px) { body.accueil-actif.accueil-defile :is(#btn-risque, .mention-differe) { visibility: hidden; } }
+.accueil-plateau { position: relative; display: flex; flex-direction: column; align-items: center; }
+.accueil-plateau > :is(.visage-zone, .accueil-agents) { width: 100%; }
 .accueil.a-un-agent .accueil-defilement { overflow: hidden; }
 
 /* Visage de Jarvis (js/jarvis-scene.js) */
-.visage-zone { --grille: 388px; position: relative; height: clamp(150px, calc(100dvh - var(--haut-accueil, 104px) - var(--grille)), 300px); }
+.visage-zone { --grille: 606px; position: relative; height: clamp(140px, calc(100dvh - var(--haut-accueil, 104px) - var(--grille)), 300px); }
 .visage-fond { position: absolute; inset: 0; }
 .visage-toile { display: block; width: 100%; height: 100%; }
 .visage-bouton { position: absolute; padding: 0; border: 0; border-radius: 40%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .visage-bouton:focus-visible { outline: 2px solid var(--cyan); }
 .reseau-erreur { padding: 40px 12px; text-align: center; color: var(--texte-2); }
+.reseau-mode:empty { display: none; }
 .reseau-mode { margin-top: 4px; text-align: center; font-size: 11.5px; color: var(--texte-3); }
-/* Légende discrète sous les panneaux */
-.pn-aide { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; color: var(--texte-2); }
-.pn-aide li { display: flex; align-items: center; gap: 6px; }
-
 /* Carte « À retenir aujourd'hui » (repliable) */
 .a-retenir { margin-top: 14px; padding: 0; overflow: hidden; }
 .a-retenir-bascule {
@@ -2037,16 +2037,33 @@ body.accueil-actif .alertes { display: none !important; }
 .a-retenir-alerte .a-retenir-lien { border-color: color-mix(in srgb, var(--orange) 55%, transparent); width: 100%; }
 .a-retenir-plus, .a-retenir-vide { font-size: 12.5px; color: var(--texte-3); }
 .a-retenir-vide { padding: 2px 0; }
-.a-retenir-detail { justify-self: start; min-height: 44px; }
+.a-retenir-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-retenir-actions .bouton { min-height: 44px; }
+
+@media (min-width: 960px) {
+  .a-retenir { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; margin: 0 28px 14px; }
+  .a-retenir-bascule { width: 138px; min-height: 0; pointer-events: none; flex-wrap: wrap; }
+  .a-retenir-bascule .chevron { display: none; }
+  .a-retenir-corps, .a-retenir-corps[hidden] { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 1.2fr) auto; gap: 14px; align-items: start; padding: 9px 12px; }
+  .a-retenir-rubrique { min-width: 0; }
+  .a-retenir-rubrique + .a-retenir-rubrique { padding-left: 14px; border-left: 1px solid var(--ligne); }
+  .a-retenir-lignes { flex-wrap: nowrap; }
+  .a-retenir-lignes > * { min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .a-retenir-lien { display: block; line-height: 34px; padding-inline: 9px; }
+  .a-retenir-lignes > .a-retenir-plus { flex: none; }
+  .a-retenir-alerte .a-retenir-lien { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .a-retenir-actions { align-self: center; flex-wrap: nowrap; }
+}
 
 /* Raccourcis juste sous la scène */
-.reseau-raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0; }
+.reseau-raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; }
 .reseau-raccourcis .bouton { min-height: 44px; }
+@media (max-width: 959px) { .reseau-raccourcis--jarvis { width: 100%; flex-wrap: nowrap; gap: 6px; } .reseau-raccourcis--jarvis .bouton { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; } }
 .reseau-raccourci-signaux { color: var(--ambre); }
 
 /* Jarvis (js/jarvis.js) : visage au centre, panneau du briefing en bas, une seule carte à la fois */
 .accueil { --jarvis-h: 43dvh; }
-.accueil.jarvis-actif :is(.accueil-agents, .reseau-raccourcis, .pn-aide, .reseau-mode, .a-retenir) { visibility: hidden; }
+.accueil.jarvis-actif :is(.accueil-agents, .reseau-raccourcis, .reseau-mode, .a-retenir) { visibility: hidden; }
 .accueil.jarvis-actif .accueil-defilement { overflow: hidden; }
 .accueil.jarvis-actif .visage-zone { height: calc(100dvh - var(--haut-accueil, 104px) - var(--jarvis-h)); }
 .jarvis-plat { fill: none; stroke: #2f8fe6; stroke-width: 0.9; stroke-opacity: 0.75; }
@@ -2083,6 +2100,7 @@ body.accueil-actif .alertes { display: none !important; }
 .jarvis-lien { display: block; padding: 6px 0; font-size: 12.5px; color: var(--cyan); }
 .jarvis-source { margin: 4px 0 0; font-size: 11.5px; color: var(--texte-2); }
 .jarvis-fin { display: grid; gap: 10px; font-size: 13.5px; color: var(--texte-2); }
+.jarvis-nouveautes { display: grid; gap: 8px; margin: 0; padding-left: 18px; font-size: 15px; color: var(--texte); }
 .jarvis-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .jarvis-actions .bouton { min-height: 44px; }
 /* Conversation : le fil défile, le micro reste en bas sous le pouce */
@@ -2122,8 +2140,8 @@ body.accueil-actif .alertes { display: none !important; }
 }
 .pn-carte.est-indisponible { border-style: dashed; }
 .pn-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pn-nom, .pn-nom-court { font-family: var(--police-titre); font-weight: 600; font-size: calc(15px * var(--k, 1)); letter-spacing: 0.04em; color: color-mix(in srgb, var(--c) 72%, #fff); }
-.pn-nom-court, .pn-tete .pn-pastille { display: none; }
+.pn-nom { font-family: var(--police-titre); font-weight: 600; font-size: calc(15px * var(--k, 1)); letter-spacing: 0.04em; color: color-mix(in srgb, var(--c) 72%, #fff); }
+.pn-tete .pn-pastille { display: none; }
 .pn-ouvrir { font-size: calc(13px * var(--k, 1)); color: var(--texte); }
 .pn-milieu { flex: 1; min-height: 62px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .pn-valeur { align-self: center; display: grid; gap: 2px; }
@@ -2136,8 +2154,9 @@ body.accueil-actif .alertes { display: none !important; }
 .pn-courbe { position: relative; display: block; min-height: 0; }
 .pn-milieu .pn-courbe { align-self: center; width: 100%; height: 100%; max-height: 104px; }
 .pn-courbe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pn-jauge { display: block; align-self: center; height: 8px; border-radius: 4px; background: rgba(170, 205, 255, 0.16); }
+.pn-jauge { position: relative; display: block; align-self: center; height: 8px; border-radius: 4px; background: rgba(170, 205, 255, 0.16); }
 .pn-jauge i { display: block; height: 100%; border-radius: inherit; background: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
+.pn-jauge b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #a9c1d2; }
 .pn-pastille { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 6px var(--vert); }
 .pn-pastille--degrade { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
 .pn-pastille--panne { background: var(--rouge); box-shadow: 0 0 6px var(--rouge); }
@@ -2180,27 +2199,31 @@ body.accueil-actif .alertes { display: none !important; }
 /* Détail ouvert depuis l'accueil : sous le visage (téléphone), du côté du mini-panneau (grand écran) */
 .pn-detail.est-ancre { z-index: 14; bottom: 0; max-height: none; animation: none; box-shadow: 0 0 34px color-mix(in srgb, var(--c) 22%, transparent); }
 
-/* Mini-panneaux : la même carte, réduite au nom, au chiffre, à la courbe et au point d'état */
+/* Mini-panneaux : la même carte en 4 lignes (nom et état, chiffre et courbe, mesure, fait clé). --m : agrandissement sur écran large */
 .pn--mini { display: block; height: auto; min-height: 0; }
 .pn--mini .pn-points { display: none; }
-.pn--mini .pn-piste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; }
+.pn--mini .pn-piste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: visible; }
+.pn-mesure, .pn-fait { display: none; font-variant-numeric: tabular-nums; }
+:is(.pn-mesure, .pn-fait) b { font-weight: 600; white-space: nowrap; }
+.est-hausse { color: var(--vert); }
+.est-baisse { color: var(--rouge); }
 .pn--mini .pn-carte:not(.est-active) {
-  margin: 0; min-height: 90px; gap: 5px; padding: 8px 9px 9px; border-radius: 13px;
+  margin: 0; min-height: 76px; gap: 3px; padding: 8px 10px; border-radius: 13px;
   border-color: color-mix(in srgb, var(--c) 72%, transparent);
   background: linear-gradient(165deg, rgba(120, 170, 255, 0.13), rgba(9, 19, 42, 0.78) 60%);
 }
-.pn--mini .pn-carte:not(.est-active) :is(.pn-ouvrir, .pn-legende, .pn-phrase, .pn-date, .pn-nom, .pn-repere) { display: none; }
+.pn--mini .pn-carte:not(.est-active) :is(.pn-ouvrir, .pn-legende, .pn-phrase, .pn-date, .pn-repere) { display: none; }
+.pn--mini .pn-carte:not(.est-active) .pn-tete { gap: 6px; }
 .pn--mini .pn-carte:not(.est-active) .pn-tete .pn-pastille { display: inline-block; width: 8px; height: 8px; }
-.pn--mini .pn-carte:not(.est-active) .pn-nom-court { display: inline; font-size: 12.5px; letter-spacing: 0.01em; white-space: nowrap; }
-.pn--mini .pn-carte:not(.est-active) .pn-tete { gap: 3px; }
-.pn--mini .pn-carte:not(.est-active) .pn-milieu { min-height: 0; display: flex; flex-direction: column; gap: 6px; }
-.pn--mini .pn-carte:not(.est-active) .pn-valeur { align-self: stretch; }
+.pn--mini .pn-carte:not(.est-active) .pn-nom { font-size: 13px; letter-spacing: 0.01em; white-space: nowrap; }
+.pn--mini .pn-carte:not(.est-active) .pn-milieu { min-height: 24px; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
 .pn--mini .pn-carte:not(.est-active) .pn-chiffre { font-size: 20px; }
 .pn--mini .pn-carte:not(.est-active) .pn-chiffre small { margin-left: 4px; font-size: 11.5px; }
-.pn--mini .pn-carte:not(.est-active) .pn-courbe { flex: 1; min-height: 20px; }
-.pn--mini .pn-carte:not(.est-active) .pn-jauge { align-self: stretch; height: 5px; margin: auto 0; }
+.pn--mini .pn-carte:not(.est-active) .pn-courbe { height: 22px; }
+.pn--mini .pn-carte:not(.est-active) .pn-jauge { height: 5px; }
 .pn--mini .pn-carte:not(.est-active) .pn-trait { stroke-width: 1.6; }
 .pn--mini .pn-carte:not(.est-active) .pn-point { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+.pn--mini .pn-carte:not(.est-active) .pn-fait { display: block; font-size: 11.5px; line-height: 1.25; color: #dcebf7; }
 .pn--mini .est-estompee { opacity: 0.32; }
 .pn--mini .est-estompee:is(:hover, :focus-visible) { opacity: 1; }
 .pn-carte.est-agrandi { visibility: hidden; }
@@ -2209,33 +2232,34 @@ body.accueil-actif .alertes { display: none !important; }
 .pn-filet { position: absolute; inset: 0; z-index: 11; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .pn-filet.est-visible { opacity: 1; }
 .pn-filet path { fill: none; stroke: var(--c); stroke-width: 1.4; stroke-dasharray: 1; filter: drop-shadow(0 0 4px var(--c)); }
-@media (max-width: 359px) {
-  .pn--mini .pn-carte:not(.est-active) { padding-inline: 7px; }
-  .pn--mini .pn-carte:not(.est-active) .pn-nom-court { font-size: 11px; letter-spacing: 0; }
-  .pn--mini .pn-carte:not(.est-active) .pn-chiffre { font-size: 16px; }
-  .pn--mini .pn-carte:not(.est-active) .pn-chiffre small { margin-left: 2px; font-size: 10px; letter-spacing: -0.04em; }
-}
+@media (max-width: 359px) { .pn--mini .pn-carte:not(.est-active) .pn-nom { font-size: 11.5px; letter-spacing: 0; } }
 @media (max-width: 959px) {
   .accueil { --jarvis-h: max(48dvh, 346px); }
 }
 @media (min-width: 960px) {
-  .accueil-defilement { max-width: min(860px, calc(100vw - 2 * var(--cote, 390px))); }
-  .visage-zone { height: clamp(260px, 52dvh, 560px); }
+  /* Un seul écran : Jarvis et les panneaux, puis la bande « À retenir » ; fenêtre trop basse : toute la page défile, au bord */
+  .accueil-defilement { max-width: none; padding: 0; display: flex; flex-direction: column; }
+  .accueil-plateau { flex: 1 0 auto; min-height: 540px; }
+  .visage-zone { flex: 1 1 0; min-height: 220px; height: auto; width: calc(100% - 2 * var(--cote, 390px)); }
+  .accueil.jarvis-actif .visage-zone { flex: none; }
+  .reseau-raccourcis { margin: 8px 0 0; max-width: calc(100% - 2 * var(--cote, 390px)); }
+  .reseau-raccourcis--ecrans { margin-bottom: 12px; }
   .pn.pn--arc { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
   .pn--arc .pn-piste { display: block; }
   .pn--arc .pn-carte { position: absolute; pointer-events: auto; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .pn--arc .pn-carte:not(.est-active) { width: var(--mini-l, 260px); height: var(--h, 110px); min-height: 0; padding: 10px 14px; transform: perspective(1000px) rotateY(var(--angle, 0deg)); }
-  .pn--arc .pn-carte:not(.est-active) .pn-nom { display: inline; font-size: 14.5px; letter-spacing: 0.02em; white-space: nowrap; }
-  .pn--arc .pn-carte:not(.est-active) .pn-nom-court { display: none; }
-  .pn--arc .pn-carte:not(.est-active) .pn-milieu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 10px; }
-  .pn--arc .pn-carte:not(.est-active) .pn-valeur { align-self: center; }
-  .pn--arc .pn-carte:not(.est-active) .pn-chiffre { font-size: clamp(22px, 2vw, 30px); }
-  .pn--arc .pn-carte:not(.est-active) .pn-chiffre small { font-size: 12.5px; }
+  .pn--arc .pn-carte:not(.est-active) { width: var(--mini-l, 260px); height: var(--h, 110px); min-height: 0; gap: calc(2px * var(--m, 1)); padding: calc(7px * var(--m, 1)) calc(13px * var(--m, 1)); transform: perspective(calc(1000px * var(--m, 1))) rotateY(var(--angle, 0deg)); }
+  .pn--arc .pn-carte:not(.est-active) .pn-nom { font-size: calc(14px * var(--m, 1)); letter-spacing: 0.02em; }
+  .pn--arc .pn-carte:not(.est-active) .pn-tete .pn-pastille { width: calc(8px * var(--m, 1)); height: calc(8px * var(--m, 1)); }
+  .pn--arc .pn-carte:not(.est-active) .pn-milieu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(10px * var(--m, 1)); }
+  .pn--arc .pn-carte:not(.est-active) .pn-chiffre { font-size: calc(25px * var(--m, 1)); }
+  .pn--arc .pn-carte:not(.est-active) .pn-chiffre small { font-size: calc(12.5px * var(--m, 1)); }
   .pn--arc .pn-carte:not(.est-active) .pn-courbe { height: 100%; }
+  .pn--arc .pn-carte:not(.est-active) :is(.pn-mesure, .pn-fait) { display: block; font-size: calc(12px * var(--m, 1)); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pn--arc .pn-carte:not(.est-active) .pn-mesure { color: var(--texte-2); }
   .pn--arc .est-active { --k: 1.3; width: min(420px, 32vw); min-height: 288px; margin: 0; padding: 16px 20px; z-index: 2; background-color: rgba(7, 15, 32, 0.9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 34px color-mix(in srgb, var(--c) 40%, transparent); }
   .pn-detail { inset: 0; width: 560px; height: fit-content; margin: auto; border-bottom: 1px solid color-mix(in srgb, var(--c) 65%, transparent); border-radius: 20px; }
-  .pn-detail.est-ancre { inset: auto auto auto 16px; width: clamp(400px, calc(50vw - 180px), 560px); max-height: calc(100dvh - var(--haut-accueil, 104px) - 24px); margin: 0; }
-  .pn-detail.est-ancre.est-a-droite { left: auto; right: 16px; }
+  .pn-detail.est-ancre { inset: auto auto auto 28px; width: clamp(400px, calc(50vw - 180px), 560px); max-height: calc(100dvh - var(--haut-accueil, 104px) - 24px); margin: 0; }
+  .pn-detail.est-ancre.est-a-droite { left: auto; right: 28px; }
 }
 body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-backdrop-filter: none; }
 @media (prefers-reduced-motion: reduce) { .pn-carte, .pn-points i { transition: none; } .pn-detail { animation: none; } }

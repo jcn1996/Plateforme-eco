@@ -48,7 +48,7 @@ export const SECTIONS_MENU = [
     { libelle: 'Santé des agents', detail: 'exécutions et sources', route: { type: 'sante' }, sante: true },
   ] },
   { titre: 'Affichage', entrees: [
-    { libelle: 'Légende des couleurs', detail: 'ce que représentent les couleurs du globe', action: 'legende' },
+    { libelle: 'Légende des couleurs', detail: 'points des agents, ou couleurs du globe', action: 'legende' },
     { libelle: 'Mode léger', detail: 'économie de batterie', action: 'leger', bascule: true },
   ] },
 ];

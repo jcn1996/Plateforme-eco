@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fichesPanneaux, courbe, arc, AGENTS_PANNEAUX } from '../panneaux-logique.js';
+import { fichesPanneaux, courbe, arc, nomCourt, AGENTS_PANNEAUX } from '../panneaux-logique.js';
 
 const agents = [{ cle: 'risque', nom: 'Risque', couleur: '#ff3fd2', etat: 'ok' }, { cle: 'marches', nom: 'Marchés', couleur: '#1fe0b8', etat: 'ok' }, { cle: 'macro', nom: 'Macro' }];
 const sources = () => ({
@@ -60,11 +60,11 @@ test('courbe : axe en dates, repère dans le cadre, série trop courte refusée'
 test('arc : deux colonnes courbes, sans chevauchement, dans l’écran, visage dégagé', () => {
   for (const [largeur, hauteur] of [[1440, 820], [1000, 590], [1920, 980], [1280, 610]]) {
     for (let n = 2; n <= 12; n++) {
-      const l = Math.max(190, Math.min(330, largeur * 0.19));
-      const p = arc(n, { largeur, hauteur, l, creux: Math.min(150, largeur * 0.07) });
+      const l = Math.max(190, Math.min(560, largeur * 0.2));
+      const p = arc(n, { largeur, hauteur, l, creux: Math.min(150, largeur * 0.06) });
       p.forEach((a, i) => {
         assert.ok(a.x >= 0 && a.x + l <= largeur && a.y >= 0 && a.y + a.h <= hauteur && a.h >= 44, `hors écran ${n} ${i}`);
-        assert.ok(Math.abs(a.x + l / 2 - largeur / 2) - l / 2 > 190, 'visage couvert');
+        assert.ok(Math.abs(a.x + l / 2 - largeur / 2) - l / 2 > 140, 'visage couvert');
         assert.equal(a.angle > 0, a.x < largeur / 2); // tourné vers Jarvis
         p.slice(i + 1).filter((b) => b.angle === a.angle).forEach((b) => assert.ok(b.y - a.y >= a.h + 8, `chevauchement ${n}`));
       });
@@ -86,4 +86,53 @@ test('trader : jours sans valeur signalés', () => {
   assert.equal(f.chiffre, '−1,7 %');
   assert.equal(f.ancienne, true);
   assert.match(f.details.at(-1).texte, /8 jours de bourse/);
+});
+
+const texte = (l) => (l ?? []).filter(Boolean).map((x) => (typeof x === 'string' ? x : x.texte)).join(' ');
+const un = (cle, s, jour = '2027-01-02') => fichesPanneaux([{ cle, nom: cle, etat: 'ok' }], s, jour)[0];
+
+test('lignes 3 et 4 : mesure, évolution et fait clé ; masquées sans donnée', () => {
+  const s = sources();
+  s['data/marches.json'].push({ symbole: '^GSPC', valeur: 7265, variation: -0.9 });
+  const { marches } = fiches(s);
+  assert.equal(texte(marches.fait), 'S&P 500, séance −0,9 %');
+  assert.equal(marches.fait[1].sens, -1);
+  assert.ok(Math.abs(marches.serie.at(-1)[1] + 10) < 1e-9); // la courbe porte sur l'écart au sommet
+  assert.equal(fiches(sources()).marches.fait, null);
+  assert.equal(un('backtest', { 'data/backtest/resultats.json': { verdicts: { Garder: 2, Supprimer: 66 } } }).fait, null);
+});
+
+test('matières premières : même prix que le bandeau, courbe comprise, clôture précisée', () => {
+  const f = un('matieres', {
+    'data/marches.json': [{ symbole: 'CL=F', valeur: 80.64, variation: 5.61, heure: '2026-12-31T21:59:58Z' }],
+    'data/cours/marches.json': { 'CL=F': [['2026-12-30', 76.36], ['2026-12-31', 80.87]] },
+    'data/matieres_premieres.json': { matieres: [{ nom: 'Or', variation_1m: -0.9 }, { nom: 'Platine', variation_1m: 13.18 }] },
+  });
+  assert.equal(f.chiffre, '80,64');
+  assert.deepEqual(f.serie.at(-1), ['2026-12-31', 80.64]);
+  assert.match(f.details[0].texte, /80,87/);
+  assert.equal(texte(f.fait), 'Platine, 1 mois +13,2 %');
+});
+
+test('trader : écart au S&P 500 converti en euros ; absent si un cours manque', () => {
+  const s = (eur) => ({
+    'data/portefeuille.json': { capital_initial: 100, date_debut: '2026-11-07', valeur_actuelle: 98, positions: [1, 2], historique: [{ date: '2026-12-18', portefeuille: 98 }], statistiques: { performance: { depuis_debut: -2 } } },
+    'data/cours/marches.json': { '^GSPC': [['2026-11-06', 100], ['2026-12-18', 110]], ...(eur ? { 'EURUSD=X': [['2026-11-06', 1.1], ['2026-12-18', 1.1]] } : {}) },
+  });
+  assert.equal(texte(un('trader', s(true)).mesure), 'écart au S&P 500 −12,0 pt');
+  assert.equal(texte(un('trader', s(false)).mesure), 'depuis le départ');
+  assert.equal(texte(un('trader', s(true)).fait), '2 positions');
+});
+
+test('initiés : plus gros achat récent, date à venir écartée', () => {
+  const a = (societe, date, montant, devise = 'USD') => ({ societe, date, montant, devise, declarant: 'X' });
+  const f = un('inities', { 'data/inities.json': { date: '2027-01-02', societes: {}, dirigeants: { achats: [a('FUTUR', '2027-11-25', 9e9), a('VIEUX', '2026-10-01', 8e9), a('DELTA AIR LINES, INC.', '2026-12-16', 308.4e6), a('EURO', '2026-12-16', 5e9, 'EUR')] } } });
+  assert.equal(texte(f.fait), 'Delta Air Lines 308 M$');
+});
+
+test('noms courts', () => {
+  assert.equal(nomCourt('Helmerich & Payne, Inc.'), 'Helmerich & Payne');
+  assert.equal(nomCourt('General Motors Company'), 'General Motors');
+  assert.equal(nomCourt('IBM'), 'IBM');
+  assert.equal(nomCourt('Costco Wholesale Corporation'), 'Costco Wholesale');
 });

@@ -12,7 +12,7 @@ import { decoder } from './jarvis-audio.js';
 import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur, origineReflexion } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
-const SILENCE_MAX_S = 40; // personne ne parle : le micro se coupe
+const SILENCE_MAX_S = 6; // personne ne parle : le micro se coupe
 const ATTENTE_VOIX_MS = 7000; // premiers mots de la voix de synthèse ; au-delà, voix du téléphone
 const SILENCE_RESEAU_MS = 8000;
 const secondes = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
@@ -36,9 +36,10 @@ export async function adresseRelais() {
 
 /**
  * - scene() : état du visage ; voixJarvis : lecteur de sons (js/jarvis-audio.js) ;
- * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone.
+ * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone ;
+ * - sansMicro(message) : micro refusé ou indisponible ; sansQuestion() : personne n'a parlé à la première écoute.
  */
-export function creerParole({ scene, voixJarvis, dire, taire, session }) {
+export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion }) {
   const historique = [];
   let etat = 'repos'; // repos, ecoute, reflexion, parole
   let micro = null; // { flux, enregistreur, contexte, suivi, finir }
@@ -56,7 +57,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
   const code = () => lirePreference(CLE_CODE, '') || '';
   const TEXTES = {
     repos: ['🎙 Parler', RESUME], ecoute: ['⏸ Pause', 'Je vous écoute, parlez…'],
-    reflexion: ['Annuler', 'Je réfléchis…'], parole: ['✋ L’interrompre', 'Je vous écoute dès que j’ai fini.'],
+    reflexion: ['Annuler', 'Je réfléchis…'], parole: ['■ Stop', 'Je vous écoute dès que j’ai fini.'],
   };
   const VISAGE = { repos: 'veille', ecoute: 'ecoute', reflexion: 'reflexion', parole: 'parole' };
 
@@ -103,7 +104,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
   function commencer() {
     couper();
     if (!code()) { changer('repos'); return; }
-    if (!navigator.mediaDevices?.getUserMedia || !globalThis.MediaRecorder) { changer('repos', 'Ce navigateur ne permet pas d’enregistrer la voix.'); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !globalThis.MediaRecorder) { sansMicro('Micro indisponible sur ce navigateur. Les raccourcis restent utilisables.'); return; }
     incompris = 0;
     session('playback');
     voixJarvis.reveiller();
@@ -114,15 +115,15 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
 
   function toucher() {
     if (etat === 'repos') { commencer(); return; }
-    if (etat === 'ecoute') {
-      if (micro?.manuel) { micro.finir(); return; }
-      couper(); session('playback'); changer('repos');
-      return;
-    }
-    voixJarvis.couper();
+    if (etat === 'ecoute' && micro?.manuel) { micro.finir(); return; }
+    arreter();
+  }
+
+  /** Silence immédiat : micro, réflexion et voix. Sans échange à l'écran, la conversation se referme. */
+  function arreter() {
     couper();
-    voixJarvis.reveiller();
-    ecouter();
+    session('playback');
+    if (!historique.length && !fil.children.length && code()) sansQuestion(); else changer('repos');
   }
 
   async function ecouter(message) {
@@ -133,7 +134,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     try {
       flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch (x) {
-      if (j === jeton) { session('playback'); changer('repos', x?.name === 'NotAllowedError' ? 'Micro refusé : Réglages de l’iPhone → Safari → Microphone → Autoriser.' : 'Le micro n’a pas démarré. Réessayez.'); }
+      if (j === jeton) { sansMicro(x?.name === 'NotAllowedError' ? 'Micro refusé. Pour parler à Jarvis : Réglages de l’iPhone → Safari → Microphone → Autoriser.' : 'Le micro n’a pas démarré. Les raccourcis restent utilisables.'); }
       return;
     }
     if (j !== jeton) { flux.getTracks().forEach((t) => t.stop()); return; }
@@ -186,7 +187,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
         const signe = oreille.mesurer(v, t);
         if (signe === 'debut') { debut = oreille.debut; aide.textContent = 'Je vous entends…'; }
         if (signe === 'fin' || (oreille.parle && t - debut > PAROLE_MAX_S)) m.finir();
-        else if (!oreille.parle && t > SILENCE_MAX_S) { couper(); session('playback'); changer('repos', 'Je n’entends personne : micro coupé. Touchez pour reprendre.'); }
+        else if (!oreille.parle && t > SILENCE_MAX_S) arreter();
       }, 50);
     } catch {
       couper();
@@ -311,6 +312,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
     noeud,
     /** Ouvre et écoute aussitôt (appelé dans le geste). */
     ouvrir: () => commencer(),
+    /** Visage touché pendant la conversation : stop, ou nouvelle écoute si Jarvis est au repos. */
+    toucherVisage: () => { if (etat === 'repos') commencer(); else arreter(); },
     fermer: () => { couper(); changer('repos'); fil.replaceChildren(); historique.length = 0; contexte = null; },
   };
 }
