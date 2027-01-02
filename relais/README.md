@@ -10,7 +10,7 @@ Dans le dépôt GitHub : **Settings → Secrets and variables → Actions → Ne
 
 | Nom (exactement) | Valeur |
 | --- | --- |
-| `GEMINI_API_KEY` | la clé de l'étape 1 |
+| `GEMINI_API_KEY_JARVIS` | la clé de l'étape 1 (ne touchez pas à `GEMINI_API_KEY`, celle des agents) |
 | `CLOUDFLARE_API_TOKEN` | le jeton de l'étape 2 |
 | `JARVIS_CODE` | votre code personnel |
 
