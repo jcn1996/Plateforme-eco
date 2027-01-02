@@ -42,5 +42,22 @@ Sinon il est masqué, et la page le dit.
 - **Sharpe dégonflé** : meilleur des portefeuilles du backtest (60 mois au moins). Essais comptés comme indépendants (sévère) ; asymétrie et queues
   supposées normales, faute de détail dans le backtest.
 
+## Détecteur d'écarts
+
+Un modèle simple dit une chose, le marché une autre. L'écart est classé parmi tous ses écarts passés (depuis 2004 au plus, 5 ans au moins), avec ce qui
+était connu à chaque date. Inhabituel : parmi les 5 % les plus hauts ou les plus bas. Deux alertes au plus, les plus extrêmes.
+
+- **Options** : VIX (S&P 500) et VXN (Nasdaq 100) contre la volatilité prévue à un mois (GARCH s'il est retenu, sinon volatilité récente). Écart en
+  rapport. Vert : bon marché ; orange : chères ; gris : normal.
+- **Indice contre moyenne de ses actions** : SPY moins RSP (chaque action compte autant), sur 3 mois.
+- **Actions contre crédit** : S&P 500 sur 3 mois, moins ce qu'indiquent les obligations risquées (HYG moins IEF).
+- **Or contre taux réels et dollar** : or sur 3 mois, moins ce qu'indiquent le taux réel à 10 ans (FRED, DFII10) et l'indice dollar.
+- **Cours contre bénéfices** : S&P 500 sur un an, moins les bénéfices après impôts des entreprises américaines (FRED, CP), supposés connus 90 jours
+  après la fin du trimestre. Ce sont les chiffres révisés d'aujourd'hui, pas ceux publiés à l'époque.
+- Relations (crédit, or) : moindres carrés sur 3 ans, terminés un trimestre avant la date jugée.
+- **Ce qui a suivi** : écarts semblables espacés d'au moins un trimestre ; fréquence comparée à l'habitude. Moins de 5 cas : pas de chiffre.
+- **Non fiable** : donnée absente, de plus de 7 jours (bénéfices : 230 jours), historique trop court, ou au moins deux des six géants américains qui
+  publient dans les 7 jours (options et bénéfices).
+
 Limites : matières premières = contrats à terme enchaînés (un changement de contrat peut créer un faux saut) ; une crise absente des 2
 dernières années n'est pas dans la fourchette ; pays = fonds coté aux États-Unis, en dollars.

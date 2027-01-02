@@ -55,6 +55,7 @@ jobs:
         env:
           MODE_DEMANDE: ${{ github.event.inputs.mode }}
           PLANNING: ${{ github.event.schedule }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # taux réels et bénéfices (clé gratuite)
         run: |
           MODE="$MODE_DEMANDE"
           if [ -z "$MODE" ]; then

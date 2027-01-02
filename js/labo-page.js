@@ -36,6 +36,16 @@ export function lignesModeles(a) {
 /** Modèles masqués, dits en clair. */
 export const modelesMasques = (essais) => Object.values(essais ?? {}).filter((e) => !e.garde).map((e) => `${e.nom} : ${e.t == null ? 'pas assez d’essais' : e.t <= 0 ? 'fait moins bien que la méthode simple' : 'gain trop faible, peut-être dû au hasard'}${e.essais ? ` (${nombre(e.essais, 0)} essais passés)` : ''}.`);
 
+/** Carte d'un écart : le modèle dit, le marché dit, explications possibles, ce qui a suivi. */
+export function lignesEcart(c) {
+  if (c.etat === 'non fiable') return [['Non fiable', c.raison]];
+  return [['Le modèle dit', c.modele], ['Le marché dit', c.marche],
+    ['Niveau de l’écart', c.rang_pct >= 50 ? `Plus haut que ${nombre(Math.min(99, c.rang_pct), 0)} % des écarts depuis ${nombre(c.annees, 0)} ans.` : `Plus bas que ${nombre(Math.min(99, 100 - c.rang_pct), 0)} % des écarts depuis ${nombre(c.annees, 0)} ans.`],
+    ...(c.explications ? [['Explications possibles', `${c.explications.join(' ; ')}.`]] : []), ...(c.suite ? [['Ce qui a suivi', c.suite.texte]] : [])];
+}
+/** Pastille d'une carte : couleur et mot. */
+export const pastilleEcart = (c) => (c.etat === 'non fiable' ? ['neutre', 'non fiable'] : c.options ? [{ 'bon marché': 'calme', 'chères': 'tendu' }[c.prix] ?? 'neutre', c.prix] : c.etat === 'inhabituel' ? ['tendu', 'inhabituel'] : ['neutre', 'habituel']);
+
 const borne = (x) => Math.max(0, Math.min(100, x));
 const jourFr = (d) => String(d).slice(0, 10).split('-').reverse().join('/');
 
@@ -66,6 +76,7 @@ const FORMULES = [
   ['Volatilité', 'Écart-type des 20 dernières variations quotidiennes × √252. La jauge montre son rang sur 5 ans : 80 veut dire « plus agité que 80 % du temps ».'],
   ['Excès', 'Cours ÷ moyenne des 200 dernières séances − 1. La jauge montre son rang sur 10 ans au plus : tendu dans les 5 % extrêmes.'],
   ['Fourchette à 1 mois', '1 000 mois fictifs, faits de morceaux de 5 séances tirés dans les 2 dernières années. 9 mois fictifs sur 10 finissent dans la zone affichée.'],
+  ['Écarts', 'Écart du jour classé parmi ses écarts passés. Inhabituel : parmi les 5 % les plus hauts ou les plus bas. Options : vert bon marché, orange chères, gris normal.'],
   ['GARCH(1,1)', 'Variance de demain = ω + α × (dernière variation)² + β × (variance du jour). Réglé sur le passé, prolongé sur 21 séances.'],
   ['Régimes de Hamilton', 'Deux états, calme et agité, chacun avec sa volatilité. Probabilité filtrée : mise à jour après chaque séance, jamais corrigée après coup.'],
   ['Pires séances (Expected Shortfall 95 %)', 'Moyenne des 5 % de séances les plus basses, sur 504 séances.'],
@@ -94,6 +105,18 @@ function repliable(resume, fichier, symbole, pied) {
     charger(fichier).then((x) => zone.replaceChildren(...(x ? contenu(x[symbole]) : [el('p', { class: 'sante-ligne' }, 'Données absentes.')]), ...(pied ? [pied] : [])));
   });
   return d;
+}
+
+function sectionEcarts(x) {
+  if (!x) return null;
+  const jours = (Date.now() - Date.parse(x.date)) / 864e5;
+  const detail = (c) => el('dl', { class: 'lp-ecart' }, lignesEcart(c).flatMap(([n, t]) => [el('dt', {}, n), el('dd', {}, t)]));
+  const etat = (c) => { const [k, mot] = pastilleEcart(c); return el('em', { class: `lp-pastille lp-pastille--${k}` }, mot); };
+  return el('section', {}, el('h3', { class: 'section-titre' }, 'Écarts entre modèle et marché'),
+    el('p', { class: 'sante-ligne' }, x.phrase, jours > 5 ? ` Calcul du ${jourFr(x.date)} : ancien.` : ''),
+    x.cartes.filter((c) => c.alerte).map((c) => el('div', { class: 'carte lp-actif' }, el('h3', {}, c.titre, etat(c)), detail(c))),
+    el('div', { class: 'lp-liste' }, x.cartes.filter((c) => !c.alerte).map((c) => el('details', { class: 'lp-detail' }, el('summary', {}, el('span', { class: 'lp-nom' }, c.titre), etat(c)), detail(c)))),
+    el('p', { class: 'lp-note' }, `Un écart n’est pas une erreur du marché.${x.dates_resultats ? '' : ' Dates des prochains résultats indisponibles.'}`));
 }
 
 function sectionModeles(m) {
@@ -130,7 +153,7 @@ export function ecranLabo(s, nav) {
     el('input', { class: 'lp-recherche', type: 'search', placeholder: 'Entreprise, pays, matière…', 'aria-label': 'Chercher un actif', autocomplete: 'off', oninput: (e) => lancer(e.target) }), resultats,
     ...s.grands.map((g) => el('section', { class: 'carte lp-actif' }, el('h3', {}, g.nom, g.mesure ? el('small', {}, jourFr(g.mesure.date)) : null),
       ...(g.mesure ? [...jauges(g).map(jauge), repliable('Détail', 'marches', g.symbole)] : [el('p', { class: 'sante-ligne' }, 'Pas de mesure récente.')]))),
-    sectionModeles(s.modeles),
+    sectionEcarts(s.ecarts), sectionModeles(s.modeles),
     tendus('Les plus tendus à la hausse', s.hausse, 'hausse'), tendus('Les plus tendus à la baisse', s.baisse, 'baisse'),
     el('p', { class: 'lp-note' }, `Écart avec la moyenne des 200 dernières séances. ${nombre(s.compares)} actifs comparés. Tendu ne veut dire ni « acheter » ni « vendre ».`),
     el('details', { class: 'lp-detail lp-formules' }, el('summary', {}, 'Formules'), el('dl', {}, FORMULES.flatMap(([n, t]) => [el('dt', {}, n), el('dd', {}, t)])))].filter(Boolean);
