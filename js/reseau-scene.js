@@ -5,8 +5,8 @@
      · bulles = sphères lisses translucides (shader : intérieur presque transparent,
        contour plus intense sur les bords par effet Fresnel, léger noyau brillant) ;
        on voit les liens et les autres bulles à travers (tout est additif) ;
-     · au centre, Jarvis : buste en particules et lignes (js/jarvis-buste.js), bleu en veille, orange
-       quand il parle, et deux anneaux fins en rotation lente ;
+     · au centre, Jarvis : silhouette en lignes et particules (js/jarvis-buste.js), contour bleu ;
+       un halo orange s'allume au centre du visage quand il parle ;
      · chaque bulle flotte (dérive douce, désynchronisée) et réagit au toucher (onde
        lumineuse, léger grossissement avec rebond amorti) ;
      · liens courbes (shader : dégradé de lumière de l'agent vers le centre, épais =
@@ -29,7 +29,7 @@
    ========================================================================== */
 
 import { disposition, separerEtiquettes, texteAccessible, ETATS_RESEAU } from './reseau.js';
-import { creerBuste, traitsBuste } from './jarvis-buste.js';
+import { creerBuste, traitsBuste, HALO } from './jarvis-buste.js';
 
 const COULEURS = { ok: 0x00e5ff, degrade: 0xffb547, panne: 0xff4d6a, centre: 0x00e5ff };
 /** Teinte propre d'un nœud (config/reseau_agents.json, « couleur ») : bulle, lien et impulsions. Cyan par défaut.
@@ -513,6 +513,11 @@ export class SceneReseau {
       return g;
     };
     for (const n of this.#noeuds()) defs.append(grad(`reseau-g-${n.cle}`, css(teinte(n))));
+    const haloVoix = () => {
+      const h = mk('radialGradient', { id: 'jarvis-voix' });
+      h.append(mk('stop', { offset: '0%', 'stop-color': '#ffc24a', 'stop-opacity': '0.9' }), mk('stop', { offset: '45%', 'stop-color': '#ff7a12', 'stop-opacity': '0.6' }), mk('stop', { offset: '100%', 'stop-color': '#ff5a00', 'stop-opacity': '0' }));
+      return h;
+    };
     const liens = mk('g', { class: 'reseau-liens' });
     const bulles = mk('g', {});
     const rc = this.#rayonCentre();
@@ -537,7 +542,9 @@ export class SceneReseau {
     const etatCentre = couleurEtat(this.reseau.centre.etat);
     const jarvis = mk('g', { class: 'jarvis-plat', transform: `translate(${cx} ${cy}) scale(${rc})` });
     jarvis.append(mk('circle', { r: 1, class: 'jarvis-plat-fond' }));
+    defs.append(haloVoix());
     for (const d of (this.traits ??= traitsBuste())) jarvis.append(mk('path', { d, 'vector-effect': 'non-scaling-stroke' }));
+    jarvis.append(mk('ellipse', { class: 'jarvis-plat-voix', cx: HALO.x, cy: -HALO.y, rx: HALO.rx * 1.25, ry: HALO.ry * 1.25, fill: 'url(#jarvis-voix)' }));
     if (etatCentre != null) jarvis.append(mk('circle', { r: 1.05, fill: 'none', stroke: css(etatCentre), 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
     bulles.append(jarvis);
     this.svg.replaceChildren(defs, liens, bulles);
@@ -604,19 +611,14 @@ export class SceneReseau {
       return o;
     };
 
-    // Centre : Jarvis (buste dans une bulle à peine visible), deux anneaux fins
+    // Centre : Jarvis
     const centre = noeud(this.reseau.centre.cle, 1, teinte(this.reseau.centre), 0.45, 0, 0);
     centre.amplitude = 0.025;
-    const buste = creerBuste(THREE, { additif, transparent });
+    const buste = creerBuste(THREE, { additif, transparent, couche: COUCHE_LUMIERE });
     buste.definirEtat(this.etatJarvis ?? 'veille');
-    const anneaux = [[1.12, 0.008, [1.25, 0.2, 0]], [1.2, 0.006, [-0.6, 0.9, 0.3]]].map(([r, e, rot]) => {
-      const a = new THREE.Mesh(new THREE.TorusGeometry(r, e, 6, 128), additif(THREE, new THREE.MeshBasicMaterial({ color: 0x7ff3ff, opacity: 0.35 })));
-      a.rotation.set(...rot);
-      centre.racine.add(a);
-      return a;
-    });
+    centre.verre.visible = false; // pas de bulle autour de la silhouette
     centre.racine.add(buste.objet);
-    Object.assign(t, { centre, buste, anneaux });
+    Object.assign(t, { centre, buste });
 
     // Agents, liens courbes, têtes d'impulsion
     const N = 40;
@@ -731,7 +733,7 @@ export class SceneReseau {
       // La teinte reste celle de l'agent ; l'état se lit à l'anneau (et au libellé écrit)
       o.verre.material.uniforms.uCouleur.value.setHex(c);
       const etat = couleurEtat(n.etat);
-      o.anneau.visible = etat != null;
+      o.anneau.visible = etat != null && !n.centre; // Jarvis : l'état reste écrit sous son nom
       if (etat != null) o.anneau.material.uniforms.uCouleur.value.setHex(etat);
       if (n.centre) continue;
       const lien = t.liens.find((l) => l.cle === n.cle);
@@ -1107,16 +1109,13 @@ export class SceneReseau {
         o.anneau.material.uniforms.uOpacite.value = 0.95 * Math.max(0.5, o.lumiere);
       }
     }
-    // Centre : Jarvis selon son état, anneaux en rotation lente ; liens atténués pendant le briefing
+    // Centre : Jarvis selon son état, liens atténués pendant le briefing
     t.buste.animer(s, secondes, t.centre.lumiere);
     for (const lien of t.liens) {
       const u = lien.materiau.uniforms.uOpacite;
       u.value += (lien.opacite * (this.briefing ? (lien.cle === this.citee ? 1.3 : 0.25) : 1) - u.value) * fondu;
       if (lien.actif) for (const tete of lien.tetes) tete.visible = !this.briefing || lien.cle === this.citee;
     }
-    t.anneaux[0].rotation.z += 0.16 * secondes;
-    t.anneaux[1].rotation.z -= 0.1 * secondes;
-    t.anneaux[1].rotation.x += 0.035 * secondes;
     t.particules.rotation.y = Math.sin(s * 0.05) * 0.06;
     this.#deriver(s);
     this.#rendre();
