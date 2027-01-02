@@ -11,6 +11,7 @@
    ========================================================================== */
 
 import { cibleOrdre, estPublique, positionsPartageables, rubriquePrivee, rubriquesUtiles, sansMontants, suiteDe } from '../js/menu-index.js';
+import { redigerBriefing, sujetsValides } from './briefing.js';
 import { demanderClaude } from './claude.js';
 import { jourParis, memoire as ouvrirMemoire } from './memoire.js';
 
@@ -151,7 +152,7 @@ export const MESSAGES = {
   502: 'L’IA n’a pas répondu. Réessayez.', 503: 'Le relais n’est pas encore configuré.', 400: 'Demande illisible.', donnees: 'Les données des agents sont indisponibles : je préfère me taire.',
 };
 
-export async function traiter(requete, env, ia = GEMINI, { claude = demanderClaude, attendre = () => {} } = {}) {
+export async function traiter(requete, env, ia = GEMINI, { claude = demanderClaude, rediger = redigerBriefing, attendre = () => {} } = {}) {
   const origine = requete.headers.get('Origin');
   const entetes = { 'Access-Control-Allow-Origin': env.ORIGINE, Vary: 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   const json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { ...entetes, 'Content-Type': 'application/json; charset=utf-8' } });
@@ -161,7 +162,7 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
   if (requete.method === 'GET' && chemin === '/sante') return json({ pret: Boolean(env.GEMINI_API_KEY && env.JARVIS_CODE) });
   if (origine !== env.ORIGINE) return erreur(403);
   if (requete.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...entetes, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type, X-Jarvis-Code', 'Access-Control-Max-Age': '86400' } });
-  if (requete.method !== 'POST' || !['/question', '/voix', '/etat', '/profil'].includes(chemin)) return erreur(400);
+  if (requete.method !== 'POST' || !['/question', '/voix', '/etat', '/profil', '/briefing'].includes(chemin)) return erreur(400);
   if (!env.GEMINI_API_KEY || !env.JARVIS_CODE) return erreur(503);
   // La limite passe avant le code : elle freine aussi les essais de codes
   const { success } = await env.LIMITE.limit({ key: requete.headers.get('CF-Connecting-IP') ?? 'inconnu' });
@@ -184,6 +185,14 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
     if (!memoire) return erreur(503);
     if (typeof corps?.texte === 'string') await memoire.ecrire('profil', corps.texte.trim().slice(0, 2000));
     return json({ profil: (await memoire.lire('profil')) ?? '' });
+  }
+
+  if (chemin === '/briefing') { // demandé une fois par jour par l'agent Jarvis (GitHub Actions)
+    const sujets = sujetsValides(corps?.sujets);
+    if (!sujets) return erreur(400);
+    if (!claudePret) return json({ textes: null, signal: 'indisponible' });
+    const { depense, ...x } = await rediger(env, { sujets, memoire, jour, plafond });
+    return json({ ...x, ...budget(depense) });
   }
 
   if (chemin === '/voix') {

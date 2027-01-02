@@ -195,3 +195,45 @@ test('réponse en continu : première phrase seule, puis le reste ; rien de perd
   for await (const e of evenements(flux.getReader())) recus.push(e);
   assert.deepEqual(recus, [{ texte: 'é' }, { fin: 1 }]);
 });
+
+test('briefing du matin : une rédaction par jour, dans le plafond, sans fiche de profil', async () => {
+  const { redigerBriefing } = await import('../../relais/briefing.js');
+  const appels = [], sujets = [{ id: 'matin', type: 'matin', mots: 28, faits: ['la Bourse : −0,9 %'] }, { id: 'piste-1', type: 'piste', mots: 19, faits: ['Nom : Inde'] }];
+  let reponse = () => Response.json({ id: 'm', type: 'message', role: 'assistant', model: 'x', content: [{ type: 'text', text: '{"matin":"Un.","piste-1":"Deux."}' }], stop_reason: 'end_turn', usage: { input_tokens: 1000, output_tokens: 500 } });
+  const client = (o) => new Anthropic({ ...o, fetch: async (u, x) => { appels.push(JSON.parse(x.body)); return reponse(); } });
+  const neuf = (plafond = '0.10') => {
+    const { m, MEMOIRE } = memoireFausse(), env = { ORIGINE: 'https://s.test', PLAFOND_JOUR: plafond, GEMINI_API_KEY: 'g', ANTHROPIC_API_KEY: 'secret-claude', JARVIS_CODE: 'x', MEMOIRE, LIMITE: { limit: async () => ({ success: true }) } };
+    return { m, demander: (corps, code = 'x') => traiter(new Request('https://r.test/briefing', { method: 'POST', headers: { Origin: 'https://s.test', 'X-Jarvis-Code': code }, body: JSON.stringify(corps) }), env, {}, { rediger: (e, x) => redigerBriefing(e, x, client) }) };
+  };
+  const a = neuf();
+  a.m.set('profil', 'PROFIL-PRIVE');
+  assert.equal((await a.demander({ sujets }, 'faux')).status, 401);
+  for (const faux of [undefined, [], [{ id: '__proto__', type: 'x', mots: 9, faits: ['a'] }], [{ id: 'matin', type: 'matin', mots: 9, faits: [] }], [sujets[0], sujets[0]]]) assert.equal((await a.demander({ sujets: faux })).status, 400);
+  const x = await (await a.demander({ sujets })).json();
+  assert.deepEqual([x.textes, x.modele, x.cout, x.depense], [{ matin: 'Un.', 'piste-1': 'Deux.' }, 'claude-sonnet-5-6', 0.007, 0.007]);
+  assert.ok(!JSON.stringify(appels).includes('PROFIL-PRIVE'));
+  // Redemandé : rien de plus à payer ; un sujet dont les faits ont changé n'est pas rendu
+  const y = await (await a.demander({ sujets: [sujets[0], { ...sujets[1], faits: ['Nom : Brésil'] }] })).json();
+  assert.deepEqual([y.textes, y.depense, appels.length], [{ matin: 'Un.' }, 0.007, 1]);
+  // Presque au plafond : Haiku ; plafond atteint : aucun appel
+  assert.equal((await (await neuf('0.01').demander({ sujets })).json()).modele, 'claude-haiku-5-5');
+  const avant = appels.length, z = await (await neuf('0.000001').demander({ sujets })).json();
+  assert.deepEqual([z.textes, z.signal, appels.length], [null, 'plafond', avant]);
+  // Refus du serveur : rien compté ; réponse illisible : comptée, non gardée
+  reponse = () => Response.json({ type: 'error', error: { type: 'x', message: 'x' } }, { status: 529 });
+  const b = neuf();
+  assert.deepEqual(await (await b.demander({ sujets })).json(), { textes: null, signal: 'panne', depense: 0, plafond: 0.1 });
+  reponse = () => Response.json({ id: 'm', type: 'message', role: 'assistant', model: 'x', content: [{ type: 'text', text: '{"mat' }], stop_reason: 'max_tokens', usage: { input_tokens: 1000, output_tokens: 500 } });
+  const t = await (await b.demander({ sujets })).json();
+  assert.deepEqual([t.signal, t.depense, b.m.has('briefing')], ['panne', 0.007, false]);
+});
+
+test('briefing : la phrase sur les portefeuilles est ajoutée sur l’appareil, avant le risque', async () => {
+  const { ordonner, redactionDe } = await import('../jarvis-logique.js');
+  const c = (...t) => ({ cartes: t.map((type) => ({ type })) }), p = { type: 'portefeuilles' }, types = (b) => ordonner(b, p).map((x) => x.type);
+  assert.deepEqual(types(c('matin', 'piste', 'risque')), ['matin', 'piste', 'portefeuilles', 'risque']);
+  assert.deepEqual(types(c('nasdaq', 'risque')), ['portefeuilles', 'nasdaq', 'risque']);
+  assert.deepEqual(types(null), ['portefeuilles']);
+  assert.match(redactionDe({ redaction: 'claude', cartes: [] }), /Claude/);
+  assert.match(redactionDe({ redaction: 'règles', ...c('matin') }), /sans IA/);
+});
