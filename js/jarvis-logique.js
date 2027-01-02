@@ -1,7 +1,7 @@
 /* ==========================================================================
    Jarvis : logique sans affichage (testée avec node --test).
    - carte « Mes portefeuilles », calculée sur l'appareil : elle n'est ni écrite, ni envoyée ;
-   - ordre du briefing : portefeuilles, puis les cartes de data/jarvis.json ;
+   - ordre du briefing : les cartes de data/jarvis_matin.json, avec la phrase sur les portefeuilles avant le risque du jour ;
    - préparation du texte pour la voix (signes, abréviations) ;
    - choix de la voix française ; lecteur phrase par phrase (voix, ou minuterie sans voix).
    ========================================================================== */
@@ -103,6 +103,15 @@ export function choisirVoix(voix, { locale = false } = {}) {
   const note = (v) => (v.localService ? 4 : 0) + (/^fr[-_]FR/i.test(v.lang) ? 2 : 0) + (/premium|enhanced|amélior/i.test(`${v.name} ${v.voiceURI}`) ? 1 : 0);
   return [...(voix ?? [])].filter((v) => /^fr\b|^fr_/i.test(v.lang) && (!locale || v.localService === true)).sort((a, b) => note(b) - note(a))[0] ?? null;
 }
+
+/** Briefing du matin : la phrase sur les portefeuilles, calculée ici, se place juste avant le risque du jour ; ancienne synthèse : en tête. */
+export function ordonner(briefing, portefeuilles) {
+  const cartes = briefing?.cartes ?? [], i = cartes.findIndex((c) => c.type === 'matin') < 0 ? 0 : cartes.findIndex((c) => c.type === 'risque');
+  return i < 0 ? [...cartes, portefeuilles] : [...cartes.slice(0, i), portefeuilles, ...cartes.slice(i)];
+}
+
+/** Qui a écrit le briefing. */
+export const redactionDe = (b) => (b?.redaction === 'claude' ? 'Écrit par Claude ce jour-là, chiffres vérifiés par script.' : b?.cartes?.some((c) => c.type === 'matin') ? 'Écrit sans IA ce jour-là.' : '');
 
 /** Suite des phrases du briefing : [{ carte (rang), texte, prive }] ; une carte enregistrée (`son`) est jouée d'un seul tenant. */
 export function phrases(cartes, enregistre = () => false) {

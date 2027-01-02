@@ -1,15 +1,24 @@
-# Jarvis (sans IA, lecture seule) : compose le briefing data/jarvis.json à partir des sorties des autres agents.
+# Jarvis (lecture seule) : synthèse data/jarvis.json (sans IA) et briefing du matin data/jarvis_matin.json.
+# - du lundi au vendredi à 4 h 40 UTC (5 h 40 ou 6 h 40 à Paris, selon la saison) : le briefing est rédigé une fois par Claude,
+#   par le relais de Jarvis et dans son plafond du jour, puis gardé jusqu'au lendemain ; si ce passage échoue, le suivant le fait ;
 # - chaque jour à 7 h 58 UTC, après le chef d'orchestre ; puis quatre fois dans la journée pour suivre ses mises à jour ;
 # - lancé par le planificateur (réveil externe) ; ces plannings GitHub restent en secours ;
 # - à la main : onglet Actions → « Jarvis (briefing) » → « Run workflow ».
-# N'écrit que data/jarvis.json, data/jarvis/, data/menu-index.json et son journal. Aucune clé, aucune donnée de portefeuille.
+# N'écrit que data/jarvis.json, data/jarvis_matin.json, data/jarvis/, data/menu-index.json et son journal. Aucune donnée de portefeuille.
+# Seul secret lu : JARVIS_CODE (accès au relais), par la seule étape « Composer le briefing ».
 name: Jarvis (briefing)
 
 on:
   schedule:
+    - cron: "40 4 * * 1-5"
     - cron: "58 7 * * *"
     - cron: "28 9,13,17,21 * * *"
   workflow_dispatch:
+    inputs:
+      briefing:
+        description: "Réécrire le briefing du matin maintenant (essai)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,12 +51,15 @@ jobs:
         run: python -m unittest discover -s agents/jarvis -t .
 
       - name: Composer le briefing
-        run: python -m agents.jarvis
+        run: python -m agents.jarvis ${{ inputs.briefing && '--briefing' || '' }}
+        env:
+          JARVIS_CODE: ${{ secrets.JARVIS_CODE }}
 
       - name: Commiter le briefing s'il a changé
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/jarvis_matin.json ]; then git add data/jarvis_matin.json; fi
           git add data/jarvis.json data/jarvis data/menu-index.json data/journal/agent-jarvis.json data/journal/index.json
           if git diff --cached --quiet; then
             echo "Aucun changement : pas de commit."

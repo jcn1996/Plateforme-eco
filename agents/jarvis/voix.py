@@ -1,5 +1,5 @@
 """
-Voix de Jarvis : enregistre le briefing de data/jarvis.json (un fichier par carte), pour la branche « jarvis-voix ».
+Voix de Jarvis : enregistre le briefing de data/jarvis_matin.json (un fichier par carte), pour la branche « jarvis-voix ».
 
 - Voix de synthèse originale (elle n'imite personne) : agents/jarvis/voix/reference.*, modèle libre Qwen3-TTS (Apache 2.0), sur processeur.
 - Un enregistrement est retrouvé par son TEXTE EXACT : si un chiffre change, l'ancien son n'est jamais joué, la voix du
@@ -32,6 +32,11 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 REGLAGES = json.loads((ICI / "voix" / "reglages.json").read_text(encoding="utf-8"))
 NOMBRES = {"virgule", "cent", "cents", "mille"} | set("un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt trente quarante cinquante soixante".split())
+
+
+def briefing_lu(data: Path) -> dict:
+    """Briefing lu par l'accueil ; avant le tout premier briefing du matin, celui de data/jarvis.json."""
+    return next(x for f in ("jarvis_matin.json", "jarvis.json") if (x := (lire_json(data / f) or {}).get("donnees")))
 
 
 def textes(jarvis: dict) -> list[str]:
@@ -158,7 +163,7 @@ def main(argv=None) -> int:
     p.add_argument("--data", default=str(RACINE / "data"))
     p.add_argument("--sortie", required=True, help="dossier de la branche jarvis-voix")
     a = p.parse_args(argv)
-    enregistrer(lire_json(Path(a.data) / "jarvis.json")["donnees"], Path(a.sortie))
+    enregistrer(briefing_lu(Path(a.data)), Path(a.sortie))
     return 0
 
 

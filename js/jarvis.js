@@ -18,21 +18,22 @@ import { traitsBuste } from './jarvis-buste.js';
 import { ficheNommee, indexNoms, moments, supportsReponse } from './jarvis-supports.js';
 import { cibleOrdre, demandeReflexion, rubriqueOrdre, rubriquePrivee } from './menu-index.js';
 import { positionsEnPourcent, repondrePortefeuilles } from './jarvis-prive.js';
-import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
+import { Lecteur, cartePortefeuilles, ordonner, phrases, redactionDe, jourLong, sonMuet } from './jarvis-logique.js';
 
-const FICHIER = 'data/jarvis.json';
+const FICHIERS = ['data/jarvis_matin.json', 'data/jarvis.json']; // briefing du matin ; à défaut (avant le tout premier), la synthèse
 const CLE_TRANSCRIPTION = 'salle-controle:jarvis-transcription';
 const CLE_PARTAGE = 'salle-controle:jarvis-partage-claude';
 const CLE_MESURES = 'salle-controle:jarvis-mesures'; // moyennes du jour : aucune question, aucune réponse
 
 async function chargerBriefing() {
-  try {
-    const r = await fetch(FICHIER, { cache: 'no-cache' });
-    const d = r.ok ? (await r.json())?.donnees : null;
-    return Array.isArray(d?.cartes) ? d : null;
-  } catch {
-    return null;
+  for (const f of FICHIERS) {
+    try {
+      const r = await fetch(f, { cache: 'no-cache' });
+      const d = r.ok ? (await r.json())?.donnees : null;
+      if (Array.isArray(d?.cartes)) return d;
+    } catch { /* fichier suivant */ }
   }
+  return null;
 }
 
 /**
@@ -144,7 +145,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
       scene()?.accentuer();
     },
     surMuet(p) {
-      avis.textContent = p.prive ? 'Lecture à l’écran : aucune voix installée sur l’appareil, rien n’est envoyé à un service de voix.' : 'La voix du téléphone n’a pas démarré : lecture à l’écran. Touchez Stop, puis le visage, pour réessayer.';
+      avis.textContent = p.prive ? 'Lecture à l’écran : aucune voix installée sur l’appareil, rien n’est envoyé à un service de voix.' : 'La voix du téléphone n’a pas démarré : lecture à l’écran. Touchez Stop, puis relancez, pour réessayer.';
     },
     surFin(raison) {
       taireSession();
@@ -344,7 +345,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     rang = i;
     const c = cartes[i];
     compteur.textContent = c ? `${i + 1} / ${cartes.length}` : '';
-    const avecPanneau = Boolean(c) && panneaux.a(c.agent) && c.type !== 'conseil';
+    const avecPanneau = Boolean(c) && panneaux.a(c.agent) && !['conseil', 'piste', 'entreprise'].includes(c.type) && !c.liens?.length; // une carte avec lien ou fiche reste visible
     if (avecPanneau) poserPanneaux();
     if (!avecPanneau || panneaux.grandEcran()) zoneCarte.replaceChildren(...(c ? [dessinerCarte(c)] : []));
     panneaux.activer(avecPanneau ? c.agent : panneaux.grandEcran() ? c?.agent ?? null : null);
@@ -364,7 +365,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     const numero = (lancer.numero = (lancer.numero ?? 0) + 1);
     portefeuilles().then((c) => {
       if (!lecteur.actif || numero !== lancer.numero) return; // arrêté pendant le calcul
-      cartes = [c, ...(b?.cartes ?? [])];
+      cartes = ordonner(b, c);
       lecteur.completer(phrases(cartes, (t) => voixJarvis.a(t)));
     });
   }
@@ -412,6 +413,13 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     }
   }
 
+  /** À la fin du briefing : fiches des entreprises citées et articles d'origine. */
+  function aLire(aller) {
+    const lignes = (briefing?.cartes ?? []).flatMap((c) => (c.type === 'entreprise' && c.route ? [el('button', { type: 'button', onclick: aller(c.route) }, `${c.titre} ›`)]
+      : (c.liens ?? []).filter((l) => /^https:\/\//.test(l.url)).slice(0, 1).map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, `${c.type === 'risque' ? 'Risque du jour' : c.titre} ↗`))));
+    return lignes.length ? el('div', { class: 'jarvis-a-lire' }, lignes) : null;
+  }
+
   function terminer() {
     panneaux.activer(null);
     compteur.textContent = '';
@@ -426,12 +434,13 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     sousTitre.textContent = 'Briefing terminé.';
     const aller = (route) => () => { fermer(); naviguer(route); };
     zoneCarte.replaceChildren(el('div', { class: 'jarvis-fin' },
-      briefing?.retires?.length ? el('p', {}, `Non lu, pour tenir en une minute : ${briefing.retires.join(' ; ')}.`) : null,
+      briefing?.retires?.length ? el('p', {}, `Non lu, faute de temps : ${briefing.retires.join(' ; ')}.`) : null,
+      aLire(aller),
       el('div', { class: 'jarvis-actions' },
         relaisPret ? el('button', { class: 'bouton', type: 'button', onclick: converser }, '🎙 Lui parler') : null,
         el('button', { class: 'bouton bouton--accent', type: 'button', onclick: aller({ type: 'conseils' }) }, 'Recommandations'),
         el('button', { class: 'bouton', type: 'button', onclick: aller({ type: 'mes-portefeuilles' }) }, 'Mes portefeuilles')),
-      el('p', { class: 'jarvis-source' }, briefing?.mention ?? '')));
+      el('p', { class: 'jarvis-source' }, [redactionDe(briefing), briefing?.mention].filter(Boolean).join(' '))));
   }
 
   function fermer() {

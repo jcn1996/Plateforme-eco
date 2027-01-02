@@ -210,7 +210,7 @@ class TestExecution(unittest.TestCase):
         self.assertTrue(all(c["date_donnee"] for c in d["cartes"] if c["disponible"]), "chaque donnée est datée")
         for f, contenu in avant.items():
             self.assertEqual(f.read_bytes(), contenu, f"{f.name} ne doit pas être modifié")
-        self.assertEqual({f.relative_to(self.data).as_posix() for f in set(self.data.rglob("*.json")) - set(avant)}, {"jarvis.json", "menu-index.json", "journal/agent-jarvis.json", "journal/index.json"} | {f"jarvis/{k}.json" for k, r in R.RUBRIQUES.items() if r["type"] == R.PUBLIC})
+        self.assertEqual({f.relative_to(self.data).as_posix() for f in set(self.data.rglob("*.json")) - set(avant)}, {"jarvis.json", "jarvis_matin.json", "menu-index.json", "journal/agent-jarvis.json", "journal/index.json"} | {f"jarvis/{k}.json" for k, r in R.RUBRIQUES.items() if r["type"] == R.PUBLIC})
         for f in (self.data / "jarvis.json", self.data / "menu-index.json", *(self.data / "jarvis").glob("*.json")):
             self.assertNotIn("NE-PAS-LIRE", f.read_text(encoding="utf-8"), f.name)
         lu = lambda k: json.loads((self.data / "jarvis" / f"{k}.json").read_text(encoding="utf-8"))["donnees"]

@@ -40,10 +40,10 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, pathlib
-          from agents.jarvis.voix import plan
+          from agents.jarvis.voix import briefing_lu, plan
           d = pathlib.Path(os.environ["RUNNER_TEMP"]) / "voix"
           f = d / "index.json"
-          a_faire = plan(json.load(open("data/jarvis.json"))["donnees"], json.loads(f.read_text()) if f.is_file() else {}, d)[1]
+          a_faire = plan(briefing_lu(pathlib.Path("data")), json.loads(f.read_text()) if f.is_file() else {}, d)[1]
           print(f"nombre={len(a_faire)}")
           PY
 
