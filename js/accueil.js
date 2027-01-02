@@ -224,7 +224,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
 
   function ouvrirPanneau(cle) {
     if (agentOuvert === cle || !panneaux.a(cle)) return;
-    jarvis.arreter();
+    jarvis.situer(false);
     agentOuvert = cle;
     defilement.scrollTo?.({ top: 0 });
     section.classList.add('a-un-agent');
@@ -244,13 +244,13 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     /** Affiche l'accueil, avec le panneau complet d'un agent si `cle` est donné. */
     afficher(cle) {
       demarrage ??= demarrer();
-      demarrage.then(() => { if (cle) ouvrirPanneau(cle); else fermerPanneau(); });
+      demarrage.then(() => { if (cle) ouvrirPanneau(cle); else fermerPanneau(); if (actif) jarvis.situer(!agentOuvert); });
     },
     agentExiste: (cle) => !config || Boolean(config.agents.some((a) => a.cle === cle)),
     definirActif(a) {
       actif = a;
       section.hidden = !a;
-      if (!a) { jarvis.arreter(); fermerPanneau({ doux: false }); }
+      if (!a) { jarvis.situer(false); fermerPanneau({ doux: false }); }
       scene?.definirActif(a);
     },
     definirLeger(l) {
@@ -258,6 +258,8 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
       modeLeger = l;
       if (scene) { jarvis.arreter(); lancerScene(); }
     },
+    /** Écran affiché par l'appli : Jarvis n'en ouvre plus un autre si vous avez choisi le vôtre. */
+    surRoute: (route) => jarvis.surRoute(route),
     /** Journaux des agents (écran « Santé des agents ») : états recalculés. */
     majSante(agents) {
       sante = Object.fromEntries((agents ?? []).map((a) => [a.agent, { statut: statutAgent(a), journal: a.sante }]));

@@ -38,9 +38,10 @@ export async function adresseRelais() {
  * - scene() : état du visage ; voixJarvis : lecteur de sons (js/jarvis-audio.js) ;
  * - dire(phrases, fini, muet) : voix du téléphone, en secours ; taire() ; session(type) : mode audio de l'iPhone ;
  * - sansMicro(message) : micro refusé ou indisponible ; sansQuestion() : personne n'a parlé à la première écoute ;
- * - surMessage(texte, codeDemande) : ligne d'état, affichée même sans la transcription.
+ * - surMessage(texte, codeDemande) : ligne d'état, affichée même sans la transcription ;
+ * - surReponse({ question, reponse }) : réponse reçue, avant la voix ; surVoix() : premiers mots prononcés ; surSilence() : tout est coupé.
  */
-export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion, surMessage = () => {} }) {
+export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro, sansQuestion, surMessage = () => {}, surReponse = () => {}, surVoix = () => {}, surSilence = () => {} }) {
   const historique = [];
   let etat = 'repos'; // repos, ecoute, reflexion, parole
   let micro = null; // { flux, enregistreur, contexte, suivi, finir }
@@ -104,6 +105,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
     couperMicro();
     voixJarvis.couper();
     taire();
+    surSilence();
   }
 
   /** Toujours dans un geste : l'iPhone autorise alors les sons et la voix pour toute la conversation. */
@@ -235,6 +237,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       reserve = inconnus.length ? `À vérifier, absent des données : ${inconnus.join(', ')}.` : '';
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
       historique.push({ q: x.question, r: x.reponse });
+      surReponse({ question: x.question, reponse: x.reponse });
       clearTimeout(delai);
       const duree = performance.now() - depart;
       await parler(x.reponse, j, signal, secondes(duree) + origineReflexion(x, duree));
@@ -260,6 +263,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       requete?.abort();
       voixJarvis.couper();
       changer('parole', `Voix du téléphone (${pourquoi}).`);
+      if (!parti) surVoix();
       dire(phrasesReponse(texte), fini, () => { annoncer('L’iPhone bloque le son. Montez le volume et coupez le mode silencieux.'); });
     };
     const suivant = () => {
@@ -271,6 +275,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session, sansMicro
       if (!parti) {
         parti = true;
         changer('parole', `${TEXTES.parole[1]} (réflexion ${reflexion}, voix ${secondes(performance.now() - debut)})`);
+        surVoix();
       }
       const libre = () => voixJarvis.liberer(son.url);
       if (!voixJarvis.jouer(son, { texte: '.', surLigne: () => scene()?.accentuer(), surFin: () => { libre(); suivant(); }, surEchec: () => { libre(); telephone('son refusé par l’appareil'); } })) { telephone('son illisible'); return; }

@@ -145,7 +145,7 @@ const SOURIS = /* glsl */`
   vec2 deplace(vec2 p) {
     vec2 e = p - uSouris.xy;
     float d = length(e);
-    return (uElan + 0.5 * e + 0.014 * smoothstep(0.0, 0.16, d) * e / max(d, 0.02) * sin(d * 24.0 - uRide)) * uSouris.z * exp(-d * d / 0.1);
+    return (uElan + 0.2 * e + 0.005 * smoothstep(0.0, 0.16, d) * e / max(d, 0.02) * sin(d * 24.0 - uRide)) * uSouris.z * exp(-d * d / 0.1);
   }
   vec2 source(vec2 p) { return p - deplace(p); }`;
 
@@ -205,7 +205,7 @@ const FS_VISAGE = /* glsl */`${SOURIS}
     float torse = (1.0 - smoothstep(-aa, aa, dt)) * (1.0 - tete);
     float bas = smoothstep(-1.12, -0.72, p.y);
     float pres = uSouris.z * exp(-dot(vP - uSouris.xy, vP - uSouris.xy) / 0.1);
-    float anime = 0.7 * pres + 1.4 * uBalayage * exp(-pow((p.y - 0.15 - 0.8 * sin(uPhase * 1.4)) * 7.0, 2.0))
+    float anime = 0.3 * pres + 1.4 * uBalayage * exp(-pow((p.y - 0.15 - 0.8 * sin(uPhase * 1.4)) * 7.0, 2.0))
       + 0.9 * uOndes * pow(0.5 + 0.5 * sin(length(p - vec2(0.0, 0.27)) * 15.0 + uPhase * 4.0), 4.0);
     vec3 clair = mix(uTeinte, vec3(0.3, 0.86, 1.0), 0.6);
     vec3 c = vec3(0.0);
@@ -389,7 +389,7 @@ export function creerBuste(THREE, { additif, transparent }) {
       m.z += ((souris.la ? 1 : 0) - m.z) * (1 - Math.exp(-s * (souris.la ? 8 : 3.5)));
       traine.x += (m.x - traine.x) * rattrape;
       traine.y += (m.y - traine.y) * rattrape;
-      const ex = m.x - traine.x, ey = m.y - traine.y, k = 0.22 / Math.max(0.22, Math.hypot(ex, ey)); // étirement borné : les lignes ne se croisent pas
+      const ex = m.x - traine.x, ey = m.y - traine.y, k = 0.08 / Math.max(0.08, Math.hypot(ex, ey)); // étirement borné : les lignes ne se croisent pas
       u.uRide.value = (t * 5) % (2 * Math.PI);
       u.uElan.value.set(ex * k, ey * k);
       objet.scale.setScalar(1 + 0.006 * souffle);
