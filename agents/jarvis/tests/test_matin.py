@@ -126,15 +126,15 @@ class TestMatin(unittest.TestCase):
             recus.append(r)
             return Rep({"textes": {"matin": "ok"}})
         liste = [M.s_matin(COTES, [], LUNDI), M.sujet("rien", "rien", "", [], "")]
-        self.assertEqual(M.demander("2027-01-04", liste, "code é", ouvrir)["textes"], {"matin": "ok"})
+        self.assertEqual(M.demander("2027-01-04", liste, "code é", ouvrir, "https://r.test")["textes"], {"matin": "ok"})
         corps = json.loads(recus[0].data)
         self.assertEqual([s["id"] for s in corps["sujets"]], ["matin"])
         self.assertEqual(recus[0].get_header("X-jarvis-code"), "code%20%C3%A9")
-        self.assertEqual(M.demander("2027-01-04", liste, "", ouvrir), {}, "sans code : aucun appel")
+        self.assertEqual(M.demander("2027-01-04", liste, "", ouvrir, "https://r.test"), {}, "sans code : aucun appel")
 
         def panne(r, timeout):
             raise OSError("x")
-        self.assertEqual(M.demander("2027-01-04", liste, "c", panne), {})
+        self.assertEqual(M.demander("2027-01-04", liste, "c", panne, "https://r.test"), {})
 
 
 if __name__ == "__main__":

@@ -293,10 +293,10 @@ def refus(texte, s: dict) -> str | None:
 
 # ------------------------------------------------------------------ rédaction par le relais
 
-def demander(jour: str, liste: list[dict], code: str | None = None, ouvrir=urllib.request.urlopen) -> dict:
+def demander(jour: str, liste: list[dict], code: str | None = None, ouvrir=urllib.request.urlopen, url: str | None = None) -> dict:
     """{textes: {id: texte}, modele, cout} ou {} ; deux essais. Le relais ne rédige qu'une fois par jour : un second appel ne coûte rien."""
     code = code or os.environ.get("JARVIS_CODE")
-    url = (lire_json(RACINE / "config" / "jarvis_relais.json") or {}).get("url")
+    url = url or (lire_json(RACINE / "config" / "jarvis_relais.json") or {}).get("url")
     if not code or not url:
         LOG.warning("Relais non configuré : briefing écrit par les règles")
         return {}
