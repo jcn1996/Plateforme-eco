@@ -43,6 +43,7 @@ import { ecranObservation, chargerObservation } from './observation.js';
 import { ecranPrecedents, chargerPrecedents } from './precedents.js';
 import { ecranAnticipation, chargerAnticipation, anticipationChargee } from './anticipation.js';
 import { ecranConseils, chargerConseils, conseilsCharges, texteRaccourci } from './conseils.js';
+import { ecranRegistre, chargerRegistre, registreCharge } from './registre.js';
 import { ecranSignauxForts, chargerSignauxForts, signauxFortsCharges, textePastille } from './signaux-forts.js';
 import { ecranBilan, chargerBilan } from './bilan.js';
 import { creerAccueil } from './accueil.js';
@@ -600,6 +601,7 @@ function filAriane(route) {
     case 'precedents': return [racine, { libelle: 'Précédents historiques', route }];
     case 'observation': return [racine, { libelle: 'Signaux en observation', route }];
     case 'anticipation': return [racine, { libelle: 'Anticipation', route }];
+    case 'registre': return [racine, { libelle: 'Registre des propositions d’achat', route }];
     case 'conseils': return [racine, { libelle: 'Recommandations de Jarvis', route }];
     case 'signaux-forts': return [racine, { libelle: 'Signaux d’achat forts', route }];
     case 'bilan': return [racine, { libelle: 'Bilan du mois', route }];
@@ -629,7 +631,7 @@ function routeValide(route) {
   switch (route.type) {
     case 'accueil': return !route.id || (accueil?.agentExiste(route.id) ?? false);
     case 'globe': case 'portefeuille': case 'mes-portefeuilles': case 'classement': case 'comparaison': case 'mes-alertes': case 'sante': case 'macro': case 'geopolitique': case 'risque': case 'pepites':
-    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'signaux-forts': return true;
+    case 'analyses': case 'fiabilite': case 'matieres': case 'inities': case 'investir': case 'fiabilite-chef': case 'alternatives': case 'backtest': case 'observation': case 'precedents': case 'anticipation': case 'bilan': case 'conseils': case 'registre': case 'signaux-forts': return true;
     case 'analyse': return Boolean(route.id);
     case 'pays': return d.paysParCode.has(route.id);
     case 'secteur': return d.secteurParId.has(route.id);
@@ -736,9 +738,14 @@ function afficher(route) {
     observation: { section: '#ecran-observation', contenu: '#observation-contenu', titre: 'Signaux en observation', rendu: () => ecranObservation(observation, navigateurPanneau) },
     bilan: { section: '#ecran-bilan', contenu: '#bilan-contenu', titre: 'Bilan du mois', rendu: () => ecranBilan(bilan, navigateurPanneau) },
     anticipation: { section: '#ecran-anticipation', contenu: '#anticipation-contenu', titre: 'Anticipation', rendu: () => ecranAnticipation(anticipationChargee(), navigateurPanneau) },
+    registre: { section: '#ecran-registre', contenu: '#registre-contenu', titre: 'Registre des propositions d’achat', rendu: () => ecranRegistre(registreCharge(), navigateurPanneau) },
     conseils: { section: '#ecran-conseils', contenu: '#conseils-contenu', titre: 'Recommandations de Jarvis', rendu: () => ecranConseils(conseilsCharges(), navigateurPanneau) },
     'signaux-forts': { section: '#ecran-signaux-forts', contenu: '#signaux-forts-contenu', titre: 'Signaux d’achat forts', rendu: () => ecranSignauxForts(signauxFortsCharges(), navigateurPanneau) },
   };
+  if (route.type === 'registre') {
+    const avant = registreCharge();
+    chargerRegistre().then((r) => { if (r !== avant && routeActuelle.type === 'registre') afficher(routeActuelle); });
+  }
   if (route.type === 'conseils') {
     const avant = conseilsCharges();
     chargerConseils().then((c) => { if (c !== avant && routeActuelle.type === 'conseils') afficher(routeActuelle); });
@@ -865,7 +872,7 @@ function afficher(route) {
 
 /** Le globe ne se dessine que s'il est visible (économie de batterie). */
 function majActiviteGlobe() {
-  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'signaux-forts'].includes(routeActuelle.type)
+  const masque = ['accueil', 'portefeuille', 'mes-portefeuilles', 'classement', 'comparaison', 'mes-alertes', 'sante', 'macro', 'geopolitique', 'risque', 'pepites', 'analyses', 'fiabilite', 'matieres', 'inities', 'investir', 'fiabilite-chef', 'alternatives', 'backtest', 'observation', 'precedents', 'anticipation', 'bilan', 'conseils', 'registre', 'signaux-forts'].includes(routeActuelle.type)
     || (dom.panneau.classList.contains('est-ouvert') && etatPanneau === 'plein' && !estLarge());
   globe?.definirActif(!masque && !document.body.classList.contains('jarvis-partage'));
 }
