@@ -70,6 +70,14 @@ export function nombresInconnus(reponse, donnees) {
   });
 }
 
+/** D'où vient le temps de réflexion : modèle qui a répondu et, si c'était long, sort des autres essais. */
+export function origineReflexion(x, ms) {
+  if (!x?.modele) return '';
+  const nom = (m) => String(m).replace(/^gemini-/, '');
+  const autres = ms > 6000 ? (x.essais ?? []).filter((e) => e.modele !== x.modele).map((e) => `${nom(e.modele)} : ${e.statut}`) : [];
+  return ` par ${[nom(x.modele), ...autres].join(' ; ')}`;
+}
+
 /** Réponse découpée en phrases, pour la voix du téléphone. */
 export const phrasesReponse = (t) => String(t).trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
 

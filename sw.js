@@ -27,7 +27,7 @@
    Changer VERSION vide les anciens caches chez tous les utilisateurs.
    ========================================================================== */
 
-const VERSION = 'salle-controle-v73';
+const VERSION = 'salle-controle-v74';
 
 const FICHIERS_APPLI = [
   './',
