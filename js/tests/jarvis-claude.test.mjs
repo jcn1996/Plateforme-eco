@@ -177,19 +177,32 @@ test('fiche de profil : gardée par le relais, donnée à Claude, jamais à Gemi
   assert.ok(x.claude && x.depense > 0 && x.plafond === 0.1);
 });
 
-test('réponse en continu : première phrase seule, puis le reste ; rien de perdu ; nombres non coupés', async () => {
-  const t = new TexteContinu();
+test('réponse en continu : première phrase seule, puis le reste d’un bloc ; rien de perdu ; nombres non coupés', async () => {
+  const t = new TexteContinu({ patience: 20 });
   t.ajouter('Le Nasdaq perd 12.');
   assert.equal(t.pret(), 0);
   t.ajouter('7 % aujourd’hui. Le');
   assert.equal(await t.segment(0), 'Le Nasdaq perd 12.7 % aujourd’hui.');
   const suite = t.segment(1);
   t.ajouter(' reste tient bon. Patience. Fin');
-  assert.equal(await suite, 'Le reste tient bon. Patience.');
   t.ajouter(' de la réponse.');
   t.finir();
-  assert.equal(await t.segment(2), 'Fin de la réponse.');
-  assert.equal(await t.segment(3), null);
+  assert.equal(await suite, 'Le reste tient bon. Patience. Fin de la réponse.');
+  assert.equal(await t.segment(2), null);
+  // Réponse finie aussitôt : une seule demande de voix
+  const u = new TexteContinu();
+  u.ajouter('Première phrase de la réponse. Deux');
+  const seul = u.segment(0);
+  u.ajouter('ième phrase.');
+  u.finir();
+  assert.equal(await seul, 'Première phrase de la réponse. Deuxième phrase.');
+  assert.equal(await u.segment(1), null);
+  // Long développement : rien ne dépasse la limite du relais, rien ne manque
+  const l = new TexteContinu({ patience: 1 }), long = 'Une phrase de longueur moyenne pour le test. '.repeat(50).trim(), lus2 = [];
+  l.ajouter(long);
+  l.finir();
+  for (let i = 0, s; (s = await l.segment(i)); i++) { assert.ok(s.length <= 850); lus2.push(s); }
+  assert.equal(lus2.join(' '), long);
   const o = new TextEncoder().encode('data: {"texte":"é"}\n\ndata: {"fin":1}\n\n'), recus = [];
   const flux = new ReadableStream({ start(c) { for (const b of o) c.enqueue(new Uint8Array([b])); c.close(); } });
   for await (const e of evenements(flux.getReader())) recus.push(e);

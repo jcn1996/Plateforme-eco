@@ -47,7 +47,7 @@ async function chargerBriefing() {
  */
 export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics, naviguer, avantDebut = () => {}, surPartage = () => {}, nouveautes, informer = () => {}, agir = () => {} }) {
   let briefing = null;
-  let charge = null;
+  let charge = null, sons = Promise.resolve();
   let cartes = [];
   let rang = -1;
   let sujet = 'briefing'; // ou 'nouveautes'
@@ -322,14 +322,15 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     globalThis.speechSynthesis?.getVoices();
     charge = chargerBriefing().then((b) => {
       briefing = b ?? briefing;
-      if (briefing) voixJarvis.preparer([introduction(briefing), ...briefing.cartes.map((c) => c.voix.join(' '))]);
+      if (briefing) sons = voixJarvis.preparer([introduction(briefing), ...briefing.cartes.map((c) => c.voix.join(' '))]);
     });
     return charge;
   }
 
   function introduction(b) {
     if (!b) return 'Bonjour. Le briefing du jour n’est pas disponible.';
-    return b.date === new Date().toLocaleDateString('sv-SE') ? `Bonjour. ${b.intro}` : `Bonjour. Dernier briefing disponible : celui du ${jourLong(b.date)}.`;
+    // L'introduction enregistrée dit déjà sa date : gardée le week-end, pour ne pas commencer avec la voix du téléphone
+    return Date.now() - Date.parse(b.date) < 4 * 86400000 ? `Bonjour. ${b.intro}` : `Bonjour. Dernier briefing disponible : celui du ${jourLong(b.date)}.`;
   }
 
   function dessinerCarte(c) {
@@ -360,13 +361,17 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     ouvrirPanneau();
     const b = briefing;
     const intro = introduction(b);
-    lecteur.demarrer([{ carte: -1, texte: intro, son: voixJarvis.a(intro) }]);
+    // Ses enregistrements se chargent encore : les attendre un peu, plutôt que de commencer avec la voix du téléphone
+    const pret = voixJarvis.a(intro) && (b?.cartes ?? []).every((c) => voixJarvis.a(c.voix.join(' ')));
+    const attente = pret ? null : Promise.race([sons, new Promise((ok) => { setTimeout(ok, 4000); })]);
     lecteur.attendreSuite();
+    lecteur.demarrer(pret ? [{ carte: -1, texte: intro, son: true }] : []);
+    if (!pret) sousTitre.textContent = 'Un instant…';
     const numero = (lancer.numero = (lancer.numero ?? 0) + 1);
-    portefeuilles().then((c) => {
+    Promise.all([portefeuilles(), attente]).then(([c]) => {
       if (!lecteur.actif || numero !== lancer.numero) return; // arrêté pendant le calcul
       cartes = ordonner(b, c);
-      lecteur.completer(phrases(cartes, (t) => voixJarvis.a(t)));
+      lecteur.completer([...(pret ? [] : [{ carte: -1, texte: intro, son: voixJarvis.a(intro) }]), ...phrases(cartes, (t) => voixJarvis.a(t))]);
     });
   }
 
