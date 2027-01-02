@@ -2,7 +2,7 @@
 # - chaque jour à 7 h 58 UTC, après le chef d'orchestre ; puis quatre fois dans la journée pour suivre ses mises à jour ;
 # - lancé par le planificateur (réveil externe) ; ces plannings GitHub restent en secours ;
 # - à la main : onglet Actions → « Jarvis (briefing) » → « Run workflow ».
-# N'écrit que data/jarvis.json et son journal. Aucune clé, aucune donnée de portefeuille.
+# N'écrit que data/jarvis.json, data/jarvis/, data/menu-index.json et son journal. Aucune clé, aucune donnée de portefeuille.
 name: Jarvis (briefing)
 
 on:
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jarvis.json data/jarvis_contexte.json data/journal/agent-jarvis.json data/journal/index.json
+          git add data/jarvis.json data/jarvis data/menu-index.json data/journal/agent-jarvis.json data/journal/index.json
           if git diff --cached --quiet; then
             echo "Aucun changement : pas de commit."
             exit 0

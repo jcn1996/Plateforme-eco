@@ -2418,6 +2418,11 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 .jarvis-supports { display: flex; flex: none; gap: 8px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; }
 .jarvis-supports[hidden], .jarvis-panneau:not(.est-conversation) .jarvis-supports { display: none; }
 .est-compact .jarvis-supports { justify-content: safe center; }
+.jarvis-ecrire { display: none; flex: none; gap: 8px; width: 100%; max-width: 520px; margin: 8px auto 0; }
+.est-conversation .jarvis-ecrire { display: flex; }
+.jarvis-ecrire input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--ligne-forte); border-radius: 999px; background: #08142a; font: inherit; font-size: 16px; color: var(--texte); }
+.jarvis-ecrire input::placeholder { color: var(--texte-3); }
+.jarvis-ecrire button { flex: none; width: 44px; height: 44px; border: 1px solid var(--ligne-forte); border-radius: 50%; background: #0a1a33; font-size: 20px; color: var(--texte); cursor: pointer; }
 .jarvis-supports button { flex: none; min-height: 40px; padding: 6px 14px; border: 1px solid var(--ligne-forte); border-radius: 999px; background: #0a1a33; font-size: 13.5px; color: var(--texte); cursor: pointer; }
 .jarvis-panneau.est-nomade { --jarvis-h: 48dvh; z-index: 50; }
 .est-nomade .jarvis-mini { display: block; }
@@ -2431,8 +2436,8 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 [data-etat="ecoute"] .jarvis-mini { box-shadow: 0 0 0 2px #2ee59d; }
 [data-etat="reflexion"] .jarvis-mini { box-shadow: 0 0 0 2px var(--ambre); }
 [data-etat="parole"] .jarvis-mini { box-shadow: 0 0 0 2px #2c8fe0, 0 0 18px #2c8fe0; }
-body.jarvis-nomade :is(.ecran-contenu, .panneau-contenu, .pn-detail) { padding-bottom: calc(var(--bas-sur) + 150px); }
-body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 140px); }
+body.jarvis-nomade :is(.ecran-contenu, .panneau-contenu, .pn-detail) { padding-bottom: calc(var(--bas-sur) + 205px); }
+body.jarvis-nomade .barre-comparaison { bottom: calc(var(--bas-sur) + 195px); }
 @media (min-width: 960px) {
   .jarvis-panneau.est-nomade { left: 28px; right: auto; width: min(560px, calc(100vw - 56px)); bottom: 20px; border: 1px solid #2c8fe0; border-radius: 18px; }
   .jarvis-panneau.est-nomade.est-compact { left: 28px; right: auto; bottom: 20px; }

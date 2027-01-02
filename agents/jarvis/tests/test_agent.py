@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from agents.jarvis import agent as A
+from agents.jarvis import rubriques as R
 from agents.jarvis import briefing as B
 from agents.jarvis import conseils as C
 from agents.jarvis import ton as T
@@ -209,12 +210,25 @@ class TestExecution(unittest.TestCase):
         self.assertTrue(all(c["date_donnee"] for c in d["cartes"] if c["disponible"]), "chaque donnée est datée")
         for f, contenu in avant.items():
             self.assertEqual(f.read_bytes(), contenu, f"{f.name} ne doit pas être modifié")
-        self.assertEqual({f.name for f in self.data.rglob("*.json")} - {f.name for f in avant}, {"jarvis.json", "jarvis_contexte.json", "agent-jarvis.json", "index.json"})
-        for nom in ("jarvis.json", "jarvis_contexte.json"):
-            self.assertNotIn("NE-PAS-LIRE", (self.data / nom).read_text(encoding="utf-8"))
-        contexte = json.loads((self.data / "jarvis_contexte.json").read_text(encoding="utf-8"))["donnees"]
-        self.assertEqual(contexte["absents"], ["macro", "marches"])
-        self.assertEqual(contexte["recommandations"]["actions"][0]["nom"], "Société A Inc.")
+        self.assertEqual({f.relative_to(self.data).as_posix() for f in set(self.data.rglob("*.json")) - set(avant)}, {"jarvis.json", "menu-index.json", "journal/agent-jarvis.json", "journal/index.json"} | {f"jarvis/{k}.json" for k, r in R.RUBRIQUES.items() if r["type"] == R.PUBLIC})
+        for f in (self.data / "jarvis.json", self.data / "menu-index.json", *(self.data / "jarvis").glob("*.json")):
+            self.assertNotIn("NE-PAS-LIRE", f.read_text(encoding="utf-8"), f.name)
+        lu = lambda k: json.loads((self.data / "jarvis" / f"{k}.json").read_text(encoding="utf-8"))["donnees"]
+        self.assertEqual(lu("conseils")["contenu"]["actions"][0]["nom"], "Société A Inc.")
+        self.assertIn("donnée absente", lu("pepites")["contenu"])
+        index = {x["id"]: x for x in json.loads((self.data / "menu-index.json").read_text(encoding="utf-8"))["donnees"]}
+        self.assertEqual(set(index), set(R.RUBRIQUES))
+        for x in index.values():
+            self.assertEqual(x["resume"] is not None, x["type"] == "public", x["id"])
+
+    def test_rubrique_non_classee_privee(self):
+        """Sans classement explicite, ou mal classée : privée, sans fichier ni résumé."""
+        for type_ in ({}, {"type": "Public"}, {"type": None}):
+            r = {"nom": "Nouvelle", "synonymes": [], "description": "", "route": None, "action": None, "fichier": "data/risque.json", **type_}
+            x = R.generer(self.data, {}, {"nouvelle": r})["nouvelle"]
+            self.assertEqual((x["type"], x["fichier"], x["resume"]), ("privé", None, None))
+        self.assertFalse((self.data / "jarvis" / "nouvelle.json").exists())
+        self.assertEqual(R._r("x", "", [])["type"], R.PRIVE)
 
     def test_carte_precedent(self):
         h = {"cas": 28, "fiable": True, "hausses_pct": 82, "mediane_pct": 19.9, "pire_pct": -45.2, "quelconque": {"hausses_pct": 75, "mediane_pct": 15.0}}

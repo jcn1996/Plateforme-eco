@@ -102,6 +102,7 @@ let suiviChef; // suivi de performance du chef d'orchestre : undefined = pas enc
 let backtest; // résultats du backtest des règles (data/backtest/resultats.json) : undefined = pas encore lu
 let recalibrages = []; // historique des recalibrages de la méthode (data/backtest/recalibrages.json)
 const etatsPR = {}; // état sur GitHub des pull requests de recalibrage en attente (lien → « ouverte », « fusionnée », « fermée »)
+let actionsMenu = {}; // actions du Menu, aussi demandées à Jarvis
 let precedents; // précédents historiques (data/precedents.json) : undefined = pas encore lu
 let observation; // signaux en observation (data/observation.json) : undefined = pas encore lu
 let bilan; // bilan du mois (data/bilan/) : undefined = pas encore lu
@@ -257,6 +258,7 @@ async function demarrer() {
     surPartage: () => { majActiviteGlobe(); majCadrage(); },
     leger,
     publics: () => ({ entreprises: d.entreprises, pays: d.pays, chef }),
+    agir: (action) => (action === 'menu' ? menu.ouvrir() : actionsMenu[action]?.()),
     // Raccourci sous la scène : écran « Signaux d'achat forts »
     conseils: () => chargerConseils().then((c) => (c ? { texte: texteRaccourci(c), route: { type: 'conseils' } } : null)),
     signauxForts: () => chargerSignauxForts().then((sf) => (sf ? { texte: textePastille(sf), route: { type: 'signaux-forts' } } : null)),
@@ -283,7 +285,7 @@ async function demarrer() {
   $('#btn-investir').addEventListener('click', () => naviguer({ type: 'investir' }));
   $('#btn-analyses').addEventListener('click', () => naviguer({ type: 'analyses' }));
   // Menu : tous les écrans, classés (sur téléphone, l'en-tête ne garde que l'essentiel)
-  menu = initialiserMenu({ bouton: $('#btn-menu'), menu: $('#menu'), contenu: $('#menu-contenu') }, naviguer, {
+  actionsMenu = {
     briefing: () => { if (routeActuelle.type !== 'globe') allerVers({ type: 'globe' }); setTimeout(() => alertes.ouvrirBriefing(), 0); },
     analyser: () => ouvrirDialogue(),
     legende: () => {
@@ -292,7 +294,8 @@ async function demarrer() {
       setTimeout(() => { if (dom.legende.hidden) dom.btnLegende.click(); }, 0);
     },
     leger: () => dom.btnLeger.click(),
-  }, () => ({ routeType: routeActuelle?.type, probleme: $('#btn-sante').classList.contains('a-un-probleme'),
+  };
+  menu = initialiserMenu({ bouton: $('#btn-menu'), menu: $('#menu'), contenu: $('#menu-contenu') }, naviguer, actionsMenu, () => ({ routeType: routeActuelle?.type, probleme: $('#btn-sante').classList.contains('a-un-probleme'),
     leger: dom.btnLeger.getAttribute('aria-pressed') === 'true' }));
   // Santé des agents : chargée à part (un journal manquant ne bloque pas l'appli),
   // puis recalculée chaque minute, car le statut « en panne » dépend de l'heure

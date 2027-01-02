@@ -106,6 +106,9 @@ function reperer(texte, index, { demande = false, surs = '' } = {}) {
   return trouves.sort((a, b) => a.position - b.position).filter((t) => !vus.has(cleRoute(t.route)) && vus.add(cleRoute(t.route)));
 }
 
+/** Fiche (entreprise, pays, matière première) nommée dans une demande d'ouverture, ou null. */
+export const ficheNommee = (cible, index) => reperer(cible, index, { demande: true }).find((x) => x.genre !== 'sujet' && x.genre !== 'liste') ?? null;
+
 const ORDRE = /\b(?:ouvre|ouvrir|montre|montrer|affiche|afficher|va sur|va dans|aller sur|emmene|retourne|reviens)\b/;
 
 /**

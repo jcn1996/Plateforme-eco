@@ -1,5 +1,5 @@
 """
-Résumé public des données de tous les agents, pour la conversation avec Jarvis (data/jarvis_contexte.json).
+Résumé public des données de tous les agents, pour la conversation avec Jarvis ; découpé par rubrique dans rubriques.py.
 
 Texte court et daté, sans aucun portefeuille (ni réel, ni démo) : c'est tout ce que l'IA reçoit avec la question.
 Fonctions pures ; une source absente est signalée, jamais remplacée.

@@ -57,10 +57,11 @@ async function lireDonnees(fichier) {
  * - chargeurs : lecteurs à utiliser pour les autres fichiers { 'data/inities.json': () => … } ;
  * - contexte() : { chef, alertes, entrepriseExiste(ticker), paysExiste(code) } ;
  * - publics() : données publiques utiles à la carte des portefeuilles de Jarvis { entreprises, pays, chef } ;
+ * - agir(action) : action du Menu demandée à Jarvis ;
  * - conseils(), signauxForts() : promesse de { texte, route } pour le raccourci (null si indisponible) ;
  * - naviguer(route), fermer() : navigation de l'appli.
  */
-export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, surPartage = () => {}, leger = false, signauxForts = null, conseils = null }) {
+export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, surPartage = () => {}, agir = () => {}, leger = false, signauxForts = null, conseils = null }) {
   let config = null;
   let scene = null;
   let reseau = null;
@@ -97,7 +98,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
   const jarvis = creerJarvis({
     section, scene: () => scene, panneaux, rendrePanneaux, publics, naviguer, nouveautes,
     surPartage: (oui) => { partage = oui; montrer(); surPartage(); },
-    informer: (t) => { etatScene.textContent = t; },
+    informer: (t) => { etatScene.textContent = t; }, agir,
     avantDebut: () => { if (agentOuvert) { fermerPanneau({ doux: false }); fermer(); } defilement.scrollTo?.({ top: 0 }); },
   });
 
