@@ -85,12 +85,12 @@ def ecrire(data: Path, fichiers: dict[str, set[str]], mesures: dict, absents: di
     for nom, symboles in fichiers.items():
         chemin = data / "labo" / f"{nom}.json"
         ancien = _donnees(chemin) or {}
-        # Une panne ne remplace pas une mesure datée ; un cours irrégulier ou trop court, si. Le complet oublie les actifs disparus.
+        # Une panne ne remplace pas une mesure datée ; un cours irrégulier, si. Un historique qui raccourcit est un trou de la source, donc une panne. Le complet oublie les actifs disparus.
         garde = {s: v for s, v in ancien.items() if (s in symboles or not complet)}
         for s in symboles:
             if s in mesures:
                 garde[s] = mesures[s]
-            elif absents.get(s) != "cours indisponibles" or s not in garde:
+            elif absents.get(s) == "cours irréguliers" or "date" not in garde.get(s, {}):
                 garde[s] = {"absent": absents.get(s, "cours indisponibles")}
         if garde != ancien:
             ecrire_json(chemin, enveloppe(dict(sorted(garde.items())), "Yahoo Finance", version_agent=VERSION, producteur="agent-labo", mention=MENTION), compact=True)

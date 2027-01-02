@@ -103,6 +103,8 @@ class Execution(unittest.TestCase):
             avant = lire_json(d / "labo" / "M.json")["donnees"]
             A.executer(d, d / "config", T, True, self.panier(sans=("MC.PA",)))
             self.assertEqual(lire_json(d / "labo" / "M.json")["donnees"]["MC.PA"], avant["MC.PA"], "l'ancienne mesure, datée, est gardée")
+            A.executer(d, d / "config", T, True, lambda s: self.panier()(s).assign(**{"MC.PA": cours(1).reindex(cours(700).index)}))
+            self.assertEqual(lire_json(d / "labo" / "M.json")["donnees"]["MC.PA"], avant["MC.PA"], "un historique réduit à une séance aussi")
             with self.assertRaises(RuntimeError):
                 A.executer(d, d / "config", T, True, self.panier(sans=("AAPL", "MC.PA", "7203.T", "MSFT", "SPY", "GC=F")))
 

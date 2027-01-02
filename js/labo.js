@@ -38,7 +38,7 @@ export function lireRang(rang, adjectif, periode) {
 /** Les fourchettes passées ont-elles tenu leur promesse ? */
 export function lireReussite(f) {
   if (!f?.essais) return { texte: 'Réussite passée : historique trop court pour la mesurer.', alerte: true };
-  const base = `Dans le passé, le cours est tombé dans la zone 90 % ${nombre(f.reussite_90_pct)} fois sur 100, et dans la zone 50 % ${nombre(f.reussite_50_pct)} fois sur 100 (${f.essais} essais).`;
+  const base = `Réussite passée, sur ${f.essais} essais : ${nombre(f.reussite_50_pct)} fois sur 100 dans la zone étroite (attendu : 50), ${nombre(f.reussite_90_pct)} fois sur 100 dans la zone large (attendu : 90).`;
   if (!f.fiable) return { texte: `${base} Peu fiable : moins de 30 essais.`, alerte: true };
   if (f.reussite_90_pct < 85) return { texte: `${base} La fourchette est trop étroite pour cet actif : attendez-vous à plus de surprises.`, alerte: true };
   return { texte: base, alerte: false };
@@ -73,8 +73,8 @@ function contenu(m) {
     el('div', { class: 'labo-grille' },
       carte('Tendance',
         el('ul', { class: 'labo-gains' }, [3, 6, 12].map((k) => el('li', {}, el('span', {}, `${k} mois`), el('b', { class: 'mono' }, pct(m.tendance[k]?.gain_pct)), el('small', { class: 'mono' }, ok(m.tendance[k]?.force) ? `force ${variation(m.tendance[k].force, 1, '')}` : '')))),
-        el('p', {}, lireTendance(m.tendance)), el('p', { class: 'chef-petit' }, 'Force : gain divisé par la variation habituelle. Au-delà de 1, mouvement inhabituel.')),
-      carte('Agitation', el('b', { class: 'mono labo-chiffre' }, `${nombre(v.niveau_pct)} % par an`), el('p', {}, lireRang(v.rang_pct, 'Plus agité que', v.annees >= 4.5 ? 'sur 5 ans' : `sur ${nombre(v.annees, 1)} ans`))),
+        el('p', {}, lireTendance(m.tendance)), el('p', { class: 'chef-petit' }, 'Force : gain divisé par la variation habituelle. Au-delà de 1, mouvement plus grand que d’habitude.')),
+      carte('Volatilité', el('b', { class: 'mono labo-chiffre' }, `${nombre(v.niveau_pct)} % par an`), el('p', {}, lireRang(v.rang_pct, 'Plus agité que', v.annees >= 4.5 ? 'sur 5 ans' : `sur ${nombre(v.annees, 1)} ans`))),
       carte('Excès',
         el('p', {}, el('b', { class: 'mono' }, pct(e.ecart_mm200_pct)), ' par rapport à sa moyenne 200 jours. ', lireRang(e.ecart_rang_pct, 'Écart plus haut que', depuis)),
         el('p', {}, el('b', { class: 'mono' }, pct(e.baisse_pct)), ` depuis son sommet du ${dateFr(e.sommet_date)}. `, e.baisse_pct === 0 ? '' : lireRang(e.baisse_rang_pct, 'Baisse plus profonde que', depuis)))),
