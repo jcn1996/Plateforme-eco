@@ -2,7 +2,7 @@
 Jarvis (lecture seule) : écrit data/jarvis.json (synthèse et recommandations, sans IA) et, une fois par jour de semaine, data/jarvis_matin.json (briefing lu par l'accueil, voir matin.py).
 
 Lit les sorties publiques des agents (chef, signaux d'achat forts, entreprises, anticipation, initiés, géopolitique, risque) et l'historique du Nasdaq 100
-(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pertinence.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
+(Yahoo Finance ; à défaut, la série d'un an de l'agent marchés). N'écrit que data/jarvis.json, data/jarvis_matin.json, data/pertinence.json, data/registre.json, data/jarvis/<rubrique>.json, data/menu-index.json et son journal :
 ni signal, ni sélection, ni ordre. Ne lit aucun portefeuille.
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ from . import conseils as C
 from . import contexte as X
 from . import matin as M
 from . import pertinence as P
+from . import registre as G
 from . import rubriques as R
 from . import ton as T
 
@@ -71,7 +72,7 @@ def lire_fiche(data: Path, ticker: str) -> dict | None:
     return d.get("donnees", d) or None
 
 
-def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=historique_yahoo, rediger=M.demander, forcer: bool = False) -> dict:
+def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=historique_yahoo, rediger=M.demander, forcer: bool = False, cours=None) -> dict:
     lus = {k: lire_json(data / f) for k, f in FICHIERS.items()}
     sources = [{"nom": f"data/{FICHIERS[k]}", "etat": "ok" if v else "échec", "derniere_donnee_valide": ((v or {}).get("meta") or {}).get("genere_le")} for k, v in lus.items()]
     precedents = lire_json(data / "precedents.json")
@@ -90,6 +91,17 @@ def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=histo
                "mention": "Avis indicatif généré automatiquement, sans prise en compte de votre situation personnelle. Aucun ordre n'est passé."}
     if (lire_json(sortie) or {}).get("donnees") != donnees:
         ecrire_json(sortie, enveloppe(donnees, "agent-jarvis", version_agent="2.0"))
+    # Registre des sociétés proposées à l'achat : tenu même sans cours ; une panne ici n'arrête rien
+    try:
+        ancien = (lire_json(data / "registre.json") or {}).get("donnees") or {}
+        registre, erreur = G.executer(ancien, conseils if lus["chef"] and lus["anticipation"] else {}, ((lus["signaux_forts"] or {}).get("donnees") or {}), lambda t: lire_fiche(data, t), jour, cours)
+        if registre != ancien:
+            ecrire_json(data / "registre.json", enveloppe(registre, "agent-jarvis", version_agent="1.0"))
+        LOG.info("Registre : %s société(s), %s mesurée(s)%s", registre["bilan"]["societes"], registre["bilan"]["mesurees"], f" ; cours : {erreur}" if erreur else "")
+        sources.append({"nom": "Registre des propositions (cours Yahoo)", "etat": "secours" if erreur else "ok", **({"detail": erreur} if erreur else {})})
+    except Exception as e:
+        LOG.exception("Registre non écrit")
+        sources.append({"nom": "Registre des propositions (cours Yahoo)", "etat": "échec", "detail": type(e).__name__})
     # Information la plus pertinente de chaque agent : avant le briefing, qui la cite
     try:
         pertinence = P.calculer(data, maintenant, jour)
@@ -132,5 +144,5 @@ def main(argv=None) -> int:
     p.add_argument("--data", default=str(RACINE / "data"), help="dossier des données (copie pour un essai)")
     p.add_argument("--briefing", action="store_true", help="réécrit le briefing du matin maintenant, même le week-end (essai à la main)")
     a = p.parse_args(argv)
-    executer(Path(a.data), datetime.now(timezone.utc).replace(microsecond=0), forcer=a.briefing)
+    executer(Path(a.data), datetime.now(timezone.utc).replace(microsecond=0), forcer=a.briefing, cours=G.cours_yahoo)
     return 0

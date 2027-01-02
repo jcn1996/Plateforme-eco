@@ -47,6 +47,7 @@ RUBRIQUES = {
     "bilan": _r("Bilan du mois", "démo, MSCI World, momentum seul, liste, signaux", ["bilan du mois", "bilan mensuel", "bilan"], _ecran("bilan"), fichier="data/bilan/index.json", type_=PUBLIC),
     "fiabilite-chef": _r("Fiabilité du chef d'orchestre", "performance des verdicts", ["fiabilité du chef", "fiabilité", "performance des verdicts", "se trompe"], _ecran("fiabilite-chef"), fichier="data/chef/suivi.json", type_=PUBLIC),
     "backtest": _r("Backtest", "quels signaux sont vraiment prédictifs", ["backtest", "prédictif", "prédictifs", "signaux testés", "marche vraiment"], _ecran("backtest"), fichier="data/backtest/resultats.json", type_=PUBLIC),
+    "registre": _r("Registre des propositions d'achat", "sociétés proposées par Jarvis et leur performance depuis", ["registre", "registre des propositions", "performance des recommandations", "performance des propositions", "sociétés proposées", "propositions d'achat"], _ecran("registre"), fichier="data/registre.json", type_=PUBLIC),
     "observation": _r("Signaux en observation", "initiés, analystes, guidance : suivis sans décider", ["signaux en observation", "observation", "analystes", "guidance"], _ecran("observation"), fichier="data/observation.json", type_=PUBLIC),
     "sante": _r("Santé des agents", "exécutions et sources", ["santé des agents", "état des agents", "agents en panne", "panne", "mes agents"], _ecran("sante"), fichier="data/journal/index.json", type_=PUBLIC),
     # Privé : portefeuilles réels, historique personnel, choix et réglages de l'appareil
@@ -148,6 +149,7 @@ def _resumes(data: Path, contexte: dict) -> dict:
         "bilan": bilan,
         "fiabilite-chef": lambda: de("chef/suivi.json", fiabilite),
         "backtest": lambda: de("backtest/resultats.json", lambda d: {"jour": d.get("jour"), "verdicts": d.get("verdicts"), "en_bref": [_court(t, 420) for t in d.get("en_bref") or []]}),
+        "registre": lambda: de("registre.json", lambda d: {"bilan": d.get("bilan"), "regle": d.get("regle"), "societes": [{**_cles(l, "nom", "symbole", "detection", "retrait"), **_cles(l.get("mesure") or {}, "date", "perf_eur", "sp500", "ecart")} for l in (d.get("lignes") or [])[:20]]}),
         "observation": lambda: de("observation.json", lambda d: {**_cles(d, "dernier_jour", "resume", "regle", "mention")}),
         "sante": sante,
     }
