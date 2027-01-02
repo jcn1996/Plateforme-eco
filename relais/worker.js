@@ -59,16 +59,22 @@ export const GEMINI = {
     return { statut };
   },
 
-  /** Son de la réponse (WAV en base64 dans du JSON), transmis sans être relu : le téléphone l'extrait. */
-  async parler(env, texte) {
+  /**
+   * Son de la réponse, transmis sans être relu : le téléphone l'extrait.
+   * `flux` : envoyé au fur et à mesure de sa fabrication (SSE, morceaux PCM 24 kHz) ; si aucun modèle ne l'accepte, son entier (WAV dans du JSON).
+   */
+  async parler(env, texte, flux = false) {
     let r;
-    for (const model of String(env.MODELES_VOIX).split(',')) {
+    const modeles = String(env.MODELES_VOIX).split(',');
+    for (const [model, stream] of [...(flux ? modeles.map((m) => [m, true]) : []), ...modeles.map((m) => [m, false])]) {
+      if (r?.status === 429 && flux && !stream) break; // quota atteint : le son entier serait refusé aussi
       await r?.body?.cancel();
       r = await appel(env, {
         model: model.trim(),
         input: [{ type: 'user_input', content: [{ type: 'text', text: texte, annotations: [{ type: 'speech_metadata', style: STYLE_VOIX }] }] }],
         response_format: { type: 'audio' },
         generation_config: { speech_config: [{ voice: env.VOIX }] },
+        ...(stream ? { stream: true } : {}),
       });
       if (r.ok) break;
     }
@@ -88,6 +94,9 @@ const MESSAGES = {
   quota: 'Le quota gratuit de l’IA est atteint pour le moment. Réessayez plus tard.', cle: 'La clé de l’IA est refusée : vérifiez le secret GEMINI_API_KEY.',
   502: 'L’IA n’a pas répondu. Réessayez.', 503: 'Le relais n’est pas encore configuré.', 400: 'Demande illisible.', donnees: 'Les données des agents sont indisponibles : je préfère me taire.',
 };
+
+/** Mêmes données sans les espaces de mise en page : un tiers de texte en moins à lire pour l'IA. */
+export function compact(t) { try { return JSON.stringify(JSON.parse(t)); } catch { return t; } }
 
 export async function traiter(requete, env, ia = GEMINI) {
   const origine = requete.headers.get('Origin');
@@ -117,9 +126,9 @@ export async function traiter(requete, env, ia = GEMINI) {
   if (chemin === '/voix') {
     const texte = String(corps?.texte ?? '').slice(0, MAX_REPONSE).trim();
     if (!texte) return erreur(400);
-    const r = await ia.parler(env, texte);
+    const r = await ia.parler(env, texte, corps.flux === true);
     if (!r.ok) { await r.body?.cancel(); return erreur(r.status === 429 ? 429 : 502, r.status === 429 ? 'quota' : 502); }
-    return new Response(r.body, { headers: { ...entetes, 'Content-Type': 'application/json' } });
+    return new Response(r.body, { headers: { ...entetes, 'Content-Type': /event-stream/.test(r.headers.get('Content-Type') ?? '') ? 'text/event-stream' : 'application/json' } });
   }
 
   const audio = typeof corps?.audio === 'string' && /^[A-Za-z0-9+/]+=*$/.test(corps.audio.slice(0, 200)) ? corps.audio : null;
@@ -128,7 +137,7 @@ export async function traiter(requete, env, ia = GEMINI) {
   const historique = (Array.isArray(corps.historique) ? corps.historique : []).slice(-4).map((h) => ({ q: String(h?.q ?? '').slice(0, 400), r: String(h?.r ?? '').slice(0, 800) }));
   const c = await fetch(`${env.SITE}/data/jarvis_contexte.json`, { cf: { cacheTtl: 300, cacheEverything: true } });
   if (!c.ok) return erreur(502, 'donnees');
-  const x = await ia.repondre(env, { audio, texte, historique, contexte: await c.text() });
+  const x = await ia.repondre(env, { audio, texte, historique, contexte: compact(await c.text()) });
   if (x.reponse) return json(x);
   return erreur(x.statut === 429 ? 429 : 502, x.statut === 429 ? 'quota' : [401, 403].includes(x.statut) ? 'cle' : 502);
 }
