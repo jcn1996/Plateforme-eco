@@ -36,9 +36,15 @@ export function rubriquePrivee(question, index) {
   return / portefeuilles? /.test(q) || PERSONNEL.some((p) => p.test(q)) ? portefeuilles : null;
 }
 
-/** Demande d'analyse, de comparaison ou d'avis (confiée au modèle le plus fort). */
+/** Demande d'analyse, de comparaison ou d'avis (confiée à Claude). */
 const REFLEXION = / (?:analyse|analyser|compare|comparer|comparaison|versus|plutot|avis|penses?|pensez|conseilles?|conseillez|recommandes?|recommandez|faut il|dois je|devrais je|vaut il mieux|vaut mieux|pourquoi|strategie|scenario|anticiper?|objection|arguments?|convaincs|developpe|alleger|renforcer|equilibre|diversifier|inquieter|vendre|acheter|garder) /;
 export const demandeReflexion = (question) => REFLEXION.test(nu(question));
+/** « Développe » : réponse longue permise. « Analyse approfondie » : seule demande qui appelle Sonnet. */
+export const demandeDeveloppe = (question) => / (?:developpe|developper|developpez) /.test(nu(question));
+export const analyseApprofondie = (question) => / analyses? (?:[a-z]+ )?approfondie?s? /.test(nu(question));
+/** Qui répond, du moins cher au plus cher : 'gemini' (gratuit), 'haiku' (avis, analyse, portefeuille partagé) ou 'sonnet'. */
+export const quiRepond = (question, { positions = false } = {}) => (analyseApprofondie(question) ? 'sonnet' : positions || demandeReflexion(question) || demandeDeveloppe(question) ? 'haiku' : 'gemini');
+
 /** Relance sans sujet propre (« et pourquoi ? », « développe ») : elle parle de l'échange précédent. */
 export const suiteDe = (question) => /^ (?:et|alors|mais|donc|pourquoi|comment ca|developpe|explique|continue|precise|dans ce cas|laquelle|lequel|pas d accord) | (?:ca|cela|celle|celui|celles|ceux) /.test(nu(question));
 
@@ -69,8 +75,14 @@ const QUESTION = / (?:pourquoi|comment|combien|quel|quels|quelle|quelles|que|qui
 const ARTICLES = /^(?:(?:sur|dans|a|au|aux|en|la|le|les|l|un|une|du|de|des|d|page|ecran|rubrique|onglet|partie|section|menu|fiche|vue|moi|ton|tes|votre|vos) )+/;
 const FIN = / (?:s il te plait|s il vous plait|stp|svp|merci|jarvis|maintenant) $/;
 
+/** « Réécoute le briefing », « relance le brief » : rejoué sur l'appareil, sans IA. */
+const REECOUTE = new RegExp(`^ (?:(?:${POLI}) )*(?:re)?(?:lance|lancer|lancez|ecoute|ecouter|joue|jouer|lis|lire|lisez|mets|mettre|passe|repete|fais|faire)(?: moi)? (?:le |mon |ton |votre )?(?:briefing|brief)(?: du matin| du jour)? $`);
+
 /** Ce qu'on demande d'ouvrir, sans article ni politesse ; null si ce n'est pas un ordre simple (« montre-moi pourquoi… » est une question). */
 export function cibleOrdre(question) {
+  let n = nu(question);
+  while (FIN.test(n)) n = n.replace(FIN, ' ');
+  if (REECOUTE.test(n)) return 'briefing';
   const m = ORDRE.exec(nu(question));
   if (!m) return null;
   let c = ` ${m[1]}`;

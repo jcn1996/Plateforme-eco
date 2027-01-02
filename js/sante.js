@@ -135,6 +135,17 @@ export function statutAgent(agent, maintenant = Date.now()) {
   return etat === 'pause' ? 'pause' : 'ok';
 }
 
+/**
+ * Alertes du chef d'orchestre sans les pannes déjà réparées : il les écrit à son passage (quelques fois par jour),
+ * l'agent peut être reparti depuis. L'état en direct l'emporte ; agent inconnu ou santé pas encore lue : alerte gardée.
+ */
+export function alertesActuelles(alertes, agents, maintenant = Date.now()) {
+  return (alertes ?? []).filter((a) => {
+    const agent = a.panne ? (agents ?? []).find((x) => `panne-${x.agent}` === a.id) : null;
+    return !agent || statutAgent(agent, maintenant) === 'panne';
+  });
+}
+
 /** Date du jour (AAAA-MM-JJ, heure locale). */
 function aujourdhuiIso(maintenant) {
   const d = new Date(maintenant);

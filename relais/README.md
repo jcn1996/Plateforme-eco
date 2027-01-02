@@ -20,11 +20,13 @@ Enfin **Actions → « Jarvis (relais de conversation) » → Run workflow**. Qu
 
 Dans Cloudflare : **Workers → votre relais → Settings → Variables and Secrets**, secret `ANTHROPIC_API_KEY` (déjà en place ; les mises à jour du relais n'y touchent pas). Sans lui, Gemini répond et Jarvis le signale.
 
+Claude ne répond qu'aux avis, aux analyses et aux portefeuilles partagés (Haiku), et à « analyse approfondie » (Sonnet) ; Gemini, gratuit, répond au reste.
+
 Le plafond de 0,10 $ par jour se règle dans `relais/wrangler.toml` (`PLAFOND_JOUR`). Pour une seconde protection, fixez aussi une limite de dépense dans la console Claude.
 
 ## À savoir
 
-- Avec l'offre gratuite, Google peut utiliser les questions et les réponses pour améliorer ses produits. Ne dictez rien de confidentiel : tout ce que vous dites à voix haute passe par Google pour être transcrit ; ce que vous tapez, non (sauf si Gemini remplace Claude). Vos portefeuilles ne sont jamais envoyés à Google. Claude n'en reçoit les noms et les poids en % que si vous activez « Partager avec Claude ».
+- Avec l'offre gratuite, Google peut utiliser les questions et les réponses pour améliorer ses produits. Ne dictez rien de confidentiel : tout ce que vous dites à voix haute passe par Google pour être transcrit ; ce que vous tapez aussi quand Gemini répond (question simple sur des données publiques), jamais quand il s'agit de vos portefeuilles. Vos portefeuilles ne sont jamais envoyés à Google. Claude n'en reçoit les noms et les poids en % que si vous activez « Partager avec Claude ».
 - Quota gratuit atteint : Jarvis le dit. Si seule la voix de synthèse est épuisée, celle du téléphone lit la réponse.
 - Changer de code ou de clé : modifiez le secret, puis relancez le workflow.
 - Modèles et voix : `relais/wrangler.toml`. Modèles Claude et tarifs : `relais/claude.js`.

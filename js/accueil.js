@@ -272,6 +272,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     majSante(agents) {
       sante = Object.fromEntries((agents ?? []).map((a) => [a.agent, { statut: statutAgent(a), journal: a.sante }]));
       reconstruire();
+      remplirCarte(); // « Alerte du jour » : une panne réparée n'y reste pas
     },
     /** Nouvelles données lues par l'appli (ex. portefeuille démo relu toutes les 5 minutes). */
     majSource(fichier, valeur) {
