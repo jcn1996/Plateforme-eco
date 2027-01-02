@@ -4,8 +4,7 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 
 ## Verdicts modifiés dans la semaine
 
-- 02/01/2027 : EXEO Group, Inc. : « Renforcer » → « Neutre »
-- 02/01/2027 : Prudential plc : « Neutre » → « Renforcer »
+- Aucun.
 
 ## Verdicts actuels (positifs)
 
@@ -18,8 +17,8 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 - Emaar Properties PJSC : « Renforcer », conviction moyenne, 67/100
 - Roche Holding AG : « Renforcer », conviction moyenne, 66/100
 - SK hynix Inc. : « Renforcer », conviction moyenne, 66/100
-- Émirats arabes unis : « Renforcer », conviction moyenne, 65/100
 - MS&AD Insurance Group Holdings, Inc. : « Renforcer », conviction moyenne, 65/100
+- Émirats arabes unis : « Renforcer », conviction moyenne, 65/100
 - Énergie — Monde : « Renforcer », conviction moyenne, 65/100
 - Adeia Inc. : « Renforcer », conviction moyenne, 64/100
 - Powszechna Kasa Oszczednosci Bank Polski Spólka Akcyjna : « Renforcer », conviction moyenne, 64/100
@@ -35,8 +34,8 @@ Bilan factuel : verdicts modifiés, performance mesurée des verdicts passés, �
 
 ## Allocation modèle (évolutions sur la semaine)
 
-- Prudent : obligations 36,9 % (+0,6 pt), liquidites 16,5 % (+0,2 pt), or 6,8 %, actions 39,0 % (+0,7 pt), matieres 1,0 % (−1,4 pt)
-- Équilibré : obligations 24,4 % (−1,6 pt), actions 59,4 % (+1,6 pt), or 4,7 %, liquidites 6,9 %, matieres 4,7 %
-- Dynamique : actions 78,0 % (+0,2 pt), obligations 8,0 %, or 3,0 %, liquidites 5,5 %, matieres 5,7 %
+- Prudent : obligations 36,9 % (+0,6 pt), liquidites 16,5 % (+0,2 pt), or 6,8 %, actions 39,1 % (+0,8 pt), matieres 1,0 % (−1,4 pt)
+- Équilibré : obligations 24,4 % (−1,6 pt), actions 59,5 % (+1,7 pt), or 4,7 %, liquidites 6,9 %, matieres 4,7 %
+- Dynamique : actions 78,2 % (+0,4 pt), obligations 8,0 %, or 3,0 %, liquidites 5,5 %, matieres 5,7 %
 
 _Avis indicatif généré automatiquement, sans prise en compte d'un profil ou d'une situation personnelle._
