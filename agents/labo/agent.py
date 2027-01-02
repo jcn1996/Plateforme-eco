@@ -4,7 +4,7 @@ Labo maths, base (sans IA, lecture seule) : tendance, volatilité, excès et fou
 - complet (samedi) : toutes les entreprises, fonds pays et matières premières ;
 - quotidien : fonds pays, matières premières, entreprises citées par Jarvis, les signaux forts, la surveillance et le portefeuille démo.
 
-Écrit data/labo/<initiale>.json (entreprises), data/labo/marches.json (pays et matières) et son journal. Ni signal, ni note, ni ordre.
+Écrit data/labo/<initiale>.json (entreprises), data/labo/marches.json (pays, matières, grands indices, Bitcoin), la page (synthese.json, index.json) et son journal. Ni signal, ni note, ni ordre.
 """
 from __future__ import annotations
 
@@ -18,12 +18,14 @@ from agents.commun.journal import journal
 from agents.commun.sortie import ecrire_json, enveloppe, lire_json
 
 from . import calculs as C
+from . import synthese as S
 
 LOG = journal("agent-labo")
 RACINE = Path(__file__).resolve().parents[2]
-VERSION = "1.0"
+VERSION = "1.1"
 WORKFLOW = "agent-labo.yml"
 MARCHES = "marches"
+CONTINUS = {"BTC-USD"}  # cotés aussi le week-end : ramenés aux jours de semaine, pour compter comme les autres (252 séances par an)
 LOT = 300  # actions demandées à la fois : la mémoire reste faible
 MENTION = "Probabilité, pas prévision."
 
@@ -43,7 +45,7 @@ def univers(data: Path, config: Path, complet: bool) -> dict[str, set[str]]:
     res = defaultdict(set)
     pays = _donnees(data / "pays.json") or []
     matieres = (_donnees(data / "matieres_premieres.json") or {}).get("matieres") or []
-    res[MARCHES] = {p["etf"] for p in pays if p.get("etf")} | {m["symbole"] for m in matieres if m.get("symbole")}
+    res[MARCHES] = {p["etf"] for p in pays if p.get("etf")} | {m["symbole"] for m in matieres if m.get("symbole")} | {s for s, _ in S.PRINCIPAUX}
     connues = {e["ticker"] for e in _donnees(data / "entreprises.json") or []}
     if complet:
         choisies = connues
@@ -75,7 +77,7 @@ def calculer(panier, symboles: list[str]) -> tuple[dict, dict]:
                 absents[s] = "cours indisponibles"
                 continue
             try:
-                mesures[s] = C.mesurer(cours[s])
+                mesures[s] = C.mesurer(cours[s][cours.index.day_of_week < 5] if s in CONTINUS else cours[s])
             except C.CoursInutilisables as e:
                 absents[s] = str(e)
     return mesures, absents
@@ -114,6 +116,8 @@ def executer(data: Path, config: Path, maintenant: datetime, complet: bool, pani
     if not mesures:
         raise RuntimeError("aucun cours reçu : mesures précédentes conservées")
     ecrire(data, fichiers, mesures, absents, complet, sante.iso(maintenant))
+    synthese = S.ecrire(data, maintenant.date().isoformat(), VERSION)
+    LOG.info("Synthèse : %s", synthese["phrase"])
     b = bilan(mesures)
     chemin = data / "journal" / "agent-labo.json"
     j = lire_json(chemin) or {"meta": {}, "donnees": []}

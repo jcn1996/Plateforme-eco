@@ -15,5 +15,15 @@ n'utilise que le passé. Historique trop court ou cours irréguliers (multiplié
 - **Réussite passée** : la même fourchette est recalculée à des dates passées, tous les 21 séances, avec les seules données connues
   alors. On affiche combien de fois le cours y est vraiment tombé. Moins de 30 essais : peu fiable. Cible : 50 et 90 fois sur 100.
 
+## Page « Labo maths »
+
+- **Jauges** de S&P 500, Nasdaq 100, or, pétrole et Bitcoin (Bitcoin : jours de semaine seulement, pour compter 252 séances par an comme les autres).
+  Tendance (force à 6 mois) : calme sous 0,5, tendue au-delà de 1,5. Volatilité (rang) : calme sous 33, tendue au-delà de 80.
+  Excès (rang de l'écart à la moyenne 200 jours) : calme de 20 à 80, tendu dans les 5 % extrêmes.
+- **Phrase** : « tendus » si plus de la moitié des actifs mesurés ont une volatilité ou un excès tendu ; « calmes » si aucun ne l'est et que plus
+  de la moitié ont une volatilité calme ; sinon « normaux ». Moins de 3 mesures de 5 jours au plus : pas de phrase.
+- **Actifs les plus tendus** : écart à la moyenne 200 jours dans les 5 % extrêmes de leur historique, classés par écart divisé par la volatilité d'un an.
+  Mesure de 10 jours au plus et fourchette fiable exigées.
+
 Limites : matières premières = contrats à terme enchaînés (un changement de contrat peut créer un faux saut) ; une crise absente des 2
 dernières années n'est pas dans la fourchette ; pays = fonds coté aux États-Unis, en dollars.
