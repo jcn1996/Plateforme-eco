@@ -9,6 +9,8 @@
 
 const TAILLE_MAX = 2_000_000; // environ 45 s de voix
 const MAX_REPONSE = 900;
+const RELANCE_MS = 2500; // sans réponse d'un modèle, le suivant est interrogé en parallèle
+const LIMITE_MS = 30000;
 
 export const CONSIGNE = `Tu es Jarvis, l'assistant vocal d'un investisseur particulier français. Tu réponds à l'oral.
 CARACTÈRE : vif, sûr de toi, ironie pince-sans-rire à la Tony Stark, jamais méchant. Une pique au plus par réponse. Aucune plaisanterie sur les guerres, les victimes ou une crise. Tu vouvoies.
@@ -24,39 +26,63 @@ RÉSULTAT : « question » = ce que la personne a dit, transcrit fidèlement (vi
 const STYLE_VOIX = 'Français de France natif, voix grave et posée, débit rapide et naturel, très sûr de lui, ironie pince-sans-rire, comme une conversation entre amis';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-const appel = (env, corps) => fetch(API, {
+const appel = (env, corps, signal) => fetch(API, {
+  signal,
   method: 'POST',
   headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'Content-Type': 'application/json', 'Api-Revision': '2026-05-20' },
   body: JSON.stringify({ ...corps, store: false }),
 });
 
 export const GEMINI = {
-  /** Essaie chaque modèle de la liste (« nom:réflexion ») : quota atteint ou modèle retiré, on passe au suivant. */
-  async repondre(env, { audio, texte, contexte, historique }) {
+  /**
+   * Interroge les modèles de la liste (« nom:réflexion ») : le premier part seul ; s'il échoue, ou s'il n'a pas répondu
+   * après `relance` ms, le suivant part aussi. La première bonne réponse gagne, les autres appels sont abandonnés.
+   */
+  repondre(env, { audio, texte, contexte, historique }, { relance = RELANCE_MS, limite = LIMITE_MS } = {}) {
     const entree = [{ type: 'text', text: `DONNÉES (synthèse publique des agents) :\n${contexte}\nFIN DES DONNÉES` }];
     if (historique.length) entree.push({ type: 'text', text: `Échanges précédents :\n${historique.map((h) => `Lui : ${h.q}\nToi : ${h.r}`).join('\n')}` });
     entree.push(audio ? { type: 'audio', data: audio, mime_type: 'audio/wav' } : { type: 'text', text: `Question : ${texte}` });
-    let statut = 502;
-    for (const m of String(env.MODELES).split(',')) {
-      const [model, reflexion] = m.trim().split(':');
+
+    const demander = async (model, reflexion, signal) => {
       const r = await appel(env, {
         model, input: entree, system_instruction: CONSIGNE,
         generation_config: { thinking_level: reflexion || 'low' },
         response_format: { type: 'text', mime_type: 'application/json', schema: { type: 'object', properties: { question: { type: 'string' }, reponse: { type: 'string' } }, required: ['question', 'reponse'] } },
-      });
-      if (r.ok) {
-        const brut = (await r.json())?.steps?.filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('');
-        try {
-          const x = JSON.parse(brut);
-          if (typeof x.reponse === 'string' && x.reponse.trim()) return { question: String(x.question ?? '').slice(0, 600), reponse: x.reponse.trim().slice(0, 2500) };
-        } catch { /* réponse illisible : modèle suivant */ }
-      } else {
-        statut = r.status;
-        await r.body?.cancel();
-        if (r.status === 401 || r.status === 403) break; // clé refusée : inutile d'insister
-      }
-    }
-    return { statut };
+      }, signal);
+      if (!r.ok) { await r.body?.cancel(); return { statut: r.status }; }
+      try {
+        const x = JSON.parse((await r.json())?.steps?.filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join(''));
+        if (typeof x.reponse === 'string' && x.reponse.trim()) return { question: String(x.question ?? '').slice(0, 600), reponse: x.reponse.trim().slice(0, 2500) };
+      } catch { /* réponse illisible : modèle suivant */ }
+      return { statut: 502 };
+    };
+
+    return new Promise((rendre) => {
+      const file = String(env.MODELES).split(',').map((m) => m.trim().split(':')), arret = new AbortController();
+      let enCours = 0, statut = 502, fini = false, minuteur;
+      const essais = []; // pour savoir d'où vient une lenteur : modèle, durée, résultat (aucun contenu)
+      const finir = (x) => { if (fini) return; fini = true; clearTimeout(minuteur); clearTimeout(butoir); arret.abort(); rendre({ ...x, essais }); };
+      const butoir = setTimeout(() => finir({ statut }), limite);
+      const lancer = () => {
+        clearTimeout(minuteur);
+        if (fini) return;
+        if (!file.length) { if (!enCours) finir({ statut }); return; }
+        const [model, reflexion] = file.shift(), depart = Date.now(), essai = { modele: model, ms: null, statut: 'en cours' };
+        essais.push(essai);
+        enCours++;
+        if (file.length) minuteur = setTimeout(lancer, relance);
+        demander(model, reflexion, arret.signal).catch(() => ({ statut: 502 })).then((x) => {
+          enCours--;
+          if (fini) return;
+          Object.assign(essai, { ms: Date.now() - depart, statut: x.reponse ? 200 : x.statut });
+          if (x.reponse) { finir({ ...x, modele: model }); return; }
+          statut = x.statut;
+          if (statut === 401 || statut === 403) finir({ statut }); // clé refusée : inutile d'insister
+          else lancer();
+        });
+      };
+      lancer();
+    });
   },
 
   /**

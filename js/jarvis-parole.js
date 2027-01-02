@@ -9,7 +9,7 @@
 import { el } from './outils.js';
 import { lirePreference, memoriserPreference } from './interface.js';
 import { decoder } from './jarvis-audio.js';
-import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur } from './jarvis-parole-logique.js';
+import { Oreille, garder, wav, enBase64, nombresInconnus, phrasesReponse, demandeArret, FluxVoix, Decoupeur, origineReflexion } from './jarvis-parole-logique.js';
 
 const PAROLE_MAX_S = 30;
 const SILENCE_MAX_S = 40; // personne ne parle : le micro se coupe
@@ -228,7 +228,8 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
       ajouter('lui', x.reponse, inconnus.length ? `À vérifier, absent des données des agents : ${inconnus.join(', ')}` : null);
       historique.push({ q: x.question, r: x.reponse });
       clearTimeout(delai);
-      await parler(x.reponse, j, signal, performance.now() - depart);
+      const duree = performance.now() - depart;
+      await parler(x.reponse, j, signal, secondes(duree) + origineReflexion(x, duree));
     } catch (e) {
       if (j === jeton) changer('repos', e.pourMoi ? e.message : e.name === 'AbortError' ? 'Trop long : réessayez.' : 'Pas de réponse : vérifiez la connexion, puis réessayez.');
     } finally { clearTimeout(delai); }
@@ -261,7 +262,7 @@ export function creerParole({ scene, voixJarvis, dire, taire, session }) {
       if (!son) { if (recu) fini(); return; } // sinon : la suite arrive
       if (!parti) {
         parti = true;
-        changer('parole', `${TEXTES.parole[1]} (réflexion ${secondes(reflexion)}, voix ${secondes(performance.now() - debut)})`);
+        changer('parole', `${TEXTES.parole[1]} (réflexion ${reflexion}, voix ${secondes(performance.now() - debut)})`);
       }
       const libre = () => voixJarvis.liberer(son.url);
       if (!voixJarvis.jouer(son, { texte: '.', surLigne: () => scene()?.accentuer(), surFin: () => { libre(); suivant(); }, surEchec: () => { libre(); telephone('son refusé par l’appareil'); } })) { telephone('son illisible'); return; }

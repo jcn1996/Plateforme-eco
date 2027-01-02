@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur } from '../jarvis-parole-logique.js';
+import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse, FluxVoix, Decoupeur, origineReflexion } from '../jarvis-parole-logique.js';
 import { sousTitres, enveloppe, VoixJarvis } from '../jarvis-audio.js';
 import { Lecteur, phrases } from '../jarvis-logique.js';
-import { traiter, memeCode, compact, CONSIGNE } from '../../relais/worker.js';
+import { traiter, memeCode, compact, CONSIGNE, GEMINI } from '../../relais/worker.js';
 
 test('WAV mono 16 kHz 16 bits et base64', () => {
   const o = wav(new Float32Array([0, 1, -1, 2]));
@@ -134,7 +134,9 @@ test('relais : question → Gemini, modèle suivant si quota, clé jamais renvoy
     const r = await traiter(demande({ audio: 'QUJD', historique: [{ q: 'avant', r: 'oui' }] }), ENV());
     const t = await r.text();
     assert.equal(r.status, 200);
-    assert.deepEqual(JSON.parse(t), { question: 'Le risque ?', reponse: '64 sur 100.' });
+    const { essais, ...x } = JSON.parse(t);
+    assert.deepEqual(x, { question: 'Le risque ?', reponse: '64 sur 100.', modele: 'b' });
+    assert.deepEqual(essais.map((e) => [e.modele, e.statut]), [['a', 429], ['b', 200]]);
     assert.ok(!t.includes('cle-secrete'));
     assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://site.test');
     assert.deepEqual(appels.map((a) => a.model), ['a', 'b']);
@@ -206,4 +208,38 @@ test('relais : voix en flux, son entier si le flux est refusé, rien de plus si 
   } finally { globalThis.fetch = vrai; }
   assert.equal(compact('{\n  "a": [1, "b c"]\n}'), '{"a":[1,"b c"]}');
   assert.equal(compact('pas du JSON'), 'pas du JSON');
+});
+
+test('relais : un modèle lent est doublé, la première bonne réponse gagne, l’autre est abandonné', async () => {
+  const vrai = globalThis.fetch;
+  const essai = async (delais, options) => {
+    const appels = [], coupes = [];
+    globalThis.fetch = (u, o) => {
+      const m = JSON.parse(o.body).model, [ms, statut] = delais[m];
+      appels.push(m);
+      return new Promise((ok, ko) => {
+        const t = setTimeout(() => ok(statut === 200 ? Response.json({ steps: [{ type: 'model_output', content: [{ type: 'text', text: `{"question":"q","reponse":"${m}"}` }] }] }) : new Response('', { status: statut })), ms);
+        o.signal.addEventListener('abort', () => { clearTimeout(t); coupes.push(m); ko(o.signal.reason); });
+      });
+    };
+    const debut = Date.now();
+    const x = await GEMINI.repondre({ ...ENV(), MODELES: 'a:minimal,b:minimal,c:low' }, { texte: 'x', contexte: '{}', historique: [] }, { relance: 60, limite: 400, ...options });
+    return { x, appels, coupes, ms: Date.now() - debut };
+  };
+  try {
+    const rapide = await essai({ a: [10, 200] });
+    assert.deepEqual([rapide.x.reponse, rapide.appels], ['a', ['a']]); // pas d'appel de plus quand le premier est rapide
+    const lent = await essai({ a: [2000, 200], b: [20, 200] });
+    assert.deepEqual([lent.x.reponse, lent.appels, lent.x.essais[0].statut], ['b', ['a', 'b'], 'en cours']);
+    assert.ok(lent.coupes.includes('a') && lent.ms < 300);
+    assert.equal((await essai({ a: [100, 200], b: [500, 200] })).x.reponse, 'a'); // le premier peut encore gagner
+    const echecs = await essai({ a: [5, 503], b: [5, 429], c: [5, 200] });
+    assert.ok(echecs.x.reponse === 'c' && echecs.ms < 60);
+    assert.equal((await essai({ a: [5, 503], b: [5, 503], c: [5, 429] })).x.statut, 429);
+    assert.deepEqual((await essai({ a: [5, 401] })).appels, ['a']);
+    assert.equal((await essai({ a: [9e3, 200], b: [9e3, 200], c: [9e3, 200] })).x.reponse, undefined); // butoir
+  } finally { globalThis.fetch = vrai; }
+  assert.equal(origineReflexion({ modele: 'gemini-b', essais: [{ modele: 'gemini-a', statut: 503 }] }, 7000), ' par b ; a : 503');
+  assert.equal(origineReflexion({ modele: 'gemini-b', essais: [{ modele: 'gemini-a', statut: 503 }] }, 2000), ' par b');
+  assert.equal(origineReflexion({}, 9000), '');
 });
