@@ -68,13 +68,13 @@ export class SceneJarvis {
     this.observateur.observe(conteneur);
     this.surVisibilite = () => this.#relancer();
     document.addEventListener('visibilitychange', this.surVisibilite);
-    // Souris au-dessus du visage : la tête la suit ; elle revient de face quand la souris s'éloigne
+    // Souris au-dessus du visage : les lignes se déforment autour d'elle et la suivent, puis reprennent leur forme
     conteneur.addEventListener('pointermove', this.surSouris = (e) => {
       if (e.pointerType !== 'mouse' || !this.trois) return;
       const r = conteneur.getBoundingClientRect();
-      this.trois.buste.regarder((e.clientX - r.left - r.width / 2) / (this.rayon * 1.1), (r.top + this.centre - this.rayon * 0.4 - e.clientY) / (this.rayon * 1.1));
+      this.trois.buste.survoler((e.clientX - r.left - r.width / 2) / this.rayon, (r.top + this.centre - e.clientY) / this.rayon);
     });
-    conteneur.addEventListener('pointerleave', this.surSortie = () => this.trois?.buste.regarder(0, 0));
+    conteneur.addEventListener('pointerleave', this.surSortie = () => this.trois?.buste.quitter());
   }
 
   /** Démarre la scène (3D si possible). Renvoie le mode effectif. */
