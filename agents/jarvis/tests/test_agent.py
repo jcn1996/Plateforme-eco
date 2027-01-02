@@ -8,6 +8,7 @@ from pathlib import Path
 from agents.jarvis import agent as A
 from agents.jarvis import briefing as B
 from agents.jarvis import conseils as C
+from agents.jarvis import ton as T
 
 MAINTENANT = datetime(2027, 1, 4, 8, 0, tzinfo=timezone.utc)
 CFG = A.CONFIG
@@ -147,6 +148,23 @@ class TestConseils(unittest.TestCase):
             self.assertEqual(C.nom_dit(n), d)
 
 
+class TestTon(unittest.TestCase):
+    def test_repliques_sans_chiffre_et_stables(self):
+        for s, liste in T.REPLIQUES.items():
+            self.assertFalse([r for r in liste if any(c.isdigit() for c in r)], s)
+        self.assertEqual(T.replique("fin", "2027-01-04"), T.replique("fin", "2027-01-04"))
+        self.assertNotEqual(T.replique("accroche", "2027-01-04"), T.replique("accroche", "2027-01-05"))
+
+    def test_pas_d_ironie_en_crise_ni_sur_l_actualite(self):
+        grave = [{"voix": ["Actualité."], "disponible": True}, {"voix": ["Palier Crise."], "humeur": "crise", "disponible": True}]
+        self.assertEqual([c["voix"] for c in T.habiller(grave, "2027-01-04")], [["Actualité."], ["Palier Crise."]])
+        calme = T.habiller([{"voix": ["Palier Calme."], "humeur": "calme", "disponible": True}], "2027-01-04")
+        self.assertEqual((len(calme[0]["voix"]), "humeur" in calme[0]), (3, False))
+
+    def test_situation(self):
+        self.assertEqual([T.situation_baisse(x) for x in (0, -3, -7, -12.7, -25)], ["sommet", "egratignure", "repli", "correction", "baissier"])
+
+
 class TestActualitesEtRisque(unittest.TestCase):
     def test_choix(self):
         g = env({"evenements": [evenement("A", 5), evenement("Même pays", 5, "sanctions"), evenement("Ancien", 5, "commerce", ("CN",), "2026-12-30T00:00:00Z"),
@@ -187,12 +205,16 @@ class TestExecution(unittest.TestCase):
         d = A.executer(self.data, MAINTENANT, lire=self.longue)
         types = [c["type"] for c in d["cartes"]]
         self.assertEqual(list(dict.fromkeys(types)), ["nasdaq", "conseil", "precedent", "actualite", "risque"])
-        self.assertLessEqual(d["mots"], CFG["duree"]["mots_max"])
+        self.assertLessEqual(d["mots"], CFG["duree"]["mots_max"] + 60, "répliques comprises")
         self.assertTrue(all(c["date_donnee"] for c in d["cartes"] if c["disponible"]), "chaque donnée est datée")
         for f, contenu in avant.items():
             self.assertEqual(f.read_bytes(), contenu, f"{f.name} ne doit pas être modifié")
-        self.assertEqual({f.name for f in self.data.rglob("*.json")} - {f.name for f in avant}, {"jarvis.json", "agent-jarvis.json", "index.json"})
-        self.assertNotIn("NE-PAS-LIRE", (self.data / "jarvis.json").read_text(encoding="utf-8"))
+        self.assertEqual({f.name for f in self.data.rglob("*.json")} - {f.name for f in avant}, {"jarvis.json", "jarvis_contexte.json", "agent-jarvis.json", "index.json"})
+        for nom in ("jarvis.json", "jarvis_contexte.json"):
+            self.assertNotIn("NE-PAS-LIRE", (self.data / nom).read_text(encoding="utf-8"))
+        contexte = json.loads((self.data / "jarvis_contexte.json").read_text(encoding="utf-8"))["donnees"]
+        self.assertEqual(contexte["absents"], ["macro", "marches"])
+        self.assertEqual(contexte["recommandations"]["actions"][0]["nom"], "Société A Inc.")
 
     def test_panne_du_reseau(self):
         def panne():

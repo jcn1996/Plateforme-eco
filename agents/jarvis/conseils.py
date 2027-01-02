@@ -13,6 +13,7 @@ import re
 from datetime import datetime, timedelta
 
 from .briefing import _age_h, carte, nombre
+from .ton import replique
 
 SENS = {"Renforcer fortement": 1, "Renforcer": 1, "Neutre": 0, "Alléger": -1, "Éviter": -1}
 ACHAT, PISTE, REPLI, REPRISE = "Achat envisageable", "Piste à étudier", "Attendre un repli", "Attendre un redressement"
@@ -300,14 +301,14 @@ def nom_dit(nom: str) -> str:
 
 def carte_conseil(x: dict, taille: str) -> dict:
     voix = [f"{TITRES[x['famille']]} : {nom_dit(x['nom'])}. {x['action']}, confiance {x['confiance']}",
-            f"{x['favorables']} avis favorables, {x['defavorables']} défavorable{'s' if x['defavorables'] > 1 else ''}"]
+            f"{x['favorables']} avis pour, {x['defavorables'] or 'aucun'} contre"]
     if x["famille"] == "action":
-        voix.append(f"Contre : {x['contre_voix']}" if x.get("contre_voix") else "Les objections sont à l'écran")
+        voix.append(f"Le hic ? {x['contre_voix'][0].upper()}{x['contre_voix'][1:]}" if x.get("contre_voix") else "Les objections sont à l'écran")
     return carte(x["id"], "conseil", AGENT_BULLE[x["famille"]], f"{x['nom']} · {x['symbole']}", voix,
                  [("Avis", f"{x['action']} · confiance {x['confiance']} · {x['favorables']} pour, {x['defavorables']} contre"),
                   ("Pourquoi", x["pour"][0]), ("Pourquoi pas", x["contre"][0]), ("Point d'entrée", x["entree"]), ("Taille", taille),
                   ("J'ai tort si", x["changer_avis"][0] if x["changer_avis"] else None)],
-                 x["date_cours"], "Synthèse des agents", {"type": "conseils"})
+                 x["date_cours"], "Synthèse des agents", {"type": "conseils"}) | ({"humeur": "unanime"} if not x["defavorables"] else {})
 
 
 def cartes_conseils(c: dict) -> tuple[list[dict], list[dict]]:
@@ -318,11 +319,12 @@ def cartes_conseils(c: dict) -> tuple[list[dict], list[dict]]:
                       date_donnee=c["date"], source="Synthèse des agents", route=route, disponible=False)], []
     actions = [carte_conseil(x, c["taille"]) for x in c["actions"] if x["action"] in OUVERTS]
     if actions and not any(x["action"] == ACHAT for x in c["actions"]):
-        actions[0]["voix"].insert(0, "Actions : pas d'achat solide aujourd'hui, seulement des pistes.")
+        tete = ["Côté actions, rien de solide aujourd'hui.", replique("pistes", c["date"]), "Il reste quelques pistes."]
+        actions[0]["voix"] = tete + actions[0]["voix"]
     fonds = [carte_conseil(l[0], c["taille"]) for l in (c["indices"], c["themes"]) if l and l[0]["action"] in OUVERTS]
     if not actions:
         rien = "Actions : aucun achat solide aujourd'hui" if fonds else "Aucun signal solide : rien à faire aujourd'hui"
         attente = ", ".join(x["nom"] for x in c["actions"])
         actions = [carte("rien-a-faire", "rien", "chef", rien.split(" : ")[-1][0].upper() + rien.split(" : ")[-1][1:], [rien], [("À surveiller", f"{attente} (pas de bon point d'entrée aujourd'hui)" if attente else None), ("Règle", c["regle"])],
-                         c["date"], "Synthèse des agents", route)]
+                         c["date"], "Synthèse des agents", route) | {"humeur": "rien"}]
     return actions, fonds

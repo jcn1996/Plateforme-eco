@@ -1,0 +1,85 @@
+# Voix de Jarvis : enregistre le briefing du jour (voix de synthèse libre, sur le serveur gratuit de GitHub, sans aucune clé).
+# - après chaque « Jarvis (briefing) » : seules les phrases nouvelles sont enregistrées ;
+# - les sons vont sur la branche « jarvis-voix », réécrite à chaque fois (un seul commit) : le dépôt ne grossit pas.
+# Sans eux, la voix du téléphone lit le briefing comme avant.
+name: Jarvis (voix)
+
+on:
+  workflow_run:
+    workflows: ["Jarvis (briefing)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["agents/jarvis/voix/**", "agents/jarvis/voix.py", "agents/jarvis/diction.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jarvis-voix
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Reprendre les sons déjà faits
+        run: |
+          mkdir -p "$RUNNER_TEMP/voix"
+          if git fetch --depth 1 origin jarvis-voix; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/voix"; fi
+
+      - name: Y a-t-il du nouveau ?
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, pathlib
+          from agents.jarvis.voix import plan
+          d = pathlib.Path(os.environ["RUNNER_TEMP"]) / "voix"
+          f = d / "index.json"
+          a_faire = plan(json.load(open("data/jarvis.json"))["donnees"], json.loads(f.read_text()) if f.is_file() else {}, d)[1]
+          print(f"nombre={len(a_faire)}")
+          PY
+
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.nombre != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agents/jarvis/voix/requirements.txt
+
+      - name: Garder les modèles de voix d'une fois sur l'autre
+        if: steps.plan.outputs.nombre != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: jarvis-voix-${{ hashFiles('agents/jarvis/voix/reglages.json', 'agents/jarvis/voix/requirements.txt') }}
+
+      - name: Installer
+        if: steps.plan.outputs.nombre != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox > /dev/null
+          pip install -q -r agents/jarvis/voix/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Enregistrer
+        if: steps.plan.outputs.nombre != '0'
+        run: python -m agents.jarvis.voix --sortie "$RUNNER_TEMP/voix"
+
+      - name: Publier sur la branche « jarvis-voix »
+        if: steps.plan.outputs.nombre != '0'
+        run: |
+          cd "$RUNNER_TEMP/voix"
+          git init -q -b jarvis-voix
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json *.mp3
+          git commit -q -m "Jarvis : voix du briefing"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)" push -q --force "https://github.com/$GITHUB_REPOSITORY.git" jarvis-voix
+        env:
+          JETON: ${{ github.token }}
