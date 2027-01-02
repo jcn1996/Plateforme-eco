@@ -2337,3 +2337,46 @@ body.mode-leger :is(.pn-carte, .pn-detail) { backdrop-filter: none; -webkit-back
 .cs-resume { margin: 10px 0 4px; font-size: 15px; }
 .cs-carte h4 { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-2); }
 .cs-points { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; line-height: 1.4; }
+
+/* ------------------------------------------------------------------ Précédents historiques (js/precedents.js) */
+.pr-cartes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); align-items: start; }
+.pr-carte { min-width: 0; padding: 14px; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(10, 20, 40, 0.6); }
+.pr-carte h4, .pr-famille h4 { margin: 0 0 4px; font-family: var(--police-titre); font-size: 16px; }
+.pr-famille { margin-top: 14px; }
+.pr-etat { margin: 8px 0 4px; font-size: 13.5px; }
+.pr-lecture { margin: 0 0 8px; padding-left: 9px; border-left: 3px solid var(--texte-3); font-size: 13px; line-height: 1.45; color: var(--texte-2); }
+.pr-lecture--net { border-color: #2f9be8; }
+.pr-lecture--fragile { border-color: var(--orange); }
+.pr-figure { margin: 0 auto; max-width: 560px; }
+.pr-graphe { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.pr-grille { stroke: var(--ligne); stroke-width: 1; opacity: 0.5; }
+.pr-zero { stroke: var(--texte-3); stroke-width: 1; }
+.pr-regle { stroke: var(--texte-2); stroke-width: 1; }
+.pr-axe { fill: var(--texte-3); font: 10px var(--police-texte); }
+.pr-graphe path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pr-graphe .pr-zone { fill: #2f9be8; fill-opacity: 0.2; stroke: none; }
+.pr-mediane { stroke: #2f9be8; }
+.pr-graphe .pr-pire { stroke: #e0703c; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.pr-cours { stroke: #ffffff; }
+.pr-point { fill: #ffffff; stroke: #0a1428; stroke-width: 2; }
+.pr-moment { font-size: 12px; color: var(--texte-3); }
+.pr-legende { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 4px 0 8px; padding: 0; list-style: none; font-size: 12.5px; color: var(--texte-2); }
+.pr-cle { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.pr-cle b { color: var(--texte); font-weight: 500; }
+.pr-cle::before { content: ""; width: 14px; height: 0; border-top: 2px solid #2f9be8; }
+.pr-cle--zone::before { height: 9px; border: 0; background: rgba(47, 155, 232, 0.35); }
+.pr-cle--pire::before { border-top: 2px dashed #e0703c; }
+.pr-cle--cours::before { border-color: #ffffff; }
+.pr-table th { text-transform: none; letter-spacing: 0; }
+.pr-table td:first-child { white-space: nowrap; }
+@media (max-width: 480px) { .pr-table :is(th, td) { padding-inline: 4px; } .pr-table td { font-size: 11px; } }
+.pr-hausse { color: var(--vert); }
+.pr-baisse { color: var(--rouge); }
+.pr-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.pr-chiffre b { display: block; font-size: 22px; font-weight: 500; }
+.pr-chiffre span { font-size: 12px; line-height: 1.35; color: var(--texte-2); }
+.pr-ligne { border-top: 1px solid var(--ligne); }
+.pr-ligne summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 14px; }
+.pr-ligne summary .mono { flex: none; font-size: 12.5px; color: var(--texte-2); }
+.pr-ligne em { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--ligne-forte); border-radius: 999px; font-style: normal; font-size: 11px; }
+.pr-ligne[open] { padding-bottom: 12px; }

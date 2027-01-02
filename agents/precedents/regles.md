@@ -19,6 +19,7 @@ pour embellir un résultat ; toute modification doit être datée en bas de page
 
 - Après un déclenchement, la situation doit d'abord se « réarmer » (condition indiquée ci-dessous).
 - Deux cas d'une même situation sont séparés d'au moins 12 mois : aucune période n'est comptée deux fois, même à 12 mois.
+- Calendrier : une fois par an (ou par mandat) par construction, sans autre condition.
 
 ## Les 32 situations
 
@@ -67,4 +68,5 @@ pour embellir un résultat ; toute modification doit être datée en bas de page
 
 ## Modifications
 
-Aucune.
+- 02/01/2027, au premier calcul : l'écart de 12 mois écartait à tort un 2 janvier précédé d'un 3 janvier l'année d'avant (73 débuts de janvier
+  comptés au lieu de 98). L'écart ne s'applique plus au calendrier, qui revient une fois par an par construction. Aucun seuil n'a changé.

@@ -407,6 +407,18 @@ python -m agents.anticipation --mode entree                     # point d'entré
 python -m agents.anticipation --test --data /tmp/essai          # données figées, sans réseau (copier d'abord agents/anticipation/tests/donnees/data/)
 ```
 
+## Précédents historiques (sans IA, lecture seule)
+
+Que s'est-il passé après des situations comparables ? 32 situations (chutes, séries, calendrier, peur, économie) sur le S&P 500 depuis 1927 et le Nasdaq Composite depuis 1971, à 1, 3, 6 et 12 mois : nombre de cas, part de hausses, gain médian, pire cas, écart avec une période quelconque. Règles fixées **avant** les résultats : [`agents/precedents/regles.md`](agents/precedents/regles.md). Carte « Largeur du marché » : part des actions en hausse, SPY contre RSP, secteurs (membres actuels de l'indice, biais signalé).
+
+- Sources : Yahoo Finance, FRED, composition du S&P 500 (fonds iShares IVV). Source absente : situation marquée indisponible.
+- Sorties : `data/precedents.json`, `data/precedents/largeur.json` (historique depuis 1990, refait tous les 3 mois). Écran `#/precedents` (Menu → Analyses) et carte du briefing de Jarvis.
+- Exécution : `.github/workflows/agent-precedents.yml`, du mardi au samedi à 5 h 41 UTC. Aucun effet sur les signaux, les sélections ou le trader démo.
+
+```bash
+python -m agents.precedents --data /tmp/essai
+```
+
 ## Agent initiés (sans IA)
 
 L'agent suit les achats des dirigeants, les activistes et les super-investisseurs, comme signal supplémentaire pour l'agent entreprises, et les transactions des élus du Congrès pour information. Règles détaillées : [`agents/inities/regles.md`](agents/inities/regles.md).

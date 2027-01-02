@@ -71,13 +71,16 @@ def lire_fiche(data: Path, ticker: str) -> dict | None:
 def executer(data: Path, maintenant: datetime, config: dict = CONFIG, lire=historique_yahoo) -> dict:
     lus = {k: lire_json(data / f) for k, f in FICHIERS.items()}
     sources = [{"nom": f"data/{FICHIERS[k]}", "etat": "ok" if v else "échec", "derniere_donnee_valide": ((v or {}).get("meta") or {}).get("genere_le")} for k, v in lus.items()]
+    precedents = lire_json(data / "precedents.json")
+    sources.append({"nom": "data/precedents.json", "etat": "ok" if precedents else "échec", "derniere_donnee_valide": ((precedents or {}).get("meta") or {}).get("genere_le")})
     c_nasdaq, s_nasdaq = nasdaq(data, maintenant, lire)
     jour = maintenant.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     sortie = data / "jarvis.json"
     conseils = C.conseiller(lus, lambda t: lire_fiche(data, t), maintenant, jour, config["conseils"], ((lire_json(sortie) or {}).get("donnees") or {}).get("conseils"))
     actions, fonds = C.cartes_conseils(conseils)
     cartes, retires = B.composer(c_nasdaq, actions, fonds, B.cartes_actualites(lus["geopolitique"], maintenant, config["actualites"]),
-                                 B.carte_risque(lus["risque"], maintenant, config["risque"]), config["duree"]["mots_max"])
+                                 B.carte_risque(lus["risque"], maintenant, config["risque"]), config["duree"]["mots_max"],
+                                 B.carte_precedent(precedents, maintenant))
     cartes = T.habiller(cartes, jour)
     donnees = {"date": jour, "date_courte": f"{jour[8:10]}/{jour[5:7]}", "redaction": "règles", "intro": f"Briefing du {B.jour_fr(jour)}. {T.replique('accroche', jour)}",
                "cartes": cartes, "retires": retires, "mots": B.compter_mots(cartes), "conseils": conseils,
