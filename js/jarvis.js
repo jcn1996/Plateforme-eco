@@ -69,16 +69,16 @@ export function creerJarvis({ section, scene, publics, naviguer, avantDebut = ()
 
   // Conversation : mêmes voix et même visage ; la voix du téléphone n'y sert que de secours
   let conversation = false;
-  let finReponse = null;
-  const secours = new Lecteur({ surPhrase: () => scene()?.accentuer(), surFin: (raison) => { if (raison === 'fini') finReponse?.(); } });
+  let finReponse = null, sansVoix = null;
+  const secours = new Lecteur({ surPhrase: () => scene()?.accentuer(), surMuet: () => sansVoix?.(), surFin: (raison) => { if (raison === 'fini') finReponse?.(); } });
   const parole = creerParole({
     scene, voixJarvis,
-    dire(liste, fini) { finReponse = fini; secours.demarrer(liste.map((texte) => ({ carte: -1, texte }))); },
-    taire() { finReponse = null; secours.arreter(); },
-    session(type) { if (type === 'playback') ouvrirSession(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
+    dire(liste, fini, muet) { finReponse = null; secours.arreter(); finReponse = fini; sansVoix = muet; secours.demarrer(liste.map((texte) => ({ carte: -1, texte }))); },
+    taire() { finReponse = sansVoix = null; secours.arreter(); },
+    session(type) { muetAudio?.pause(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
   });
 
-  /** Ouvre la conversation (le micro n'est demandé qu'au toucher du bouton micro). */
+  /** Ouvre la conversation et écoute aussitôt. Appelé dans le geste de l'utilisateur. */
   function converser() {
     if (lecteur.actif) lecteur.arreter();
     avantDebut();

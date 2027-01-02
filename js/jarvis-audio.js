@@ -3,8 +3,12 @@
    - enregistrements du briefing, fabriqués chaque matin (agents/jarvis/voix.py) et publiés sur la branche « jarvis-voix » ;
    - un son n'est joué que si son texte est EXACTEMENT celui du briefing affiché : jamais un ancien chiffre ;
    - niveau sonore réel, pour la lumière orange du visage.
+   Les sons passent par un lecteur audio ordinaire, comme une vidéo : sur iPhone, Web Audio devient muet en mode
+   silencieux et après l'usage du micro, sans le signaler.
    Les portefeuilles n'ont pas d'enregistrement : la voix du téléphone les lit.
    ========================================================================== */
+
+import { sonMuet } from './jarvis-logique.js';
 
 export const BASE_VOIX = 'https://raw.githubusercontent.com/jcn1996/Plateforme-eco/jarvis-voix/';
 
@@ -22,77 +26,105 @@ export function sousTitres(texte, duree) {
   return lignes.map((t) => { const debut = (fait / total) * duree; fait += t.length + 6; return { texte: t, debut }; });
 }
 
-/** Niveau (0 à 1) d'un bloc de sons centrés sur 128. */
-export function niveau(octets) {
-  let s = 0;
-  for (const o of octets) s += ((o - 128) / 128) ** 2;
-  return Math.min(1, Math.sqrt(s / octets.length) * 4.2);
+const PAS = 0.04; // secondes entre deux mesures de volume
+
+/** Volume (0 à 1) toutes les 40 ms. */
+export function enveloppe(echantillons, hz) {
+  const n = Math.max(1, Math.round(hz * PAS)), e = [];
+  for (let i = 0; i < echantillons.length; i += n) {
+    const fin = Math.min(i + n, echantillons.length);
+    let s = 0;
+    for (let k = i; k < fin; k++) s += echantillons[k] ** 2;
+    e.push(Math.min(1, Math.sqrt(s / (fin - i)) * 4.2));
+  }
+  return e;
+}
+
+/** Décode un son sans le jouer (16 kHz : assez pour mesurer et pour envoyer la voix). */
+export function decoder(tampon, Hors = globalThis.OfflineAudioContext ?? globalThis.webkitOfflineAudioContext) {
+  return new Promise((ok, ko) => { const p = new Hors(1, 1, 16000).decodeAudioData(tampon, ok, ko); p?.then?.(ok, ko); });
 }
 
 export class VoixJarvis {
-  constructor({ Contexte = globalThis.AudioContext ?? globalThis.webkitAudioContext, charger = (u, o) => fetch(u, o), base = BASE_VOIX } = {}) {
-    Object.assign(this, { Contexte, charger, base });
-    this.sons = new Map(); // texte → AudioBuffer
-    this.source = null;
+  constructor({ Lecture = globalThis.Audio, charger = (u, o) => fetch(u, o), decode = decoder, adresse = (b) => URL.createObjectURL(b), liberer = (u) => URL.revokeObjectURL(u), base = BASE_VOIX } = {}) {
+    Object.assign(this, { Lecture, charger, decode, adresse, liberer, base });
+    this.sons = new Map(); // texte → son préparé
+    this.courant = null;
   }
 
-  #contexte() {
-    if (!this.ctx && this.Contexte) {
-      this.ctx = new this.Contexte();
-      this.analyse = this.ctx.createAnalyser();
-      this.analyse.fftSize = 512;
-      this.octets = new Uint8Array(this.analyse.fftSize);
-      this.analyse.connect(this.ctx.destination);
+  #element() {
+    if (!this.audio && this.Lecture) {
+      this.audio = new this.Lecture();
+      this.audio.setAttribute?.('playsinline', '');
+      this.audio.preload = 'auto';
     }
-    return this.ctx ?? null;
+    return this.audio ?? null;
   }
 
-  /** À appeler dans le geste de l'utilisateur (exigé par l'iPhone). */
-  reveiller() { try { this.#contexte()?.resume?.()?.catch?.(() => {}); } catch { /* sans Web Audio : voix du téléphone */ } }
+  /** À appeler dans le geste de l'utilisateur : l'iPhone autorise ensuite ce lecteur à jouer seul. */
+  reveiller() {
+    try {
+      const a = this.#element();
+      if (!a || this.courant) return;
+      a.src = (this.muet ??= this.adresse(new Blob([sonMuet()], { type: 'audio/wav' })));
+      a.play()?.catch?.(() => {});
+    } catch { /* voix du téléphone */ }
+  }
+
+  /** Octets d'un son → son prêt à jouer. Sans décodage possible, il reste jouable (lumière simulée). */
+  async preparerSon(octets, type) {
+    const url = this.adresse(new Blob([octets], { type }));
+    try {
+      const b = await this.decode(octets.slice(0));
+      return { url, duree: b.duration, volumes: enveloppe(b.getChannelData(0), b.sampleRate) };
+    } catch { return { url, duree: 0, volumes: null }; }
+  }
 
   /** Télécharge à l'avance les sons des textes demandés ; ceux qui manquent seront lus par le téléphone. */
   async preparer(textes) {
     try {
-      const ctx = this.#contexte();
-      if (!ctx || !textes.length) return 0;
+      if (!this.#element() || !textes.length) return 0;
       const r = await this.charger(`${this.base}index.json?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
       if (!r.ok) return 0;
       const clips = new Map(((await r.json())?.clips ?? []).filter((c) => /^[0-9a-f]{20}\.mp3$/.test(c?.fichier)).map((c) => [c.texte, c.fichier]));
-      for (const t of this.sons.keys()) if (!textes.includes(t)) this.sons.delete(t);
+      for (const [t, s] of this.sons) if (!textes.includes(t)) { this.sons.delete(t); if (s !== this.courant) this.liberer(s.url); }
       await Promise.all(textes.filter((t) => clips.has(t) && !this.sons.has(t)).map(async (t) => {
         try {
           const f = await this.charger(this.base + clips.get(t));
-          if (f.ok) this.sons.set(t, await this.decoder(await f.arrayBuffer()));
+          if (f.ok) this.sons.set(t, await this.preparerSon(await f.arrayBuffer(), 'audio/mpeg'));
         } catch { /* ce son manquera : voix du téléphone */ }
       }));
       return this.sons.size;
     } catch { return 0; }
   }
 
-  decoder(tampon) {
-    return new Promise((ok, ko) => { const p = this.#contexte().decodeAudioData(tampon, ok, ko); p?.then?.(ok, ko); });
-  }
-
   a(texte) { return this.sons.has(texte); }
 
-  /** Joue un texte enregistré ou un son déjà décodé. Renvoie false si c'est impossible. */
-  jouer(son, { surLigne = () => {}, surFin = () => {}, texte = typeof son === 'string' ? son : '' } = {}) {
+  /**
+   * Joue un texte enregistré ou un son préparé. Renvoie false si c'est impossible.
+   * surEchec : le son a été refusé ou s'est arrêté sur une erreur.
+   */
+  jouer(son, { surLigne = () => {}, surFin = () => {}, surEchec = surFin, texte = typeof son === 'string' ? son : '' } = {}) {
     this.couper();
-    const tampon = typeof son === 'string' ? this.sons.get(son) : son;
-    const ctx = this.#contexte();
-    if (!tampon || !ctx) return false;
+    const s = typeof son === 'string' ? this.sons.get(son) : son;
+    const a = this.#element();
+    if (!s || !a) return false;
     try {
-      const s = ctx.createBufferSource();
-      s.buffer = tampon;
-      s.connect(this.analyse);
-      const lignes = sousTitres(texte, tampon.duration);
-      const debut = ctx.currentTime;
-      let i = 0;
-      const suivre = () => { while (i < lignes.length && ctx.currentTime - debut >= lignes[i].debut) surLigne(lignes[i++].texte); };
+      this.courant = s;
+      let lignes = null, i = 0;
+      const suivre = () => {
+        const duree = s.duree || (Number.isFinite(a.duration) ? a.duration : 0);
+        lignes ??= duree ? sousTitres(texte, duree) : null;
+        if (!lignes && i === 0) { i = -1; surLigne(texte); }
+        if (lignes && i < 0) i = 1;
+        while (lignes && i < lignes.length && a.currentTime >= lignes[i].debut) surLigne(lignes[i++].texte);
+      };
+      const finir = (suite) => { if (this.courant === s) { this.couper(); suite(); } };
+      a.onended = () => finir(surFin);
+      a.onerror = () => finir(surEchec);
+      a.src = s.url;
+      a.play()?.catch?.((e) => { if (e?.name !== 'AbortError') finir(surEchec); });
       this.suivi = setInterval(suivre, 80);
-      s.onended = () => { if (this.source === s) { this.couper(); surFin(); } };
-      this.source = s;
-      s.start();
       suivre();
       return true;
     } catch { this.couper(); return false; }
@@ -100,18 +132,19 @@ export class VoixJarvis {
 
   couper() {
     clearInterval(this.suivi);
-    const s = this.source;
-    this.source = null;
-    if (s) { s.onended = null; try { s.stop(); } catch { /* déjà fini */ } s.disconnect?.(); }
+    const a = this.audio;
+    if (!this.courant) return;
+    this.courant = null;
+    a.onended = a.onerror = null;
+    try { a.pause(); } catch { /* déjà fini */ }
   }
 
-  /** L'horloge du son avance-t-elle ? (iPhone : le son peut rester suspendu après un appel.) */
-  get horloge() { return this.ctx?.currentTime ?? 0; }
+  /** Secondes réellement jouées du son en cours : 0 s'il reste bloqué. */
+  get avance() { return this.courant ? this.audio.currentTime : 0; }
 
-  /** Niveau actuel de la voix, ou null si Jarvis ne joue pas de son. */
+  /** Niveau actuel de la voix, ou null si Jarvis ne joue pas de son mesuré. */
   lireNiveau() {
-    if (!this.source) return null;
-    this.analyse.getByteTimeDomainData(this.octets);
-    return niveau(this.octets);
+    const v = this.courant?.volumes;
+    return v ? v[Math.floor(this.audio.currentTime / PAS)] ?? 0 : null;
   }
 }

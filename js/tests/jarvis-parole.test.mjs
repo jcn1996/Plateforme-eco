@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { wav, enBase64, nombresInconnus, phrasesReponse } from '../jarvis-parole-logique.js';
-import { sousTitres, niveau, VoixJarvis } from '../jarvis-audio.js';
+import { Oreille, garder, demandeArret, wav, enBase64, nombresInconnus, phrasesReponse } from '../jarvis-parole-logique.js';
+import { sousTitres, enveloppe, VoixJarvis } from '../jarvis-audio.js';
 import { Lecteur, phrases } from '../jarvis-logique.js';
 import { traiter, memeCode, CONSIGNE } from '../../relais/worker.js';
 
@@ -28,17 +28,31 @@ test('sous-titres : dans l’ordre, du début à la fin, sans couper les décima
   assert.deepEqual(s.map((x) => x.texte), ['Le Nasdaq est 12.7 % sous son sommet.', 'Voilà pour le calme.', 'Ensuite, les actions.']);
   assert.equal(s[0].debut, 0);
   assert.ok(s[1].debut > 3 && s[2].debut < 10);
-  assert.equal(niveau(new Uint8Array(8).fill(128)), 0);
+  assert.deepEqual(enveloppe(new Float32Array(1280), 16000), [0, 0]);
   assert.equal(phrasesReponse('Un. Deux ? Trois').length, 3);
 });
 
 test('voix : seul le texte exact est préparé', async () => {
-  class Ctx { createAnalyser() { return { connect() {} }; } decodeAudioData(b, ok) { ok({ duration: 2 }); } }
   const lus = [];
-  const v = new VoixJarvis({ Contexte: Ctx, charger: async (u) => { lus.push(u); return { ok: true, json: async () => ({ clips: [{ texte: 'A', fichier: `${'a'.repeat(20)}.mp3` }, { texte: 'B', fichier: '../x.mp3' }] }), arrayBuffer: async () => new ArrayBuffer(1) }; } });
+  class Lecture { constructor() { Lecture.un = this; this.currentTime = 0; } play() { return Promise.resolve(); } pause() {} }
+  const decode = async () => ({ duration: 2, sampleRate: 16000, getChannelData: () => new Float32Array(32000).fill(0.1) });
+  let n = 0;
+  const v = new VoixJarvis({ Lecture, decode, adresse: () => `blob:${n++}`, liberer() {}, charger: async (u) => { lus.push(u); return { ok: true, json: async () => ({ clips: [{ texte: 'A', fichier: `${'a'.repeat(20)}.mp3` }, { texte: 'B', fichier: '../x.mp3' }] }), arrayBuffer: async () => new ArrayBuffer(1) }; } });
   await v.preparer(['A', 'B', 'C']);
   assert.deepEqual([v.a('A'), v.a('B'), v.a('C')], [true, false, false]);
   assert.equal(lus.length, 2);
+  // Lecture : fin signalée, blocage visible, échec distinct
+  let fini = 0, echec = 0;
+  assert.equal(v.jouer('A', { surFin: () => fini++, surEchec: () => echec++ }), true);
+  assert.equal(v.avance, 0);
+  Lecture.un.currentTime = 1;
+  assert.ok(v.avance > 0.2 && v.lireNiveau() > 0.3);
+  Lecture.un.onended();
+  assert.deepEqual([fini, echec, v.lireNiveau()], [1, 0, null]);
+  Lecture.un.play = () => Promise.reject(Object.assign(new Error(), { name: 'NotAllowedError' }));
+  v.jouer('A', { surFin: () => fini++, surEchec: () => echec++ });
+  await new Promise((ok) => { setTimeout(ok, 5); });
+  assert.deepEqual([fini, echec], [1, 1]);
 });
 
 test('lecteur : enregistrement joué d’un seul tenant, sinon phrases lues par le téléphone', () => {
@@ -47,7 +61,7 @@ test('lecteur : enregistrement joué d’un seul tenant, sinon phrases lues par 
   const synthese = { getVoices: () => [{ lang: 'fr-FR', localService: true, name: 'T' }], speak: (u) => { dits.push(u); u.onstart?.(); }, cancel() {} };
   const cartes = [{ voix: ['Privé.'], prive: true }, { voix: ['Une phrase longue.', 'Une autre phrase.'] }];
   let refuse = false;
-  const voixJarvis = { horloge: 0, couper() {}, jouer(t, o) { if (refuse) return false; joues.push(t); o.surLigne(t); this.fin = o.surFin; return true; } };
+  const voixJarvis = { avance: 1, couper() {}, jouer(t, o) { if (refuse) return false; joues.push(t); o.surLigne(t); this.fin = o.surFin; return true; } };
   const vues = [];
   const l = new Lecteur({ synthese, Enonce: U, voixJarvis, surPhrase: (p) => vues.push(p.texte) });
   const liste = phrases(cartes, () => true);
@@ -62,6 +76,30 @@ test('lecteur : enregistrement joué d’un seul tenant, sinon phrases lues par 
   assert.equal(dits[0].volume, 0); // autorisation de la voix dans le geste
   assert.equal(dits[1].text, 'Une phrase longue.');
   l.arreter();
+});
+
+/** Simule des volumes toutes les 50 ms ; renvoie les signes et leur moment. */
+function ecouter(volumes) {
+  const o = new Oreille(), r = [];
+  volumes.forEach((v, i) => { const s = o.mesurer(v, i * 0.05); if (s) r.push([s, Math.round(i * 5) / 100]); });
+  return { o, r };
+}
+const plage = (s, v) => Array.from({ length: Math.round(s / 0.05) }, (_, i) => v * (0.8 + 0.4 * ((i * 7) % 5) / 5));
+
+test('oreille : début et fin de parole, pauses courtes, bruits brefs et fond bruyant', () => {
+  const phrase = ecouter([...plage(1, 0.003), ...plage(1, 0.1), ...plage(0.7, 0.003), ...plage(1, 0.1), ...plage(2, 0.003)]);
+  assert.deepEqual(phrase.r.map((x) => x[0]), ['debut', 'fin']); // une hésitation de 0,7 s ne coupe pas la phrase
+  assert.ok(Math.abs(phrase.o.debut - 1) < 0.1);
+  assert.ok(phrase.r[1][1] > 4.8 && phrase.r[1][1] < 5.2);
+  assert.deepEqual(ecouter([...plage(1, 0.003), ...plage(0.1, 0.3), ...plage(3, 0.003)]).r, []); // claquement
+  assert.deepEqual(ecouter(plage(10, 0.009)).r, []); // fond régulier
+  assert.deepEqual(ecouter([...plage(3, 0.011), ...plage(1, 0.15), ...plage(2, 0.011)]).r.map((x) => x[0]), ['debut', 'fin']);
+  assert.equal(garder(new Float32Array(16000 * 5), 2).length, 16000 * 3.5);
+});
+
+test('« stop » et « au revoir » arrêtent l’écoute, pas une vraie question', () => {
+  for (const t of ['Stop.', 'Au revoir Jarvis !', 'Merci, c’est tout.', 'Ok, arrête-toi']) assert.ok(demandeArret(t), t);
+  for (const t of ['Faut-il arrêter d’acheter ?', 'Stop ou encore sur le Nasdaq ?', 'C’est tout pour les actions ?' + ' Et l’or ?']) assert.ok(!demandeArret(t), t);
 });
 
 /* -------------------------------------------------------------------- relais */
