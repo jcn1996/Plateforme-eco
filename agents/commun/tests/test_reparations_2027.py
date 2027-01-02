@@ -11,6 +11,7 @@ from agents.commun.telechargement import ErreurSource
 from agents.inities import agent as inities
 from agents.matieres_premieres.sources import FournisseurReel as Matieres
 from agents.pays.agent import _annuel
+from agents.pays.croisement import choisir
 from agents.pays.sources_flux import _nombre
 
 CSV = ("STRUCTURE,FREQ:Frequency,REF_AREA:Reference area,TIME_PERIOD:Time period or range,OBS_VALUE:Observation Value\n"
@@ -61,6 +62,9 @@ class TestReparations(unittest.TestCase):
         c = _annuel(src, "bm", "FRA", (2026,), "bm", "BM {annee}")
         self.assertTrue(c["pas_publiee"])
         self.assertNotIn("valeur", c)  # l'ancienne année n'est pas présentée comme la nouvelle
+        fmi = {"source": "fmi", "nom": "FMI", "niveau": "internationale", "valeur": 1.2, "date": "2026", "nature": "annuelle"}
+        rapport = choisir([c, fmi], None, None, date(2027, 1, 2))["sources"]
+        self.assertEqual({s["source"]: s["statut"] for s in rapport}["bm"], "manquante")
         src["bm"]["USA"]["2026"] = 2.1
         self.assertNotIn("pas_publiee", _annuel(src, "bm", "FRA", (2026,), "bm", "BM {annee}"))
 
