@@ -50,10 +50,10 @@ async function lireDonnees(fichier) {
  * - chargeurs : lecteurs à utiliser pour les autres fichiers { 'data/inities.json': () => … } ;
  * - contexte() : { chef, alertes, entrepriseExiste(ticker), paysExiste(code) } ;
  * - publics() : données publiques utiles à la carte des portefeuilles de Jarvis { entreprises, pays, chef } ;
- * - signauxForts() : promesse de { texte, route } pour le raccourci (null si indisponible) ;
+ * - conseils(), signauxForts() : promesse de { texte, route } pour le raccourci (null si indisponible) ;
  * - naviguer(route), fermer() : navigation de l'appli.
  */
-export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, leger = false, signauxForts = null }) {
+export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, publics, naviguer, fermer, leger = false, signauxForts = null, conseils = null }) {
   let config = null;
   let scene = null;
   let reseau = null;
@@ -112,7 +112,7 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     reconstruire();
     jarvis.preparer();
     await lancerScene();
-    ajouterSignauxForts();
+    ajouterRaccourcis();
     remplirCarte();
     chargerManquants();
   }
@@ -136,10 +136,13 @@ export function creerAccueil({ section, sources = {}, chargeurs = {}, contexte, 
     scene.definirActif(actif);
   }
 
-  /** Raccourci « Signaux d'achat forts » (absent si les données manquent). */
-  async function ajouterSignauxForts() {
-    const p = await Promise.resolve().then(() => signauxForts?.()).catch(() => null);
-    if (p?.texte) raccourcis.append(el('button', { class: 'bouton reseau-raccourci-signaux', type: 'button', onclick: () => naviguer(p.route) }, p.texte));
+  /** Raccourcis « Recommandations » et « Signaux d'achat forts » (absents si les données manquent). */
+  async function ajouterRaccourcis() {
+    const lire = (f) => Promise.resolve().then(() => f?.()).catch(() => null);
+    const [c, p] = await Promise.all([lire(conseils), lire(signauxForts)]);
+    for (const [x, classe] of [[c, 'reseau-raccourci-conseils'], [p, 'reseau-raccourci-signaux']]) {
+      if (x?.texte) raccourcis.append(el('button', { class: `bouton ${classe}`, type: 'button', onclick: () => naviguer(x.route) }, x.texte));
+    }
   }
 
   mouvementReduit.addEventListener?.('change', () => { if (scene) { jarvis.arreter(); lancerScene(); } });

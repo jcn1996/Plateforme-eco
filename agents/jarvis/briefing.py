@@ -8,12 +8,11 @@ Les portefeuilles réels ne passent jamais ici : leur carte est calculée sur le
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 
 from agents.commun.sante import lire_iso
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-CATEGORIES = ("entreprises", "matieres", "pays")  # de la liste du chef : mêmes clés que les bulles et les points d'entrée
 # Indicateurs de stress en langage courant (à défaut : nom donné par l'agent risque)
 INDICATEURS = {
     "hy_us": "le coût du crédit des entreprises américaines fragiles",
@@ -81,92 +80,6 @@ def carte_nasdaq(points: list[tuple[str, float]], complet: bool) -> dict:
          ("Dernière clôture", f"{nombre(b['cours'], 0)} pts, le {jour_fr(b['date'], True)}"),
          ("Attention", None if complet else "Historique complet indisponible aujourd'hui : calcul sur un an seulement.")],
         b["date"], f"Yahoo Finance, clôtures depuis le {jour_fr(b['debut'], True)}")
-
-
-# ------------------------------------------------------------------ Signaux du chef d'orchestre
-
-def _point_entree(ligne: dict, points: dict) -> dict | None:
-    groupe = points.get(ligne.get("categorie")) or {}
-    return groupe.get(ligne.get("cle")) or groupe.get(ligne.get("ticker"))
-
-
-def signaux_solides(chef: dict | None, anticipation: dict | None, maintenant: datetime, cfg: dict) -> tuple[list[dict], str | None]:
-    """Lignes de la liste du chef d'orchestre à conviction forte, sans alerte de sortie, dont le point d'entrée (agent
-    anticipation) est favorable et récent. Renvoie (lignes, raison si les données ne permettent pas de conclure)."""
-    d = (chef or {}).get("donnees") or {}
-    age = _age_h(((chef or {}).get("meta") or {}).get("genere_le"), maintenant)
-    lignes = (d.get("liste") or {}).get("lignes")
-    if lignes is None or age is None or age > cfg["age_max_chef_h"]:
-        return [], "sélections du chef d'orchestre absentes ou trop anciennes"
-    points = ((anticipation or {}).get("donnees") or {}).get("points_entree")
-    if not points:
-        return [], "points d'entrée de l'agent anticipation indisponibles"
-    limite = (maintenant.date() - timedelta(days=cfg["age_max_cours_j"])).isoformat()
-    res, perimes, examines = [], 0, 0
-    for li in lignes:
-        if li.get("conviction") != cfg["conviction"] or li.get("alerte_sortie"):
-            continue
-        pe = _point_entree(li, points)
-        if not pe:
-            continue
-        examines += 1
-        if str((pe.get("mesures") or {}).get("date") or "") < limite:
-            perimes += 1
-            continue
-        if pe.get("statut") in cfg["statuts_favorables"]:
-            res.append({"ligne": li, "entree": pe})
-    if examines and perimes == examines:
-        return [], "cours des points d'entrée trop anciens"
-    rang = {s: i for i, s in enumerate(cfg["statuts_favorables"])}
-    res.sort(key=lambda x: (rang[x["entree"]["statut"]], -(x["ligne"].get("score_selection") or 0)))
-    return res[:cfg["max"]], None
-
-
-def _backtest(ligne: dict) -> str | None:
-    """Résultat au backtest des combinaisons qui retiennent la ligne (None s'il n'est pas publié)."""
-    v = [b for b in ligne.get("backtest") or [] if isinstance(b, dict) and b.get("ecart_indice_pct") is not None]
-    if not v:
-        return None
-    return " ; ".join(f"{b['combinaison']} : {'+' if b['ecart_indice_pct'] > 0 else ''}{nombre(b['ecart_indice_pct'])} pt par an contre l'indice" for b in v)
-
-
-def carte_signal(s: dict, rang: int) -> dict:
-    li, pe = s["ligne"], s["entree"]
-    fiche = li.get("fiche") or {}
-    pour, contre = (fiche.get("pour") or [None])[0], (fiche.get("contre") or [None])[0]
-    m = pe.get("mesures") or {}
-    ecart = m.get("ecart_mm200_pct")
-    if pe["statut"] == "Délaissé à surveiller":
-        entree = "à surveiller" + (f", encore {nombre(abs(ecart), 0)} % sous sa moyenne à 200 jours" if ecart is not None else "")
-    else:
-        entree = pe["statut"][0].lower() + pe["statut"][1:]
-    voix = [f"{li['nom']} : {entree}"]
-    voix.append(f"Pour : {pour[0].lower() + pour[1:]}" if pour else "Pour : raison non publiée")
-    voix.append(f"Contre : {contre if contre[1:2].isupper() or contre[1:2] == '-' else contre[0].lower() + contre[1:]}" if contre else "Contre : objection non publiée")
-    cours = f" · cours {nombre(m['cours'], 2)}{' ' + li['devise'] if li.get('devise') else ''} le {jour_fr(m['date'])}" if m.get("cours") is not None and m.get("date") else ""
-    return carte(
-        f"signal-{li['cle']}", "signal", li["categorie"] if li.get("categorie") in CATEGORIES else "chef", li["nom"], voix,
-        [("Pourquoi", pour or "non publié"), ("Pourquoi pas", contre or "non publié"),
-         ("Point d'entrée", f"{pe['statut']} : {pe.get('raison') or 'raison non publiée'}{cours}"),
-         ("Backtest", _backtest(li) or "résultat non disponible pour cette règle")],
-        m.get("date"), "Chef d'orchestre et agent anticipation",
-        {"type": "entreprise", "id": li["ticker"]} if li.get("categorie") == "entreprises" else {"type": "investir"}) | {"rang": rang}
-
-
-def cartes_signaux(chef: dict | None, anticipation: dict | None, maintenant: datetime, cfg: dict) -> list[dict]:
-    solides, raison = signaux_solides(chef, anticipation, maintenant, cfg)
-    jour = ((chef or {}).get("donnees") or {}).get("date")
-    if raison:
-        return [carte("signaux-indisponibles", "rien", "chef", "Signaux", [f"Je ne peux pas juger les signaux aujourd'hui : {raison}", "Donc rien à faire"],
-                      date_donnee=jour, source="Chef d'orchestre", route={"type": "investir"}, disponible=False)]
-    if not solides:
-        return [carte("rien-a-faire", "rien", "chef", "Rien à faire aujourd'hui", ["Aucun signal solide : rien à faire aujourd'hui"],
-                      [("Règle", "Conviction forte et point d'entrée favorable : aucune ligne de la liste ne réunit les deux.")],
-                      jour, "Chef d'orchestre et agent anticipation", {"type": "investir"})]
-    cartes = [carte_signal(s, i + 1) for i, s in enumerate(solides)]
-    if all(_backtest(s["ligne"]) is None for s in solides):
-        cartes[0]["voix"].append("Le résultat de ces règles au backtest n'est pas disponible.")
-    return cartes
 
 
 # ------------------------------------------------------------------ Précédent, actualités, risque
@@ -246,12 +159,15 @@ def compter_mots(cartes: list[dict]) -> int:
     return sum(len(v.split()) for c in cartes for v in c["voix"])
 
 
-def composer(nasdaq: dict, signaux: list[dict], actualites: list[dict], risque: dict, mots_max: int) -> tuple[list[dict], list[str]]:
+def composer(nasdaq: dict, actions: list[dict], fonds: list[dict], actualites: list[dict], risque: dict, mots_max: int) -> tuple[list[dict], list[str]]:
     """Ordre du briefing (les portefeuilles, calculés sur le téléphone, passent avant). Trop long : on retire la seconde
-    actualité, puis le troisième signal, puis le deuxième ; ce qui est retiré est indiqué."""
-    signaux, actualites, retires = list(signaux), list(actualites), []
+    actualité, puis les dernières actions, puis le second fonds ; ce qui est retiré est indiqué."""
+    actions, fonds, actualites, retires = list(actions), list(fonds), list(actualites), []
     def tout():
-        return [nasdaq, *signaux, carte_precedent(), *actualites, risque]
-    while compter_mots(tout()) > mots_max and (len(actualites) > 1 or len(signaux) > 1):
-        retires.append((actualites if len(actualites) > 1 else signaux).pop()["titre"])
+        return [nasdaq, *actions, *fonds, carte_precedent(), *actualites, risque]
+    while compter_mots(tout()) > mots_max:
+        groupe = next((g for g in (actualites, actions, fonds) if len(g) > 1), None)
+        if groupe is None:
+            break
+        retires.append(groupe.pop()["titre"])
     return tout(), retires
