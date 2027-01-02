@@ -1,27 +1,60 @@
 {
   "meta": {
     "version": 1,
-    "genere_le": "2027-01-02T16:52:30Z",
+    "genere_le": "2027-01-02T18:31:37Z",
     "source": "agent-jarvis",
     "fictif": false,
-    "version_agent": "3.0"
+    "version_agent": "4.0"
   },
   "donnees": {
     "date": "2027-01-02",
-    "redaction": "règles",
-    "modele": null,
-    "cout_usd": null,
-    "intro": "Briefing du samedi 2 janvier.",
+    "heure": "19 h 31",
+    "titre_jour": "samedi 2 janvier 2027",
+    "redaction": "claude",
+    "modele": "claude-haiku-5-5",
+    "cout_usd": 0.000316,
+    "intro": "Bilan du samedi 2 janvier.",
     "cartes": [
       {
-        "id": "matin",
-        "type": "matin",
-        "titre": "Ce matin",
+        "id": "semaine",
+        "type": "semaine",
+        "titre": "La semaine",
         "voix": [
-          "À la séance du 31 décembre, la Bourse américaine a perdu 0,9 %.",
-          "Le pétrole a gagné 5,6 % et l'or a gagné 1,6 %."
+          "Sur la semaine, la Bourse américaine recule de 1,5 %, tandis que la Bourse de Paris progresse de 0,3 %.",
+          "L'or perd 0,6 %, le pétrole 0,5 %.",
+          "Le bitcoin, lui, chute de 5,0 %.",
+          "Rien d'alarmant, mais c'est un bon rappel que les mouvements peuvent être vifs.",
+          "Il reste plusieurs jours de marché avant de tirer des conclusions."
         ],
-        "faits": [],
+        "developpe": [
+          "La Bourse américaine : −1,5 % en 5 séances.",
+          "La Bourse de Paris : +0,3 % en 5 séances.",
+          "L'or : −0,6 % en 5 séances.",
+          "Le pétrole : −0,5 % en 5 séances.",
+          "Le bitcoin : −5,0 % en 5 séances."
+        ],
+        "faits": [
+          {
+            "libelle": "La Bourse américaine",
+            "texte": "−1,5 % en 5 séances."
+          },
+          {
+            "libelle": "La Bourse de Paris",
+            "texte": "+0,3 % en 5 séances."
+          },
+          {
+            "libelle": "L'or",
+            "texte": "−0,6 % en 5 séances."
+          },
+          {
+            "libelle": "Le pétrole",
+            "texte": "−0,5 % en 5 séances."
+          },
+          {
+            "libelle": "Le bitcoin",
+            "texte": "−5,0 % en 5 séances."
+          }
+        ],
         "agent": "marches",
         "date_donnee": "2026-12-31",
         "source": "Agent marchés",
@@ -29,256 +62,447 @@
         "disponible": true
       },
       {
-        "id": "piste-1",
-        "type": "piste",
-        "titre": "Regarder · Émirats arabes unis",
+        "id": "performance",
+        "type": "performance",
+        "titre": "Performance des pistes",
         "voix": [
-          "À regarder : Émirats arabes unis.",
-          "Les bases économiques sont solides.",
-          "Mais ce type de période économique lui réussit rarement."
+          "Sur les 11 sociétés suivies, 8 font mieux que la Bourse américaine.",
+          "L'écart moyen est de +1,1 point.",
+          "Il est trop tôt pour juger : quelques séances ne suffisent pas à dire si cette tendance tiendra."
+        ],
+        "developpe": [
+          "Bilan : 8 sociétés proposées sur 11 font mieux que la Bourse américaine ; écart moyen +1,1 point ; trop tôt pour juger.",
+          "5 piste(s) pas encore mesurée(s) : il faut deux clôtures après l'entrée."
         ],
         "faits": [
           {
-            "libelle": "Raison",
-            "texte": "Les bases économiques sont solides"
+            "libelle": "Bilan",
+            "texte": "8 sociétés proposées sur 11 font mieux que la Bourse américaine ; écart moyen +1,1 point ; trop tôt pour juger."
           },
           {
-            "libelle": "Objection",
-            "texte": "Ce type de période économique lui réussit rarement"
+            "libelle": "5 piste(s) pas encore mesurée(s) : il faut deux clôtures après l'entrée.",
+            "texte": ""
           }
         ],
         "agent": "chef",
-        "date_donnee": "2026-12-31",
-        "source": "Synthèse des agents",
-        "route": {
-          "type": "conseils"
-        },
-        "disponible": true
-      },
-      {
-        "id": "piste-3",
-        "type": "piste",
-        "titre": "Patienter · Pologne",
-        "voix": [
-          "Patience : Pologne.",
-          "La tendance est encore à la baisse.",
-          "Pourtant, les bases économiques sont solides."
-        ],
-        "faits": [
-          {
-            "libelle": "Raison",
-            "texte": "La tendance est encore à la baisse"
-          },
-          {
-            "libelle": "Objection",
-            "texte": "Les bases économiques sont solides"
-          }
-        ],
-        "agent": "chef",
-        "date_donnee": "2026-12-31",
-        "source": "Synthèse des agents",
-        "route": {
-          "type": "conseils"
-        },
-        "disponible": true
-      },
-      {
-        "id": "piste-4",
-        "type": "piste",
-        "titre": "Alléger · Brésil",
-        "voix": [
-          "À alléger si vous en avez : Brésil.",
-          "Les investisseurs s'en vont.",
-          "Objection : aucune connue."
-        ],
-        "faits": [
-          {
-            "libelle": "Raison",
-            "texte": "Les investisseurs s'en vont"
-          },
-          {
-            "libelle": "Objection",
-            "texte": "Aucune publiée"
-          }
-        ],
-        "agent": "chef",
-        "date_donnee": "2026-12-31",
-        "source": "Synthèse des agents",
-        "route": {
-          "type": "conseils"
-        },
-        "disponible": true
-      },
-      {
-        "id": "entreprise-1",
-        "type": "entreprise",
-        "titre": "Indofood Sukses Makmur · Indonésie",
-        "voix": [
-          "Indofood Sukses Makmur, Indonésie, produits du quotidien : ses ventes ont progressé de 7 % en un an.",
-          "Vigilance : ces chiffres datent des derniers comptes annuels."
-        ],
-        "faits": [
-          {
-            "libelle": "Point fort",
-            "texte": "Ses ventes ont progressé de 7 % en un an"
-          },
-          {
-            "libelle": "Vigilance",
-            "texte": "Ces chiffres datent des derniers comptes annuels"
-          }
-        ],
-        "agent": "entreprises",
-        "date_donnee": "2026-12-30",
-        "source": "Agent entreprises",
-        "route": {
-          "type": "entreprise",
-          "id": "INDF.JK"
-        },
-        "disponible": true,
-        "cle": "INDF.JK"
-      },
-      {
-        "id": "entreprise-2",
-        "type": "entreprise",
-        "titre": "Bank Polska Kasa Opieki · Pologne",
-        "voix": [
-          "Bank Polska Kasa Opieki, Pologne, banque et finance : ses ventes ont progressé de 8 % en un an.",
-          "Vigilance : ces chiffres datent des derniers comptes annuels."
-        ],
-        "faits": [
-          {
-            "libelle": "Point fort",
-            "texte": "Ses ventes ont progressé de 8 % en un an"
-          },
-          {
-            "libelle": "Vigilance",
-            "texte": "Ces chiffres datent des derniers comptes annuels"
-          }
-        ],
-        "agent": "entreprises",
-        "date_donnee": "2026-12-30",
-        "source": "Agent entreprises",
-        "route": {
-          "type": "entreprise",
-          "id": "PEO.WA"
-        },
-        "disponible": true,
-        "cle": "PEO.WA"
-      },
-      {
-        "id": "entreprise-3",
-        "type": "entreprise",
-        "titre": "Sasol · Afrique du Sud",
-        "voix": [
-          "Sasol, Afrique du Sud, mines et matériaux : ses ventes ont progressé de 9 % en un an.",
-          "Vigilance : son prix semble déjà élevé."
-        ],
-        "faits": [
-          {
-            "libelle": "Point fort",
-            "texte": "Ses ventes ont progressé de 9 % en un an"
-          },
-          {
-            "libelle": "Vigilance",
-            "texte": "Son prix semble déjà élevé"
-          }
-        ],
-        "agent": "entreprises",
-        "date_donnee": "2026-12-31",
-        "source": "Agent entreprises",
-        "route": {
-          "type": "entreprise",
-          "id": "SOL.JO"
-        },
-        "disponible": true,
-        "cle": "SOL.JO"
-      },
-      {
-        "id": "anecdote-1",
-        "type": "anecdote",
-        "titre": "Singapour augmente les tarifs de l'électricité et du gaz pour 2027",
-        "voix": [
-          "Singapour augmente les tarifs de l'électricité et du gaz pour 2027."
-        ],
-        "faits": [],
-        "agent": "geopolitique",
-        "date_donnee": "2026-12-30",
-        "source": "Agent géopolitique",
-        "route": {
-          "type": "geopolitique"
-        },
-        "disponible": true,
-        "liens": [
-          {
-            "titre": "Lire l'article (Xinhua)",
-            "url": "https://english.news.cn/20261230/693ce92e9d064a93867ef4cef7b887e3/c.html"
-          }
-        ],
-        "cle": "evt-456244051fd8"
-      },
-      {
-        "id": "anecdote-2",
-        "type": "anecdote",
-        "titre": "L'Inde finance l'installation de chargeurs pour véhicules électriques",
-        "voix": [
-          "L'Inde finance l'installation de chargeurs pour véhicules électriques."
-        ],
-        "faits": [],
-        "agent": "geopolitique",
-        "date_donnee": "2026-12-30",
-        "source": "Agent géopolitique",
-        "route": {
-          "type": "geopolitique"
-        },
-        "disponible": true,
-        "liens": [
-          {
-            "titre": "Lire l'article",
-            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSW14SmJfa3V5N2J1cHBrTUNwekhuaXFmWjAwbGlqYjdBV3N5emhjVXV2czlvMEc4UDAxbG5NeTAtZHYweWFfbERpSG9MT3IzeUN2QkdVRjdXZkdlRC05NmQtOUFXMVlxYU1oMHNxN1Q1WWNxZnRiQzhHUEVkZmJGaDV3QnJGNTFtMnNleVRYdjFtcjdGdkFJTTBsR3Q5S2g5S3ZLYnVQT1hSQQ?oc=5"
-          }
-        ],
-        "cle": "evt-570826d80474"
-      },
-      {
-        "id": "risque",
-        "type": "risque",
-        "titre": "Risque du jour",
-        "voix": [
-          "Le risque du jour : fermeture du détroit d'Hormuz et tensions maritimes accrues.",
-          "Côté finance, les marchés incitent à la prudence."
-        ],
-        "faits": [],
-        "agent": "risque",
         "date_donnee": "2027-01-02",
-        "source": "Agents géopolitique et risque",
+        "source": "Cours Yahoo Finance, en euros, dividendes compris",
         "route": {
-          "type": "risque"
+          "type": "registre"
         },
-        "disponible": true,
-        "liens": [
+        "disponible": true
+      },
+      {
+        "id": "alertes",
+        "type": "alertes",
+        "titre": "Alertes des agents",
+        "voix": [
+          "Pour Promotora y Operadora, les analystes ont relevé de 23,0 % leur prévision de bénéfice sur 30 jours, selon les informations du 2 janvier.",
+          "Au Japon, le diagnostic de l'économie est passé de « surchauffe » à « ralentissement inflationniste » le 30 décembre."
+        ],
+        "developpe": [
+          "Promotora y Operadora : bénéfice attendu relevé de 23,0 % en 30 jours par les analystes (2 janvier).",
+          "Japon : l'économie est passée de « surchauffe » à « ralentissement inflationniste » le 30 décembre."
+        ],
+        "faits": [
           {
-            "titre": "Lire l'article (Las Vegas Sun News)",
-            "url": "https://lasvegassun.com/news/2027/jan/01/us-military-says-its-dropped-whats-dubbed-the-moth/"
+            "libelle": "Promotora y Operadora : bénéfice attendu relevé de 23,0 % en 30 jours par les analystes (2 janvier).",
+            "texte": ""
+          },
+          {
+            "libelle": "Borr Drilling : meilleur score d'achats de dirigeants, 95/100 (4 acheteurs en 30 jours, dernier achat le 30 décembre).",
+            "texte": ""
+          },
+          {
+            "libelle": "Japon : l'économie est passée de « surchauffe » à « ralentissement inflationniste » le 30 décembre.",
+            "texte": ""
+          }
+        ],
+        "agent": "entreprises",
+        "date_donnee": "2027-01-02",
+        "source": "Agent entreprises",
+        "route": null,
+        "disponible": true
+      }
+    ],
+    "retires": [],
+    "raccourcis": [],
+    "textes_refuses": 0,
+    "secondes_estimees": 53,
+    "vus": {
+      "alertes": [
+        "entreprises:revision:PINFRA.MX:2027-01-02",
+        "inities:BORR:2026-12-30",
+        "macro:phase:japon:2026-12-30"
+      ],
+      "precedents": [
+        "rebond_10",
+        "baisse_3_mois",
+        "vix_reflux"
+      ],
+      "labo": "normal",
+      "anecdotes": [
+        "evt-456244051fd8",
+        "evt-570826d80474",
+        "evt-f7a1968f92cb",
+        "evt-6b62f0830533"
+      ]
+    },
+    "parties": [
+      {
+        "id": "semaine",
+        "titre": "La semaine",
+        "voix": "Sur la semaine, la Bourse américaine recule de 1,5 %, tandis que la Bourse de Paris progresse de 0,3 %. L'or perd 0,6 %, le pétrole 0,5 %. Le bitcoin, lui, chute de 5,0 %. Rien d'alarmant, mais c'est un bon rappel que les mouvements peuvent être vifs. Il reste plusieurs jours de marché avant de tirer des conclusions.",
+        "lignes": [
+          {
+            "titre": "La Bourse américaine",
+            "texte": "−1,5 % en 5 séances.",
+            "details": [],
+            "source": "Agent marchés",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "La Bourse de Paris",
+            "texte": "+0,3 % en 5 séances.",
+            "details": [],
+            "source": "Agent marchés",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "L'or",
+            "texte": "−0,6 % en 5 séances.",
+            "details": [],
+            "source": "Agent marchés",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "Le pétrole",
+            "texte": "−0,5 % en 5 séances.",
+            "details": [],
+            "source": "Agent marchés",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "Le bitcoin",
+            "texte": "−5,0 % en 5 séances.",
+            "details": [],
+            "source": "Agent marchés",
+            "date": "2027-01-01"
+          }
+        ]
+      },
+      {
+        "id": "performance",
+        "titre": "Performance des pistes",
+        "voix": "Sur les 11 sociétés suivies, 8 font mieux que la Bourse américaine. L'écart moyen est de +1,1 point. Il est trop tôt pour juger : quelques séances ne suffisent pas à dire si cette tendance tiendra.",
+        "lignes": [
+          {
+            "titre": "Bilan",
+            "texte": "8 sociétés proposées sur 11 font mieux que la Bourse américaine ; écart moyen +1,1 point ; trop tôt pour juger.",
+            "details": [],
+            "source": "Registre et pistes, retirées comprises"
+          },
+          {
+            "titre": "5 piste(s) pas encore mesurée(s) : il faut deux clôtures après l'entrée.",
+            "texte": "",
+            "details": []
+          }
+        ]
+      },
+      {
+        "id": "signaux",
+        "titre": "Signaux d'achat forts",
+        "voix": null,
+        "lignes": [
+          {
+            "titre": "McKesson",
+            "texte": "5 signes favorables, depuis 13 jours (détecté le 20 décembre).",
+            "details": [
+              "Pourquoi : cours en hausse depuis un an, prévisions de bénéfice relevées, résultats meilleurs que prévu, rachats de ses propres actions, cours proche de son plus haut d'un an.",
+              "Entrée : attendre un repli : 22 % au-dessus de sa moyenne 200 jours.",
+              "Objection : la croissance du chiffre d'affaires repose sur le dernier exercice : un ralentissement au prochain rapport annuel ferait baisser la note.",
+              "Objection : 0 dirigeant acheteur sur le marché en 30 jours (au moins 3 attendus)."
+            ],
+            "source": "Signaux d'achat forts, agent entreprises",
+            "symbole": "MCK",
+            "nom": "McKesson",
+            "route": {
+              "type": "entreprise",
+              "id": "MCK"
+            }
+          },
+          {
+            "titre": "Airbnb",
+            "texte": "5 signes favorables, depuis 13 jours (détecté le 20 décembre).",
+            "details": [
+              "Pourquoi : cours en hausse depuis un an, prévisions de bénéfice relevées, résultats meilleurs que prévu, rachats de ses propres actions, cours proche de son plus haut d'un an.",
+              "Entrée : possible, en plusieurs fois : 13 % au-dessus de sa moyenne 200 jours.",
+              "Objection : son prix est déjà élevé.",
+              "Objection : la croissance du chiffre d'affaires repose sur le dernier exercice : un ralentissement au prochain rapport annuel ferait baisser la note."
+            ],
+            "source": "Signaux d'achat forts, agent entreprises",
+            "symbole": "ABNB",
+            "nom": "Airbnb",
+            "route": {
+              "type": "entreprise",
+              "id": "ABNB"
+            }
+          },
+          {
+            "titre": "Asahi Intecc",
+            "texte": "4 signes favorables, depuis 11 jours (détecté le 22 décembre).",
+            "details": [
+              "Pourquoi : cours en hausse depuis un an, prévisions de bénéfice relevées, résultats meilleurs que prévu, cours proche de son plus haut d'un an.",
+              "Entrée : possible, en plusieurs fois : 14 % au-dessus de sa moyenne 200 jours.",
+              "Objection : la croissance du chiffre d'affaires repose sur le dernier exercice : un ralentissement au prochain rapport annuel ferait baisser la note.",
+              "Objection : bénéfice actuel égal à 1,7 fois sa moyenne sur 4 ans : sommet de cycle possible, la valorisation retient le bénéfice moyen."
+            ],
+            "source": "Signaux d'achat forts, agent entreprises",
+            "symbole": "7747.T",
+            "nom": "Asahi Intecc",
+            "route": {
+              "type": "entreprise",
+              "id": "7747.T"
+            }
+          },
+          {
+            "titre": "Astellas Pharma",
+            "texte": "4 signes favorables, depuis 3 jours (détecté le 30 décembre).",
+            "details": [
+              "Pourquoi : cours en hausse depuis un an, prévisions de bénéfice relevées, résultats meilleurs que prévu, cours proche de son plus haut d'un an.",
+              "Entrée : cours 14 % au-dessus de sa moyenne à 200 jours ; entrer en plusieurs fois.",
+              "Objection : macro : Japon en phase « Ralentissement inflationniste » (agent macro) : historiquement défavorable aux actions (25/100) ; secteur Santé : +8 pt dans cette phase.",
+              "Objection : la décote de valorisation peut refléter un risque que les comptes ne montrent pas (secteur en déclin, gouvernance, réglementation)."
+            ],
+            "source": "Signaux d'achat forts, agent entreprises",
+            "symbole": "4503.T",
+            "nom": "Astellas Pharma",
+            "route": {
+              "type": "entreprise",
+              "id": "4503.T"
+            }
+          },
+          {
+            "titre": "Dell Technologies",
+            "texte": "4 signes favorables, depuis 5 jours (détecté le 28 décembre).",
+            "details": [
+              "Pourquoi : cours en hausse depuis un an, prévisions de bénéfice relevées, résultats meilleurs que prévu, rachats de ses propres actions.",
+              "Entrée : attendre qu'il repasse au-dessus de sa moyenne 200 jours (375,28).",
+              "Objection : la croissance du chiffre d'affaires repose sur le dernier exercice : un ralentissement au prochain rapport annuel ferait baisser la note.",
+              "Objection : la décote de valorisation peut refléter un risque que les comptes ne montrent pas (secteur en déclin, gouvernance, réglementation)."
+            ],
+            "source": "Signaux d'achat forts, agent entreprises",
+            "symbole": "DELL",
+            "nom": "Dell Technologies",
+            "route": {
+              "type": "entreprise",
+              "id": "DELL"
+            }
+          },
+          {
+            "titre": "Fiabilité : 8 sociétés proposées sur 11 font mieux que le S&P 500 depuis leur détection, trop tôt pour juger.",
+            "texte": "",
+            "details": []
+          }
+        ]
+      },
+      {
+        "id": "pistes",
+        "titre": "Pistes",
+        "voix": null,
+        "lignes": [
+          {
+            "titre": "Chord Energy Corporation",
+            "texte": "Nouvelle le 2 janvier : retenue par la liste d'investissement, depuis le 16 novembre. Suivie depuis le 2 janvier.",
+            "details": [
+              "Pourquoi : Le cash-flow disponible représente 10,2 % de la valeur en Bourse par an. Le cash encaissé atteint 15,6 fois le bénéfice comptable.",
+              "Pourquoi pas : Z-score d'Altman de 1,46 : zone de détresse financière (sous 1,8). Nombre d'actions en hausse de 36,9 % en 3 ans : les actionnaires sont dilués.",
+              "Entrée : attendre qu'il repasse au-dessus de sa moyenne 200 jours (134,57).",
+              "Invalidation : sous 108,54 USD, 15 % sous le cours du jour d'entrée."
+            ],
+            "statut": "nouvelle",
+            "symbole": "CHRD",
+            "nom": "Chord Energy",
+            "route": {
+              "type": "entreprise",
+              "id": "CHRD"
+            },
+            "source": "Sélections du chef d'orchestre et de Jarvis",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "Etsy, Inc.",
+            "texte": "Nouvelle le 2 janvier : retenue par la liste d'investissement, depuis le 16 novembre. Suivie depuis le 2 janvier.",
+            "details": [
+              "Pourquoi : Le cash-flow disponible représente 10,5 % de la valeur en Bourse par an. Le cash encaissé atteint 3,9 fois le bénéfice comptable.",
+              "Pourquoi pas : Z-score d'Altman de 1,44 : zone de détresse financière (sous 1,8). L'agent entreprises, sur l'ensemble de ses critères, recommande « Attendre » à 12 mois (note 61/100).",
+              "Entrée : attendre qu'il repasse au-dessus de sa moyenne 200 jours (73,72).",
+              "Invalidation : sous 59,92 USD, 15 % sous le cours du jour d'entrée."
+            ],
+            "statut": "nouvelle",
+            "symbole": "ETSY",
+            "nom": "Etsy",
+            "route": {
+              "type": "entreprise",
+              "id": "ETSY"
+            },
+            "source": "Sélections du chef d'orchestre et de Jarvis",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "Peloton Interactive, Inc.",
+            "texte": "Nouvelle le 2 janvier : retenue par la liste d'investissement, depuis le 16 novembre. Suivie depuis le 2 janvier.",
+            "details": [
+              "Pourquoi : Le cash-flow disponible représente 16,0 % de la valeur en Bourse par an. Le cash encaissé atteint 6,0 fois le bénéfice comptable.",
+              "Pourquoi pas : Z-score d'Altman de −1,03 : zone de détresse financière (sous 1,8). Dilution : nombre d'actions en hausse de 7,9 % sur un an.",
+              "Entrée : possible, en plusieurs fois : 1 % au-dessus de sa moyenne 200 jours.",
+              "Invalidation : sous 5,40 USD, sa moyenne des 200 dernières séances au jour d'entrée."
+            ],
+            "statut": "nouvelle",
+            "symbole": "PTON",
+            "nom": "Peloton Interactive",
+            "route": {
+              "type": "entreprise",
+              "id": "PTON"
+            },
+            "source": "Sélections du chef d'orchestre et de Jarvis",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "The Trade Desk, Inc.",
+            "texte": "Nouvelle le 2 janvier : retenue par la liste d'investissement, depuis le 16 novembre. Suivie depuis le 2 janvier.",
+            "details": [
+              "Pourquoi : Le cash-flow disponible représente 12,5 % de la valeur en Bourse par an. Le cash encaissé atteint 1,8 fois le bénéfice comptable.",
+              "Pourquoi pas : L'agent entreprises, sur l'ensemble de ses critères, recommande « Attendre » à 12 mois (note 70/100). La croissance du chiffre d'affaires repose sur le dernier exercice : un ralentissement au prochain rapport annuel ferait baisser la note.",
+              "Entrée : attendre qu'il repasse au-dessus de sa moyenne 200 jours (17,17).",
+              "Invalidation : sous 12,35 USD, 15 % sous le cours du jour d'entrée."
+            ],
+            "statut": "nouvelle",
+            "symbole": "TTD",
+            "nom": "The Trade Desk",
+            "route": {
+              "type": "entreprise",
+              "id": "TTD"
+            },
+            "source": "Sélections du chef d'orchestre et de Jarvis",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "Émirats arabes unis",
+            "texte": "Nouvelle le 2 janvier : retenue par la liste d'investissement et les recommandations de Jarvis, depuis le 2 janvier. Suivie depuis le 2 janvier.",
+            "details": [
+              "Pourquoi : Hausse de 23,0 % sur 12 mois (hors dernier mois), cours au-dessus de sa moyenne 200 jours (19,49). PER de l'ETF UAE de 11,2 contre 13,2 pour la médiane des pays suivis.",
+              "Pourquoi pas : Au backtest, les paris pays ont fait 2,9 points par an de moins que l'indice mondial. Une révision en baisse de la croissance par le FMI.",
+              "Entrée : possible, en plusieurs fois : 20 % au-dessus de sa moyenne 200 jours.",
+              "Invalidation : sous 19,50 USD, sa moyenne des 200 dernières séances au jour d'entrée."
+            ],
+            "statut": "nouvelle",
+            "symbole": "UAE",
+            "nom": "Émirats arabes unis",
+            "route": {
+              "type": "investir"
+            },
+            "source": "Sélections du chef d'orchestre et de Jarvis",
+            "date": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "alertes",
+        "titre": "Alertes des agents",
+        "voix": "Pour Promotora y Operadora, les analystes ont relevé de 23,0 % leur prévision de bénéfice sur 30 jours, selon les informations du 2 janvier. Au Japon, le diagnostic de l'économie est passé de « surchauffe » à « ralentissement inflationniste » le 30 décembre.",
+        "lignes": [
+          {
+            "titre": "Promotora y Operadora : bénéfice attendu relevé de 23,0 % en 30 jours par les analystes (2 janvier).",
+            "texte": "",
+            "details": [
+              "Note de pertinence : 98 sur 100."
+            ],
+            "source": "Agent entreprises",
+            "date": "2027-01-02"
+          },
+          {
+            "titre": "Borr Drilling : meilleur score d'achats de dirigeants, 95/100 (4 acheteurs en 30 jours, dernier achat le 30 décembre).",
+            "texte": "",
+            "details": [
+              "Note de pertinence : 92 sur 100."
+            ],
+            "source": "Agent initiés",
+            "date": "2026-12-30"
+          },
+          {
+            "titre": "Japon : l'économie est passée de « surchauffe » à « ralentissement inflationniste » le 30 décembre.",
+            "texte": "",
+            "details": [
+              "Note de pertinence : 91 sur 100."
+            ],
+            "source": "Agent macro",
+            "date": "2027-01-02"
+          }
+        ]
+      },
+      {
+        "id": "precedents",
+        "titre": "Précédents historiques",
+        "voix": null,
+        "lignes": [
+          {
+            "titre": "Rebond de 10 % (Nasdaq)",
+            "texte": "Trois mois après, hausse dans 83 % des 29 cas, contre 65 % en temps normal.",
+            "details": [
+              "Après une baisse d'au moins 10 %, l'indice remonte de 10 % depuis son point bas."
+            ],
+            "source": "Agent précédents",
+            "date": "2026-12-31"
+          },
+          {
+            "titre": "3 mois de baisse d'affilée (S&P 500)",
+            "texte": "Trois mois après, hausse dans 59 % des 34 cas, contre 64 % en temps normal.",
+            "details": [
+              "Troisième mois de baisse consécutif."
+            ],
+            "source": "Agent précédents",
+            "date": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "labo",
+        "titre": "Labo maths",
+        "voix": null,
+        "lignes": [
+          {
+            "titre": "Marchés normaux : 1 actif tendu sur 5, Or (plus agité que 81 % du temps).",
+            "texte": "",
+            "details": [],
+            "source": "Labo maths : probabilité, pas prévision",
+            "date": "2027-01-02"
+          }
+        ]
+      },
+      {
+        "id": "anecdotes",
+        "titre": "Deux anecdotes",
+        "voix": null,
+        "lignes": [
+          {
+            "titre": "Les résultats des élections de mi-mandat et des scrutins locaux se déroulent dans plusieurs États américains, incluant la Californie, le Nevada et le Dakota du Sud.",
+            "texte": "",
+            "details": [],
+            "source": "Agent géopolitique",
+            "date": "2027-01-02",
+            "url": "https://www.aljazeera.com/news/2026/11/4/key-takeaways-from-the-2026-midterm-elections-in-california?traffic_source=rss"
+          },
+          {
+            "titre": "Des négociations médiées par les États-Unis pour mettre fin au conflit entre la Russie et l'Ukraine ont démarrées à Abou Dabi avec la participation des trois pays.",
+            "texte": "",
+            "details": [],
+            "source": "Agent géopolitique",
+            "date": "2027-01-02",
+            "url": "https://www.theguardian.com/world/live/2026/nov/10/ukraine-russia-war-us-talks-abu-dhabi-europe-latest-news-updates"
           }
         ]
       }
-    ],
-    "retires": [
-      "Regarder · Énergie, États-Unis"
-    ],
-    "textes_refuses": 0,
-    "secondes_estimees": 78,
-    "vus": {
-      "entreprises": [
-        "INDF.JK",
-        "PEO.WA",
-        "SOL.JO"
-      ],
-      "anecdotes": [
-        "evt-456244051fd8",
-        "evt-570826d80474"
-      ]
-    },
-    "mention": "Avis indicatif généré automatiquement, sans prise en compte de votre situation personnelle. Aucun ordre n'est passé."
+    ]
   }
 }
