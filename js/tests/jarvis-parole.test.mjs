@@ -102,6 +102,20 @@ test('« stop » et « au revoir » arrêtent l’écoute, pas une vraie questio
   for (const t of ['Faut-il arrêter d’acheter ?', 'Stop ou encore sur le Nasdaq ?', 'C’est tout pour les actions ?' + ' Et l’or ?']) assert.ok(!demandeArret(t), t);
 });
 
+test('voix du téléphone : son muet en boucle pendant qu’elle parle, arrêté avant le son suivant', () => {
+  const faits = [];
+  class Lecture { play() { faits.push(`joue ${this.src}${this.loop ? ' en boucle' : ''}`); return Promise.resolve(); } pause() { faits.push('pause'); } }
+  let n = 0;
+  const v = new VoixJarvis({ Lecture, adresse: () => `u${++n}`, liberer: () => {} });
+  v.tenir();
+  v.tenir(); // déjà en cours
+  assert.ok(v.jouer({ url: 'son', duree: 1, volumes: null }));
+  v.tenir(); // jamais par-dessus sa voix
+  v.couper();
+  v.couper();
+  assert.deepEqual(faits, ['joue u1 en boucle', 'pause', 'joue son', 'pause']);
+});
+
 /* -------------------------------------------------------------------- relais */
 const ENV = () => ({ ORIGINE: 'https://site.test', SITE: 'https://site.test/app', GEMINI_API_KEY: 'cle-secrete', JARVIS_CODE: 'code-très-long', MODELES: 'a:low,b:minimal', MODELES_VOIX: 'v,w', VOIX: 'X', LIMITE: { limit: async () => ({ success: true }) } });
 const demande = (corps, { chemin = '/question', code = encodeURIComponent('code-très-long'), origine = 'https://site.test', method = 'POST' } = {}) => new Request(`https://relais.test${chemin}`, { method, headers: { Origin: origine, 'X-Jarvis-Code': code }, body: method === 'POST' ? JSON.stringify(corps) : undefined });

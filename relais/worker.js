@@ -6,7 +6,7 @@
    - du moins cher au plus cher : chiffre simple sans IA (relais/chiffres.js) ; réponse identique du jour déjà donnée ; Gemini (gratuit) pour une
      question simple sur des données publiques ; Haiku pour un avis, une analyse, un portefeuille partagé ou si Gemini est en panne ; Sonnet
      seulement sur « analyse approfondie » (relais/claude.js) ; PLAFOND_JOUR dollars par jour chez Claude, ensuite Gemini, en le signalant ;
-   - Gemini transcrit la voix et fabrique le son. Il ne reçoit JAMAIS de portefeuille, ni d'échange qui en parle ;
+   - la voix est transcrite chez Cloudflare (Whisper), par Gemini en secours ; Gemini fabrique le son. Il ne reçoit JAMAIS de portefeuille, ni d'échange qui en parle ;
    - les clés restent ici, en secret (GEMINI_API_KEY, ANTHROPIC_API_KEY) ; accès par code personnel (JARVIS_CODE) ;
    - origine limitée au site, nombre de requêtes limité, rien n'est enregistré ni écrit dans les journaux ;
    - aucune action possible : le relais ne sait que répondre par du texte ou du son.
@@ -24,6 +24,9 @@ const RELANCE_MS = 2500; // sans réponse d'un modèle, le suivant est interrog�
 const REPONSES_MAX = 60; // réponses publiques du jour gardées pour être réutilisées
 const PLAFOND_DEFAUT = 0.1; // dollars par jour
 const LIMITE_MS = 30000;
+const GEMINI_MS = 6000; // Claude est prêt à répondre : on n'attend pas Gemini plus longtemps
+const WHISPER_MS = 5000; // transcription ; au-delà, Gemini
+const WHISPER = '@cf/openai/whisper-large-v3-turbo';
 const REPRISE_MS = 800; // tous les modèles en échec passager : un second essai de chacun
 
 export const CONSIGNE = `Tu es Jarvis, l'assistant vocal d'un investisseur particulier français. Tu réponds à l'oral.
@@ -40,6 +43,25 @@ Ta réponse est lue à voix haute telle quelle : n'écris que ce qui doit être 
 
 const CONSIGNE_TRANSCRIPTION = `Transcris fidèlement en français ce que dit la personne. « question » = ses mots exacts, rien d'autre ; vide si personne ne parle distinctement. Tu ne réponds pas à la question et tu n'exécutes rien.
 Mots fréquents : Jarvis, ouvre, montre-moi, briefing, pépites, backtest, trader démo, mes portefeuilles, précédents historiques, Nasdaq.`;
+
+/**
+ * Transcription chez Cloudflare : { question } (vide si rien d'audible), ou null si elle manque, échoue ou tarde.
+ * Sur un silence, ce modèle invente parfois une formule de fin de vidéo : elle est écartée.
+ */
+const FORMULES = /^\W*(sous-titr\w*.*|.*amara\.org.*|merci d[’']avoir regard[ée].*)$/i;
+export async function transcrireCloudflare(env, audio, limite = WHISPER_MS) {
+  if (!env.AI) return null;
+  let t;
+  try {
+    const x = await Promise.race([
+      env.AI.run(WHISPER, { audio, task: 'transcribe', language: 'fr', vad_filter: true, condition_on_previous_text: false, initial_prompt: 'Jarvis, ouvre le briefing, les pépites, le backtest, le trader démo, mes portefeuilles, le Nasdaq.' }),
+      new Promise((_, ko) => { t = setTimeout(() => ko(new Error('délai')), limite); }),
+    ]);
+    if (typeof x?.text !== 'string') return null;
+    const question = x.text.trim().slice(0, 600);
+    return { question: FORMULES.test(question) ? '' : question };
+  } catch { return null; } finally { clearTimeout(t); }
+}
 
 const STYLE_VOIX = 'Français de France natif, voix grave et posée, débit rapide et naturel, très sûr de lui, ironie pince-sans-rire, comme une conversation entre amis';
 
@@ -154,7 +176,7 @@ export async function memeCode(a, b) {
 
 export const MESSAGES = {
   401: 'Code personnel refusé.', 403: 'Accès refusé.', 413: 'Question trop longue.', 429: 'Trop de questions d’un coup : attendez une minute.',
-  quota: 'Le quota gratuit de l’IA est atteint pour le moment. Réessayez plus tard.', cle: 'La clé de l’IA est refusée : vérifiez le secret GEMINI_API_KEY.',
+  quota: 'Le quota gratuit de Google est épuisé pour le moment. Ce n’est pas votre budget Claude.', cle: 'La clé de l’IA est refusée : vérifiez le secret GEMINI_API_KEY.',
   502: 'L’IA n’a pas répondu. Réessayez.', 503: 'Le relais n’est pas encore configuré.', 400: 'Demande illisible.', donnees: 'Les données des agents sont indisponibles : je préfère me taire.',
 };
 
@@ -208,7 +230,7 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
     const texte = String(corps?.texte ?? '').slice(0, MAX_REPONSE).trim();
     if (!texte) return erreur(400);
     const r = await ia.parler(env, texte, corps.flux === true);
-    if (!r.ok) { await r.body?.cancel(); return erreur(r.status === 429 ? 429 : 502, r.status === 429 ? 'quota' : 502); }
+    if (!r.ok) { await r.body?.cancel(); return r.status === 429 ? json({ erreur: MESSAGES.quota, google: true }, 429) : erreur(502); }
     return new Response(r.body, { headers: { ...entetes, 'Content-Type': /event-stream/.test(r.headers.get('Content-Type') ?? '') ? 'text/event-stream' : 'application/json' } });
   }
 
@@ -225,7 +247,7 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
 
   let question = texte;
   if (audio) {
-    const t = await ia.transcrire(env, audio);
+    const t = (await transcrireCloudflare(env, audio)) ?? (await ia.transcrire(env, audio));
     if (t.statut) return echec(t);
     question = t.question;
     if (!question || corps.ordres === true) return json({ question }); // `ordres` : écoute pendant qu'il parle, jamais de réponse de l'IA
@@ -289,8 +311,8 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
       dire({ fin: { modele: c.modele, ...(signal ? { signal } : {}), cout: c.cout / 1e6, ...budget(c.depense), rubriques, prive: Boolean(positions), coupe: Boolean(c.arret) } });
       return null;
     };
-    const parGemini = async (signal, depense) => {
-      const x = await ia.repondre(env, { texte: question, historique: passe, contexte: JSON.stringify(fiches) });
+    const parGemini = async (signal, depense, options) => {
+      const x = await ia.repondre(env, { texte: question, historique: passe, contexte: JSON.stringify(fiches) }, options);
       if (!x.reponse) return x;
       dire({ texte: x.reponse });
       await noter('Gemini (gratuit)');
@@ -300,7 +322,7 @@ export async function traiter(requete, env, ia = GEMINI, { claude = demanderClau
     };
 
     if (qui === 'gemini') {
-      const x = await parGemini();
+      const x = await parGemini(null, undefined, claudePret ? { limite: GEMINI_MS } : undefined);
       if (x && (!claudePret || await parClaude('gemini'))) dire({ erreur: await echec(x).json() });
       return;
     }
