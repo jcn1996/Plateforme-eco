@@ -1,7 +1,7 @@
 /* ==========================================================================
    Visage de Jarvis : silhouette de face, entièrement calculée (aucune image importée).
    Contour bleu lumineux, lignes de niveau dans la tête, courbes qui tournent autour des épaules,
-   particules qui s'échappent du contour, ondes circulaires derrière. Quand il parle, une lumière orange
+   particules qui s'échappent du contour. Quand il parle, une lumière orange
    se déplace dans le visage, fait onduler les lignes et descend dans le cou.
    Netteté : tout est tracé par la carte graphique à partir de distances au contour (champBuste), donc
    à la résolution exacte de l'écran, quelle que soit la taille.
@@ -146,12 +146,12 @@ const FS_VISAGE = /* glsl */`
   uniform vec3 uTeinte;
   uniform float uPhase;     // avance plus vite quand il parle
   uniform float uBalayage;  // réflexion : une bande de lumière monte et descend
-  uniform float uOndes;     // écoute : ondes qui convergent
+  uniform float uOndes;     // écoute : ondes dans la silhouette
   uniform float uParole;    // 0..1 : présence de la lumière orange
   uniform float uVoix;      // 0..1 : intensité de la voix
   uniform float uForce;
   uniform float uTrait;     // épaisseur des lignes (pixels physiques)
-  uniform vec2 uTour;       // léger mouvement de tête
+  uniform vec2 uTour;       // mouvement de tête : léger balancement, et suivi de la souris
   varying vec2 vP;
 
   vec4 lire(vec2 p) {
@@ -197,26 +197,12 @@ const FS_VISAGE = /* glsl */`
     vec3 clair = mix(uTeinte, vec3(0.3, 0.86, 1.0), 0.6);
     vec3 c = vec3(0.0);
 
-    // Ondes circulaires, derrière la silhouette
-    float dehors = (1.0 - tete) * (1.0 - torse);
-    float r = length(p - vec2(0.0, 0.33));
-    float k = (r - 0.57) / 0.135;
-    float n = floor(k + 0.5);
-    if (n > -0.5 && n < 4.5) {
-      float e = abs(k - n) * 0.135;
-      float fin = 1.0 - smoothstep(0.6, 1.8, abs(e - 0.0085) / fwidth(r));
-      float angle = atan(p.y - 0.33, p.x);
-      float points = n > 3.5 ? smoothstep(0.2, 0.5, abs(fract(angle * 46.0) - 0.5) * 2.0) : 1.0;
-      float vague = 0.5 + 0.5 * sin(r * 11.0 - uPhase * (2.0 * uParole - 3.0 * uOndes + 0.5));
-      c += uTeinte * fin * points * dehors * (0.2 + (0.18 + 0.4 * uParole * uVoix + 0.5 * uOndes) * vague) * (1.0 - 0.13 * n) * smoothstep(-0.75, -0.2, p.y);
-    }
-
     // Tête : lignes de niveau, ondulées par la voix
     float fond = smoothstep(0.0, -0.3, dh);
     vec2 pv = p + uTour * fond;
     float h = chaleur(pv) * smoothstep(-0.01, -0.17, dh);
     float onde = sin(pv.x * 10.0 + uPhase * 1.9) + 0.55 * sin(pv.x * 19.0 - uPhase * 2.7) + 0.3 * sin(pv.x * 31.0 + uPhase * 3.4);
-    float v = F.g + uTour.y * 0.8 * fond + h * uParole * (0.007 + 0.017 * uVoix) * onde;
+    float v = lire(pv).g + h * uParole * (0.007 + 0.017 * uVoix) * onde;
     float kt = v * ${LIGNES_TETE}.0;
     float grain = 0.66 + 0.34 * sin(pv.x * 260.0 + floor(kt) * 2.4);
     float lt = ligne(kt) * tete;
@@ -322,7 +308,7 @@ function semer() {
 
 /**
  * Visage animé à ajouter au centre du réseau. `additif` et `transparent` : mélanges de la scène.
- * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), phrase() } ; `objet` doit rester face à l'écran.
+ * Renvoie { objet, definirEtat(etat), definirRatio(r), animer(temps, secondes, lumiere), regarder(x, y), phrase() }.
  */
 export function creerBuste(THREE, { additif, transparent }) {
   const source = champBuste();
@@ -349,6 +335,7 @@ export function creerBuste(THREE, { additif, transparent }) {
   objet.add(visage, eclats);
 
   const cible = new THREE.Color(TEINTES.veille);
+  const regard = { x: 0, y: 0, cx: 0, cy: 0 }; // direction suivie, de −1 à 1, et sa cible
   let etat = 'veille', accent = 0, lireVoix = () => null;
   const vers = (x, c, v) => { x.value += (c - x.value) * v; };
   return {
@@ -356,6 +343,8 @@ export function creerBuste(THREE, { additif, transparent }) {
     definirEtat(e) { etat = ETATS_JARVIS.includes(e) ? e : 'veille'; cible.setHex(TEINTES[etat]); },
     definirRatio(r) { u.uTaille.value = Math.max(1.4, r * 1.05); u.uTrait.value = Math.max(0.7, r * 0.45); },
     phrase() { accent = 1; },
+    /** Tourne doucement la tête vers un point (−1 à 1 ; 0, 0 : de face). */
+    regarder(x, y) { regard.cx = Math.max(-1, Math.min(1, x)); regard.cy = Math.max(-1, Math.min(1, y)); },
     /** Niveau réel de la voix de Jarvis (0 à 1), ou null : intensité simulée. */
     ecouterVoix(f) { lireVoix = f ?? (() => null); },
     animer(t, s, lumiere) {
@@ -373,7 +362,11 @@ export function creerBuste(THREE, { additif, transparent }) {
       accent *= Math.exp(-s * 2);
       const souffle = 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 5);
       u.uForce.value = lumiere * (0.94 + 0.08 * souffle + 0.08 * accent);
-      u.uTour.value.set(Math.sin(t * 0.43) * 0.022, Math.sin(t * 0.31 + 1) * 0.014);
+      const suivi = 1 - Math.exp(-s * 5);
+      regard.x += (regard.cx - regard.x) * suivi;
+      regard.y += (regard.cy - regard.y) * suivi;
+      u.uTour.value.set(Math.sin(t * 0.43) * 0.022 - regard.x * 0.1, Math.sin(t * 0.31 + 1) * 0.014 - regard.y * 0.07);
+      objet.rotation.set(-regard.y * 0.1, regard.x * 0.2, 0);
       objet.scale.setScalar(1 + 0.006 * souffle);
     },
     liberer() { texture.dispose(); },

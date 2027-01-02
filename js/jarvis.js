@@ -1,6 +1,7 @@
 /* ==========================================================================
    Jarvis : briefing de l'accueil (lecture seule).
    Toucher le visage : il écoute aussitôt (js/jarvis-parole.js) ; le toucher pendant qu'il parle l'arrête.
+   La conversation garde le visage en grand ; la transcription ne s'ouvre qu'à la demande (choix mémorisé).
    « Quoi de neuf ? » : 3 changements au plus depuis la dernière visite (js/nouveautes.js).
    « Briefing » : environ une minute, lue par la voix française du téléphone, avec sous-titres,
    une seule carte à la fois et le panneau de l'agent cité en avant. Aucune requête n'est faite avec des
@@ -9,11 +10,13 @@
 
 import { el } from './outils.js';
 import { lireEtat, chargerSeriesPubliques } from './portefeuilles-donnees.js';
+import { lirePreference, memoriserPreference } from './interface.js';
 import { creerParole, adresseRelais } from './jarvis-parole.js';
 import { VoixJarvis } from './jarvis-audio.js';
 import { Lecteur, cartePortefeuilles, phrases, jourLong, sonMuet } from './jarvis-logique.js';
 
 const FICHIER = 'data/jarvis.json';
+const CLE_TRANSCRIPTION = 'salle-controle:jarvis-transcription';
 
 async function chargerBriefing() {
   try {
@@ -50,13 +53,24 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   const suivant = el('button', { class: 'bouton', type: 'button', onclick: () => lecteur.passer() }, 'Suivant');
   const stop = el('button', { class: 'bouton jarvis-stop', type: 'button', onclick: () => arreter() }, '■ Stop');
 
+  const transcrire = el('button', { class: 'bouton', type: 'button', hidden: true, onclick: () => { memoriserPreference(CLE_TRANSCRIPTION, panneau.classList.contains('est-compact') ? '1' : '0'); montrerTranscription(); } });
+
+  /** Transcription ouverte ou repliée ; toujours ouverte quand le code personnel est demandé. */
+  function montrerTranscription(codeDemande = false) {
+    const ouverte = codeDemande || lirePreference(CLE_TRANSCRIPTION, '0') === '1';
+    panneau.classList.toggle('est-compact', !ouverte);
+    section.classList.toggle('jarvis-compact', !ouverte);
+    transcrire.textContent = ouverte ? 'Masquer' : 'Transcription';
+    transcrire.setAttribute('aria-expanded', String(ouverte));
+  }
+
   // Panneaux des agents : dans la carte sur téléphone, à leur place autour du visage sur grand écran
   function poserPanneaux() {
     if (panneaux.grandEcran()) rendrePanneaux(true); else { zoneCarte.replaceChildren(); panneaux.poser(zoneCarte, true); }
   }
   matchMedia('(min-width: 960px)').addEventListener?.('change', () => arreter()); // rotation d'une tablette : disposition à refaire
 
-  panneau.append(el('div', { class: 'jarvis-tete' }, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, stop), sousTitre, avis, zoneCarte);
+  panneau.append(el('div', { class: 'jarvis-tete' }, el('strong', { class: 'jarvis-nom' }, 'Jarvis'), compteur, suivant, transcrire, stop), sousTitre, avis, zoneCarte);
 
   const voixJarvis = new VoixJarvis();
   const lecteur = new Lecteur({
@@ -88,6 +102,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     taire() { finReponse = sansVoix = null; secours.arreter(); },
     sansMicro(message) { fermer(); informer(message); },
     sansQuestion() { fermer(); },
+    surMessage(texte, codeDemande) { if (!conversation) return; compteur.textContent = texte; montrerTranscription(codeDemande); },
     session(type) { muetAudio?.pause(); try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* non géré */ } },
   });
 
@@ -102,10 +117,11 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
     panneau.classList.add('est-conversation');
     suivant.hidden = true;
     stop.textContent = 'Fermer';
-    compteur.textContent = 'Conversation';
+    compteur.textContent = '';
+    transcrire.hidden = false;
     sousTitre.textContent = '';
     avis.textContent = '';
-    if (panneaux.grandEcran()) { poserPanneaux(); panneaux.activer(null); }
+    montrerTranscription();
     scene()?.ecouterVoix(() => voixJarvis.lireNiveau());
     zoneCarte.replaceChildren(parole.noeud);
     parole.ouvrir();
@@ -247,7 +263,7 @@ export function creerJarvis({ section, scene, panneaux, rendrePanneaux, publics,
   }
 
   function fermer() {
-    if (conversation) { conversation = false; parole.fermer(); taireSession(); panneau.classList.remove('est-conversation'); }
+    if (conversation) { conversation = false; parole.fermer(); taireSession(); panneau.classList.remove('est-conversation', 'est-compact'); section.classList.remove('jarvis-compact'); transcrire.hidden = true; }
     panneaux.fermerDetail();
     rendrePanneaux(false); // avant de vider la carte : les panneaux retrouvent l'accueil
     section.classList.remove('jarvis-actif');
