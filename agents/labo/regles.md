@@ -25,5 +25,22 @@ n'utilise que le passé. Historique trop court ou cours irréguliers (multiplié
 - **Actifs les plus tendus** : écart à la moyenne 200 jours dans les 5 % extrêmes de leur historique, classés par écart divisé par la volatilité d'un an.
   Mesure de 10 jours au plus et fourchette fiable exigées.
 
+## Modèles avancés (5 grands actifs)
+
+Chaque prévision est rejouée dans le passé à partir de 3 ans de cours, avec les seules données connues alors. Un modèle n'est affiché que si son
+erreur est nettement plus basse que celle de la méthode simple (test de Diebold et Mariano, t > 1,28, moyenne des actifs à chaque date).
+Sinon il est masqué, et la page le dit.
+
+- **GARCH(1,1)** : variance des 21 séances suivantes, réglages refaits tous les 6 mois. Il doit battre deux méthodes simples : la volatilité
+  récente (lissage 0,94) et la moyenne de tout le passé. Erreur : QLIKE, mois sans recouvrement.
+- **Régimes de Hamilton** : 2 états (calme, agité), réglages refaits tous les ans, probabilité filtrée seulement. Mêmes adversaires que GARCH.
+- **Expected Shortfall 95 %** à une séance : historique des 504 dernières séances, ou même historique remis à l'échelle de GARCH s'il fait mieux
+  (erreur de Patton, Ziegel et Chen, chaque séance).
+- **Kelly** : un quart de Kelly, entre 0 et 100 %, comparé à une part fixe égale à sa moyenne (gain composé). Taux sans risque : bons du Trésor à 3 mois.
+- **Black-Scholes** : fonds SPY, QQQ, GLD, USO, IBIT, échéance de 20 à 45 jours, option la plus proche du prix à terme (tiré du couple
+  achat-vente). Prix : milieu achat-vente si l'écart est d'au plus 20 %, sinon dernier échange de la dernière séance. C'est un prix de marché, pas une prévision.
+- **Sharpe dégonflé** : meilleur des portefeuilles du backtest (60 mois au moins). Essais comptés comme indépendants (sévère) ; asymétrie et queues
+  supposées normales, faute de détail dans le backtest.
+
 Limites : matières premières = contrats à terme enchaînés (un changement de contrat peut créer un faux saut) ; une crise absente des 2
 dernières années n'est pas dans la fourchette ; pays = fonds coté aux États-Unis, en dollars.

@@ -94,7 +94,7 @@ class Execution(unittest.TestCase):
             self.assertEqual(set(lire_json(d / "labo" / "marches.json")["donnees"]), {"SPY", *GRANDS})
             appels = []
             A.executer(d, d / "config", T, False, self.panier(appels=appels))
-            self.assertEqual(set(appels), {"SPY", "MSFT", *GRANDS})
+            self.assertEqual(set(appels), {"SPY", "MSFT", A.TAUX, *GRANDS})
             self.assertEqual(set(lire_json(d / "labo" / "M.json")["donnees"]), {"MC.PA", "MSFT"}, "le quotidien garde les autres")
             self.assertEqual(lire_json(d / "journal" / "agent-labo.json")["meta"]["sante"]["degrade"], False)
 

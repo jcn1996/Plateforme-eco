@@ -22,11 +22,12 @@ from . import synthese as S
 
 LOG = journal("agent-labo")
 RACINE = Path(__file__).resolve().parents[2]
-VERSION = "1.1"
+VERSION = "1.2"
 WORKFLOW = "agent-labo.yml"
 MARCHES = "marches"
 CONTINUS = {"BTC-USD"}  # cotés aussi le week-end : ramenés aux jours de semaine, pour compter comme les autres (252 séances par an)
 LOT = 300  # actions demandées à la fois : la mémoire reste faible
+TAUX = "^IRX"  # bons du Trésor américain à 3 mois : taux sans risque
 MENTION = "Probabilité, pas prévision."
 
 
@@ -107,7 +108,29 @@ def bilan(mesures: dict) -> dict:
     return {"actifs": len(f), "essais": n, **{f"reussite_{z}_pct": round(sum(x[f"reussite_{z}_pct"] * x["essais"] for x in f) / n, 1) for z in (50, 90)}}
 
 
-def executer(data: Path, config: Path, maintenant: datetime, complet: bool, panier) -> dict:
+def modeles(data: Path, jour: str, panier, options) -> dict | None:
+    """Modèles avancés des grands actifs. Jamais bloquants : les mesures de base passent d'abord."""
+    try:
+        from . import modeles as M
+        cours = panier([s for s, _ in S.PRINCIPAUX] + [TAUX])
+        series = {s: cours[s][cours.index.day_of_week < 5] for s, _ in S.PRINCIPAUX if s in cours}
+        return M.composer(series, cours[TAUX] if TAUX in cours else None, options, S.PRINCIPAUX, _donnees(data / "backtest" / "resultats.json"), jour)
+    except Exception as e:
+        LOG.warning("Modèles avancés indisponibles : %s", str(e)[:200])
+        return None
+
+
+def options_yahoo(fonds: str) -> dict:
+    """Options du fonds pour l'échéance la plus proche de 30 jours (20 à 45 jours)."""
+    import yfinance as yf
+    t, jour = yf.Ticker(fonds), datetime.now(timezone.utc).date()
+    duree = {e: (datetime.fromisoformat(e).date() - jour).days for e in t.options}
+    e = min((e for e, d in duree.items() if 20 <= d <= 45), key=lambda e: abs(duree[e] - 30))
+    c = t.option_chain(e)
+    return {"echeance": e, "calls": c.calls, "puts": c.puts}
+
+
+def executer(data: Path, config: Path, maintenant: datetime, complet: bool, panier, options=options_yahoo) -> dict:
     fichiers = univers(data, config, complet)
     symboles = sorted(set().union(*fichiers.values()))
     if not symboles:
@@ -116,8 +139,11 @@ def executer(data: Path, config: Path, maintenant: datetime, complet: bool, pani
     if not mesures:
         raise RuntimeError("aucun cours reçu : mesures précédentes conservées")
     ecrire(data, fichiers, mesures, absents, complet, sante.iso(maintenant))
-    synthese = S.ecrire(data, maintenant.date().isoformat(), VERSION)
+    jour = maintenant.date().isoformat()
+    avances = modeles(data, jour, panier, options)
+    synthese = S.ecrire(data, jour, VERSION, avances)
     LOG.info("Synthèse : %s", synthese["phrase"])
+    LOG.info("Modèles : %s %s", (avances or {}).get("phrase"), (avances or {}).get("essais"))
     b = bilan(mesures)
     chemin = data / "journal" / "agent-labo.json"
     j = lire_json(chemin) or {"meta": {}, "donnees": []}
